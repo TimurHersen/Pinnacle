@@ -1068,6 +1068,8 @@ const MAPFX=(()=>{let cv=null,g=null,raf=0,st=null,last=0,T=0,DT=0,TEAM=null;con
       const J=tr&&tr.J["J"+k]?tr.J["J"+k].slice():[(cen(a)[0]+cen(b)[0])/2,(cen(a)[1]+cen(b)[1])/2];const jid="J"+k,past=b.some(x=>climbed(t,x));
       for(const x of a)add(P[x],J,climbed(t,x)&&(past||x===pos)?(past?"walked":"open"):"ahead",x,jid);
       for(const y of b)add(J,P[y],climbed(t,y)?"walked":next.includes(y)?"open":"ahead",jid,y);}
+    // (each next stop's way up, from its foot to its banner, so the trail visibly reaches where it leads)
+    for(const k of next)if(!climbed(t,k)&&P[k]&&A.pins[k]){const pl=tr&&tr.e[k+">"+k];E.push({pts:pl?dense(pl):curve(P[k],[A.pins[k][0],A.pins[k][1]+4],k.length*13),state:"open",from:k,to:k+"^"});}
     // (and for each mountain climbed, its way up from the foot to the summit)
     for(const k of S2.flat())if(climbed(t,k)){const pl=tr&&tr.e[k+">"+k];E.push({pts:pl?dense(pl):curve(P[k],A.pins[k],k.length*13),state:"summit",from:k,to:k});}
     return E;}
@@ -1121,7 +1123,8 @@ const MAPFX=(()=>{let cv=null,g=null,raf=0,st=null,last=0,T=0,DT=0,TEAM=null;con
           g.strokeStyle=`rgba(40,24,12,${(.55*tail).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]+.5);g.lineTo(b[0],b[1]+.5);g.stroke();
           g.strokeStyle=`rgba(255,246,222,${(.95*tail).toFixed(2)})`;g.lineWidth=1.6;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
       else if(e.state==="summit"){for(let i=8;i<n-2;i+=7){const [x,y]=pts[i];g.fillStyle="rgba(40,24,10,.5)";g.fillRect(R(x),R(y)+1,2,1);g.fillStyle="#f6c64a";g.fillRect(R(x),R(y),2,1);}}
-      else{for(let i=8;i<n-6;i+=8){const [x,y]=pts[i];g.fillStyle="rgba(24,18,14,.4)";g.fillRect(R(x),R(y),2,2);g.fillStyle="rgba(230,220,200,.22)";g.fillRect(R(x),R(y),1,1);}}}
+      // (the trail further on: small pale stones with a dark edge, every few steps, clear on grass, rock and snow)
+      else{for(let i=6;i<n-4;i+=6){const [x,y]=pts[i];g.fillStyle="rgba(24,18,14,.6)";g.fillRect(R(x)-1,R(y)-1,3,3);g.fillStyle="rgba(250,240,215,.85)";g.fillRect(R(x),R(y),1,1);}}}
     // the camp's smoke
     if(!calm){if(Math.random()<dt*3)st.smoke.push({x:A.camp[0]+2,y:A.camp[1]-6,l:3});st.smoke=st.smoke.filter(p=>(p.l-=dt)>0);
       for(const p of st.smoke){p.y-=6*dt;p.x+=2.5*dt;g.fillStyle=`rgba(225,225,232,${(.5*p.l/3).toFixed(2)})`;const z=p.l>2?2:3;g.fillRect(R(p.x),R(p.y),z,z);}}
@@ -1172,7 +1175,9 @@ function fitWorld(){const el=$("#world"),map=el&&S.liveMap&&S.liveMap.isConnecte
   // (what it looks at: the team while they walk the trail; then the team and their next stop(s) together if they
   // fit, else the next stop(s); it glides from one to the other)
   const t=S.team,P=M.pins,next=t&&mapOpen(t,mi)&&!mapDone(t,mi)?nextOn(t,mi):[],pick=t&&t.round.votes?.[S.uid]?.mtn,tm=MAPFX.team();
-  const top=Math.max(0,bar-R.y),vis=R.vis-R.y;
+  // (the open part is between the top bar and the controls at the foot of the map: the map's card and its buttons)
+  const foot=[...document.querySelectorAll("#world .wnav, #world .wtools")].map(x=>x.getBoundingClientRect()).filter(r=>r.height&&r.top>R.h*.5).reduce((a,r)=>Math.min(a,r.top),R.y+R.vis);
+  const top=Math.max(0,bar-R.y),vis=Math.min(R.vis,foot-8)-R.y;
   let pts=next.length?next.map(k=>P[k]):pick&&P[pick]?[P[pick]]:t&&!mapOpen(t,mi)?[[M.w/2,M.h/2]]:[M.camp];
   if(tm&&tm.walking)pts=[[tm.x,tm.y-20]];
   else if(tm){const all=[...pts,[tm.x,tm.y-10]],ys=all.map(q=>q[1]),xs=all.map(q=>q[0]);
@@ -1188,12 +1193,27 @@ function fitWorld(){const el=$("#world"),map=el&&S.liveMap&&S.liveMap.isConnecte
   const pan=S.mapPan&&S.mapPan.k===mi+"|"+map.dataset.shape?S.mapPan:(S.mapPan={k:mi+"|"+map.dataset.shape,x:0,y:0});
   // (it may slide up until its foot meets the question box, which hides what's below)
   pan.x=pan.y=0;const cw=R.cw||R.w;let x=cw/2-fx*s,y=(top+vis)/2+20-fy*s;
-  x=Math.min(0,Math.max(R.w-w,x));y=Math.min(0,Math.max(Math.min(R.h,vis)-h,y));
+  x=Math.min(0,Math.max(R.w-w,x));y=Math.min(0,Math.max(Math.min(R.h,R.vis-R.y)-h,y)); // (the painting still covers the screen down to its foot)
   // (the pan is kept within the painting, so dragging past an edge doesn't build up)
   pan.x=x-(cw/2-fx*s);pan.y=y-((top+vis)/2+20-fy*s);
   Object.assign(el.style,{left:R.x+"px",top:R.y+"px",width:R.w+"px",height:R.h+"px"});
   Object.assign(map.style,{width:w+"px",height:h+"px",left:snap(x)+"px",top:snap(y)+"px"});
-  map.classList.toggle("tight",R.w<430);placePop();}
+  map.classList.toggle("tight",R.w<430);placePins();placePop();}
+// the mountains' banners kept clear of everything over the map: inside the screen's edges, off the top bar's
+// buttons and the map's controls, and off each other. Each banner is nudged (its own translate, on top of its
+// anchoring) the least it takes; the flag stays over its peak, and the banner sits beside it at most.
+function placePins(){const w=$("#world"),m=S.liveMap;if(!w||!m)return;const W=innerWidth,H=innerHeight,pad=6;
+  const ui=[...document.querySelectorAll("#bar .brand, #bar .team, #bar button:not([hidden]), #bar .acctwrap, #world .wnav, #world .wtools .wtool")].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height);
+  const pins=[...m.querySelectorAll(".wpin")].map(el=>{el.style.translate="";return {el,r:el.getBoundingClientRect()};}).filter(p=>p.r.width).sort((a,b)=>a.r.top-b.r.top);
+  const hit=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
+  const placed=[];
+  for(const p of pins){let dx=0,dy=0;const r=p.r,mv=()=>({left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy});
+    if(r.left<pad)dx=pad-r.left;else if(r.right>W-pad)dx=W-pad-r.right;
+    // (the nearest clear spot up or down: just above or just below each thing in the way, closest first)
+    const obs=[...ui,...placed],q0=mv();if(obs.some(u=>hit(q0,u))){
+      const cand=obs.flatMap(o=>[o.top-3-q0.bottom,o.bottom+3-q0.top]).sort((a,b)=>Math.abs(a)-Math.abs(b));
+      for(const c of cand){const q={...q0,top:q0.top+c,bottom:q0.bottom+c};if(q.top<pad||q.bottom>H-pad)continue;if(!obs.some(u=>hit(q,u))){dy=c;break;}}}
+    p.el.style.translate=dx||dy?`${Math.round(dx)}px ${Math.round(dy)}px`:"";placed.push(mv());}}
 // dragging the map (a finger or the mouse) looks around it; a drag never counts as a tap on a pin
 {let drag=null;const W=()=>$("#world");
   addEventListener("pointerdown",e=>{const el=W();if(!el||el.hidden||!el.contains(e.target)||e.target.closest(".wpop,.wnav,.wtools"))return;drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:performance.now(),moved:false,id:e.pointerId};});

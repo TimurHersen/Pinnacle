@@ -34,6 +34,14 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-28 — map on small phones: banners, trail, top bar
+- `placePins()` (game.js, after fitWorld each frame): each mountain banner is nudged (CSS `translate`) inside the
+  screen and clear of the top bar's buttons, the map card and its tool buttons, and the other banners (nearest clear
+  spot above/below). Checked 320×568 to 390×844, all six maps: no overlaps, nothing cut off.
+- Trail: the "ahead" stretch is now visible stones; each next stop's way up from its foot to its banner is drawn.
+  Framing keeps what matters above the bottom controls (the painting still covers the screen).
+- Top bar on wide screens no longer stops short on the map (the question-column offset applied only off the map).
+
 ### 2026-11-28 — points, ranks, progress; title: where you are, who's waiting, time of day
 - Points (js/climber.js): right answers 5+5×tier, +5 when both right, kept per expedition in `profile.pts[team:n]
   ={r,v}` (merge takes the larger); summits 100+50×map, stars 40, maps 250, daily climbs 75 derived from the
