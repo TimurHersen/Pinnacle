@@ -1,7 +1,11 @@
+// the volumes: effects and music each 0–1 (settings), both silent while sound is off
+function sndVolumes(){const fx=LS.get("sfxVol",1),mu=LS.get("musicVol",1),on=SND.on;
+  if(SND.out)SND.out.gain.value=on?.55*fx:0;if(SND.musicOut)SND.musicOut.gain.value=on?mu:0;}
 /* ---------- sound: synthesised on the fly (no files), started by the first tap ---------- */
 const SND={ctx:null,out:null,noise:null,on:LS.get("sound",true),last:{}};
 function sndStart(){if(SND.ctx||!SND.on)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  try{const c=SND.ctx=new AC(),o=SND.out=c.createGain();o.gain.value=.55;o.connect(c.destination);
+  // (two outputs: the sound effects and the music, each with its own volume from the settings)
+  try{const c=SND.ctx=new AC(),o=SND.out=c.createGain();o.connect(c.destination);SND.musicOut=c.createGain();SND.musicOut.connect(c.destination);sndVolumes();
     const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;SND.noise=nb;
     // wind off the valley: looping band-passed noise with a slow swell
     const src=c.createBufferSource(),bp=c.createBiquadFilter(),wg=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();

@@ -33,3 +33,5 @@ $("#radioBtn").onclick=()=>toggleRadio();
 {const t0=Date.now(),boot=$("#boot"),ready=()=>{if(document.body.classList.contains("home")){const bg=$("#menubg");return !!(bg&&bg.complete&&bg.naturalWidth&&$("#home .tlogo canvas"));}
     return S.code?artReady():false;};
   const iv=setInterval(()=>{if(!ready()&&Date.now()-t0<8000)return;clearInterval(iv);if(boot){boot.classList.add("out");setTimeout(()=>boot.remove(),400);}},80);}
+// the service worker (sw.js): installed once the game has loaded, never in test mode
+if("serviceWorker" in navigator&&!window.TEST&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

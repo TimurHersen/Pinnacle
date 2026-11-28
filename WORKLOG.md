@@ -29,10 +29,25 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
   lammergeier, ruppell, hoodedseal, bristlecone, watermelonsnow, krummholz, sequoia, cushionplant, yellowleaves)
   want a human fact-check.
+- Owner to paste `database.rules.json` (question reports) and fact-check the 102 questions of 2026-11-28.
+- Partner finder (matchmaking) is planned by the owner; the game stays two-player only.
 - Known, accepted: the monitor flags kneeling/hammering at camp, turning to cheer, and the rope knot moving with a
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-11-28 — installable app, badges, 102 questions, question reports, volumes, colour-blind marks
+- PWA: `manifest.webmanifest` (full screen, icons 192/512 maskable, new `assets/icon-512.png`) and `sw.js` (same-origin
+  GET only: `assets/` cache-first, page/scripts/styles network-first with the cached copy offline; raise `VERSION`
+  to drop old caches). Registered in `js/main.js` on https, never in test mode.
+- Badges (js/climber.js `BADGES`, 20): derived from the profile, kept in `profile.ach` once earned (merge keeps the
+  earliest). A profile's first check files existing badges quietly; new ones toast. Shown in the profile.
+- 102 new questions (all tiers, all themes; ids after "third batch" in js/quiz.js) — want a human fact-check.
+- "Report this question" under the answer: Wrong answer / Unclear / Typo → `reports/<question>/<uid>` = {why, at}.
+  **Owner: paste the new `database.rules.json` into the Firebase console** (adds `reports`), then read reports there.
+- Right/wrong answers carry a ✓/✕ as well as colour. Separate Effects and Music volume sliders (Settings;
+  `sndVolumes()`, `SND.musicOut`).
+- Owner's plan: a partner-find function will pair players. No solo mode: the game is built for two.
 
 ### 2026-11-28 — map on small phones: banners, trail, top bar
 - `placePins()` (game.js, after fitWorld each frame): each mountain banner is nudged (CSS `translate`) inside the

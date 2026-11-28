@@ -1161,7 +1161,7 @@ function ensureScene(){
   FX.visible=true;
   try{const io=new IntersectionObserver(es=>{if(es[0].target!==FX.cv){io.disconnect();return;}FX.visible=es[0].isIntersecting;});io.observe(cv);}catch(e){}
   const btn=$("#sndBtn");if(btn){const sync=()=>btn.setAttribute("aria-pressed",SND.on?"true":"false");sync();
-    btn.onclick=()=>{SND.on=!SND.on;LS.set("sound",SND.on);sync();if(SND.on)sndStart();if(SND.out)SND.out.gain.value=SND.on?.55:0;};}
+    btn.onclick=()=>{SND.on=!SND.on;LS.set("sound",SND.on);sync();if(SND.on)sndStart();if(typeof sndVolumes==="function")sndVolumes();};}
   // (where each stands on the meadow, a ledge or the top depends on their role: the leader by the wall, the belayer back)
   const me=new Rig(LOOK.me,i=>holdXY(FX.exp.choice,i),null),mate=new Rig(LOOK.mate,i=>holdXY(FX.exp.choice,i),null);
   for(const r of [me,mate])r.rest=i=>restSpot(i,FX.A&&FX.A.me===r?0:1);

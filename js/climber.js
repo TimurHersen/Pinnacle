@@ -12,8 +12,8 @@
 
 /* ---------- profile ---------- */
 function profile(){const p=LS.get("profile",null)||{};
-  for(const k of ["peaks","maps","seen","daily","started","runs","pts","days"])p[k]=p[k]&&typeof p[k]==="object"?p[k]:{};return p;}
-function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},runs:{},pts:{},days:{}};
+  for(const k of ["peaks","maps","seen","daily","started","runs","pts","days","ach"])p[k]=p[k]&&typeof p[k]==="object"?p[k]:{};return p;}
+function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},runs:{},pts:{},days:{},ach:{}};
   for(const P of [a,b]){if(!P)continue;
     Object.assign(o.seen,P.seen||{});Object.assign(o.maps,P.maps||{});Object.assign(o.started,P.started||{});Object.assign(o.runs,P.runs||{});
     for(const [k,v] of Object.entries(P.peaks||{})){const m=o.peaks[k]||{g:0};o.peaks[k]={g:(m.g|v.g)||0,...((m.ms||v.ms)?{ms:Math.min(m.ms||Infinity,v.ms||Infinity)}:{})};}
@@ -21,6 +21,8 @@ function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},ru
     // (points per expedition only ever grow, so the larger of two devices' tallies is the true one)
     for(const [k,v] of Object.entries(P.pts||{})){const m=o.pts[k];if(!m||(v&&v.v>m.v))o.pts[k]=v;}
     Object.assign(o.days,P.days||{});
+    // (badges, once earned, are kept: the earliest date wins)
+    for(const [k,v] of Object.entries(P.ach||{}))o.ach[k]=o.ach[k]?Math.min(o.ach[k],v):v;
     if(P.avatar)o.avatar=P.avatar;}
   return o;}
 function profSave(p){LS.set("profile",p);
@@ -78,8 +80,47 @@ function pointsSeen(t){const r=t.round,e=t.exp,o=r.result;if(r.phase!=="reveal"|
   const key=`${t.code||S.code}:${e.n}`,p=profile(),was=p.pts[key]||{r:0,v:0};if(r.id<=was.r)return;
   const before=profPoints(p),gain=roundPts(t,S.uid,o);p.pts[key]={r:r.id,v:was.v+gain};p.days[dayKey()]=1;
   for(const k of Object.keys(p.days).sort().slice(0,-120))delete p.days[k];
-  profSave(p);const a=rankOf(before),b=rankOf(profPoints(p));
+  profSave(p);badgesSeen(p);const a=rankOf(before),b=rankOf(profPoints(p));
   if(b.i>a.i)setTimeout(()=>{toast(`New rank: ${b.name}!`);sfx("fanfare");if(typeof buzz==="function")buzz("arrive");},2600);}
+
+/* ---------- badges ----------
+   Earned from what the profile holds, so nothing new has to be counted; once earned a badge is kept in p.ach
+   ({id: when}) even if what earned it is later pruned (the days of a streak). A profile's first check files the
+   badges it already deserves quietly; after that each new one is announced. */
+const BADGES=[
+  {id:"summit1",icon:"flag",name:"First summit",desc:"Reach the top of a mountain",ok:(p,N)=>N.summits>=1},
+  {id:"clean",icon:"heart",name:"Clean climb",desc:"Summit with no falls",ok:(p,N,R)=>R.some(r=>r.g&2)},
+  {id:"free",icon:"anchor",name:"Free climb",desc:"Summit with no hooks used",ok:(p,N,R)=>R.some(r=>r.g&4)},
+  {id:"stars3",icon:"star",name:"Three stars",desc:"Win all three stars on a mountain",ok:p=>Object.values(p.peaks).some(v=>popc(v.g||0)===3)},
+  {id:"sharp",icon:"up",name:"Sharp minds",desc:"Summit with 90% right (10+ questions)",ok:(p,N,R)=>R.some(r=>r.q>=10&&r.right>=.9*r.q)},
+  {id:"flawless",icon:"up",name:"Flawless",desc:"Summit without a wrong answer (8+ questions)",ok:(p,N,R)=>R.some(r=>r.q>=8&&r.right>=r.q)},
+  {id:"swift",icon:"rope",name:"Swift ascent",desc:"Summit in under 10 minutes",ok:(p,N,R)=>R.some(r=>r.ms>0&&r.ms<6e5)},
+  {id:"summit10",icon:"flag",name:"Peak bagger",desc:"Reach 10 summits",ok:(p,N)=>N.summits>=10},
+  {id:"map1",icon:"mtn",name:"Cartographer",desc:"Collect a map",ok:(p,N)=>N.maps>=1},
+  {id:"mapstars",icon:"star",name:"Star chart",desc:"Every star on one map",ok:p=>MAPS.some(M=>M.steps.flat().every(k=>popc((p.peaks[k]||{}).g||0)===3))},
+  {id:"mapall",icon:"mtn",name:"Every map",desc:"Collect all the maps",ok:(p,N)=>N.maps>=MAPS.length},
+  {id:"daily1",icon:"tent",name:"Daily climber",desc:"Finish a daily climb",ok:(p,N)=>N.daily>=1},
+  {id:"daily7",icon:"tent",name:"Regular",desc:"Finish 7 daily climbs",ok:(p,N)=>N.daily>=7},
+  {id:"streak3",icon:"rope",name:"On a roll",desc:"Play 3 days running",ok:p=>bestStreak(p)>=3},
+  {id:"streak7",icon:"rope",name:"Week on the rope",desc:"Play 7 days running",ok:p=>bestStreak(p)>=7},
+  {id:"streak30",icon:"rope",name:"Mountain life",desc:"Play 30 days running",ok:p=>bestStreak(p)>=30},
+  {id:"right100",icon:"heart",name:"Know-it-all",desc:"100 right answers on summited climbs",ok:(p,N)=>N.rightN>=100},
+  {id:"right500",icon:"heart",name:"Walking atlas",desc:"500 right answers on summited climbs",ok:(p,N)=>N.rightN>=500},
+  {id:"alpinist",icon:"up",name:"Alpinist",desc:"Reach the rank of Alpinist",ok:p=>profPoints(p)>=5000},
+  {id:"legend",icon:"star",name:"Legend",desc:"Reach the highest rank",ok:p=>profPoints(p)>=RANKS[RANKS.length-1][0]}];
+// the longest run of consecutive days in the profile's days played
+function bestStreak(p){const ks=Object.keys(p.days).sort();let best=0,n=0,prev=0;
+  for(const k of ks){const d=Date.parse(k);n=prev&&d-prev<=864e5+36e5?n+1:1;best=Math.max(best,n);prev=d;}return best;}
+function badgesOf(p){const R=Object.values(p.runs),N={summits:profSummits(p),maps:Object.keys(p.maps).length,daily:Object.keys(p.daily).length,
+    rightN:R.reduce((a,r)=>a+(r.right||0),0)};
+  return BADGES.filter(B=>p.ach[B.id]||(()=>{try{return B.ok(p,N,R);}catch(e){return false;}})());}
+// new badges into the profile (and announced, after a moment so they don't talk over the result)
+function badgesSeen(p){const was=!!p.ach._,got=badgesOf(p).filter(B=>!p.ach[B.id]);if(!got.length&&was)return;
+  for(const B of got)p.ach[B.id]=Date.now();p.ach._=1;profSave(p);if(!was||!got.length)return;
+  setTimeout(()=>{toast(`Badge earned: ${got[0].name}${got.length>1?` (+${got.length-1} more)`:""}`);sfx("fanfare");},4400);}
+function badgesHtml(p){const have=new Set(badgesOf(p).map(B=>B.id));
+  return `<div class="gs-label">Badges <small>${have.size}/${BADGES.length}</small></div><ul class="pf-badges">${BADGES.map(B=>{const on=have.has(B.id);
+    return `<li class="${on?"on":""}" title="${esc(B.desc)}"><i aria-hidden="true">${ICON[B.icon]}</i><b>${esc(B.name)}</b><span>${esc(B.desc)}</span><em class="sr">${on?"Earned":"Not yet earned"}</em></li>`;}).join("")}</ul>`;}
 
 // a summit, seen by one of its climbers: into the profile, once, and onto the leaderboards
 function climberSeen(t){const r=t.round,e=t.exp;if(TV()||!t.members[S.uid]||!e||!e.m)return;
@@ -93,7 +134,7 @@ function climberSeen(t){const r=t.round,e=t.exp;if(TV()||!t.members[S.uid]||!e||
   if(e.daily){p.seen[key]="@"+e.daily;const d=p.daily[e.daily];if(!d||(run.ms&&run.ms<d.ms))p.daily[e.daily]={ms:run.ms||0,g:run.g,right:run.right||0,q:run.q||0};}
   else{p.seen[key]=e.m;const m=p.peaks[e.m]||{g:0};p.peaks[e.m]={g:m.g|run.g,...((m.ms||run.ms)?{ms:Math.min(m.ms||Infinity,run.ms||Infinity)}:{})};
     const M=MT(e);if(M.final)p.maps[M.map]=1;}
-  profSave(p);lbSubmit(t);}
+  profSave(p);badgesSeen(p);lbSubmit(t);}
 
 /* ---------- leaderboards ---------- */
 const weekOf=(ms=Date.now())=>"w"+Math.floor((ms/864e5+3)/7); // (weeks start on Monday, UTC)
@@ -290,6 +331,7 @@ function openProfile(){let el=$("#profPanel");
         <div class="pf-meta">${named?`<span class="pf-in">Signed in${via?` with ${via}`:""}</span> ${esc(u.email||"")}${since?` · since ${esc(since)}`:""}`:"Playing as a guest on this device"}</div>
         <div class="pf-meta">Climbs as <b>${esc(ch.name)}</b> · <button class="linkbtn pf-chg" id="pfChar" type="button">Change climber</button></div></div></div>
     ${progressHtml(p)}
+    ${badgesHtml(p)}
     <div class="gs-label">Avatar</div>
     <div class="pf-avs" role="radiogroup" aria-label="Avatar">${AVATARS.map(a=>`<button type="button" class="pf-avo ${a.id===avatarOf()?"on":""}" role="radio" aria-checked="${a.id===avatarOf()}" data-av="${a.id}" title="${esc(a.name)}"><img src="${avatarSrc(a.id)}" alt="${esc(a.name)}"></button>`).join("")}</div>
     <div class="pf-grid">

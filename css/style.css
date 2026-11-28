@@ -1305,3 +1305,25 @@ body.home:has(#main:not([hidden])) #privLink{display:none}#privLink:hover,#privL
 @media (max-width:600px){.rankchip{padding:5px 8px 6px}.rankchip b{font-size:15px}}
 @media (max-width:600px){.taphint{bottom:calc(38px + env(safe-area-inset-bottom,0px));font-size:15px}}
 .card.invite input{width:100%;text-align:center;font-size:18px}
+
+/* right and wrong are never colour alone: a tick on the right answer, a cross on a wrong pick, after its letter */
+.qopt.right>b::after,.qopt.wrong>b::after{display:inline-block;margin-left:4px;font:700 .95em/1 system-ui,sans-serif}
+.qopt.right>b::after{content:"\2713"}.qopt.wrong>b::after{content:"\2715"}
+.setrow.vol{gap:12px}.setrow.vol input[type=range]{flex:1;max-width:180px;accent-color:#f2b233;height:28px}
+
+/* badges in the profile: earned ones in colour, the rest greyed with what earns them */
+.gs-label small{font:600 12px/1 var(--body);opacity:.7;margin-left:6px;letter-spacing:0}
+.pf-badges{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.pf-badges li{display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;padding:7px 8px;background:rgba(31,42,107,.06);box-shadow:inset 0 0 0 2px rgba(31,42,107,.25)}
+.pf-badges li i{grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;background:rgba(31,42,107,.12)}
+.pf-badges li i .px{width:20px;height:20px}
+.pf-badges li b{font-size:13.5px;line-height:1.15}.pf-badges li span{font-size:11.5px;line-height:1.2;opacity:.75}
+.pf-badges li:not(.on){opacity:.55}.pf-badges li:not(.on) i{filter:grayscale(1) brightness(1.15)}
+.pf-badges li.on{box-shadow:inset 0 0 0 2px #c4861a;background:rgba(242,178,51,.14)}.pf-badges li.on i{background:#2a3570;box-shadow:inset 0 -2px 0 #1a2150}
+
+/* "Report this question" under the answer's fact: quiet until opened */
+.qreport{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;color:var(--muted)}
+.qreport button{font:600 13px/1.2 var(--body);padding:6px 9px;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}
+.qreport .qrep-open{border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;opacity:.7}
+.qreport .qrep-x{border:0;padding:6px}.qreport .qrep-x .px{width:10px;height:10px}
+.qreport button:hover,.qreport button:focus-visible{opacity:1}

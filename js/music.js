@@ -172,7 +172,7 @@ const MUSIC=(()=>{
   function hall(c){if(IR)return IR;const n=c.sampleRate*2.8|0,b=c.createBuffer(2,n,c.sampleRate);
     for(let ch=0;ch<2;ch++){const x=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const k=i/n;lp+=(Math.random()*2-1-lp)*(.55-.45*k);x[i]=lp*Math.pow(1-k,2.6);}}return IR=b;}
   function chain(c,song){const bus=c.createGain();bus.gain.value=0;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=14000;lp.Q.value=.5;
-    const mix=c.createGain();mix.gain.value=song.mix;bus.connect(lp);lp.connect(mix);mix.connect(SND.out);
+    const mix=c.createGain();mix.gain.value=song.mix;bus.connect(lp);lp.connect(mix);mix.connect(SND.musicOut||SND.out);
     const duck=c.createGain();duck.connect(bus);const drum=c.createGain();drum.gain.value=.9;drum.connect(bus);
     const st=60/song.bpm/4,echoIn=c.createGain(),dl=c.createDelay(2),fb=c.createGain(),dull=c.createBiquadFilter(),ew=c.createGain();
     dl.delayTime.value=st*3;fb.gain.value=.36;dull.type="lowpass";dull.frequency.value=2400;ew.gain.value=.5;echoIn.connect(dl);dl.connect(dull);dull.connect(fb);fb.connect(dl);dull.connect(ew);ew.connect(bus);

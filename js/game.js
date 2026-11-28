@@ -392,10 +392,15 @@ async function tryResolve(){
 function settingsHtml(){return `<div class="setrow">Tips <button class="btn ghost" data-set="tips">Show again</button></div>
   <div class="setrow">Sound <button class="btn ghost" data-set="snd"></button></div>
   <div class="setrow">Music <button class="btn ghost" data-set="mus"></button></div>
+  <div class="setrow vol"><label for="volFx">Effects volume</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol",1)*100)}"></div>
+  <div class="setrow vol"><label for="volMu">Music volume</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol",1)*100)}"></div>
   ${document.documentElement.requestFullscreen?`<div class="setrow">Fullscreen <button class="btn ghost" data-set="fs"></button></div>`:""}
   <div class="setrow">Privacy <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">Read</a></div>`;}
 function syncSettings(){document.querySelectorAll("[data-set]").forEach(b=>{const k=b.dataset.set;if(k==="tips")return;
   b.textContent=(k==="snd"?SND.on:k==="mus"?MUSIC.on:!!document.fullscreenElement)?"On":"Off";});}
+// (the volume sliders: saved, and heard at once; a tick of the effects while sliding so the level can be judged)
+document.addEventListener("input",e=>{const id=e.target&&e.target.id;if(id!=="volFx"&&id!=="volMu")return;const v=Math.max(0,Math.min(1,e.target.value/100));
+  LS.set(id==="volFx"?"sfxVol":"musicVol",v);if(typeof sndVolumes==="function")sndVolumes();if(id==="volFx")sfx("pop");});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-set]");if(!b)return;const k=b.dataset.set;
   if(k==="tips"){resetTips();return;}
   if(k==="snd")$("#sndBtn").click();else if(k==="mus")MUSIC.toggle();else $("#fsBtn").click();syncSettings();});
@@ -908,6 +913,7 @@ function revealView(t){
    ${ptsLine(t,o)}
    ${other?`<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${other[2].replace(/ you\b/," them")}</p>`:""}
    ${q.x?`<p class="fact">${esc(q.x)}</p>`:""}
+   ${reportHtml(r.qid)}
    <div class="actions">${atCamp?`<button class="btn rope" id="nextBtn">Make camp</button>`:atTop?`<button class="btn rope" id="nextBtn">Stand on top</button>`:`<span class="autonext">Next question<span id="nextIn"></span></span>${canAnchor?`<button class="btn ghost" id="anchorBtn" title="A fall without a hook will drop you no lower than this">Place anchor (${e.anchors} left)</button>`:""}`}</div>`);
 }
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
@@ -1354,8 +1360,23 @@ function updateRadio(t){if(TV()){renderTvJoin(t);return;}const rl=$("#rlog");if(
     if(fresh&&last&&last.uid!==S.uid){sfx("tug");if(!S.radioOpen){S.unread=(S.unread||0)+1;bubble(`<b>${esc(S.names[last.uid]||ptag(t,last.uid))}</b> ${esc(last.text)}`);renderBar();}}}
   const pid=partnerId(t),st=$("#rstate");if(st)st.textContent=pid?(S.online.has(pid)?"partner online":"partner away"):"";}
 
+// "Report this question": a wrong answer, an unclear question or a typo goes to reports/<question>/<player> for the
+// owner to read in the database console; each question is reported once from a device
+const repKey=qid=>String(qid||"").replace(/[^A-Za-z0-9:_-]/g,"_").slice(0,60);
+const REASONS=[["wrong","Wrong answer"],["unclear","Unclear"],["typo","Typo"]];
+function reportHtml(qid){if(!qid)return "";const done=(LS.get("reported",{})||{})[repKey(qid)];
+  return `<div class="qreport" data-q="${esc(repKey(qid))}">${done?`<span class="qrep-done">Reported. Thanks!</span>`:`<button class="qrep-open" type="button">Report this question</button>`}</div>`;}
+function wireReport(P){const box=P.querySelector(".qreport");if(!box)return;
+  box.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const k=box.dataset.q;
+    if(b.classList.contains("qrep-open")){box.innerHTML=`<span>What's wrong?</span>${REASONS.map(([v,l])=>`<button type="button" data-why="${v}">${l}</button>`).join("")}<button type="button" class="qrep-x" aria-label="Cancel">${ICON.x}</button>`;box.querySelector("button")?.focus({preventScroll:true});return;}
+    if(b.classList.contains("qrep-x")){box.innerHTML=`<button class="qrep-open" type="button">Report this question</button>`;return;}
+    const why=b.dataset.why;if(!why)return;box.innerHTML=`<span class="qrep-done">Sending…</span>`;
+    try{await acctWait();const uid=(ACCT.user&&ACCT.user.uid)||(window.TEST&&S.uid);if(!uid)throw 0;await fb.put(`reports/${k}/${uid}`,{why,at:Date.now()});
+      const m=LS.get("reported",{})||{};m[k]=why;LS.set("reported",m);box.innerHTML=`<span class="qrep-done">Reported. Thanks!</span>`;}
+    catch(err){box.innerHTML=`<span class="qrep-done">Couldn't send that. Try again later.</span>`;}});}
+
 function wirePanel(t){
-  const r=t.round,P=$("#panel");
+  const r=t.round,P=$("#panel");wireReport(P);
   P.querySelector("#goBtn")?.addEventListener("click",()=>advance(false));
   P.querySelector("#nextBtn")?.addEventListener("click",()=>advance(false));
   P.querySelector("#anchorBtn")?.addEventListener("click",()=>advance(true));
