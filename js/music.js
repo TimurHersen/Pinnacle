@@ -264,18 +264,43 @@ const MUSIC=(()=>{
   function pump(){const c=ctxOf();if(!c||!cur)return;if(cur.t0<c.currentTime-.05)cur.t0=c.currentTime+.05;
     while(cur.t0<c.currentTime+.7){const X=cur;playBar(X,X.t0);X.t0+=X.st*16;}}
   function fade(g,to,s){const c=ctxOf(),now=c.currentTime;g.gain.cancelScheduledValues(now);g.gain.setValueAtTime(g.gain.value,now);g.gain.linearRampToValueAtTime(to,now+s);}
-  function begin(id){const c=ctxOf(),song=S[id];
-    if(cur){const old=cur;fade(old.bus,0,1.6);setTimeout(()=>{for(const n of old.nodes)try{n.stop();}catch(e){}try{old.bus.disconnect();}catch(e){}},2400);}
-    cur=chain(c,song);cur.id=id;fade(cur.bus,1,1.4);if(!timer)timer=setInterval(pump,100);pump();}
-  function stop(){if(!cur)return;clearInterval(timer);timer=null;const old=cur;cur=null;if(SND.ctx){fade(old.bus,0,1.5);setTimeout(()=>{for(const n of old.nodes)try{n.stop();}catch(e){}try{old.bus.disconnect();}catch(e){}},2000);}}
+  /* changing piece. The first piece just fades in. After that a change waits for the next beat of the piece that is
+     playing; from that beat its sound closes down (the low-pass falls) as it fades, and the new piece comes in under
+     it. Setting off on a climb, arriving at camp and reaching the summit are moments: the new piece lands a beat
+     later, on a riser into a crash. Anything else (paging the maps, back to the title) is a whoosh and a crossfade.
+     A run of quick changes, such as flipping through the maps, waits until it settles, so only the last one plays. */
+  const BIG={climb:1,summit:1,camp:1};
+  function retire(old,at,len){old.lp.frequency.cancelScheduledValues(at);old.lp.frequency.setValueAtTime(Math.min(14000,Math.max(400,old.lp.frequency.value)),at);
+    old.lp.frequency.exponentialRampToValueAtTime(260,at+len);old.bus.gain.cancelScheduledValues(at);old.bus.gain.setValueAtTime(old.bus.gain.value||1,at);old.bus.gain.linearRampToValueAtTime(0,at+len*1.1);
+    setTimeout(()=>{for(const n of old.nodes)try{n.stop();}catch(e){}try{old.bus.disconnect();}catch(e){}},(at-ctxOf().currentTime+len*1.1+.8)*1000);}
+  function whoosh(X,at,len){const c=ctxOf(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=SND.noise;f.type="bandpass";f.Q.value=1.2;
+    f.frequency.setValueAtTime(4500,at);f.frequency.exponentialRampToValueAtTime(380,at+len);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.05,at+len*.25);g.gain.linearRampToValueAtTime(0,at+len);
+    s.connect(f);f.connect(g);g.connect(X.bus);send(c,g,X.verbIn,.5);s.start(at,Math.random());s.stop(at+len+.05);}
+  function begin(id){const c=ctxOf(),song=S[id],now=c.currentTime;
+    if(!cur){cur=chain(c,song);cur.id=id;fade(cur.bus,1,1.4);if(!timer)timer=setInterval(pump,100);pump();return;}
+    // the next beat of what is playing (bars are scheduled ahead, so count back from the next bar to the first beat
+    // still to come)
+    const old=cur,beat=old.st*4;let b=old.t0;while(b-beat>now+.06)b-=beat;if(b<now+.06)b+=beat;
+    const big=BIG[id],start=big?b+beat:b,X=chain(c,song);X.id=id;X.t0=start;
+    retire(old,b,big?beat*1.6:1.3);
+    if(big){fx(X,"rise",b,beat);fx(X,"crash",start,beat*4);X.bus.gain.setValueAtTime(0,b);X.bus.gain.linearRampToValueAtTime(1,start+.05);}
+    else{whoosh(X,b,.9);X.bus.gain.setValueAtTime(0,b);X.bus.gain.linearRampToValueAtTime(1,b+1.2);}
+    cur=X;if(!timer)timer=setInterval(pump,100);pump();}
+  function stop(){clearTimeout(pend.tm);pend.id=null;if(!cur)return;clearInterval(timer);timer=null;const old=cur;cur=null;if(SND.ctx)retire(old,SND.ctx.currentTime,1.4);}
   const target=()=>nextId==="map"?MAPSONG[mapIx]||"green":nextId;
+  const pend={id:null,tm:0};
   function sync(){const ready=want&&on&&SND.on&&SND.ctx&&SND.ctx.state==="running";
     if(!ready){if(!want||!on||!SND.on)stop();return;}
-    const id=target();if(!cur||cur.id!==id)begin(id);}
+    const id=target();
+    if(cur&&cur.id===id){clearTimeout(pend.tm);pend.id=null;return;}
+    if(!cur){begin(id);return;}
+    if(pend.id===id)return;
+    // (a change of map waits a moment in case the player pages on; a change of screen goes on the next beat)
+    clearTimeout(pend.tm);pend.id=id;pend.tm=setTimeout(()=>{pend.id=null;if(cur&&cur.id!==target())begin(target());},MAPSONG.includes(id)&&MAPSONG.includes(cur.id)?450:60);}
   // the game says which piece belongs on screen: home, map (the map on show), climb, camp or summit
   function mode(m){nextId=m==="climb"?"climb":m==="camp"?"camp":m==="summit"?"summit":m==="map"?"map":"title";}
   addEventListener("pointerdown",()=>setTimeout(sync,60),{passive:true});
-  setInterval(()=>{if(want&&(!cur||cur.id!==target()))sync();},1000);
+  setInterval(()=>{if(want&&(!cur||cur.id!==target())&&!pend.id)sync();},1000);
   return {want(v,m){want=!!v;if(m)mode(m);sync();},sync,get playing(){return !!cur;},get piece(){return cur&&cur.song.name;},
     // (which map is on show, for its own piece; how far up the route the team is, 0 to 2; a question's last seconds)
     map(i){mapIx=Math.max(0,Math.min(MAPSONG.length-1,i|0));if(nextId==="map")sync();},

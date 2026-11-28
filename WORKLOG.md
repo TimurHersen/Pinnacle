@@ -34,6 +34,12 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-28 — music transitions
+- Changing piece waits for the next beat; the outgoing piece's low-pass closes as it fades. Climb, camp and summit
+  arrivals land a beat later on a riser into a crash; map paging and back-to-title get a whoosh and a crossfade.
+  Quick map paging is debounced (450 ms) so only the settled map's piece starts. `begin`/`retire`/`sync` in
+  `js/music.js`. Offline render harness (in the session scratchpad) renders pieces and a transitions demo to MP3.
+
 ### 2026-11-28 — new soundtrack
 - `js/music.js` rewritten: a section-based synth engine (supersaw/analog pads, filtered plucks, FM bells, sub and
   driven basses, drum grooves, fills, crashes, risers, drops, kick sidechain, echo, hall reverb) and 10 pieces on one
