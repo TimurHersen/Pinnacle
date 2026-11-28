@@ -6,8 +6,8 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## State (2026-11-28)
 
-- `main` is what players get (GitHub Pages). **Owner's standing instruction: push every finished, tested change to
-  `main` too** (fast-forward from the session branch), without asking. Report that it is live.
+- `main` is what players get (GitHub Pages). **Owner's standing instruction: commit straight to `main` and push**
+  (no session branch). Report that it is live.
 - Rules tests: `node test/rules.test.js` (all pass). Raise `window.V` in `index.html` for any change in `css/` or
   `js/`, and `window.AV` (and the boot image's `?art=`) for any changed picture under `assets/`.
 - QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Map trails are hand-laid in
@@ -33,6 +33,9 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-11-28 — working on main
+- From now on all work is committed directly on `main` (owner's instruction); CLAUDE.md and pinnacle-release updated.
 
 ### 2026-11-28 — music transitions
 - Changing piece waits for the next beat; the outgoing piece's low-pass closes as it fades. Climb, camp and summit
