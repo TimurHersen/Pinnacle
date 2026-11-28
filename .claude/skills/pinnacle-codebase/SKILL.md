@@ -30,5 +30,5 @@ Plain HTML/CSS/JS, no build. `grep -n "^function name\|name(" js/file.js` then r
 **js/title.js**: title menu (`showHome`, `homeMenu`), `TFX` (title painting's motion: flag, summit snow, mist,
 cloud rims, sky streaks, snowfall, pine sway, breath, birds). **js/climber.js**: profile, kit, character select
 (`charScreen`). **js/quiz.js**: `QUIZ` (id, tier 1–4, cat, q, o[0] right, hint, x), peak-height generator.
-**js/audio.js**: `sfx(kind)`, `buzz`. **css/style.css**: later rules override earlier ones; append new rules at the
+**js/audio.js**: `sfx(kind)`, `buzz`, `sndUnlock` (iPhone silent switch). **js/music.js**: `MUSIC` (instrument presets `PR`, patterns `ARP`/`BASS`/`DR`, pieces in `S` as sections with chords and degree melodies; `want(on,mode)`, `map(i)`, `level`, `tension`, `play(id)`). **css/style.css**: later rules override earlier ones; append new rules at the
 end with a comment.

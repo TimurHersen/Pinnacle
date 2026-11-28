@@ -34,6 +34,14 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-28 — new soundtrack
+- `js/music.js` rewritten: a section-based synth engine (supersaw/analog pads, filtered plucks, FM bells, sub and
+  driven basses, drum grooves, fills, crashes, risers, drops, kick sidechain, echo, hall reverb) and 10 pieces on one
+  motif (5–7–8…10 from the original climb tune): title "Pinnacle", "The Climb" (upgraded, levels 0–2, tension
+  ticks), one piece per map (`MUSIC.map(i)`; the map screen plays the map on show), camp, summit. Mixes levelled
+  (sections ~0.05 RMS). iPhone silent-switch fix in `js/audio.js` (`sndUnlock`). Listening page: an artifact built
+  from music.js. Open: owner to listen and give notes per piece.
+
 ### 2026-11-28 — camera no longer pans with the question panel
 - Under a bottom panel the climb was framed in the space left above it, which changes every phase (count, answers,
   result), so the view panned up and down all round. `sceneArea` now frames in the smallest space seen at that

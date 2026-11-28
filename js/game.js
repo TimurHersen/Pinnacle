@@ -747,7 +747,7 @@ function render(){
   if(typeof climberSeen==="function")climberSeen(t);
   if(typeof charCheck==="function")charCheck(t);
   if(typeof MUSIC!=="undefined"){const m=r.phase==="map"?"map":r.phase==="camp"?"camp":r.phase==="summit"?"summit":"climb";
-    if(m==="climb")MUSIC.level(stageOf(t.exp,Math.max(...memberIds(t).map(i=>posOf(t.exp,i)),0)).s);if(m!=="climb")MUSIC.tension(false);MUSIC.want(true,m);}
+    if(m==="climb")MUSIC.level(stageOf(t.exp,Math.max(...memberIds(t).map(i=>posOf(t.exp,i)),0)).s);if(m!=="climb")MUSIC.tension(false);if(m==="map"&&MUSIC.map)MUSIC.map(viewMap(t));MUSIC.want(true,m);}
   const atMap=r.phase==="map";$("#hud").hidden=atMap;document.body.classList.toggle("atmap",atMap);
   // (on the map the painting has the whole screen: no panel, except on a phone that's the big screen's controller)
   document.body.classList.toggle("mapfull",atMap&&!PAD());drawTopo(t);if(S.sus!==r.id&&!atMap)renderHud(t);renderPanel(t);renderRadio(t);renderWorld(t);coach(t);
@@ -899,7 +899,7 @@ function revealView(t){
 // glowing), the picked one's details, the way to set off, and along the bottom the maps: collected, current, locked
 const viewMap=t=>{const c=currentMap(t);if(S.mapView==null||S.mapCur!==c){S.mapView=c;S.mapCur=c;}return S.mapView=Math.max(0,Math.min(MAPS.length-1,S.mapView));};
 // look at another map: dir -1 or +1 (the painting slides that way)
-function lookMap(dir){if(!S.team)return;const v=viewMap(S.team)+dir;if(v<0||v>=MAPS.length)return;S.mapView=v;S.mapSlide=dir;S.mapSlideSeen=dir;S.mapPop=null;sfx("pop");
+function lookMap(dir){if(!S.team)return;const v=viewMap(S.team)+dir;if(v<0||v>=MAPS.length)return;S.mapView=v;S.mapSlide=dir;S.mapSlideSeen=dir;S.mapPop=null;sfx("pop");if(typeof MUSIC!=="undefined"&&MUSIC.map)MUSIC.map(v); // (each map has its own piece)
   S.panelKey=null;S.worldKey=null;renderPanel(S.team);renderWorld(S.team);}
 // the map's panel: on screens that show the map, nothing (you choose on the map itself); on a phone that's the big
 // screen's controller, the next stop(s) as cards, and the way to set off

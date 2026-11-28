@@ -13,7 +13,16 @@ function windAt(u,camp){const w=SND.wind,c=SND.ctx;if(!w||!c)return;const k=Math
   const v=camp?.03:.045+k*.07,f=380+k*520,g=camp?.02:.03+k*.05;
   if(Math.abs((w.v||0)-v)<.002&&Math.abs((w.f||0)-f)<8)return;w.v=v;w.f=f;
   w.wg.gain.setTargetAtTime(v,t,1.5);w.bp.frequency.setTargetAtTime(f,t,1.5);w.lg.gain.setTargetAtTime(g,t,1.5);}
-addEventListener("pointerdown",()=>{sndStart();if(SND.ctx&&SND.ctx.state==="suspended")SND.ctx.resume();},{passive:true});
+// (iPhones silence web audio while the ring/silent switch is on silent, unless the page plays as media: the first
+// tap asks for the playback audio session where there is one, and starts a silent looping audio element, which
+// switches older iPhones over too)
+let SND_MEDIA=null;
+function sndUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback";}catch(e){}
+  if(!SND_MEDIA){const n=8000,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+    try{SND_MEDIA=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));SND_MEDIA.loop=true;SND_MEDIA.setAttribute("playsinline","");}catch(e){}}
+  if(SND_MEDIA&&SND_MEDIA.paused)SND_MEDIA.play().catch(()=>{});}
+addEventListener("pointerdown",()=>{if(SND.on)sndUnlock();sndStart();if(SND.ctx&&SND.ctx.state==="suspended")SND.ctx.resume();},{passive:true});
 function sfx(kind){const c=SND.ctx;if(!c||!SND.on||c.state!=="running")return;const now=c.currentTime;
   if(SND.last[kind]&&now-SND.last[kind]<(kind==="step"?.12:.05))return;SND.last[kind]=now;
   const osc=(type,f,f2,v,a,d,at=0)=>{const o=c.createOscillator(),gn=c.createGain();o.type=type;o.frequency.setValueAtTime(f,now+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,now+at+a+d);
