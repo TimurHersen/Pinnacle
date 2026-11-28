@@ -423,7 +423,10 @@ function renderLobby(invite){
   // The name card shows with every panel that needs it (data-for)
   main.innerHTML=`
     <button class="linkbtn back" id="backBtn">◀ Back</button>
-    ${invite?`<div class="card" data-for="secJoin"><h3>${invite.pad?"Your phone is the controller":"You're invited"}</h3><p class="note">${invite.pad?"The climb plays on the big screen. Add your name below, then press Join.":`Join <strong>${esc(invite.name)}</strong>: add your name below, then press Join.`}</p></div>`:""}
+    ${invite?(invite.pad?`<div class="card" data-for="secJoin"><h3>Your phone is the controller</h3><p class="note">The climb plays on the big screen. Add your name below, then press Join.</p></div>`
+      :`<div class="card invite" id="secInv">${invite.char&&typeof avatarSrc==="function"?`<img class="invav" src="${avatarSrc(invite.char)}" alt="">`:""}<h3>${invite.by?`${esc(invite.by)} is waiting on the rope`:"You're invited"}</h3>
+        <p class="note">Join <strong>${esc(invite.name)}</strong> and climb together.</p>
+        <input type="text" id="invName" maxlength="24" placeholder="Your name" value="${esc(S.myName)}" autocomplete="nickname" aria-label="Your name"><button class="btn rope invgo" id="invJoin">${invite.by?`Join ${esc(invite.by)}`:"Join the rope team"}</button><div class="err" id="invErr"></div></div>`):""}
     <div class="card" data-for="secNew secJoin secCont"><h3>Your name</h3>
       <input type="text" id="myname" maxlength="24" placeholder="What your partner sees" value="${esc(S.myName)}" autocomplete="nickname">
     </div>
@@ -480,13 +483,19 @@ function renderLobby(invite){
     clearTimeout(S.lobbyT);S.lobbyT=setTimeout(()=>{main.hidden=true;main.classList.remove("leaving","arrive");},RM.matches?0:170);homeMenu(true);};
   $("#backBtn").onclick=()=>{sfx("pop");close();};
   main.onkeydown=e=>{if(e.key==="Escape")close();};
-  showHome([...(S.myTeams.length?[{id:"secCont",label:"Continue"}]:[]),{id:"secNew",label:"New expedition"},{id:"secTv",label:"Big screen"},{id:"secJoin",label:"Join team"},
+  // (Continue says where the climber is: the next map to work on and the stars won there)
+  const where=typeof profWhere==="function"?profWhere(profile()):null,wsub=where?(where.all?`All maps collected · ${where.stars} of ${where.of} stars`:`Next: ${where.name} · ${where.stars} of ${where.of} stars`):"";
+  showHome([...(S.myTeams.length?[{id:"secCont",label:"Continue",sub:wsub}]:[]),{id:"secNew",label:"New expedition"},{id:"secTv",label:"Big screen"},{id:"secJoin",label:"Join team"},
     {id:"secHow",label:"How to play"},{id:"secSet",label:"Settings"}],open);
   // (the title is rebuilt with no panel open, as when a sign-in completes and the account's teams come in: its logo and
   // menu come back, unless a sheet such as the profile is still open over it; left stepped aside, the title was empty)
   if(!invite&&!document.querySelector(".gscreen:not([data-closing])"))homeMenu(true);
   if(typeof acctRender==="function")acctRender();
-  if(invite)open("secJoin");
+  if(invite){open(invite.pad?"secJoin":"secInv");const ij=$("#invJoin");
+    // (joining from the invite: any problem shows on the invite; one that needs a choice of seat opens the full card)
+    // (the invite has its own name field, kept in step with the name card that joining reads)
+    const iN=$("#invName");if(iN){iN.oninput=()=>{$("#myname").value=iN.value;};iN.onkeydown=e=>{if(e.key==="Enter")ij.click();};}
+    if(ij)ij.onclick=async()=>{sfx("pop");if(iN)$("#myname").value=iN.value;await joinTeam();const e=$("#joinErr"),ie=$("#invErr");if(ie&&e)ie.textContent=e.textContent;if($("#seats")&&$("#seats").innerHTML)open("secJoin");};}
   syncSettings();
 }
 async function createTeam(){
@@ -875,6 +884,9 @@ function outcomeOf(t,id,o){const x=(o.pl||{})[id]||{},e=t.exp,pid=memberIds(t).f
   if(x.hooked)return ["bad",ICON.hook,`${no}. Caught by a hook.`,`Fell to ${where(x.to)}.`];
   if(x.to<x.from)return ["bad",ICON.anchor,`${no}. Off the wall!`,`No hook below you: fell to ${where(x.to)}.`];
   return ["bad",ICON.anchor,`${no}. No way up this time.`,`You were already at ${where(x.to)}.`];}
+// what this round earned this climber, under the result (js/climber.js keeps the points)
+function ptsLine(t,o){if(typeof roundPts!=="function"||!t.members[S.uid])return "";const g=roundPts(t,S.uid,o),top=o.arrived==="summit"&&t.exp.m&&!t.exp.daily?summitPts(t.exp.m):0;
+  if(!g&&!top)return "";return `<p class="ptsgain">${g?`+${g} points`:""}${g&&top?" · ":""}${top?`+${top} for the summit`:""}</p>`;}
 function revealView(t){
   const r=t.round,o=r.result||{},q=quizById(r.qid),e=t.exp,ids=memberIds(t),sus=S.sus===r.id,picks=o.picks||{},mine=(o.pl||{})[S.uid]||{},pid=partnerId(t);
   const atCamp=needsChoice(e)>=0,atTop=!atCamp&&e.pitch>=total(e),canAnchor=false;
@@ -893,6 +905,7 @@ function revealView(t){
   const other=pid&&!o.arrived?outcomeOf(t,pid,o):null;
   if(!sus)say([oc[2],oc[3],other?`${esc(nameOf(pid))}: ${other[2].replace(/ you\b/," them")}`:"",`The answer was ${esc(q.o[0])}.`].filter(Boolean).join(" "),"reveal"+r.id,true);
   return frameQ(t,head+`<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${oc[3]}</span></div></div>
+   ${ptsLine(t,o)}
    ${other?`<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${other[2].replace(/ you\b/," them")}</p>`:""}
    ${q.x?`<p class="fact">${esc(q.x)}</p>`:""}
    <div class="actions">${atCamp?`<button class="btn rope" id="nextBtn">Make camp</button>`:atTop?`<button class="btn rope" id="nextBtn">Stand on top</button>`:`<span class="autonext">Next question<span id="nextIn"></span></span>${canAnchor?`<button class="btn ghost" id="anchorBtn" title="A fall without a hook will drop you no lower than this">Place anchor (${e.anchors} left)</button>`:""}`}</div>`);

@@ -95,9 +95,13 @@ async function showHome(items,onPick){
     bg.addEventListener("load",()=>{bg.classList.add("in");if(document.body.classList.contains("home"))TFX.start(bg);afterBoot(()=>{const h=document.getElementById("home");if(h)requestAnimationFrame(()=>h.classList.add("ready"));});});}
   home.hidden=false;home.innerHTML=`<div class="tlogo" role="img" aria-label="Pinnacle. ${SLOGAN.toLowerCase()}"><div class="tslogan">${SLOGAN}</div></div><nav class="pmenu" aria-label="Main menu"></nav>`;
   home.querySelector(".tlogo").prepend(drawTitle());
+  // the climber's rank and points in the corner, with the way to the next rank; a tap opens the profile
+  if(typeof profPoints==="function"){const pts=profPoints(profile()),R=rankOf(pts);
+    home.insertAdjacentHTML("beforeend",`<button class="rankchip" type="button" aria-label="${esc(R.name)}, ${pts} points. Open your profile"><b>${esc(R.name)}</b><span>${pts.toLocaleString("en-GB")} pts</span><i><u style="width:${Math.round(R.k*100)}%"></u></i></button>`);
+    home.querySelector(".rankchip").onclick=()=>{sfx("pop");if(typeof openProfile==="function")openProfile();};}
   const nav=home.querySelector(".pmenu");
   for(const it of items){const b=document.createElement("button");b.className="pbtn";b.dataset.id=it.id;b.setAttribute("aria-label",it.label);
-    b.textContent=it.label;nav.appendChild(b);
+    b.textContent=it.label;if(it.sub){const s=document.createElement("small");s.className="psub";s.textContent=it.sub;b.appendChild(s);b.setAttribute("aria-label",it.label+". "+it.sub);}nav.appendChild(b);
     b.onclick=()=>{sfx("pop");nav.querySelectorAll(".pbtn").forEach(x=>x.setAttribute("aria-current",x===b));onPick(it.id);};}
   titleScale();
   // browsers start sound only on a tap: until the music plays, a small hint invites one; when the theme starts, the
@@ -137,7 +141,7 @@ function hideHome(){HOME_N++;TFX.stop();document.body.classList.remove("home");c
    and the climber on the cliff breathes out little clouds in the cold. With reduced motion nothing runs. ---------- */
 const TFX=(()=>{
   let cv=null,g=null,img=null,raf=0,last=0,t=0,W=0,H=0,flag=null,peak=null,mask=null,src=null,rims=[],wisps=[],snow=[],birds=[],nextBird=0,
-    sky=null,streaks=[],flakes=[],trees=[],face=null,breath=[],nextBreath=2,team=null;
+    sky=null,streaks=[],flakes=[],trees=[],face=null,breath=[],nextBreath=2,team=null,stars=[];
   const rnd=(a,b)=>a+Math.random()*(b-a);
   function place(){if(!cv||!img||!img.naturalWidth)return;const r=img.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),
       cs=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100),px=isNaN(cs[0])?.5:cs[0],py=isNaN(cs[1])?.7:cs[1];
@@ -172,9 +176,20 @@ const TFX=(()=>{
       for(let y=Math.floor(H*.2);y<H;y++){let n=0;for(let x=0;x<xr;x++)if(dark(x,y))n++;if(n>=xr*.98){cliff=y;break;}if(n&&top<0)top=y;}
       if(top>=0){const bot=top+Math.floor((cliff-top)*.55);for(let y=top;y<bot;y++){let x=0;while(x<xr){if(!dark(x,y)){x++;continue;}let e=x;while(e+1<xr&&dark(e+1,y))e++;
         if(x>0&&e<xr-1)trees.push({y,a:x,b:e,f:1-(y-top)/(bot-top),px:Array.from({length:e-x+1},(_,i)=>at(x+i,y)),l:at(x-1,y),r:at(e+1,y)});x=e+1;}}}}
+    // stars: scattered over the open sky, each with its own brightness and twinkle
+    stars=[];if(sky)for(let k=0;k<W*H/260;k++){const x=Math.floor(Math.random()*W),y=Math.floor(Math.random()*H*.5);if(sky[y*W+x])stars.push({x,y,b:.4+Math.random()*.6,v:1+Math.random()*2.5,p:Math.random()*6});}
     flakes=[];const nf=Math.round(W*H/1500);for(let k=0;k<nf;k++)flakes.push(newFlake(true));}
   function newStreak(x){return {x,y:Math.floor(rnd(H*(H>W?.06:.08),H*(H>W?.3:.42))),len:Math.floor(rnd(22,46)),v:rnd(1.2,2.6)};}
   // a snowflake: far ones small, pale and slow; near ones bright and quicker; all carried right by the wind
+  // the light at an hour of the day (hours 0–24, blended between these marks; ?tod=night|dawn|day|dusk to try one)
+  const TOD=[[0,"8,12,48",.62,"20,26,70",.5,1,1],[4.6,"8,12,48",.6,"20,26,70",.48,1,.9],[6.2,"90,90,170",.18,"255,150,110",.28,.1,0],[8.5,"0,0,0",0,"0,0,0",0,0,0],
+    [17,"0,0,0",0,"0,0,0",0,0,0],[19,"80,60,140",.25,"255,120,70",.32,0,0],[20.6,"20,20,70",.5,"90,50,110",.4,.6,.3],[22,"8,12,48",.62,"20,26,70",.5,1,1],[24,"8,12,48",.62,"20,26,70",.5,1,1]];
+  const FORCE={night:1,dawn:6.4,day:12,dusk:19.2}[(/[?&]tod=(\w+)/.exec(location.search)||[])[1]];
+  function light(){const d=new Date(),h=FORCE??(d.getHours()+d.getMinutes()/60);let i=0;while(i<TOD.length-2&&h>=TOD[i+1][0])i++;
+    const A=TOD[i],B=TOD[i+1],k=Math.max(0,Math.min(1,(h-A[0])/(B[0]-A[0]))),mix=(a,b)=>a.split(",").map((v,j)=>Math.round(+v+(+b.split(",")[j]-v)*k)).join(","),l=(a,b)=>a+(b-a)*k;
+    // (a clear colour fades by its alpha alone, so day never tints toward black)
+    const c1=A[2]===0?B[1]:B[2]===0?A[1]:mix(A[1],B[1]),c2=A[4]===0?B[3]:B[4]===0?A[3]:mix(A[3],B[3]);
+    return {c1,a1:l(A[2],B[2]),c2,a2:l(A[4],B[4]),stars:l(A[5],B[5]),aurora:l(A[6],B[6])};}
   // the small climbers of the map (seven frames each: six walking, the seventh standing), drawn with their boots on spot
   const MINI={};function miniAt(c){if(!MINI[c]){const im=new Image();im.src=typeof asset==="function"?asset(`assets/maps/mini/${c}.png`):`assets/maps/mini/${c}.png`;MINI[c]=im;}return MINI[c];}
   function drawMini(im,[x,y],f){if(!im.complete||!im.naturalWidth)return;const fw=im.naturalWidth/7,fh=im.naturalHeight;g.drawImage(im,f*fw,0,fw,fh,Math.round(x-fw/2),y-fh+1,fw,fh);}
@@ -218,6 +233,14 @@ const TFX=(()=>{
       for(let k=0;k<=24;k++){const u=k/24,x=Math.round(a[0]+(z[0]-a[0])*u),y=Math.round(a[1]+(z[1]-a[1])*u+Math.sin(Math.PI*u)*4);
         g.fillStyle="#7a3e1e";g.fillRect(x,y+1,1,1);g.fillStyle=k%5===2?"#e0a066":"#b8642e";g.fillRect(x,y,1,1);}
       drawMini(Sd,team.second,6);drawMini(L,team.lead,6);}
+    // the time of day, from the player's own clock: a wash of light over the painting (cool before dawn, warm at sunrise
+    // and sunset, nothing by day, deep blue at night), and in the dark, stars and the northern lights in the open sky
+    {const L=light();if(L.a1>.002||L.a2>.002){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgba(${L.c1},${L.a1.toFixed(3)})`);gr.addColorStop(1,`rgba(${L.c2},${L.a2.toFixed(3)})`);g.fillStyle=gr;g.fillRect(0,0,W,H);}
+      if(L.stars>.02&&sky){for(const s of stars){const tw=.55+.45*Math.sin(t*s.v+s.p);g.fillStyle=`rgba(255,255,255,${(L.stars*tw*s.b).toFixed(3)})`;g.fillRect(s.x,s.y,1,1);}}
+      if(L.aurora>.02&&sky){const top=Math.floor(H*(H>W?.04:.05)),band=H>W?28:20;
+        for(let x=0;x<W;x++){const y0=Math.round(top+band*.6+Math.sin(x*.035+t*.18)*5+Math.sin(x*.011-t*.07)*8),len=band*(.6+.4*Math.sin(x*.05+t*.3)),glow=.55+.45*Math.sin(x*.02-t*.25);
+          for(let j=0;j<len;j++){const y=y0-j;if(y<0||y>=H||!sky[y*W+x])continue;const k=j/len,a=L.aurora*glow*(1-k)*.42;if(a<.01)continue;
+            g.fillStyle=k<.55?`rgba(110,255,170,${a.toFixed(3)})`:`rgba(170,130,255,${(a*.8).toFixed(3)})`;g.fillRect(x,y,1,1);}}}}
     // the climber's breath: every few seconds a little cloud leaves their face and drifts off on the wind
     if(face){if((nextBreath-=dt)<=0){nextBreath=rnd(3,4.6);for(let k=0;k<3;k++)breath.push({x:face.x+k*.6,y:face.y+rnd(-.5,.5),vx:rnd(3,6),vy:rnd(-3,-1.5),l:0,m:rnd(1,1.5)});}
       breath=breath.filter(b=>(b.l+=dt)<b.m);for(const b of breath){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.98;const a=b.l/b.m;

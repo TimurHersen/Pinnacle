@@ -12,12 +12,15 @@
 
 /* ---------- profile ---------- */
 function profile(){const p=LS.get("profile",null)||{};
-  for(const k of ["peaks","maps","seen","daily","started","runs"])p[k]=p[k]&&typeof p[k]==="object"?p[k]:{};return p;}
-function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},runs:{}};
+  for(const k of ["peaks","maps","seen","daily","started","runs","pts","days"])p[k]=p[k]&&typeof p[k]==="object"?p[k]:{};return p;}
+function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},runs:{},pts:{},days:{}};
   for(const P of [a,b]){if(!P)continue;
     Object.assign(o.seen,P.seen||{});Object.assign(o.maps,P.maps||{});Object.assign(o.started,P.started||{});Object.assign(o.runs,P.runs||{});
     for(const [k,v] of Object.entries(P.peaks||{})){const m=o.peaks[k]||{g:0};o.peaks[k]={g:(m.g|v.g)||0,...((m.ms||v.ms)?{ms:Math.min(m.ms||Infinity,v.ms||Infinity)}:{})};}
     for(const [k,v] of Object.entries(P.daily||{})){const m=o.daily[k];if(!m||(v.ms&&v.ms<m.ms))o.daily[k]=v;}
+    // (points per expedition only ever grow, so the larger of two devices' tallies is the true one)
+    for(const [k,v] of Object.entries(P.pts||{})){const m=o.pts[k];if(!m||(v&&v.v>m.v))o.pts[k]=v;}
+    Object.assign(o.days,P.days||{});
     if(P.avatar)o.avatar=P.avatar;}
   return o;}
 function profSave(p){LS.set("profile",p);
@@ -39,8 +42,48 @@ function profNumbers(p){const runs=Object.values(p.runs),sum=k=>runs.reduce((a,r
     q,acc:q?Math.round(100*sum("right")/q):null,falls:sum("falls")};}
 const profStars=p=>Object.values(p.peaks).reduce((a,v)=>a+popc(v.g||0),0);
 
+// the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
+function progressHtml(p){const pts=profPoints(p),R=rankOf(pts),sk=profStreak(p),fmtN=n=>n.toLocaleString("en-GB");
+  const maps=MAPS.map((M,i)=>{const ks=M.steps.flat(),st=ks.reduce((a,k)=>a+popc((p.peaks[k]||{}).g||0),0),of=ks.length*3,got=!!p.maps[i];
+    return `<li class="${got?"got":""}"><b>${esc(M.name)}</b><span class="pf-jbar"><i style="width:${Math.round(100*st/of)}%"></i></span><span>${ICON.star}${st}/${of}</span>${got?`<em>Collected</em>`:""}</li>`;}).join("");
+  return `<div class="pf-prog"><div class="pf-rk"><b>${esc(R.name)}</b><span>${fmtN(pts)} points</span></div>
+    <span class="pf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(R.k*100)}" aria-label="Progress to the next rank"><i style="width:${Math.round(R.k*100)}%"></i></span>
+    <div class="pf-next">${R.next?`${fmtN(R.next-pts)} to ${esc(R.nextName)}`:"The highest rank"}${sk?` · ${sk}-day streak`:""}</div>
+    <p class="pf-how">Right answers 10–25 · both right +5 · summit 100–350 · star 40 · map 250 · daily climb 75</p></div>
+    <div class="gs-label">Journey</div><ol class="pf-journey">${maps}</ol>`;}
+
+/* ---------- points and ranks ----------
+   Points come from two places. Each question answered right is worth 5 + 5 a tier (10 at the foot of the wall, 25 on
+   the summit push), and 5 more when both climbers got it; these are kept per expedition (pts[team:n] = {r, v}: the
+   last round counted and the tally), so two devices merge by taking the larger tally. The rest follows from what the
+   profile already holds, so it can never be counted twice: a summit is worth 100 and 50 more for each map further
+   on, a star 40, a map collected 250, a daily climb finished 75. The total sets the rank. */
+const RANKS=[[0,"Hiker"],[250,"Scrambler"],[750,"Trailblazer"],[1500,"Climber"],[3000,"Mountaineer"],[5000,"Alpinist"],[8000,"Summiteer"],[12000,"Legend of the Peaks"]];
+const summitPts=m=>100+50*((MOUNTAINS[m]||{}).map||0);
+function roundPts(t,id,o){const x=(o.pl||{})[id];if(!x||!x.ok)return 0;const q=quizById(t.round.qid),tier=(q&&q.tier)||2,ids=memberIds(t);
+  return 5+5*tier+(ids.length>1&&ids.every(i=>(o.pl[i]||{}).ok)?5:0);}
+function profPoints(p){const fromRounds=Object.values(p.pts).reduce((a,v)=>a+((v&&v.v)||0),0);
+  const summits=Object.entries(p.runs).reduce((a,[k,r])=>a+(r.m&&MOUNTAINS[r.m]&&!String(p.seen[k]||"").startsWith("@")?summitPts(r.m):0),0);
+  return fromRounds+summits+40*profStars(p)+250*Object.keys(p.maps).length+75*Object.keys(p.daily).length;}
+function rankOf(pts){let i=0;while(i+1<RANKS.length&&pts>=RANKS[i+1][0])i++;const [lo,name]=RANKS[i],next=RANKS[i+1];
+  return {i,name,lo,next:next?next[0]:null,nextName:next?next[1]:null,k:next?(pts-lo)/(next[0]-lo):1};}
+// days on which this climber answered a question, for the streak: consecutive days up to today (or yesterday)
+const dayKey=(ms=Date.now())=>new Date(ms).toISOString().slice(0,10);
+function profStreak(p){let n=0,d=Date.now();if(!p.days[dayKey(d)])d-=864e5;while(p.days[dayKey(d)]){n++;d-=864e5;}return n;}
+// the next map to work on and how many of its stars are won: what the title shows under Continue
+function profWhere(p){let mi=0;while(mi<MAPS.length-1&&p.maps[mi])mi++;const M=MAPS[mi],ks=M.steps.flat(),st=ks.reduce((a,k)=>a+popc((p.peaks[k]||{}).g||0),0);
+  return {mi,name:M.name,stars:st,of:ks.length*3,all:Object.keys(p.maps).length>=MAPS.length};}
+// a round's points into the profile, once; a new rank is announced
+function pointsSeen(t){const r=t.round,e=t.exp,o=r.result;if(r.phase!=="reveal"||!o||!o.pl||!o.pl[S.uid]||!e||!e.m)return;
+  const key=`${t.code||S.code}:${e.n}`,p=profile(),was=p.pts[key]||{r:0,v:0};if(r.id<=was.r)return;
+  const before=profPoints(p),gain=roundPts(t,S.uid,o);p.pts[key]={r:r.id,v:was.v+gain};p.days[dayKey()]=1;
+  for(const k of Object.keys(p.days).sort().slice(0,-120))delete p.days[k];
+  profSave(p);const a=rankOf(before),b=rankOf(profPoints(p));
+  if(b.i>a.i)setTimeout(()=>{toast(`New rank: ${b.name}!`);sfx("fanfare");if(typeof buzz==="function")buzz("arrive");},2600);}
+
 // a summit, seen by one of its climbers: into the profile, once, and onto the leaderboards
 function climberSeen(t){const r=t.round,e=t.exp;if(TV()||!t.members[S.uid]||!e||!e.m)return;
+  pointsSeen(t);
   // (a climb counts as played once its first question is up)
   {const k=`${t.code||S.code}:${e.n}`;if(r.phase==="answer"){const p=profile();if(!p.started[k]){p.started[k]=Date.now();profSave(p);}}}
   const top=r.phase==="summit"||(r.phase==="reveal"&&r.result?.arrived==="summit");if(!top||!e.run||e.run.g==null)return;
@@ -246,6 +289,7 @@ function openProfile(){let el=$("#profPanel");
       <div class="pf-id"><div class="pf-name">${esc(S.myName||(u&&u.displayName)||"Climber")}</div>
         <div class="pf-meta">${named?`<span class="pf-in">Signed in${via?` with ${via}`:""}</span> ${esc(u.email||"")}${since?` · since ${esc(since)}`:""}`:"Playing as a guest on this device"}</div>
         <div class="pf-meta">Climbs as <b>${esc(ch.name)}</b> · <button class="linkbtn pf-chg" id="pfChar" type="button">Change climber</button></div></div></div>
+    ${progressHtml(p)}
     <div class="gs-label">Avatar</div>
     <div class="pf-avs" role="radiogroup" aria-label="Avatar">${AVATARS.map(a=>`<button type="button" class="pf-avo ${a.id===avatarOf()?"on":""}" role="radio" aria-checked="${a.id===avatarOf()}" data-av="${a.id}" title="${esc(a.name)}"><img src="${avatarSrc(a.id)}" alt="${esc(a.name)}"></button>`).join("")}</div>
     <div class="pf-grid">

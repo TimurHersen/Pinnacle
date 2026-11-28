@@ -24,7 +24,8 @@ $("#radioBtn").onclick=()=>toggleRadio();
   const m=/^#t-([A-Z0-9]{6})$/.exec(location.hash||"");
   if(m)fb.get("teams/"+m[1]).then(v=>{const t=fixTeam(v);
     if(t&&t.members[S.uid])openTeam(m[1]);
-    else if(t)renderLobby({code:m[1],name:t.name});
+    // (an invite says who is waiting: whoever made the team, or else its first climber, with their climber's face)
+    else if(t){const ids=memberIds(t),by=t.members[t.createdBy]?t.createdBy:ids[0];renderLobby({code:m[1],name:t.name,by:by?t.members[by].name:"",char:by?charOf(t,by):null});}
     else toast("That invite link's rope team doesn't exist.");}).catch(()=>toast("Couldn't reach the mountain. Check your connection."));
 })();
 // the loading screen lifts once the first picture can be shown whole: the title painting with its logo, or (opened

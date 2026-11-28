@@ -1276,3 +1276,31 @@ body.home:has(#main:not([hidden])) #privLink{display:none}#privLink:hover,#privL
 #home .taphint.gone,#home.away .taphint{opacity:0!important;animation:none}
 @keyframes tbreath{0%,100%{opacity:.9}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){#home .tlogo,#home .tslogan,#home .pbtn,#home .tlogo.hit canvas,#home .taphint{animation:none!important}}
+
+/* points: the round's gain under its result, the rank chip on the title, and the profile's progress and journey */
+.ptsgain{margin:6px 0 0;font:400 18px/1.1 var(--head,"Pinnacle Head");letter-spacing:.04em;color:#f2b233;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.rankchip{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:6;display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:baseline;
+  padding:7px 10px 8px;background:var(--pc,#f7efdc);color:var(--pcInk,#1f2a6b);border:0;box-shadow:inset 0 0 0 2px var(--pcInk,#1f2a6b),0 3px 0 rgba(30,36,90,.35);cursor:pointer;text-align:left;
+  opacity:0;transition:opacity .4s .9s;pointer-events:auto}
+#home.ready .rankchip{opacity:1}#home.away .rankchip{opacity:0!important;pointer-events:none;transition-delay:0s}
+.rankchip b{font:400 18px/1 var(--head,"Pinnacle Head");letter-spacing:.04em}.rankchip span{font:600 12px/1 var(--body);opacity:.75}
+.rankchip i{grid-column:1/-1;display:block;height:5px;background:rgba(31,42,107,.18);margin-top:3px}.rankchip u{display:block;height:100%;background:#f2b233}
+.pbtn .psub{display:block;font:600 clamp(13px,2vh,16px)/1.2 var(--body);letter-spacing:.02em;opacity:.85;margin-top:3px;text-shadow:0 1px 0 rgba(20,22,60,.5)}
+.pf-prog{display:grid;gap:6px;margin:14px 0 4px;padding:12px 14px;background:rgba(31,42,107,.06);box-shadow:inset 0 0 0 2px var(--pcInk,#1f2a6b)}
+.pf-rk{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pf-rk b{font:400 26px/1 var(--head);letter-spacing:.03em}.pf-rk span{font:600 15px/1 var(--body)}
+.pf-bar{display:block;height:10px;background:rgba(31,42,107,.15)}.pf-bar i{display:block;height:100%;background:#f2b233;box-shadow:inset 0 -2px 0 #c4861a}
+.pf-next{font-size:14px}.pf-how{margin:2px 0 0;font-size:12.5px;opacity:.75}
+.pf-journey{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:5px}
+.pf-journey li{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.pf-journey li em{grid-column:1/-1;font-style:normal;font-size:12px;color:#2f6656;margin-top:-4px}
+.pf-journey .px{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
+.pf-jbar{display:block;height:8px;background:rgba(31,42,107,.15)}.pf-jbar i{display:block;height:100%;background:#f2b233}
+.pf-journey li.got b{color:#2f6656}
+/* the invite: who is waiting, their climber's face, and one big button */
+.card.invite{display:grid;justify-items:center;text-align:center;gap:8px}
+.card.invite h3{font-size:clamp(22px,5vw,30px)!important;line-height:1.1}
+.invav{width:84px;height:84px;image-rendering:pixelated;box-shadow:inset 0 0 0 3px var(--pcInk,#1f2a6b)}
+.invgo{width:100%;font-size:20px!important;padding:14px!important}
+@media (max-width:600px){.rankchip{padding:5px 8px 6px}.rankchip b{font-size:15px}}
+@media (max-width:600px){.taphint{bottom:calc(38px + env(safe-area-inset-bottom,0px));font-size:15px}}
+.card.invite input{width:100%;text-align:center;font-size:18px}

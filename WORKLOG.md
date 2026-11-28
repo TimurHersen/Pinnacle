@@ -34,6 +34,18 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-28 — points, ranks, progress; title: where you are, who's waiting, time of day
+- Points (js/climber.js): right answers 5+5×tier, +5 when both right, kept per expedition in `profile.pts[team:n]
+  ={r,v}` (merge takes the larger); summits 100+50×map, stars 40, maps 250, daily climbs 75 derived from the
+  profile. `RANKS` Hiker→Legend of the Peaks, `profStreak` (days played), `profWhere` (next map + stars).
+  `pointsSeen` (via climberSeen) counts a round once and toasts a new rank; `ptsLine` shows the gain under a result.
+- Profile: Progress (rank, points, bar, streak, how points are earned) and Journey (stars per map). Title: rank chip
+  top-left (opens the profile), Continue's subline "Next: <map> · x of y stars".
+- Invite link: "<name> is waiting on the rope" with their climber's face, a name field and a big Join (main.js
+  passes `by`/`char`).
+- Title follows the local clock (TFX `light()`, `?tod=night|dawn|day|dusk` to force): gradient wash, stars and an
+  aurora in the sky mask at night.
+
 ### 2026-11-28 — title: the rope team, an entrance on the beat
 - The lone painted climber is painted out of both title images; TFX draws the player's climber (`myChar()`) at the
   edge and the last partner's (`LS partnerChar`, saved in game.js render; else a matching one) behind, as map minis,
