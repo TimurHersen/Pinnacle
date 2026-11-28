@@ -746,6 +746,8 @@ function render(){
   S.seen={id:r.id,phase:r.phase};for(const ph of ["answer","reveal","camp","summit","map"])document.body.classList.toggle("ph-"+ph,r.phase===ph);
   if(typeof climberSeen==="function")climberSeen(t);
   if(typeof charCheck==="function")charCheck(t);
+  // (the partner's climber is remembered, so the title screen shows this rope team on its cliff)
+  {const pid=partnerId(t),pc=pid&&typeof charOf==="function"?charOf(t,pid):null;if(pc&&LS.get("partnerChar",null)!==pc)LS.set("partnerChar",pc);}
   if(typeof MUSIC!=="undefined"){const m=r.phase==="map"?"map":r.phase==="camp"?"camp":r.phase==="summit"?"summit":"climb";
     if(m==="climb")MUSIC.level(stageOf(t.exp,Math.max(...memberIds(t).map(i=>posOf(t.exp,i)),0)).s);if(m!=="climb")MUSIC.tension(false);if(m==="map"&&MUSIC.map)MUSIC.map(viewMap(t));MUSIC.want(true,m);}
   const atMap=r.phase==="map";$("#hud").hidden=atMap;document.body.classList.toggle("atmap",atMap);

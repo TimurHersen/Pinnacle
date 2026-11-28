@@ -79,7 +79,7 @@ const MUSIC=(()=>{
       A:["5 . 7 8 . . 10 .","10 . 8 6 . . - .","5 . 7 8 . . 10 .","11 . 10 9 . 7 . .","5 . 7 8 . . 12 .","13 . 12 10 . . 8 .","11 . 10 8 . 6 . 8","9 . . #7 . 9 . ."],
       B:["5 7 8 10 . 8 7 .","6 . 8 10 . 13 12 .","12 . 10 8 . 10 12 .","14 . 12 11 . 10 9 .","8 10 12 15 . 12 10 .","13 . 12 10 . 8 . .","11 . 10 8 . 6 8 10","9 . . . #7 . . ."],
       C:["10 . 12 13 . 12 10 .","12 . 11 10 . 9 10 .","8 . 10 12 . . 15 .","15 . 14 12 . . - .","10 . 12 13 . 12 10 .","12 . 14 15 . 14 12 .","12 . . 9 . #7 9 .","8 . 9 #7 . . 5 ."]},
-    sec:{I:{n:8,ch:"1 1 6 6 3 3 7 7",pad:1,arp:"updown",bass:"long",cnt:"M",open:[450,7000],fx:"rise"},
+    sec:{I:{n:8,ch:"1 1 6 6 3 3 7 7",pad:1,arp:"updown",bass:"long",cnt:"M",open:[450,7000],fx:"crash rise"},
       A:{n:8,ch:"1 6 3 7 1 6 4 5M",pad:1,arp:"climb8",bass:"half",dr:"half",lead:"A",fx:"crash fill"},
       B:{n:8,ch:"1 6 3 7 1 6 4 5M",pad:1,arp:"up16",bass:"gallop",dr:"four",lead:"B",fx:"crash rise"},
       C:{n:8,ch:"6 7 3 1 6 7 5M 5M",pad:1,arp:"up16",bass:"octave16",dr:"four16",lead:"C@lead_super",cnt:"M",fx:"crash fill"},
@@ -270,6 +270,8 @@ const MUSIC=(()=>{
      later, on a riser into a crash. Anything else (paging the maps, back to the title) is a whoosh and a crossfade.
      A run of quick changes, such as flipping through the maps, waits until it settles, so only the last one plays. */
   const BIG={climb:1,summit:1,camp:1};
+  // (the page hears when a piece starts and when its first downbeat lands, so the title can move with it)
+  function announce(id,at){try{window.dispatchEvent(new CustomEvent("music:start",{detail:{id,ms:Math.max(0,(at-ctxOf().currentTime)*1000)}}));}catch(e){}}
   function retire(old,at,len){old.lp.frequency.cancelScheduledValues(at);old.lp.frequency.setValueAtTime(Math.min(14000,Math.max(400,old.lp.frequency.value)),at);
     old.lp.frequency.exponentialRampToValueAtTime(260,at+len);old.bus.gain.cancelScheduledValues(at);old.bus.gain.setValueAtTime(old.bus.gain.value||1,at);old.bus.gain.linearRampToValueAtTime(0,at+len*1.1);
     setTimeout(()=>{for(const n of old.nodes)try{n.stop();}catch(e){}try{old.bus.disconnect();}catch(e){}},(at-ctxOf().currentTime+len*1.1+.8)*1000);}
@@ -277,7 +279,7 @@ const MUSIC=(()=>{
     f.frequency.setValueAtTime(4500,at);f.frequency.exponentialRampToValueAtTime(380,at+len);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.05,at+len*.25);g.gain.linearRampToValueAtTime(0,at+len);
     s.connect(f);f.connect(g);g.connect(X.bus);send(c,g,X.verbIn,.5);s.start(at,Math.random());s.stop(at+len+.05);}
   function begin(id){const c=ctxOf(),song=S[id],now=c.currentTime;
-    if(!cur){cur=chain(c,song);cur.id=id;fade(cur.bus,1,1.4);if(!timer)timer=setInterval(pump,100);pump();return;}
+    if(!cur){cur=chain(c,song);cur.id=id;const at=cur.t0;fade(cur.bus,1,1.4);if(!timer)timer=setInterval(pump,100);pump();announce(id,at);return;}
     // the next beat of what is playing (bars are scheduled ahead, so count back from the next bar to the first beat
     // still to come)
     const old=cur,beat=old.st*4;let b=old.t0;while(b-beat>now+.06)b-=beat;if(b<now+.06)b+=beat;
@@ -285,7 +287,7 @@ const MUSIC=(()=>{
     retire(old,b,big?beat*1.6:1.3);
     if(big){fx(X,"rise",b,beat);fx(X,"crash",start,beat*4);X.bus.gain.setValueAtTime(0,b);X.bus.gain.linearRampToValueAtTime(1,start+.05);}
     else{whoosh(X,b,.9);X.bus.gain.setValueAtTime(0,b);X.bus.gain.linearRampToValueAtTime(1,b+1.2);}
-    cur=X;if(!timer)timer=setInterval(pump,100);pump();}
+    cur=X;if(!timer)timer=setInterval(pump,100);pump();announce(id,start);}
   function stop(){clearTimeout(pend.tm);pend.id=null;if(!cur)return;clearInterval(timer);timer=null;const old=cur;cur=null;if(SND.ctx)retire(old,SND.ctx.currentTime,1.4);}
   const target=()=>nextId==="map"?MAPSONG[mapIx]||"green":nextId;
   const pend={id:null,tm:0};

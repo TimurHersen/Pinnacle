@@ -1256,3 +1256,23 @@ body.home:has(#main:not([hidden])) #privLink{display:none}#privLink:hover,#privL
 .wnplate{grid-template-columns:minmax(0,1fr)}
 .wnplate small{overflow:hidden;text-overflow:ellipsis}
 .wnplate .wntheme{margin-top:-2px;opacity:.85}
+
+/* the title's entrance, on the theme's tempo (100 BPM: a beat is 600 ms): the logo drops and lands, the slogan
+   follows a beat later, then the menu rises an item to each eighth note. Played as entrance animations only
+   (fill backwards), so hover, press and the away state keep working as before. */
+@keyframes tland{0%{opacity:0;transform:translate(-50%,-24px)}55%{opacity:1;transform:translate(-50%,4px)}75%{transform:translate(-50%,-1px)}100%{opacity:1;transform:translate(-50%,0)}}
+@keyframes tfadeup{from{opacity:0;transform:translateY(6px)}to{opacity:.8;transform:none}}
+@keyframes prise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#home.ready:not(.away) .tlogo{animation:tland .6s cubic-bezier(.2,.8,.25,1) backwards}
+#home.ready:not(.away) .tslogan{animation:tfadeup .45s ease-out .6s backwards}
+#home.ready:not(.away) .pbtn{animation:prise .32s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(1.2s + var(--i,0)*.3s)}
+/* the theme's first downbeat: a flash of light through the lettering and a small bounce */
+@keyframes thit{0%{filter:brightness(1.9) drop-shadow(0 0 10px rgba(255,236,170,.9));translate:0 -4px}40%{filter:brightness(1.25) drop-shadow(0 0 4px rgba(255,236,170,.5));translate:0 1px}100%{filter:none;translate:0 0}}
+#home .tlogo.hit canvas{animation:thit .9s cubic-bezier(.2,.8,.25,1)}
+/* the hint to tap for music: a small line at the foot of the screen, breathing on the beat, gone once the music plays */
+.taphint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;font:400 16px/1 var(--head,"Pinnacle Head");letter-spacing:.08em;
+  color:#fffbea;text-shadow:0 2px 0 rgba(20,22,60,.55);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#home.ready .taphint{opacity:.9;animation:tbreath 1.2s ease-in-out 2.6s infinite}
+#home .taphint.gone,#home.away .taphint{opacity:0!important;animation:none}
+@keyframes tbreath{0%,100%{opacity:.9}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#home .tlogo,#home .tslogan,#home .pbtn,#home .tlogo.hit canvas,#home .taphint{animation:none!important}}

@@ -100,11 +100,18 @@ async function showHome(items,onPick){
     b.textContent=it.label;nav.appendChild(b);
     b.onclick=()=>{sfx("pop");nav.querySelectorAll(".pbtn").forEach(x=>x.setAttribute("aria-current",x===b));onPick(it.id);};}
   titleScale();
+  // browsers start sound only on a tap: until the music plays, a small hint invites one; when the theme starts, the
+  // logo takes its first downbeat
+  if(!home.querySelector(".taphint")&&!(SND.ctx&&SND.ctx.state==="running")&&SND.on&&(typeof MUSIC==="undefined"||MUSIC.on))
+    home.insertAdjacentHTML("beforeend",`<div class="taphint" aria-hidden="true">♪ Tap anywhere for music</div>`);
   // (the menu's items rise in one after another, once the painting is there; seen before, straight away)
   nav.querySelectorAll(".pbtn").forEach((b,i)=>b.style.setProperty("--i",i));
   const bg=document.getElementById("menubg");if(bg&&bg.complete&&bg.naturalWidth){bg.classList.add("in");TFX.start(bg);afterBoot(()=>home.classList.add("ready"));}
   setTimeout(()=>afterBoot(()=>{home.classList.add("ready");document.getElementById("menubg")?.classList.add("in");}),1500);
 }
+// the title theme's first downbeat: the logo flashes and bounces on it, and the music hint goes
+addEventListener("music:start",e=>{const h=document.getElementById("home");if(!h)return;h.querySelector(".taphint")?.classList.add("gone");
+  if(e.detail.id!=="title"||RM.matches)return;setTimeout(()=>{const l=h.querySelector(".tlogo");if(!l)return;l.classList.remove("hit");void l.offsetWidth;l.classList.add("hit");},e.detail.ms);});
 // the menu steps aside for a panel (the painting stays), or the title screen goes away for the climb
 // (a screen that opens over the title, such as the profile or the climber select: the menu and logo step aside as
 // it comes in, and come back only once it has gone, so the two never show through each other; with a lobby panel
@@ -130,7 +137,7 @@ function hideHome(){HOME_N++;TFX.stop();document.body.classList.remove("home");c
    and the climber on the cliff breathes out little clouds in the cold. With reduced motion nothing runs. ---------- */
 const TFX=(()=>{
   let cv=null,g=null,img=null,raf=0,last=0,t=0,W=0,H=0,flag=null,peak=null,mask=null,src=null,rims=[],wisps=[],snow=[],birds=[],nextBird=0,
-    sky=null,streaks=[],flakes=[],trees=[],face=null,breath=[],nextBreath=2;
+    sky=null,streaks=[],flakes=[],trees=[],face=null,breath=[],nextBreath=2,team=null;
   const rnd=(a,b)=>a+Math.random()*(b-a);
   function place(){if(!cv||!img||!img.naturalWidth)return;const r=img.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H),
       cs=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100),px=isNaN(cs[0])?.5:cs[0],py=isNaN(cs[1])?.7:cs[1];
@@ -150,10 +157,9 @@ const TFX=(()=>{
       if(l>165&&b>=gg-6&&r>=gg-40&&!(b>235&&gg<215))mask[y*W+x]=1;
       if(r>238&&gg>228&&b<230&&r>=b+12)rims.push(x,y);}
     wisps=[];const n=H>W?7:8;for(let k=0;k<n;k++)wisps.push(newWisp(rnd(0,W)));
-    // the climber: the red of their jacket and hat on the left of the painting; they face the mountain, so their
-    // breath leaves just right of the top of the figure
-    {let x1=-1,y0=H;for(let y=0;y<H;y++)for(let x=0;x<W*.45;x++){const [r,gg,b]=at(x,y);if(r>gg+40&&r>b+15&&r>90){if(y<y0)y0=y;}}
-      if(y0<H){for(let y=y0;y<y0+4;y++)for(let x=0;x<W*.45;x++){const [r,gg,b]=at(x,y);if(r>gg+40&&r>b+15&&r>90)x1=Math.max(x1,x);}face={x:x1+2,y:y0+3};}else face=null;}
+    // the rope team on the cliff: where each climber's boots stand in this painting (the leader at the edge, looking
+    // up at the peak, the second a few steps behind); the breath leaves the leader's face
+    team=W>H?{lead:[72,123],second:[57,123]}:{lead:[46,272],second:[30,272]};face={x:team.lead[0]+4,y:team.lead[1]-19};
     // the sky: per column, the run of pixels from the top in the sky's own band colours (sampled down both edges
     // above the clouds), so streaks of high cloud are drawn only there and pass behind the peak
     {const S=new Set(),key=(x,y)=>{const c=at(x,y);return c[0]<<16|c[1]<<8|c[2];},top=Math.floor(H*(H>W?.36:.52));
@@ -162,13 +168,16 @@ const TFX=(()=>{
     streaks=[];for(let k=0;k<3;k++)streaks.push(newStreak(rnd(0,W)));
     // the pines: the dark runs of their crowns, row by row, left of the climber and above the cliff (the top half of
     // each tree, which is what sways)
-    trees=[];{const dark=(x,y)=>{const [r,gg,b]=at(x,y);return (r+gg+b)/3<100&&b>=r;},xr=face?face.x-8:Math.floor(W*.2);let cliff=H,top=-1;
+    trees=[];{const dark=(x,y)=>{const [r,gg,b]=at(x,y);return (r+gg+b)/3<100&&b>=r;},xr=team?team.second[0]-7:Math.floor(W*.2);let cliff=H,top=-1;
       for(let y=Math.floor(H*.2);y<H;y++){let n=0;for(let x=0;x<xr;x++)if(dark(x,y))n++;if(n>=xr*.98){cliff=y;break;}if(n&&top<0)top=y;}
       if(top>=0){const bot=top+Math.floor((cliff-top)*.55);for(let y=top;y<bot;y++){let x=0;while(x<xr){if(!dark(x,y)){x++;continue;}let e=x;while(e+1<xr&&dark(e+1,y))e++;
         if(x>0&&e<xr-1)trees.push({y,a:x,b:e,f:1-(y-top)/(bot-top),px:Array.from({length:e-x+1},(_,i)=>at(x+i,y)),l:at(x-1,y),r:at(e+1,y)});x=e+1;}}}}
     flakes=[];const nf=Math.round(W*H/1500);for(let k=0;k<nf;k++)flakes.push(newFlake(true));}
   function newStreak(x){return {x,y:Math.floor(rnd(H*(H>W?.06:.08),H*(H>W?.3:.42))),len:Math.floor(rnd(22,46)),v:rnd(1.2,2.6)};}
   // a snowflake: far ones small, pale and slow; near ones bright and quicker; all carried right by the wind
+  // the small climbers of the map (seven frames each: six walking, the seventh standing), drawn with their boots on spot
+  const MINI={};function miniAt(c){if(!MINI[c]){const im=new Image();im.src=typeof asset==="function"?asset(`assets/maps/mini/${c}.png`):`assets/maps/mini/${c}.png`;MINI[c]=im;}return MINI[c];}
+  function drawMini(im,[x,y],f){if(!im.complete||!im.naturalWidth)return;const fw=im.naturalWidth/7,fh=im.naturalHeight;g.drawImage(im,f*fw,0,fw,fh,Math.round(x-fw/2),y-fh+1,fw,fh);}
   function newFlake(any){const far=Math.random()<.6;return {x:rnd(-20,W),y:any?rnd(0,H):-2,far,vy:far?rnd(4,7):rnd(9,15),vx:far?rnd(2,4):rnd(5,9),ph:rnd(0,6)};}
   function newWisp(x){return {x,y:Math.floor(rnd(H*(H>W?.42:.58),H*.97)),len:rnd(16,34)*(H>W?.75:1),v:rnd(1.5,3)*(Math.random()<.5?1:-1),th:Math.random()<.5?2:1};}
   const nz=(i,s)=>{const v=Math.sin(i*12.9898+s*78.233)*43758.5453;return v-Math.floor(v);};
@@ -199,6 +208,16 @@ const TFX=(()=>{
     if(peak){if(Math.random()<dt*14)snow.push({x:peak.x+rnd(-1,2),y:peak.y+rnd(0,4),vx:rnd(8,16),vy:rnd(-1.5,1.5),life:0,max:rnd(1.4,2.8)});
       snow=snow.filter(s=>(s.life+=dt)<s.max);for(const s of snow){s.x+=s.vx*dt;s.y+=(s.vy+Math.sin(t*3+s.max*9)*1.2)*dt;const a=s.life/s.max;
         g.fillStyle=a<.45?"#ffffff":a<.8?"#e3ecfb":"#c7d4f0";g.fillRect(Math.round(s.x),Math.round(s.y),1,1);}}
+    // the rope team: the player's own climber in front at the edge and a partner behind (the last partner's climber if
+    // there is one, else the one that goes with it), both at the map's own small size, tied together by a rope that
+    // dips between them
+    if(team){const mine=typeof myChar==="function"?myChar():"lumberjack",pair={lumberjack:"woman",woman:"lumberjack",modcut:"redcat",redcat:"modcut"},
+        other=LS.get("partnerChar",null)||pair[mine]||"woman",L=miniAt(mine),Sd=miniAt(other===mine?pair[mine]:other);
+      const tie=(im,[x,y])=>[x+1,y-10],a=tie(Sd,team.second),z=tie(L,team.lead);
+      // (the rope: a dip between the two harnesses, in the rope's own orange, a shade under it)
+      for(let k=0;k<=24;k++){const u=k/24,x=Math.round(a[0]+(z[0]-a[0])*u),y=Math.round(a[1]+(z[1]-a[1])*u+Math.sin(Math.PI*u)*4);
+        g.fillStyle="#7a3e1e";g.fillRect(x,y+1,1,1);g.fillStyle=k%5===2?"#e0a066":"#b8642e";g.fillRect(x,y,1,1);}
+      drawMini(Sd,team.second,6);drawMini(L,team.lead,6);}
     // the climber's breath: every few seconds a little cloud leaves their face and drifts off on the wind
     if(face){if((nextBreath-=dt)<=0){nextBreath=rnd(3,4.6);for(let k=0;k<3;k++)breath.push({x:face.x+k*.6,y:face.y+rnd(-.5,.5),vx:rnd(3,6),vy:rnd(-3,-1.5),l:0,m:rnd(1,1.5)});}
       breath=breath.filter(b=>(b.l+=dt)<b.m);for(const b of breath){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.98;const a=b.l/b.m;

@@ -34,6 +34,14 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-28 — title: the rope team, an entrance on the beat
+- The lone painted climber is painted out of both title images; TFX draws the player's climber (`myChar()`) at the
+  edge and the last partner's (`LS partnerChar`, saved in game.js render; else a matching one) behind, as map minis,
+  roped together. Breath comes from the leader.
+- Entrance on the theme's tempo: logo lands, slogan a beat later, menu items an eighth note apart (CSS keyframes,
+  fill backwards). "Tap anywhere for music" hint until sound starts; `music:start` event (music.js `announce`)
+  flashes the logo on the title theme's first downbeat, which now opens on a crash.
+
 ### 2026-11-28 — working on main
 - From now on all work is committed directly on `main` (owner's instruction); CLAUDE.md and pinnacle-release updated.
 
