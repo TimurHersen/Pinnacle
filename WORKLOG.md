@@ -29,7 +29,7 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
   lammergeier, ruppell, hoodedseal, bristlecone, watermelonsnow, krummholz, sequoia, cushionplant, yellowleaves)
   want a human fact-check.
-- Turkish questions: tiers 2–4 (460) still to translate into `js/lang/tr-quiz.js`; then a Turkish
+- Turkish questions: tiers 3–4 (315) still to translate into `js/lang/tr-quiz.js`; then a Turkish
   speaker's read-through of `js/lang/tr.js` and the questions.
 - Owner to paste `database.rules.json` (question reports) and fact-check the 102 questions of 2026-11-28.
 - Partner finder (matchmaking) is planned by the owner; the game stays two-player only.
@@ -48,7 +48,7 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   marks; the pixel web font loads its extended range.
 - Questions: `js/lang/tr-quiz.js` (`I18NQ.tr`, by id, options in the English order), loaded only on a Turkish phone;
   built from batches by `python3 tools/i18n/quiz-build.py tr <batch.json…>` (adds to the file, checks ids/options).
-  Tier 1 done (152/152); tiers 2–4 to follow. Untranslated questions show in English.
+  Tiers 1–2 done (297/612); tiers 3–4 to follow. Untranslated questions show in English.
 - `node tools/i18n/missing.js` lists untranslated phrases (0 now). Checked in Turkish: title, menus, settings,
   climber select, map and its card, profile, question, hint, reveal with a fall, camp, summit, team menu.
 

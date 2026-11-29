@@ -6,7 +6,7 @@ lang,files=sys.argv[1],sys.argv[2:]
 ids=json.loads(subprocess.check_output(['node','-e','const g=require("./test/load.js")();console.log(JSON.stringify(Object.fromEntries(g.QUIZ.map(q=>[q.id,[q.tier,q.o.length]]))))']))
 out={}
 try:
-    s=open(f'js/lang/{lang}-quiz.js').read();body=s[s.index('={')+1:s.rindex('};')+1];out=json.loads(body)
+    s=open(f'js/lang/{lang}-quiz.js').read();body=s[s.index('{',s.index('I18NQ.')):s.rindex('};')+1];out=json.loads(body)
 except FileNotFoundError:pass
 for f in files:
     for k,v in json.load(open(f)).items():
