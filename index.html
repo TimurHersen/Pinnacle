@@ -32,7 +32,7 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=135";
+window.V="code=136";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
 window.AV="art=29";
@@ -92,7 +92,10 @@ img.broken{visibility:hidden}
 <script>
 // the scripts, in order, at this minute's version (written in, so they still load and run one after another)
 // (?test adds the test database first: see js/testdb.js)
-for(const s of ["i18n","lang/tr",...(/[?&]test(=|&|$)/.test(location.search)?["testdb"]:[]),"content","quiz","qr","account","game","climber","audio","music","title","scene","main"])document.write('<script src="js/'+s+'.js?'+V+'"><\/script>');
+// (the Turkish questions only for a phone set to Turkish, js/i18n.js: the same choice, read here before it loads)
+const TRQ=(()=>{try{const v=JSON.parse(localStorage.getItem("pinnacle.lang"));if(v)return v==="tr";}catch(e){}
+  return (navigator.languages||[navigator.language]).some(x=>String(x||"").toLowerCase().startsWith("tr"));})();
+for(const s of ["i18n","lang/tr",...(TRQ?["lang/tr-quiz"]:[]),...(/[?&]test(=|&|$)/.test(location.search)?["testdb"]:[]),"content","quiz","qr","account","game","climber","audio","music","title","scene","main"])document.write('<script src="js/'+s+'.js?'+V+'"><\/script>');
 </script>
 </body>
 </html>
