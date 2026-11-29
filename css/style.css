@@ -1327,3 +1327,8 @@ body.home:has(#main:not([hidden])) #privLink{display:none}#privLink:hover,#privL
 .qreport .qrep-open{border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;opacity:.7}
 .qreport .qrep-x{border:0;padding:6px}.qreport .qrep-x .px{width:10px;height:10px}
 .qreport button:hover,.qreport button:focus-visible{opacity:1}
+
+/* "Get the app": the install button, or the two steps on iPhone */
+.appsteps{margin:10px 0 6px;padding-left:22px;display:grid;gap:8px;font-size:15px}
+.appsteps .shareic{width:15px;height:17px;vertical-align:-3px;margin:0 2px;color:#2f6bd8}
+#secApp .btn{margin-top:10px;width:100%}

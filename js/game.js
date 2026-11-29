@@ -389,6 +389,26 @@ async function tryResolve(){
 
 /* ============================== LOBBY ============================== */
 // the settings rows (title screen and the climb's menu): each button mirrors its switch and flips it on a click
+/* ---------- getting the app: Pinnacle installs from the browser (manifest + sw.js). Chrome, Edge and Android offer an
+   install prompt, kept here until the player asks for it; Safari on iPhone and iPad has none, so the card shows its two
+   steps instead. Once it's installed (or opened from the home screen) the menu item goes. ---------- */
+const APP={evt:null,
+  installed:()=>LS.get("installed",0)===1||["standalone","fullscreen"].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true,
+  ios:()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.evt=e;appSync();});
+addEventListener("appinstalled",()=>{APP.evt=null;LS.set("installed",1);appSync();toast("Pinnacle is on your home screen.");});
+const SHARE_ICON=`<svg class="shareic" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1v10M4.5 4.5 8 1l3.5 3.5M5 7H2v10h12V7h-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+function appHtml(){
+  if(APP.installed())return `<p class="note">Pinnacle is installed. Open it from your home screen for the full-screen game.</p>`;
+  const why=`<p class="note">Put Pinnacle on your home screen: it opens full screen like any other app, starts faster and copes with a weak connection. Nothing to download from a store.</p>`;
+  if(APP.evt)return why+`<button class="btn rope" id="appInstall" type="button">Install Pinnacle</button>`;
+  if(APP.ios())return why+`<ol class="appsteps"><li>Tap <b>Share</b> ${SHARE_ICON} in Safari's toolbar.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
+    <p class="note">On iPhone this works in Safari: open the game there first if you're in another browser.</p>`;
+  return why+`<ol class="appsteps"><li>Open your browser's menu (<b>⋮</b> or <b>⋯</b>).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;}
+function appSync(){const b=$("#appBody");if(b)b.innerHTML=appHtml();}
+document.addEventListener("click",async e=>{if(!e.target.closest||!e.target.closest("#appInstall")||!APP.evt)return;sfx("pop");
+  const ev=APP.evt;APP.evt=null;try{await ev.prompt();const c=await ev.userChoice;if(c&&c.outcome==="accepted")LS.set("installed",1);}catch(err){}appSync();});
+
 function settingsHtml(){return `<div class="setrow">Tips <button class="btn ghost" data-set="tips">Show again</button></div>
   <div class="setrow">Sound <button class="btn ghost" data-set="snd"></button></div>
   <div class="setrow">Music <button class="btn ghost" data-set="mus"></button></div>
@@ -465,6 +485,7 @@ function renderLobby(invite){
         <li><b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.</li></ul></div>
     <div class="card" id="secProf"><h3>Climber profile</h3><div id="profBody">${typeof profileHtml==="function"?profileHtml():""}</div></div>
     <div class="card" id="secAcct"><h3>Account</h3><div id="acctBody" class="acct"></div></div>
+    <div class="card" id="secApp"><h3>Get the app</h3><div id="appBody">${appHtml()}</div></div>
     <div class="card" id="secSet"><h3>Settings</h3>
       ${settingsHtml()}
     </div>`;
@@ -491,7 +512,7 @@ function renderLobby(invite){
   // (Continue says where the climber is: the next map to work on and the stars won there)
   const where=typeof profWhere==="function"?profWhere(profile()):null,wsub=where?(where.all?`All maps collected · ${where.stars} of ${where.of} stars`:`Next: ${where.name} · ${where.stars} of ${where.of} stars`):"";
   showHome([...(S.myTeams.length?[{id:"secCont",label:"Continue",sub:wsub}]:[]),{id:"secNew",label:"New expedition"},{id:"secTv",label:"Big screen"},{id:"secJoin",label:"Join team"},
-    {id:"secHow",label:"How to play"},{id:"secSet",label:"Settings"}],open);
+    {id:"secHow",label:"How to play"},...(APP.installed()?[]:[{id:"secApp",label:"Get the app"}]),{id:"secSet",label:"Settings"}],open);
   // (the title is rebuilt with no panel open, as when a sign-in completes and the account's teams come in: its logo and
   // menu come back, unless a sheet such as the profile is still open over it; left stepped aside, the title was empty)
   if(!invite&&!document.querySelector(".gscreen:not([data-closing])"))homeMenu(true);

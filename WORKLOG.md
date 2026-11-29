@@ -36,6 +36,12 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-29 — "Get the app" in the title menu
+- New menu item and card (`APP`, `appHtml`, `appSync` in game.js): Chrome/Edge/Android get an "Install Pinnacle"
+  button (the browser's `beforeinstallprompt`, held until tapped); iPhone/iPad get Safari's two steps (Share → Add to
+  Home Screen); other browsers get the menu steps. Hidden once installed or opened from the home screen
+  (`display-mode` / `navigator.standalone` / LS `installed`). Checked at 320×568 with Continue: the menu fits.
+
 ### 2026-11-29 — two real players on the live database (fixes from it)
 - Drove two separate browser profiles (390×844) through create → invite link → join → climber select → map vote
   → set off → five rounds (one wrong answer and fall), with a radio message, on the live database. Everything
