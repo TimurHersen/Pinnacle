@@ -276,7 +276,10 @@ function charScreen(t,open){let el=$("#charPick");
     const step=d=>{const L=CHARS.filter(c=>!c.soon),T=csTeam(),P=S.team?partnerId(T):null;let k=L.findIndex(c=>c.id===CS.view);for(let n=0;n<L.length;n++){k=(k+d+L.length)%L.length;if(!(P&&L[k].id===charOf(T,P)))break;}
       CS.view=L[k].id;pickChar(CS.view);el.dataset.dir=d>0?"r":"l";charScreen(csTeam(),true);};
     el.querySelector(".cs-arrow.l").onclick=()=>step(-1);el.querySelector(".cs-arrow.r").onclick=()=>step(1);
-    el.querySelector("#cpDone").onclick=()=>{sfx("pop");S.charOpen=false;S.charSeen=true;charScreen(null,false);};
+    el.querySelector("#cpDone").onclick=()=>{sfx("pop");S.charOpen=false;S.charSeen=true;
+      // (keeping the climber they were given counts as choosing it, so the picker doesn't come back every visit)
+      const T=S.team,m=T&&T.members[S.uid];if(m&&!m.char&&!CS.want&&S.code)pickChar(shownChar(T,S.uid));
+      charScreen(null,false);};
     el.onkeydown=e=>{if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);else if(e.key==="Escape"||e.key==="Enter")el.querySelector("#cpDone").click();};
     let sx=null;el.querySelector(".cs-stage").addEventListener("pointerdown",e=>{sx=e.clientX;});
     el.querySelector(".cs-stage").addEventListener("pointerup",e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)step(e.clientX<sx?1:-1);sx=null;});

@@ -36,6 +36,20 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-29 — two real players on the live database (fixes from it)
+- Drove two separate browser profiles (390×844) through create → invite link → join → climber select → map vote
+  → set off → five rounds (one wrong answer and fall), with a radio message, on the live database. Everything
+  stayed in sync (question, order, timer, reveal, P1/P2 tags, split view, radio bubble).
+- Fixed: requests sent before the sign-in scripts had loaded went without a token (the first presence beat was
+  refused, 401): `acctReady` now waits from page load (`acctDone` in account.js), and `beat()` waits for it.
+- Fixed: map banners measured only their flag (the plate hangs outside the button), so `placePins` let a plate
+  cover the map's tool buttons; it now measures flag + plate.
+- Fixed: the climber select reopened on every visit until a climber was explicitly changed; "Let's climb" now
+  saves the climber shown.
+- Expected, not a bug: a 412 on `teams/<code>` when both phones settle a round at once (one wins by ETag).
+- Test teams left in the live database: KMS72E ("Ridge Runners") and CG2XV9 ("Second Pitch").
+- The Pinnacle cloud environment now allows the database, gstatic and Google sign-in hosts (for this kind of test).
+
 ### 2026-11-29 — summit top-out
 - The pull-up has weight: its frames no longer share the time evenly (`MANTLE_W`/`mantleK` in scene.js: a beat
   hanging, a slow heave and press over the lip, a quick knee-up and stand). At the summit: a chalk dip and a pause

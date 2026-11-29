@@ -23,16 +23,18 @@ const ACCT={on:false,auth:null,user:null,token:null,ready:false,waiters:[]};
 const SDK="https://www.gstatic.com/firebasejs/10.12.2/";
 function acctScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
 // (a request waits for the first sign-in, at most a couple of seconds, so even the very first one carries a token)
-function acctReady(){if(ACCT.ready||!ACCT.on)return Promise.resolve();return new Promise(r=>{ACCT.waiters.push(r);setTimeout(r,2500);});}
+// (also while the sign-in scripts are still loading: a request sent then went out without a token and was refused)
+function acctReady(){if(ACCT.ready)return Promise.resolve();return new Promise(r=>{ACCT.waiters.push(r);setTimeout(r,2500);});}
+function acctDone(){ACCT.ready=true;ACCT.waiters.splice(0).forEach(r=>r());}
 async function acctStart(){
-  if(window.TEST||!FIREBASE_WEB.apiKey){ACCT.ready=true;return;}
+  if(window.TEST||!FIREBASE_WEB.apiKey){acctDone();return;}
   try{await acctScript(SDK+"firebase-app-compat.js");await acctScript(SDK+"firebase-auth-compat.js");}
-  catch(e){ACCT.ready=true;return;}
+  catch(e){acctDone();return;}
   ACCT.on=true;firebase.initializeApp(FIREBASE_WEB);const A=ACCT.auth=firebase.auth();
   A.getRedirectResult().then(r=>{if(r&&r.user)acctSignedIn();}).catch(e=>acctError(e));
   A.onIdTokenChanged(async u=>{ACCT.user=u;ACCT.token=u?await u.getIdToken():null;
-    if(!u){A.signInAnonymously().catch(()=>{ACCT.ready=true;ACCT.waiters.splice(0).forEach(r=>r());});return;}
-    if(!ACCT.ready){ACCT.ready=true;ACCT.waiters.splice(0).forEach(r=>r());}
+    if(!u){A.signInAnonymously().catch(()=>acctDone());return;}
+    if(!ACCT.ready)acctDone();
     if(!u.isAnonymous)await acctAdopt(u);
     acctRender();});
 }

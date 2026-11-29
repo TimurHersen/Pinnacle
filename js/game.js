@@ -566,12 +566,13 @@ function goLobby(){document.body.classList.remove("atmap","mapfull");closeTeam()
 // the moment it was sent (the middle of the round trip) it gives this device's offset from the server's clock
 function beat(){if(!S.code||document.visibilityState!=="visible")return;
   const path=`presence/${S.code}/${S.uid}`;if(window.TEST){fb.put(path,Date.now()).catch(()=>{});return;}
-  const t0=Date.now();
-  fetch(fb.url(path),{method:"PUT",headers:{"Content-Type":"application/json"},body:'{".sv":"timestamp"}'}).then(r=>r.json()).then(v=>{
+  // (the first beat can come before sign-in has finished: wait for it, or the database turns the beat away)
+  acctWait().then(()=>{const t0=Date.now();
+  return fetch(fb.url(path),{method:"PUT",headers:{"Content-Type":"application/json"},body:'{".sv":"timestamp"}'}).then(r=>r.json()).then(v=>{
     const mid=(t0+Date.now())/2;if(Date.now()-t0>3000)return; // (too slow a round trip to trust)
     if(typeof v==="number"){SKEW=v-mid;return;}
     // (should the reply not carry the stamp, it arrives on the presence stream a moment later)
-    setTimeout(()=>{const own=S.pres&&S.pres[S.uid];if(typeof own==="number"&&own!==S.ownPres){S.ownPres=own;SKEW=own-mid;}},600);}).catch(()=>{});}
+    setTimeout(()=>{const own=S.pres&&S.pres[S.uid];if(typeof own==="number"&&own!==S.ownPres){S.ownPres=own;SKEW=own-mid;}},600);});}).catch(()=>{});}
 document.addEventListener("visibilitychange",beat);
 // a phone would dim and lock its screen while the two talk a question over, so the screen is kept awake during a
 // climb (where the browser can; the lock is dropped whenever the page is hidden, so it's taken again on return)
@@ -1210,7 +1211,10 @@ function fitWorld(){const el=$("#world"),map=el&&S.liveMap&&S.liveMap.isConnecte
 // anchoring) the least it takes; the flag stays over its peak, and the banner sits beside it at most.
 function placePins(){const w=$("#world"),m=S.liveMap;if(!w||!m)return;const W=innerWidth,H=innerHeight,pad=6;
   const ui=[...document.querySelectorAll("#bar .brand, #bar .team, #bar button:not([hidden]), #bar .acctwrap, #world .wnav, #world .wtools .wtool")].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height);
-  const pins=[...m.querySelectorAll(".wpin")].map(el=>{el.style.translate="";return {el,r:el.getBoundingClientRect()};}).filter(p=>p.r.width).sort((a,b)=>a.r.top-b.r.top);
+  // (a banner is its flag and the name plate hanging below it, which lies outside the button's own box)
+  const box=el=>{const a=el.getBoundingClientRect(),pl=el.querySelector(".wplate"),b=pl?pl.getBoundingClientRect():a;
+    return {left:Math.min(a.left,b.left),right:Math.max(a.right,b.right),top:Math.min(a.top,b.top),bottom:Math.max(a.bottom,b.bottom),width:a.width||b.width};};
+  const pins=[...m.querySelectorAll(".wpin")].map(el=>{el.style.translate="";return {el,r:box(el)};}).filter(p=>p.r.width).sort((a,b)=>a.r.top-b.r.top);
   const hit=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
   const placed=[];
   for(const p of pins){let dx=0,dy=0;const r=p.r,mv=()=>({left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy});
