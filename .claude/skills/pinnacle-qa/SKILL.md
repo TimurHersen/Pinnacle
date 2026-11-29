@@ -28,7 +28,7 @@ tie jumps (turning round), `idle -> climb` tie jump (knot moves with the pose). 
 or a `mantle` transition is real.
 
 ## In-page hooks
-In a game frame: `FX` (scene state: `FX.A.me/mate` rigs, `FX.rope`, `FX.pins`, `FX.cam`, `FX.split`), `S` (game
+In a game frame: `FX` (scene state: `FX.A.me/mate` rigs, `FX.rope`, `FX.pins`, `FX.cam`, `FX.zoom` (0 = full size), `FX.offPair` (partner out of view), `FX.split` (big screen only)), `S` (game
 state, `S.team`), `DIR` (sequence queue). `test.html` controls: `#goPitch`, `[data-force=both|jerkL|jerkB|wrong|time]`,
 `#withHook`, `[data-size=phone]`, `[data-view=p1]`, and the scene lab `[data-lab=".25"|pause]`, `#labStep`.
 Set `S.tipsOff=true` and click `.cskip` so first-climb tips don't cover the scene.

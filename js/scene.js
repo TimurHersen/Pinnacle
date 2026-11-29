@@ -1159,6 +1159,10 @@ function ensureScene(){
     // (on the big screen, the scale that fits two climbers three pitches apart, about 420 art pixels, in one view)
     let px=tv&&wide?Math.max(2,Math.floor(openH/420)):Math.max(2,Math.round(Math.min(openH/(wide?280:300),(wide?W*.62:W)/190)));
     if(!wide&&!tv&&dpr>=1.75){const k=Math.max(Math.ceil(dpr),Math.round(Math.min(H*.42/280,W/190)*dpr));px=k/dpr;}
+    // (zoomed out while the two are far apart: a whole device pixel less per art pixel for each step, down to half the
+    // usual size at most and never below two device pixels, so the art stays crisp all the way; see updateCam)
+    {const k=Math.round(px*dpr),kmin=tv?k:Math.max(dpr>=1.75?2:1,Math.ceil(k*.5));FX.zoomMax=k-kmin;FX.pxBase=px;FX.dpr=dpr;
+      if(FX.zoom>0)px=Math.max(kmin,k-Math.min(FX.zoom,FX.zoomMax))/dpr;}
     if(W===FX.W&&H===FX.H&&px===FX.px&&FX.layers)return;FX.W=W;FX.H=H;FX.px=px;FX.vw=Math.ceil(W/px);FX.vh=Math.ceil(H/px);
     cv.width=FX.vw;cv.height=FX.vh;cv.style.width=FX.vw*px+"px";cv.style.height=FX.vh*px+"px";FX.g.imageSmoothingEnabled=false;
     FX.layers=makeLayers(FX.vw,FX.vh);FX.areaAt=0;FX.base=null;
@@ -1208,12 +1212,26 @@ function sceneArea(){const W=FX.W,H=FX.H,wide=W>=900,hud=$("#hud"),hb=hud&&!hud.
   return a;}
 // a critically damped spring: eases into a move and settles without overshoot (implicit, so stable at any dt)
 function damp(x,v,to,w,dt){const f=1+2*dt*w,hw=dt*w*w,d=1/(f+dt*hw);return [(f*x+dt*v+dt*hw*to)*d,(v+hw*(to-x))*d];}
-/* The camera keeps both climbers in view, always. When the two fit in the open part of the screen, head to boots and
-   side to side, it frames them together, centred on the pair (never on one of them). The moment they don't fit, the
-   view splits in two side by side, player one on the left and player two on the right, each half following its own
-   climber; it joins up again once they've been comfortably close for a moment (so it never flickers at the edge).
-   On the big screen the climb is drawn at a smaller scale, so the pair fits together far more often. */
-const SPLIT_OUT=.6,MARGIN_X=34,HEAD=58,FEET=48;
+/* The camera frames both climbers together, centred on the pair. When they don't fit in the open part of the screen
+   it zooms out, a crisp step at a time (see setZoom), and zooms back in once they've been comfortably close for a
+   moment with nothing moving. If even the furthest step can't hold both (small, low-density phones on the tallest
+   pitches), it keeps the player's own climber in view and a tag at the screen's edge points to the partner. Only the
+   big screen, which follows nobody in particular, still splits in two (player one left, player two right). */
+const SPLIT_OUT=.6,MARGIN_X=34,HEAD=58,FEET=48,ZOOM_IN=1.2,ZOOM_EASE=.55;
+/* Zooming out instead of splitting: when the pair doesn't fit, the camera steps out to the next smaller crisp scale
+   (FX.zoom steps, applied in the scene's fit) until they do, and only splits if they still don't at the furthest step
+   (small, low-density screens). It steps back in once they have been comfortably close for a moment. The canvas is
+   redrawn at the new scale at once; the camera's screen-side numbers are rescaled so the pair stays where it is on
+   the screen, and a CSS scale eases from the old size to the new one, so the change reads as a smooth zoom. */
+function zoomPx(s){const k=Math.round(FX.pxBase*FX.dpr),kmin=Math.round(FX.pxBase*FX.dpr)-FX.zoomMax;return Math.max(kmin,k-s)/FX.dpr;}
+function setZoom(s,pairX){const p0=FX.px;FX.zoom=s;FX.fit();const p1=FX.px;if(p1===p0)return false;const r=p0/p1;
+  const re=(cam,ox)=>{if(cam){cam.my*=r;cam.mv=0;}return ox==null?ox:(pairX+ox)*r-pairX;};
+  FX.oxF=re(FX.cam,FX.oxF);FX.oxV=0;FX.ox=R0(FX.oxF);if(FX.aS){FX.aS.y*=r;FX.aS.h*=r;}
+  if(FX.split&&FX.split.panes)for(const P of FX.split.panes){P.cam.my*=r;P.cam.mv=0;P.oxF=(P.r.N.x+P.oxF)*r-P.r.N.x;P.oxV=0;}
+  const cv=FX.cv;if(cv&&!RM.matches&&FX.cam){const ox=(pairX+FX.oxF)*p1,oy=FX.cam.my*p1;
+    cv.style.transition="none";cv.style.transformOrigin=`${Math.round(ox)}px ${Math.round(oy)}px`;cv.style.transform=`scale(${r})`;void cv.offsetWidth;
+    cv.style.transition=`transform ${ZOOM_EASE}s cubic-bezier(.3,.7,.3,1)`;cv.style.transform="";}
+  return true;}
 function updateCam(dt){const me=FX.A.me,mt=FX.A.mate,now=performance.now(),cam0=FX.cam?{...FX.cam}:null,ox0=FX.oxF;
   if(now-FX.areaAt>250||!FX.area){FX.area=sceneArea();FX.areaAt=now;}
   // (the open part of the screen changes size when the cards below change: the view follows that change over a
@@ -1231,9 +1249,22 @@ function updateCam(dt){const me=FX.A.me,mt=FX.A.mate,now=performance.now(),cam0=
   // do the two fit together, head to boots and side to side?
   const top=Math.min(me.N.y,mt.N.y)-HEAD,bot=Math.max(me.N.y,mt.N.y)+FEET,span=Math.abs(me.N.x-mt.N.x)+2*MARGIN_X;
   const two=game&&FX.pair&&!summit&&!FX.camp&&!me.hidden&&!mt.hidden;
+  // (first the zoom: out at once to the nearest step where they fit, in again after a moment comfortably close at the
+  // step closer in; a change takes effect from the next frame, the canvas having just been rebuilt at the new scale)
+  if(game&&!document.body.classList.contains("tv")&&FX.pxBase){const fitAt=(s,f)=>{const q=px/zoomPx(s);return bot-top<=(ah*q)*f-4&&span<=(aw*q)*f-4;};
+    const pairX0=vis.length?vis.reduce((a,r)=>a+r.N.x,0)/vis.length:me.N.x,z=FX.zoom||0;
+    if(two&&!fitAt(z,1)&&z<FX.zoomMax){let s=z;while(s<FX.zoomMax&&!fitAt(s,1))s++;FX.zoomT=0;if(setZoom(s,pairX0))return;}
+    // (in only once nothing is moving, so a climb in progress never sees the view go in and straight back out)
+    else if(z>0&&!DIR.busy&&!me.mv&&!mt.mv&&(!two||fitAt(z-1,two?.85:1))){FX.zoomT=(FX.zoomT||0)+dt;if(FX.zoomT>ZOOM_IN){FX.zoomT=0;if(setZoom(z-1,pairX0))return;}}
+    else FX.zoomT=0;}
+  else if(!game&&FX.zoom>0&&FX.pxBase){FX.zoomT=0;setZoom(0,me.N.x);}
   const fits=!two||(bot-top<=ah-4&&span<=aw-4),comfy=!two||(bot-top<=ah*.85&&span<=aw*.9);
   // (split at once when they don't fit, so no frame ever has one of them off the screen; join after a moment)
-  if(!two)FX.splitK=0;else if(!fits)FX.splitK=1;else if(comfy)FX.splitK=Math.max(0,(FX.splitK||0)-dt/SPLIT_OUT);
+  // (on a phone or a computer the view never splits now: zoomed out as far as it goes, the camera keeps the player's
+  // own climber in view and a tag at the edge of the open area points the way to the partner, see paint. The big
+  // screen, which follows nobody in particular, still splits)
+  const tvS=document.body.classList.contains("tv");FX.offPair=two&&!fits&&!tvS;
+  if(!two||!tvS)FX.splitK=0;else if(!fits)FX.splitK=1;else if(comfy)FX.splitK=Math.max(0,(FX.splitK||0)-dt/SPLIT_OUT);
   if(FX.splitK>=1&&!FX.split){FX.split={t0:FX.time,panes:null};}
   else if(FX.splitK<=0&&FX.split){
     // (joining again: the whole view takes over from the player's own pane, where it is, and eases on from there)
@@ -1350,7 +1381,7 @@ function prefetch(){const idle=window.requestIdleCallback;
   if(idle)idle(step,{timeout:200});else setTimeout(()=>step(null),16);}
 function paint(t){
   const g=FX.g,w=FX.vw,h=FX.vh;if(!FX.cam||!FX.exp)return;
-  const S=FX.split;if(!S||!S.panes){paintView(t,FX.cam,FX.ox,w,h);return;}
+  const S=FX.split;if(!S||!S.panes){paintView(t,FX.cam,FX.ox,w,h);if(FX.offPair)paintOffTag();return;}
   // split: each half painted with its own camera, clipped to its pane; a divider and a tag on each
   for(const P of S.panes){g.save();g.beginPath();g.rect(P.x,0,P.w,h);g.clip();g.translate(P.x,0);paintView(t,P.cam,P.ox,P.w,h,P);g.restore();}
   const k=clamp((FX.time-S.t0)/.3,0,1),A=FX.area,px=FX.px,ay=R0(A.y/px),ah=R0(A.h/px),dx=S.panes[1].x-1,len=R0(h*smooth(k));
@@ -1360,6 +1391,22 @@ function paint(t){
   S.panes.forEach((P,i)=>{const tag="P"+(i+1),x=P.x+5,y=ay+5,wd=PF.width?PF.width(tag):12;
     rect(g,x-2,y-2,wd+12,11,INK);rect(g,x-1,y-1,wd+10,9,i?"#e8a33b":"#c4262a");rect(g,x+1,y+1,3,5,C.cream);
     PF.draw(g,tag,x+6,y+1,C.cream);});}
+// the partner out of view (above or below the open area): a tag at that edge, straight above or below them, in their
+// player colour with an arrow pointing their way, so the player always knows where the other end of the rope is
+function paintOffTag(){const g=FX.g,own=FX.own||FX.A.me,r=FX.pair&&FX.pair.find(x=>x!==own);if(!r||r.hidden||!FX.cam)return;
+  const A=FX.area,px=FX.px,ay=R0(A.y/px),ax=R0(A.x/px),aw=R0(A.w/px),oy=R0(FX.cam.my-FX.cam.y),sy=r.N.y+oy;
+  // (the camera plans for the smallest open space this screen has, but the tag goes by what is really in sight now:
+  // the climb down to the top of the question sheet as it is at this moment)
+  let vb=(A.y+A.h)/px;{const pn=document.getElementById("panel"),pr=pn&&pn.getBoundingClientRect(),cr=FX.cv.getBoundingClientRect();
+    if(pr&&pr.height&&pr.width>cr.width*.6&&pr.top>cr.top+cr.height*.25)vb=Math.max(vb,(pr.top-cr.top)/px);}
+  const ah=R0(vb)-ay,up=sy-HEAD*.5<ay,down=sy-HEAD*.4>ay+ah;if(!up&&!down)return;
+  const i=FX.pair.indexOf(r),tag="P"+(i+1),wd=PF.width?PF.width(tag):12,bw=wd+16,bh=11;
+  const x=clamp(R0(r.N.x+FX.ox)-(bw>>1),ax+3,ax+aw-bw-3),y=up?ay+4:ay+ah-bh-4;
+  // (a gentle bob toward them, none for reduced motion)
+  const b=RM.matches?0:R0(Math.sin(FX.time*4)*1.2)*(up?-1:1);
+  rect(g,x-1,y-1+b,bw+2,bh+2,INK);rect(g,x,y+b,bw,bh,i?"#e8a33b":"#c4262a");PF.draw(g,tag,x+3,y+2+b,C.cream);
+  // the arrow: a small solid triangle in cream after the tag's letters
+  const tx=x+wd+7,ty=y+2+b;for(let k=0;k<4;k++){const yy=up?ty+1+k:ty+5-k;g.fillStyle=C.cream;g.fillRect(tx+3-k,yy,1+2*k,1);}}
 // one view of the scene: camera c, the wall's across offset ox, w by h canvas pixels from the view's left edge
 // (pane: one half of the split view, which shows only its own climber's end of the rope, fading out toward the
 // divider; the divider carries the rope between them)

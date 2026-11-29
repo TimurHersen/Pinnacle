@@ -36,6 +36,17 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-29 — zoom out instead of splitting the view
+- When the pair doesn't fit, the camera steps out a whole device pixel per art pixel at a time (crisp throughout),
+  down to half size at most and never below 2 device px on phones (1 on 1× screens): `FX.zoom`, `zoomPx`,
+  `setZoom` in scene.js. The canvas is rebuilt at the new scale, the camera's screen-side numbers rescaled so the pair
+  stays put, and a CSS scale eases old size → new (0.55 s). Back in after 1.2 s comfortably close with nothing moving.
+- Phones and computers never split now; if they don't fit even fully out, the camera keeps the player's own climber
+  and `paintOffTag` draws the partner's P1/P2 tag with an arrow at the edge (only when really out of sight, measured
+  to the question sheet's live top). The big screen still splits.
+- Measured (Mossback, tallest pitches, full 2-pitch gap): 3× phone 1.33 → 0.67 CSS px, both in view, no split;
+  2× phone has one step (1.5 → 1.0), the partner may go behind the sheet there and the tag shows.
+
 ### 2026-11-29 — rope limit 2 pitches; "partner joined" notice
 - `MAX_GAP` 3 → 2 (owner). Everything reads the constant (rules, HUD "Gap x/2", tips, captions, rope slack);
   the rope-catch test now builds its case from `MAX_GAP`.
@@ -43,7 +54,7 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   listener; also on the big screen). In the background the tab title blinks and, if allowed, a system notification
   shows (via the service worker; tapping it returns to the game). Permission is asked once, when sharing the invite
   (`askNotify`). No push server: it only fires while the page is still alive somewhere. Checked live (team UTXJT5).
-- Split view is NOT removed: two pitches are 256–448 art px (pitches 128–224 px), plus ~106 px for heads and boots,
+- (Superseded the same day: the view now zooms out instead, see above.) Split view is NOT removed: two pitches are 256–448 art px (pitches 128–224 px), plus ~106 px for heads and boots,
   against ~300 art px of open height on a phone. Options for the owner in the session notes.
 
 ### 2026-11-29 — "Get the app" in the title menu

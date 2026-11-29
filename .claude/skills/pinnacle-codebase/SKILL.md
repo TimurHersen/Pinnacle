@@ -15,7 +15,7 @@ Plain HTML/CSS/JS, no build. `grep -n "^function name\|name(" js/file.js` then r
   idle gestures, sitting), `artFrame` (which frame), `blit` (clip-change easing), `draw` (incl. mantle path).
 - Rope: `ropeTones`, `class Rope` (`update` slack springs keyed by pin id, `points`, `draw`, `knots`), `ropePins`,
   `ropeSlack`, `ropeStep` (places climbers, then the rope).
-- Camera: `sceneArea`, `damp`, `updateCam` (pair framing, split view). Phone pixel scale in `ensureScene` → `fit`.
+- Camera: `sceneArea`, `damp`, `updateCam` (pair framing, zoom out via `setZoom`, edge tag `paintOffTag`, split only on the big screen). Phone pixel scale in `ensureScene` → `fit`.
 - Frame: `frame` (time, lab, tweens), `paint`, `paintView` (draw order), `drawStorm`, `drawNight`.
 - Sequences: `makeCamp`, `leaveCamp`, `climbRig`, `downRig`, `caught`, `fallRig`, `runEvent` (a round's result
   played out), `runSummit`, `runDemo`, `DIR`/`enqueue` (one sequence at a time), `drawTopo` (state → sequences).
