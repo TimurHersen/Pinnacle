@@ -368,7 +368,9 @@ const boltXY=(ch,i)=>[R0(laneX(ch,-i*HS)+15),-i*HS+6];
 const idxOf=(exp,p)=>Math.round(-WY(geoAlt(exp,p))/HS);
 function restSpot(i,m){if(i<=0)return {x:m?-76:-26,y:0};
   if(i===IDX_C1||i===IDX_C2)return {x:(m?-76:-26)+campDX(i),y:-i*HS}; // (the edge spot stays clear of the rock face at x -9)
-  if(i>=IDX_TOP){const x=m?SX+54:SX+12; // (far enough apart that the two, facing each other, never overlap)
+  // (the top: the leader, first up, walks on to the far spot and the second stops by the edge, so nobody passes
+  // anybody; far enough apart that the two, facing each other, never overlap)
+  if(i>=IDX_TOP){const x=m?SX+12:SX+54;
     return {x,y:R0(peakTop(x))+2};}return null;}
 // where the partner belays from while the leader is at li. The two swap leads each pitch, so a partner who has just led
 // stays at the stance they reached (cur), well below the new leader; they only move down when a fall leaves them above
@@ -484,6 +486,10 @@ const SLUMP_N=9,SLUMP_MS=1500; // wrong again from the same stance: a slump and 
    0 hanging to 1 on the surface) and it comes in over the ledge as planned (MANTLE_F, toward a stand just in from the
    tip). MANTLE_SK: where its first frame sits from the still climb frame, and each frame's sole row and boots' middle. */
 const MANTLE_N=9,MANTLE_P=[0,.2,.4,.57,.73,.9,1,1,1],MANTLE_F=[0,0,.15,.42,.72,.95,1,1,1],MANTLE_IN=20;
+// (the pull-up has weight: the frames don't share its time evenly. A beat hanging to gather, the heave and the press
+// over the lip slow with the effort, then the knee comes up and they stand quickly)
+const MANTLE_W=[1.7,1.15,1.3,1.5,1.25,.85,.75,.8,.9],MANTLE_CW=MANTLE_W.reduce((a,w)=>(a.push(a[a.length-1]+w),a),[0]);
+function mantleK(k0){const t=k0*MANTLE_CW[MANTLE_N];let i=0;while(i<MANTLE_N-1&&MANTLE_CW[i+1]<=t)i++;return Math.min(.999,(i+(t-MANTLE_CW[i])/MANTLE_W[i])/MANTLE_N);}
 const MANTLE_SK={"lumberjack":{"step":[105,97,86,83,83,85,85,83,83],"off":[0,5],"sole":[106,98,87,84,84,86,86,84,84],"foot":[76,75,72,72,78,80,80,76,76]},"woman":{"step":[104,95,84,82,82,83,83,83,83],"off":[0,4],"sole":[105,96,85,83,83,84,84,84,84],"foot":[76,78,76,72,76,79,78,76,76]}};
 const GEST_FAST=3,STAND_N=9,STAND_MS=2000,LAND_N=5,LAND_MS=900; // standing: a look up the wall, a drink; and up from a hard landing
 // the box round a frame's opaque pixels, measured once
@@ -865,7 +871,7 @@ class Rig{
     // (and pulls it out from the wall a little, the way the rope tugs)
     const jt=FX.time-(this.joltT??-9),jd=jt<.35?this.joltA*Math.exp(-jt*9):0,jo=R0(jd*Math.cos(jt*28)),jx=-R0(jd*.7);
     const x=R0(this.N.x)+ox+jx,y=R0(this.N.y+(FX.sub||0))+oy+jo,A=this.L.art;
-    if(this.mt&&this.mantling&&A&&A.mantle){const M=this.mt,S=A.mantleAt,k0=clamp((FX.time-M.t0)/M.d,0,.999),k=M.rev?.999-k0:k0,fi=k*MANTLE_N,i=Math.floor(fi),
+    if(this.mt&&this.mantling&&A&&A.mantle){const M=this.mt,S=A.mantleAt,k0=mantleK(clamp((FX.time-M.t0)/M.d,0,.999)),k=M.rev?.999-k0:k0,fi=k*MANTLE_N,i=Math.floor(fi),
         u=fi-i,j=Math.min(MANTLE_N-1,i+1),PF_=lerp(MANTLE_F[i],MANTLE_F[j],u),PP_=lerp(MANTLE_P[i],MANTLE_P[j],u),SO=lerp(S.sole[i],S.sole[j],u);
       // (a boot already stepping onto the ledge stands on its surface, never above it: step is the forward boot's sole)
       // (the body's path is continuous: between two frames it moves on toward the next frame's place, so each new pose
@@ -1496,15 +1502,18 @@ async function climbRig(r,to,ms,id,ch="main"){
   // onto a ledge: the route comes up under its outer tip, so they pull straight up over the tip and walk in: to the
   // spot by the wall, or, if their partner already stands there, to the one short of it (so nobody passes anybody)
   const rs=r.rest(to);
-  if(rs&&r.mode==="climb"){const o=r===FX.A.me?FX.A.mate:FX.A.me,there=o.mode==="stand"&&o.hi===to,spot=restSpot(to,there?1:0);
+  if(rs&&r.mode==="climb"){const o=r===FX.A.me?FX.A.mate:FX.A.me,there=(o.mode==="stand"||o.mode==="walk")&&(o.hi===to||(to>=IDX_TOP&&o.hi>=IDX_TOP)),spot=restSpot(to,there?1:0);
+    // (the top has no single pitch number, and the partner may still be walking up the ridge: the spot is taken)
     // (the top: they come up over the rock's real edge there, which leans out, and stand on the slope just in from it)
     const topTip=to>=IDX_TOP?rockEdge(TOPY-8):null,ey=to>=IDX_TOP?R0(peakTop(topTip+MANTLE_IN))+2:spot.y;
     // (the pull-up starts from the still grip with the right hand high; if they hang on the other one, one more
     // half of the climb brings them to it)
     if(r.L.art&&r.L.art.mantle&&climbPhase(r.cy(),true).f!==5){const d=HOLD_MS*CYC_H/HS/1000;r.slide(r.N.x,r.N.y-CYC_H,d);if(!(await wait(d*1000+20,ch)))return false;}
-    const d=r.L.art&&r.L.art.mantle?1.25:.45;sfx("mantle");
-    r.topOut(r.N.x,ey,d,to>=IDX_TOP?topTip:LEDGE_TIP+campDX(to));if(!(await wait(d*1000,ch)))return false;
-    r.land(r.N.x,ey);r.hi=to;sfx("step");if(!(await wait(140,ch)))return false;
+    const top=to>=IDX_TOP,d=r.L.art&&r.L.art.mantle?(top?1.9:1.25):.45;
+    // (the last move of the climb: a breath and a dip of chalk before the heave over the summit's edge)
+    if(top){puff(r.N.x+5,r.N.y-38);sfx("chalk");if(!(await wait(320,ch)))return false;}
+    sfx("mantle");r.topOut(r.N.x,ey,d,top?topTip:LEDGE_TIP+campDX(to));if(top)wait(d*420,ch).then(z=>z&&sfx("hup"));if(!(await wait(d*1000,ch)))return false;
+    r.land(r.N.x,ey);r.hi=to;sfx("step");if(!(await wait(to>=IDX_TOP?520:140,ch)))return false;
     // (the top: up the slope to their own spot on it, the second beyond the first, step by step over the ridge)
     if(to>=IDX_TOP){const tx=spot.x,dir=tx>r.N.x?1:-1;r.mode="walk";r.dir=dir;
       for(let x=r.N.x;dir*(tx-x)>0;){const nx=dir>0?Math.min(tx,x+6):Math.max(tx,x-6),d=Math.abs(nx-x)/30;

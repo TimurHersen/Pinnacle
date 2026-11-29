@@ -36,6 +36,15 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-29 — summit top-out
+- The pull-up has weight: its frames no longer share the time evenly (`MANTLE_W`/`mantleK` in scene.js: a beat
+  hanging, a slow heave and press over the lip, a quick knee-up and stand). At the summit: a chalk dip and a pause
+  before the heave, a slower pull (1.9 s) with a grunt, and a beat standing before walking up the ridge.
+- Fixed both climbers ending on the same spot on the top (the "partner already there" check compared exact pitch
+  indices and ignored a partner still walking up the ridge), and the second walking through the leader: on the top
+  the leader takes the far spot (`restSpot`), the second stops by the edge.
+- `tools/qa/capture.js summit` (N=frames) captures a summit arrival.
+
 ### 2026-11-28 — installable app, badges, 102 questions, question reports, volumes, colour-blind marks
 - PWA: `manifest.webmanifest` (full screen, icons 192/512 maskable, new `assets/icon-512.png`) and `sw.js` (same-origin
   GET only: `assets/` cache-first, page/scripts/styles network-first with the cached copy offline; raise `VERSION`
