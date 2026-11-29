@@ -65,11 +65,14 @@ const MAPS = [
    nightglass:"A peak of clear blue ice that holds the aurora's light.",icewarden:"A great ice wall that guards the fjord.",auroraspire:"The colossal ice spire under the aurora. The last summit of all."},
   art:{wide:{src:"assets/maps/aurora-wide.png",w:688,h:384,camp:[232,330],pins:{starfall:[115,92],polarhorn:[220,94],driftpeak:[343,50],nightglass:[468,40],icewarden:[660,115],auroraspire:[595,8]}},tall:{src:"assets/maps/aurora-tall.png",w:384,h:688,camp:[90,632],pins:{starfall:[55,520],polarhorn:[210,445],driftpeak:[58,318],nightglass:[240,250],icewarden:[315,196],auroraspire:[190,24]}}}}
 ];
+// (each phone shows the words in its own language, js/i18n.js; the English label is kept for the team's shared log.
+// The names stay as they are in every language)
+for(const M of MAPS){M.labelEn=M.label;M.label=tt(M.label);M.blurb=tt(M.blurb);for(const k in M.desc)M.desc[k]=tt(M.desc[k]);}
 // each mountain's numbers, from how far along the maps it is (d: 0 at the first mountain of the first map, 11 at the
 // last one of the last map, in even steps between)
 const MOUNTAINS = {};
 MAPS.forEach((M,mi)=>M.steps.forEach((step,si)=>step.forEach(id=>{const d=(mi*4+si)*11/(MAPS.length*4-1);
-  MOUNTAINS[id]={id,name:M.names[id],desc:M.desc[id],map:mi,step:si,diff:Math.min(3,1+Math.floor(mi/2)),label:M.label,final:si===M.steps.length-1,
+  MOUNTAINS[id]={id,name:M.names[id],desc:M.desc[id],map:mi,step:si,diff:Math.min(3,1+Math.floor(mi/2)),label:M.label,labelEn:M.labelEn,final:si===M.steps.length-1,
     alt:{base:Math.round((800+d*230)/10)*10,top:Math.round((2100+d*440)/10)*10},tier:d<2.5?-1:d<6.5?0:1,len:mi===0?.55:mi===1?.7:mi===2?.85:1,secs:Math.round(58-d*2.2),hooks:d<2.5?4:d<6.5?3:2,snow:+(-.3+d*.058).toFixed(2)};})));
 const MOUNTAIN_ORDER = MAPS.flatMap(M=>M.steps.flat());
 // (teams from before the maps: their mountains under the names they have now)

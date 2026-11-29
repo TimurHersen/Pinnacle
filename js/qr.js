@@ -65,5 +65,5 @@ const QR=(()=>{
     return best;}
   function svg(text,o={}){const m=matrix(text);if(!m)return "";const N=m.length,q=o.quiet??4,S=N+2*q;let d="";
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(m[r][c]){let w=1;while(c+w<N&&m[r][c+w])w++;d+=`M${c+q} ${r+q}h${w}v1h-${w}z`;c+=w-1;}
-    return `<svg class="qr" viewBox="0 0 ${S} ${S}" role="img" aria-label="${o.label||"QR code"}" shape-rendering="crispEdges"><rect width="${S}" height="${S}" fill="${o.light||"#fff"}"/><path d="${d}" fill="${o.dark||"#0b1524"}"/></svg>`;}
+    return `<svg class="qr" viewBox="0 0 ${S} ${S}" role="img" aria-label="${o.label||tt("QR code")}" shape-rendering="crispEdges"><rect width="${S}" height="${S}" fill="${o.light||"#fff"}"/><path d="${d}" fill="${o.dark||"#0b1524"}"/></svg>`;}
   return {matrix,svg};})();

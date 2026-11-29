@@ -32,3 +32,12 @@ cloud rims, sky streaks, snowfall, pine sway, breath, birds). **js/climber.js**:
 (`charScreen`). **js/quiz.js**: `QUIZ` (id, tier 1–4, cat, q, o[0] right, hint, x), peak-height generator.
 **js/audio.js**: `sfx(kind)`, `buzz`, `sndUnlock` (iPhone silent switch). **js/music.js**: `MUSIC` (instrument presets `PR`, patterns `ARP`/`BASS`/`DR`, pieces in `S` as sections with chords and degree melodies; `want(on,mode)`, `map(i)`, `level`, `tension`, `play(id)`). **css/style.css**: later rules override earlier ones; append new rules at the
 end with a comment.
+
+**Languages** (js/i18n.js, loaded first): `LANG` (this device's choice, Settings; first guess from the phone),
+`tt(phrase,{slots})` (English phrase as the key; falls back to English), `tn(n,one,many)`, `upper()` (Turkish İ),
+`quizText(q)` (a question in this phone's language, by id, from `I18NQ`), `setLang` (reloads). Dictionary:
+`js/lang/tr.js` (`I18N.tr`). Shared data stays English and is translated when shown: the expedition log (`logLine`
+/ `logText`), radio quick calls (`CALLS`, `talkText`), camp names in results. Names (maps, mountains, climbers) stay
+English and carry `lang="en"` so a Turkish page's uppercase styling doesn't dot their i's. Check with
+`node tools/i18n/missing.js`. The 5-pixel canvas font `PF` (title.js) draws Ç Ğ İ Ö Ş Ü from base letters + marks.
+

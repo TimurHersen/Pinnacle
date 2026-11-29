@@ -58,18 +58,18 @@ async function acctAdopt(u){
   }catch(e){}}
 // (the account's copy of the team list, kept up to date as teams are made, joined or opened)
 function acctSaveTeams(){if(!acctNamed())return;fb.patch("users/"+ACCT.user.uid,{teams:S.myTeams,name:S.myName||"",pid:S.uid}).catch(()=>{});}
-const ACCT_ERR={"auth/invalid-email":"That email address doesn't look right.","auth/missing-password":"Add a password.",
-  "auth/weak-password":"Use a password of at least 6 characters.","auth/email-already-in-use":"There's already an account with that email. Sign in instead.",
-  "auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"No account with that email. Create one instead.",
-  "auth/too-many-requests":"Too many tries. Wait a minute and try again.","auth/popup-closed-by-user":"","auth/cancelled-popup-request":"",
-  "auth/credential-already-in-use":"That Google account already has a Pinnacle account. Signing in to it instead…","auth/network-request-failed":"Couldn't reach the sign-in service. Check your connection."};
-function acctError(e){const m=ACCT_ERR[e&&e.code];const el=$("#acctErr");if(m===""||!e)return;if(el)el.textContent=m||"Something went wrong. Try again.";}
+const ACCT_ERR={"auth/invalid-email":tt("That email address doesn't look right."),"auth/missing-password":tt("Add a password."),
+  "auth/weak-password":tt("Use a password of at least 6 characters."),"auth/email-already-in-use":tt("There's already an account with that email. Sign in instead."),
+  "auth/invalid-credential":tt("Wrong email or password."),"auth/wrong-password":tt("Wrong email or password."),"auth/user-not-found":tt("No account with that email. Create one instead."),
+  "auth/too-many-requests":tt("Too many tries. Wait a minute and try again."),"auth/popup-closed-by-user":"","auth/cancelled-popup-request":"",
+  "auth/credential-already-in-use":tt("That Google account already has a Pinnacle account. Signing in to it instead…"),"auth/network-request-failed":tt("Couldn't reach the sign-in service. Check your connection.")};
+function acctError(e){const m=ACCT_ERR[e&&e.code];const el=$("#acctErr");if(m===""||!e)return;if(el)el.textContent=m||tt("Something went wrong. Try again.");}
 // signing up turns the guest into the account (so it keeps this device's player id); signing in uses the account's
 async function acctEmail(mode){const em=($("#acctEmail")?.value||"").trim(),pw=$("#acctPw")?.value||"",A=ACCT.auth;if(!A)return;$("#acctErr").textContent="";
   try{if(mode==="up"){const cred=firebase.auth.EmailAuthProvider.credential(em,pw);
       if(A.currentUser&&A.currentUser.isAnonymous)await A.currentUser.linkWithCredential(cred);else await A.createUserWithEmailAndPassword(em,pw);}
     else await A.signInWithEmailAndPassword(em,pw);
-    await acctSignedIn();toast(mode==="up"?"Account created. Your progress is saved to it.":"Signed in");}
+    await acctSignedIn();toast(mode==="up"?tt("Account created. Your progress is saved to it."):tt("Signed in"));}
   catch(e){acctError(e);}}
 /* Google, in the page: Google's own account chooser slides up over the game ("Continue as …"), and its ID token signs
    in to Firebase, so the game never leaves the page. It needs this site listed as an authorised JavaScript origin of
@@ -82,7 +82,7 @@ function gisLoad(){return GIS||(GIS=acctScript("https://accounts.google.com/gsi/
 async function gisToken(idToken){const A=ACCT.auth,cred=firebase.auth.GoogleAuthProvider.credential(idToken);
   try{if(A.currentUser&&A.currentUser.isAnonymous){try{await A.currentUser.linkWithCredential(cred);}
       catch(e){if(e.code==="auth/credential-already-in-use")await A.signInWithCredential(e.credential||cred);else throw e;}}
-    else await A.signInWithCredential(cred);await acctSignedIn();toast("Signed in with Google");}
+    else await A.signInWithCredential(cred);await acctSignedIn();toast(tt("Signed in with Google"));}
   catch(e){acctError(e);}}
 async function acctGoogle(){const A=ACCT.auth;if(!A)return;$("#acctErr").textContent="";
   if(!ACCT.gisFailed&&await gisLoad()){
@@ -97,33 +97,33 @@ async function acctGoogleRedirect(){const A=ACCT.auth;const P=new firebase.auth.
       try{narrow?await A.currentUser.linkWithRedirect(P):await A.currentUser.linkWithPopup(P);}
       catch(e){if(e.code==="auth/credential-already-in-use"&&e.credential)await A.signInWithCredential(e.credential);else throw e;}}
     else narrow?await A.signInWithRedirect(P):await A.signInWithPopup(P);
-    await acctSignedIn();toast("Signed in with Google");}
-  catch(e){if(e&&e.code==="auth/popup-blocked"){const el=$("#acctErr");if(el)el.textContent="Your browser blocked Google's window. Tap Continue with Google once more.";return;}acctError(e);}}
+    await acctSignedIn();toast(tt("Signed in with Google"));}
+  catch(e){if(e&&e.code==="auth/popup-blocked"){const el=$("#acctErr");if(el)el.textContent=tt("Your browser blocked Google's window. Tap Continue with Google once more.");return;}acctError(e);}}
 async function acctReset(){const em=($("#acctEmail")?.value||"").trim();$("#acctErr").textContent="";
-  if(!em){$("#acctErr").textContent="Type your email above first.";return;}
-  try{await ACCT.auth.sendPasswordResetEmail(em);toast("Check your email for a link to set a new password");}catch(e){acctError(e);}}
+  if(!em){$("#acctErr").textContent=tt("Type your email above first.");return;}
+  try{await ACCT.auth.sendPasswordResetEmail(em);toast(tt("Check your email for a link to set a new password"));}catch(e){acctError(e);}}
 async function acctSignOut(){if(!ACCT.auth)return;if(S.code)goLobby();
   // (back to a fresh guest on this device: the account keeps the progress)
   const a="abcdefghijkmnpqrstuvwxyz23456789";S.uid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>a[b%32]).join("");LS.set("pid",S.uid);
-  S.myTeams=[];LS.set("teams",[]);ACCT.adopted=null;await ACCT.auth.signOut();toast("Signed out");renderLobby();}
+  S.myTeams=[];LS.set("teams",[]);ACCT.adopted=null;await ACCT.auth.signOut();toast(tt("Signed out"));renderLobby();}
 // the account card on the title screen
 function acctHtml(){
-  if(!ACCT.on)return `<p class="note">Accounts aren't switched on yet.</p>`;
-  if(acctNamed()){const u=ACCT.user;return `<p class="note">Signed in as <strong>${esc(u.email||u.displayName||"you")}</strong>. Your rope teams, maps and stars are saved to your account and follow you to any device.</p>
-    <button class="btn ghost" id="acctOut">Sign out</button>`;}
-  return `<p class="note">Playing as a guest. Sign in to save your teams, maps and stars, and pick up on any device.</p>
-    <button class="btn google" id="acctG"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
-    <div class="or"><span>or with email</span></div>
-    <input type="email" id="acctEmail" placeholder="Email" autocomplete="email">
-    <input type="password" id="acctPw" placeholder="Password (6+ characters)" autocomplete="current-password">
-    <div class="row"><button class="btn rope" id="acctIn">Sign in</button><button class="btn" id="acctUp">Create account</button></div>
-    <button class="linkbtn" id="acctReset" type="button">Forgot password?</button>
+  if(!ACCT.on)return `<p class="note">${tt("Accounts aren't switched on yet.")}</p>`;
+  if(acctNamed()){const u=ACCT.user;return `<p class="note">${tt("Signed in as <strong>{who}</strong>. Your rope teams, maps and stars are saved to your account and follow you to any device.",{who:esc(u.email||u.displayName||tt("you"))})}</p>
+    <button class="btn ghost" id="acctOut">${tt("Sign out")}</button>`;}
+  return `<p class="note">${tt("Playing as a guest. Sign in to save your teams, maps and stars, and pick up on any device.")}</p>
+    <button class="btn google" id="acctG"><span class="gmark" aria-hidden="true">G</span> ${tt("Continue with Google")}</button>
+    <div class="or"><span>${tt("or with email")}</span></div>
+    <input type="email" id="acctEmail" placeholder="${tt("Email")}" autocomplete="email">
+    <input type="password" id="acctPw" placeholder="${tt("Password (6+ characters)")}" autocomplete="current-password">
+    <div class="row"><button class="btn rope" id="acctIn">${tt("Sign in")}</button><button class="btn" id="acctUp">${tt("Create account")}</button></div>
+    <button class="linkbtn" id="acctReset" type="button">${tt("Forgot password?")}</button>
     <div class="err" id="acctErr"></div>`;}
 function acctRender(){const el=$("#acctBody");if(el){el.innerHTML=acctHtml();acctWire();}
   const b=document.querySelector('.pbtn[data-id="secAcct"]');if(b)b.classList.toggle("signed",acctNamed());
   if(ACCT.on&&!acctNamed())gisLoad(); // (ready before the tap, so the sheet comes up at once)
   const w=$("#acctWrap");if(w){w.classList.toggle("signed",acctNamed());w.classList.toggle("off",!ACCT.on);
-    const ab=$("#acctBtn");ab.setAttribute("aria-label",acctNamed()?"Your profile (signed in)":"Your profile. Sign in to save your progress");
+    const ab=$("#acctBtn");ab.setAttribute("aria-label",acctNamed()?tt("Your profile (signed in)"):tt("Your profile. Sign in to save your progress"));
     const face=$("#acctFace");if(face)face.style.backgroundImage=acctNamed()&&typeof avatarSrc==="function"?`url('${avatarSrc(avatarOf())}')`:"";
     // (an open profile that still shows the other state is redrawn)
     const pp=$("#profPanel");if(pp&&pp.dataset.named!==String(acctNamed())&&typeof openProfile==="function")openProfile();

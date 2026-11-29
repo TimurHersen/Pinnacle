@@ -47,12 +47,12 @@ const profStars=p=>Object.values(p.peaks).reduce((a,v)=>a+popc(v.g||0),0);
 // the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
 function progressHtml(p){const pts=profPoints(p),R=rankOf(pts),sk=profStreak(p),fmtN=n=>n.toLocaleString("en-GB");
   const maps=MAPS.map((M,i)=>{const ks=M.steps.flat(),st=ks.reduce((a,k)=>a+popc((p.peaks[k]||{}).g||0),0),of=ks.length*3,got=!!p.maps[i];
-    return `<li class="${got?"got":""}"><b>${esc(M.name)}</b><span class="pf-jbar"><i style="width:${Math.round(100*st/of)}%"></i></span><span>${ICON.star}${st}/${of}</span>${got?`<em>Collected</em>`:""}</li>`;}).join("");
-  return `<div class="pf-prog"><div class="pf-rk"><b>${esc(R.name)}</b><span>${fmtN(pts)} points</span></div>
-    <span class="pf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(R.k*100)}" aria-label="Progress to the next rank"><i style="width:${Math.round(R.k*100)}%"></i></span>
-    <div class="pf-next">${R.next?`${fmtN(R.next-pts)} to ${esc(R.nextName)}`:"The highest rank"}${sk?` · ${sk}-day streak`:""}</div>
-    <p class="pf-how">Right answers 10–25 · both right +5 · summit 100–350 · star 40 · map 250 · daily climb 75</p></div>
-    <div class="gs-label">Journey</div><ol class="pf-journey">${maps}</ol>`;}
+    return `<li class="${got?"got":""}"><b lang="en">${esc(M.name)}</b><span class="pf-jbar"><i style="width:${Math.round(100*st/of)}%"></i></span><span>${ICON.star}${st}/${of}</span>${got?`<em>${tt("Collected")}</em>`:""}</li>`;}).join("");
+  return `<div class="pf-prog"><div class="pf-rk"><b>${esc(R.name)}</b><span>${tt("{n} points",{n:fmtN(pts)})}</span></div>
+    <span class="pf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(R.k*100)}" aria-label="${tt("Progress to the next rank")}"><i style="width:${Math.round(R.k*100)}%"></i></span>
+    <div class="pf-next">${R.next?tt("{n} to {rank}",{n:fmtN(R.next-pts),rank:esc(R.nextName)}):tt("The highest rank")}${sk?" · "+tt("{n}-day streak",{n:sk}):""}</div>
+    <p class="pf-how">${tt("Right answers 10–25 · both right +5 · summit 100–350 · star 40 · map 250 · daily climb 75")}</p></div>
+    <div class="gs-label">${tt("Journey")}</div><ol class="pf-journey">${maps}</ol>`;}
 
 /* ---------- points and ranks ----------
    Points come from two places. Each question answered right is worth 5 + 5 a tier (10 at the foot of the wall, 25 on
@@ -60,7 +60,7 @@ function progressHtml(p){const pts=profPoints(p),R=rankOf(pts),sk=profStreak(p),
    last round counted and the tally), so two devices merge by taking the larger tally. The rest follows from what the
    profile already holds, so it can never be counted twice: a summit is worth 100 and 50 more for each map further
    on, a star 40, a map collected 250, a daily climb finished 75. The total sets the rank. */
-const RANKS=[[0,"Hiker"],[250,"Scrambler"],[750,"Trailblazer"],[1500,"Climber"],[3000,"Mountaineer"],[5000,"Alpinist"],[8000,"Summiteer"],[12000,"Legend of the Peaks"]];
+const RANKS=[[0,tt("Hiker")],[250,tt("Scrambler")],[750,tt("Trailblazer")],[1500,tt("Climber")],[3000,tt("Mountaineer")],[5000,tt("Alpinist")],[8000,tt("Summiteer")],[12000,tt("Legend of the Peaks")]];
 const summitPts=m=>100+50*((MOUNTAINS[m]||{}).map||0);
 function roundPts(t,id,o){const x=(o.pl||{})[id];if(!x||!x.ok)return 0;const q=quizById(t.round.qid),tier=(q&&q.tier)||2,ids=memberIds(t);
   return 5+5*tier+(ids.length>1&&ids.every(i=>(o.pl[i]||{}).ok)?5:0);}
@@ -81,33 +81,33 @@ function pointsSeen(t){const r=t.round,e=t.exp,o=r.result;if(r.phase!=="reveal"|
   const before=profPoints(p),gain=roundPts(t,S.uid,o);p.pts[key]={r:r.id,v:was.v+gain};p.days[dayKey()]=1;
   for(const k of Object.keys(p.days).sort().slice(0,-120))delete p.days[k];
   profSave(p);badgesSeen(p);const a=rankOf(before),b=rankOf(profPoints(p));
-  if(b.i>a.i)setTimeout(()=>{toast(`New rank: ${b.name}!`);sfx("fanfare");if(typeof buzz==="function")buzz("arrive");},2600);}
+  if(b.i>a.i)setTimeout(()=>{toast(tt("New rank: {rank}!",{rank:b.name}));sfx("fanfare");if(typeof buzz==="function")buzz("arrive");},2600);}
 
 /* ---------- badges ----------
    Earned from what the profile holds, so nothing new has to be counted; once earned a badge is kept in p.ach
    ({id: when}) even if what earned it is later pruned (the days of a streak). A profile's first check files the
    badges it already deserves quietly; after that each new one is announced. */
 const BADGES=[
-  {id:"summit1",icon:"flag",name:"First summit",desc:"Reach the top of a mountain",ok:(p,N)=>N.summits>=1},
-  {id:"clean",icon:"heart",name:"Clean climb",desc:"Summit with no falls",ok:(p,N,R)=>R.some(r=>r.g&2)},
-  {id:"free",icon:"anchor",name:"Free climb",desc:"Summit with no hooks used",ok:(p,N,R)=>R.some(r=>r.g&4)},
-  {id:"stars3",icon:"star",name:"Three stars",desc:"Win all three stars on a mountain",ok:p=>Object.values(p.peaks).some(v=>popc(v.g||0)===3)},
-  {id:"sharp",icon:"up",name:"Sharp minds",desc:"Summit with 90% right (10+ questions)",ok:(p,N,R)=>R.some(r=>r.q>=10&&r.right>=.9*r.q)},
-  {id:"flawless",icon:"up",name:"Flawless",desc:"Summit without a wrong answer (8+ questions)",ok:(p,N,R)=>R.some(r=>r.q>=8&&r.right>=r.q)},
-  {id:"swift",icon:"rope",name:"Swift ascent",desc:"Summit in under 10 minutes",ok:(p,N,R)=>R.some(r=>r.ms>0&&r.ms<6e5)},
-  {id:"summit10",icon:"flag",name:"Peak bagger",desc:"Reach 10 summits",ok:(p,N)=>N.summits>=10},
-  {id:"map1",icon:"mtn",name:"Cartographer",desc:"Collect a map",ok:(p,N)=>N.maps>=1},
-  {id:"mapstars",icon:"star",name:"Star chart",desc:"Every star on one map",ok:p=>MAPS.some(M=>M.steps.flat().every(k=>popc((p.peaks[k]||{}).g||0)===3))},
-  {id:"mapall",icon:"mtn",name:"Every map",desc:"Collect all the maps",ok:(p,N)=>N.maps>=MAPS.length},
-  {id:"daily1",icon:"tent",name:"Daily climber",desc:"Finish a daily climb",ok:(p,N)=>N.daily>=1},
-  {id:"daily7",icon:"tent",name:"Regular",desc:"Finish 7 daily climbs",ok:(p,N)=>N.daily>=7},
-  {id:"streak3",icon:"rope",name:"On a roll",desc:"Play 3 days running",ok:p=>bestStreak(p)>=3},
-  {id:"streak7",icon:"rope",name:"Week on the rope",desc:"Play 7 days running",ok:p=>bestStreak(p)>=7},
-  {id:"streak30",icon:"rope",name:"Mountain life",desc:"Play 30 days running",ok:p=>bestStreak(p)>=30},
-  {id:"right100",icon:"heart",name:"Know-it-all",desc:"100 right answers on summited climbs",ok:(p,N)=>N.rightN>=100},
-  {id:"right500",icon:"heart",name:"Walking atlas",desc:"500 right answers on summited climbs",ok:(p,N)=>N.rightN>=500},
-  {id:"alpinist",icon:"up",name:"Alpinist",desc:"Reach the rank of Alpinist",ok:p=>profPoints(p)>=5000},
-  {id:"legend",icon:"star",name:"Legend",desc:"Reach the highest rank",ok:p=>profPoints(p)>=RANKS[RANKS.length-1][0]}];
+  {id:"summit1",icon:"flag",name:tt("First summit"),desc:tt("Reach the top of a mountain"),ok:(p,N)=>N.summits>=1},
+  {id:"clean",icon:"heart",name:tt("Clean climb"),desc:tt("Summit with no falls"),ok:(p,N,R)=>R.some(r=>r.g&2)},
+  {id:"free",icon:"anchor",name:tt("Free climb"),desc:tt("Summit with no hooks used"),ok:(p,N,R)=>R.some(r=>r.g&4)},
+  {id:"stars3",icon:"star",name:tt("Three stars"),desc:tt("Win all three stars on a mountain"),ok:p=>Object.values(p.peaks).some(v=>popc(v.g||0)===3)},
+  {id:"sharp",icon:"up",name:tt("Sharp minds"),desc:tt("Summit with 90% right (10+ questions)"),ok:(p,N,R)=>R.some(r=>r.q>=10&&r.right>=.9*r.q)},
+  {id:"flawless",icon:"up",name:tt("Flawless"),desc:tt("Summit without a wrong answer (8+ questions)"),ok:(p,N,R)=>R.some(r=>r.q>=8&&r.right>=r.q)},
+  {id:"swift",icon:"rope",name:tt("Swift ascent"),desc:tt("Summit in under 10 minutes"),ok:(p,N,R)=>R.some(r=>r.ms>0&&r.ms<6e5)},
+  {id:"summit10",icon:"flag",name:tt("Peak bagger"),desc:tt("Reach 10 summits"),ok:(p,N)=>N.summits>=10},
+  {id:"map1",icon:"mtn",name:tt("Cartographer"),desc:tt("Collect a map"),ok:(p,N)=>N.maps>=1},
+  {id:"mapstars",icon:"star",name:tt("Star chart"),desc:tt("Every star on one map"),ok:p=>MAPS.some(M=>M.steps.flat().every(k=>popc((p.peaks[k]||{}).g||0)===3))},
+  {id:"mapall",icon:"mtn",name:tt("Every map"),desc:tt("Collect all the maps"),ok:(p,N)=>N.maps>=MAPS.length},
+  {id:"daily1",icon:"tent",name:tt("Daily climber"),desc:tt("Finish a daily climb"),ok:(p,N)=>N.daily>=1},
+  {id:"daily7",icon:"tent",name:tt("Regular"),desc:tt("Finish 7 daily climbs"),ok:(p,N)=>N.daily>=7},
+  {id:"streak3",icon:"rope",name:tt("On a roll"),desc:tt("Play 3 days running"),ok:p=>bestStreak(p)>=3},
+  {id:"streak7",icon:"rope",name:tt("Week on the rope"),desc:tt("Play 7 days running"),ok:p=>bestStreak(p)>=7},
+  {id:"streak30",icon:"rope",name:tt("Mountain life"),desc:tt("Play 30 days running"),ok:p=>bestStreak(p)>=30},
+  {id:"right100",icon:"heart",name:tt("Know-it-all"),desc:tt("100 right answers on summited climbs"),ok:(p,N)=>N.rightN>=100},
+  {id:"right500",icon:"heart",name:tt("Walking atlas"),desc:tt("500 right answers on summited climbs"),ok:(p,N)=>N.rightN>=500},
+  {id:"alpinist",icon:"up",name:tt("Alpinist"),desc:tt("Reach the rank of Alpinist"),ok:p=>profPoints(p)>=5000},
+  {id:"legend",icon:"star",name:tt("Legend"),desc:tt("Reach the highest rank"),ok:p=>profPoints(p)>=RANKS[RANKS.length-1][0]}];
 // the longest run of consecutive days in the profile's days played
 function bestStreak(p){const ks=Object.keys(p.days).sort();let best=0,n=0,prev=0;
   for(const k of ks){const d=Date.parse(k);n=prev&&d-prev<=864e5+36e5?n+1:1;best=Math.max(best,n);prev=d;}return best;}
@@ -117,10 +117,10 @@ function badgesOf(p){const R=Object.values(p.runs),N={summits:profSummits(p),map
 // new badges into the profile (and announced, after a moment so they don't talk over the result)
 function badgesSeen(p){const was=!!p.ach._,got=badgesOf(p).filter(B=>!p.ach[B.id]);if(!got.length&&was)return;
   for(const B of got)p.ach[B.id]=Date.now();p.ach._=1;profSave(p);if(!was||!got.length)return;
-  setTimeout(()=>{toast(`Badge earned: ${got[0].name}${got.length>1?` (+${got.length-1} more)`:""}`);sfx("fanfare");},4400);}
+  setTimeout(()=>{toast(tt("Badge earned: {name}",{name:got[0].name})+(got.length>1?" "+tt("(+{n} more)",{n:got.length-1}):""));sfx("fanfare");},4400);}
 function badgesHtml(p){const have=new Set(badgesOf(p).map(B=>B.id));
-  return `<div class="gs-label">Badges <small>${have.size}/${BADGES.length}</small></div><ul class="pf-badges">${BADGES.map(B=>{const on=have.has(B.id);
-    return `<li class="${on?"on":""}" title="${esc(B.desc)}"><i aria-hidden="true">${ICON[B.icon]}</i><b>${esc(B.name)}</b><span>${esc(B.desc)}</span><em class="sr">${on?"Earned":"Not yet earned"}</em></li>`;}).join("")}</ul>`;}
+  return `<div class="gs-label">${tt("Badges")} <small>${have.size}/${BADGES.length}</small></div><ul class="pf-badges">${BADGES.map(B=>{const on=have.has(B.id);
+    return `<li class="${on?"on":""}" title="${esc(B.desc)}"><i aria-hidden="true">${ICON[B.icon]}</i><b>${esc(B.name)}</b><span>${esc(B.desc)}</span><em class="sr">${on?tt("Earned"):tt("Not yet earned")}</em></li>`;}).join("")}</ul>`;}
 
 // a summit, seen by one of its climbers: into the profile, once, and onto the leaderboards
 function climberSeen(t){const r=t.round,e=t.exp;if(TV()||!t.members[S.uid]||!e||!e.m)return;
@@ -140,7 +140,7 @@ function climberSeen(t){const r=t.round,e=t.exp;if(TV()||!t.members[S.uid]||!e||
 const weekOf=(ms=Date.now())=>"w"+Math.floor((ms/864e5+3)/7); // (weeks start on Monday, UTC)
 async function lbPut(path,entry){try{const old=await fb.get(path);if(old&&old.ms&&old.ms<=entry.ms)return;await fb.put(path,entry);delete LBC[path.split("/").slice(0,-1).join("/")];}catch(e){}}
 function lbSubmit(t){const e=t.exp,run=e.run,code=t.code||S.code;if(!run||!run.ms||!/^[A-Z0-9]{6}$/.test(code))return;
-  const entry={name:String(t.name||"Rope team").slice(0,40),ms:Math.round(run.ms),at:Date.now()};
+  const entry={name:String(t.name||tt("Rope team")).slice(0,40),ms:Math.round(run.ms),at:Date.now()};
   if(e.daily){lbPut(`lbd/${e.daily}/${code}`,{...entry,right:run.right||0,q:run.q||0});return;}
   if(run.g!==7)return;
   lbPut(`lb/${e.m}/${code}`,entry);lbPut(`lbw/${weekOf()}/${e.m}/${code}`,entry);}
@@ -152,74 +152,74 @@ async function lbTop(path,n=10){const c=LBC[path];if(c&&Date.now()-c.at<60000)re
     const r=await fetch(`${FB}/${path}.json?${q}`);if(!r.ok)throw new Error("lb "+r.status);v=await r.json();}
   const rows=Object.entries(v||{}).filter(([k,x])=>x&&x.ms>0).map(([k,x])=>({code:k,...x})).sort((a,b)=>a.ms-b.ms).slice(0,n);
   LBC[path]={at:Date.now(),rows};return rows;}
-function lbRows(rows,empty){if(!rows)return `<p class="note">Loading…</p>`;if(!rows.length)return `<p class="note">${empty}</p>`;
+function lbRows(rows,empty){if(!rows)return `<p class="note">${tt("Loading…")}</p>`;if(!rows.length)return `<p class="note">${empty}</p>`;
   return `<ol class="lbl">${rows.map((x,i)=>`<li class="${x.code===S.code?"me":""}"><i>${i+1}</i><b>${esc(x.name)}</b><span>${fmtDur(x.ms)}</span></li>`).join("")}</ol>`;}
 // fill a board in place: from what's known at once, then again when the fresh one arrives (if it's still on screen)
 function lbFill(el,path,empty){if(!el)return;const c=LBC[path];el.innerHTML=lbRows(c&&c.rows,empty);el.dataset.path=path;
   lbTop(path,8).then(rows=>{if(el.isConnected&&el.dataset.path===path)el.innerHTML=lbRows(rows,empty);})
-    .catch(()=>{if(el.isConnected&&el.dataset.path===path)el.innerHTML=`<p class="note">Couldn't load the leaderboard.</p>`;});}
+    .catch(()=>{if(el.isConnected&&el.dataset.path===path)el.innerHTML=`<p class="note">${tt("Couldn't load the leaderboard.")}</p>`;});}
 
 /* ---------- the kit: rope colours, summit flags, the lucky charm ---------- */
-const ROPES=[{id:"orange",name:"Orange",maps:0,c:{l:"#ffc27a",m:"#e8792b",s:"#b3521a"}},{id:"blue",name:"Glacier blue",maps:1,c:{l:"#a8d4ff",m:"#3c86e0",s:"#1f4f96"}},
-  {id:"green",name:"Moss green",maps:2,c:{l:"#bdf08e",m:"#4caf3c",s:"#2a6e22"}},{id:"violet",name:"Violet",maps:4,c:{l:"#e2b6ff",m:"#9a4ee0",s:"#5c2496"}},
-  {id:"gold",name:"Gold",maps:6,c:{l:"#fff0a0",m:"#f2c233",s:"#a87a10"}}];
-const FLAGS=[{id:"red",name:"Red",stars:0,c:"#d23c2a"},{id:"blue",name:"Blue",stars:12,c:"#3c78d8"},{id:"green",name:"Green",stars:30,c:"#3caa5a"},{id:"gold",name:"Gold",stars:60,c:"#f2b233"}];
+const ROPES=[{id:"orange",name:tt("Orange"),maps:0,c:{l:"#ffc27a",m:"#e8792b",s:"#b3521a"}},{id:"blue",name:tt("Glacier blue"),maps:1,c:{l:"#a8d4ff",m:"#3c86e0",s:"#1f4f96"}},
+  {id:"green",name:tt("Moss green"),maps:2,c:{l:"#bdf08e",m:"#4caf3c",s:"#2a6e22"}},{id:"violet",name:tt("Violet"),maps:4,c:{l:"#e2b6ff",m:"#9a4ee0",s:"#5c2496"}},
+  {id:"gold",name:tt("Gold"),maps:6,c:{l:"#fff0a0",m:"#f2c233",s:"#a87a10"}}];
+const FLAGS=[{id:"red",name:tt("Red"),stars:0,c:"#d23c2a"},{id:"blue",name:tt("Blue"),stars:12,c:"#3c78d8"},{id:"green",name:tt("Green"),stars:30,c:"#3caa5a"},{id:"gold",name:tt("Gold"),stars:60,c:"#f2b233"}];
 function starsGot(t){const team=Object.keys(t.stats?.peaks||{}).reduce((a,k)=>a+starsOf(t,k),0);return Math.max(team,profStars(profile()));}
 const ropeOf=t=>ROPES.find(x=>x.id===t?.look?.rope)||ROPES[0],flagOf=t=>FLAGS.find(x=>x.id===t?.look?.flag)||FLAGS[0];
-async function setLook(part,val){if(TV()||!S.code)return;sfx("pop");try{await fb.patch(`teams/${S.code}/look`,{[part]:val});}catch(e){toast("Couldn't save that.");}}
+async function setLook(part,val){if(TV()||!S.code)return;sfx("pop");try{await fb.patch(`teams/${S.code}/look`,{[part]:val});}catch(e){toast(tt("Couldn't save that."));}}
 
 /* ---------- on the map: the daily climb and the kit, two buttons at the top, each opening a card ---------- */
 function toolsHtml(t){if(TV())return "";const day=dayOf(),done=(t.stats?.daily||{})[day];
-  return `<button class="wtool ${S.mapPop==="@daily"?"on":""}" data-k="@daily">${ICON.flag}<span>Daily climb</span>${done?"":`<i class="dot"></i>`}</button>
-    <button class="wtool ${S.mapPop==="@kit"?"on":""}" data-k="@kit">${ICON.hook}<span>Kit</span></button>
-    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait==="function"?portrait(lookOf(t,S.uid)):""}" alt=""><span>Climber</span></button>`;}
+  return `<button class="wtool ${S.mapPop==="@daily"?"on":""}" data-k="@daily">${ICON.flag}<span>${tt("Daily climb")}</span>${done?"":`<i class="dot"></i>`}</button>
+    <button class="wtool ${S.mapPop==="@kit"?"on":""}" data-k="@kit">${ICON.hook}<span>${tt("Kit")}</span></button>
+    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait==="function"?portrait(lookOf(t,S.uid)):""}" alt=""><span>${tt("Climber")}</span></button>`;}
 function wireTools(el){el.querySelectorAll(".wtool").forEach(b=>b.onclick=e=>{e.stopPropagation();sfx("pop");
   if(b.dataset.k==="@char"){S.charOpen=true;CS.view=null;S.mapPop=null;charScreen(S.team,true);return;}S.mapPop=S.mapPop===b.dataset.k?null:b.dataset.k;S.worldKey=null;renderWorld(S.team);});}
 function toolPopHtml(t,k){
   if(k==="@daily"){const day=dayOf(),m=MOUNTAINS[dailyMtn(day)],done=(t.stats?.daily||{})[day],ids=memberIds(t),v=t.round.votes||{},pid=partnerId(t);
     const lead=ids.length<2||leaderOf(t)===S.uid||leaderOf(t)===SIM||(pid&&v[pid]?.mtn==="@daily"),mine=v[S.uid]?.mtn==="@daily";
     const e=Object.assign(newExp(1),{m:dailyMtn(day),daily:day,choice:DAILY.route.slice()});
-    return `<div class="wphead"><b>Daily climb</b><button class="ibtn wpx" type="button" aria-label="Close">${ICON.x}</button></div>
+    return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
       <small>${new Date(day+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} · ${esc(m.name)}</small>
-      <p>One short route, the same for every team today: ${total(e)} pitches, the same questions in the same order. The fastest to the top leads.</p>
-      ${done?`<div class="result good">${ICON.flag}<div><b>Climbed today in ${fmtDur(done.ms)}</b><span>${done.right}/${done.q} right. A new route tomorrow.</span></div></div>`
-        :lead?`<button class="btn rope" id="dailyGo">Set off on the daily climb</button>`:mine?`<p class="note">Waiting for ${esc(nameOf(pid))} to choose it too.</p>`:`<button class="btn rope" id="dailyPick">Choose the daily climb</button>`}
-      <div class="clabel">Today's fastest</div><div class="lbbox" id="lbDaily"></div>`;}
+      <p>${tt("One short route, the same for every team today: {n} pitches, the same questions in the same order. The fastest to the top leads.",{n:total(e)})}</p>
+      ${done?`<div class="result good">${ICON.flag}<div><b>${tt("Climbed today in {t}",{t:fmtDur(done.ms)})}</b><span>${tt("{r}/{q} right. A new route tomorrow.",{r:done.right,q:done.q})}</span></div></div>`
+        :lead?`<button class="btn rope" id="dailyGo">${tt("Set off on the daily climb")}</button>`:mine?`<p class="note">${tt("Waiting for {name} to choose it too.",{name:esc(nameOf(pid))})}</p>`:`<button class="btn rope" id="dailyPick">${tt("Choose the daily climb")}</button>`}
+      <div class="clabel">${tt("Today's fastest")}</div><div class="lbbox" id="lbDaily"></div>`;}
   if(k==="@kit"){const maps=mapsGot(t),stars=starsGot(t),rp=ropeOf(t),fl=flagOf(t);
     const sw=(list,cur,part,need,col)=>list.map(x=>{const ok=need(x)===true;return `<button class="kitsw ${x.id===cur.id?"on":""}" data-part="${part}" data-id="${x.id}" ${ok?"":"disabled"} title="${esc(x.name)}${ok?"":" · "+need(x)}" aria-label="${esc(x.name)}${ok?"":", "+need(x)}"><i style="background:${col(x)}"></i>${ok?"":ICON.lock||""}</button>`;}).join("");
-    return `<div class="wphead"><b>Kit</b><button class="ibtn wpx" type="button" aria-label="Close">${ICON.x}</button></div>
+    return `<div class="wphead"><b>${tt("Kit")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
       <small>${maps} of ${MAPS.length} maps · ${stars} stars</small>
-      <div class="clabel">Rope · ${esc(rp.name)}</div><div class="kitrow">${sw(ROPES,rp,"rope",x=>maps>=x.maps||`collect ${x.maps} map${x.maps>1?"s":""}`,x=>x.c.m)}</div>
-      <div class="clabel">Summit flag · ${esc(fl.name)}</div><div class="kitrow">${sw(FLAGS,fl,"flag",x=>stars>=x.stars||`win ${x.stars} stars`,x=>x.c)}</div>
-      <div class="clabel">Lucky charm</div>
-      ${charmOK(t)?`<label class="kitcharm"><input type="checkbox" id="charmTgl" ${t.look?.charm?"checked":""}><span>Carry it: once a climb, a fall is forgiven.</span></label>`
-        :`<p class="note">Collect ${CHARM_MAPS} maps to win it: once a climb, it forgives a fall.</p>`}`;}
+      <div class="clabel">${tt("Rope")} · ${esc(rp.name)}</div><div class="kitrow">${sw(ROPES,rp,"rope",x=>maps>=x.maps||tn(x.maps,"collect {n} map","collect {n} maps"),x=>x.c.m)}</div>
+      <div class="clabel">${tt("Summit flag")} · ${esc(fl.name)}</div><div class="kitrow">${sw(FLAGS,fl,"flag",x=>stars>=x.stars||tt("win {n} stars",{n:x.stars}),x=>x.c)}</div>
+      <div class="clabel">${tt("Lucky charm")}</div>
+      ${charmOK(t)?`<label class="kitcharm"><input type="checkbox" id="charmTgl" ${t.look?.charm?"checked":""}><span>${tt("Carry it: once a climb, a fall is forgiven.")}</span></label>`
+        :`<p class="note">${tt("Collect {n} maps to win it: once a climb, it forgives a fall.",{n:CHARM_MAPS})}</p>`}`;}
   return "";}
 function wireToolPop(el,k){
   el.querySelector("#dailyGo")?.addEventListener("click",()=>{S.mapPop=null;chooseDaily();});
   el.querySelector("#dailyPick")?.addEventListener("click",()=>{sfx("pop");campVote("mtn","@daily");});
-  if(k==="@daily")lbFill(el.querySelector("#lbDaily"),`lbd/${dayOf()}`,"No one has climbed it yet today. Be the first.");
+  if(k==="@daily")lbFill(el.querySelector("#lbDaily"),`lbd/${dayOf()}`,tt("No one has climbed it yet today. Be the first."));
   el.querySelectorAll(".kitsw").forEach(b=>b.onclick=()=>setLook(b.dataset.part,b.dataset.id));
   el.querySelector("#charmTgl")?.addEventListener("change",e=>setLook("charm",e.target.checked));}
 
 /* ---------- the profile, on the title screen ---------- */
 function profileHtml(){const p=profile(),n=profSummits(p),st=profStars(p),best=Object.entries(p.peaks).filter(([k,v])=>MOUNTAINS[k]&&v.ms&&popc(v.g)===3).sort((a,b)=>a[1].ms-b[1].ms).slice(0,5);
   const days=Object.keys(p.daily).length,cell=(k,v)=>`<div class="scell"><b>${v}</b><span>${k}</span></div>`;
-  return `<div class="sgrid p4">${cell("Summits",n)}${cell("Stars",`${st}/${Object.keys(MOUNTAINS).length*3}`)}${cell("Maps",`${Object.keys(p.maps).length}/${MAPS.length}`)}${cell("Daily climbs",days)}</div>
-    <div class="clabel">Maps collected</div><div class="pmaps">${MAPS.map((M,i)=>`<span class="${p.maps[i]?"on":""}">${ICON.flag}<b>${esc(M.name)}</b></span>`).join("")}</div>
-    <div class="clabel">Best three-star ascents</div>
-    ${best.length?`<ol class="lbl">${best.map(([k,v],i)=>`<li><i>${i+1}</i><b>${esc(MOUNTAINS[k].name)}</b><span>${fmtDur(v.ms)}</span></li>`).join("")}</ol>`:`<p class="note">Climb a mountain with no falls and no hooks to set one.</p>`}
-    <p class="note">${typeof acctNamed==="function"&&acctNamed()?"Saved to your account.":"Kept on this device. Sign in to keep it on every device."}</p>`;}
+  return `<div class="sgrid p4">${cell(tt("Summits"),n)}${cell(tt("Stars"),`${st}/${Object.keys(MOUNTAINS).length*3}`)}${cell(tt("Maps"),`${Object.keys(p.maps).length}/${MAPS.length}`)}${cell(tt("Daily climbs"),days)}</div>
+    <div class="clabel">${tt("Maps collected")}</div><div class="pmaps">${MAPS.map((M,i)=>`<span class="${p.maps[i]?"on":""}">${ICON.flag}<b lang="en">${esc(M.name)}</b></span>`).join("")}</div>
+    <div class="clabel">${tt("Best three-star ascents")}</div>
+    ${best.length?`<ol class="lbl">${best.map(([k,v],i)=>`<li><i>${i+1}</i><b>${esc(MOUNTAINS[k].name)}</b><span>${fmtDur(v.ms)}</span></li>`).join("")}</ol>`:`<p class="note">${tt("Climb a mountain with no falls and no hooks to set one.")}</p>`}
+    <p class="note">${typeof acctNamed==="function"&&acctNamed()?tt("Saved to your account."):tt("Kept on this device. Sign in to keep it on every device.")}</p>`;}
 
 /* ---------- choosing your climber ----------
    Each climber picks who they climb as (members[id].char); two on a rope can't both be the same one. Until they
    choose, player one is the lumberjack and player two the explorer. The choice shows on the map (a button at the top)
    and opens by itself the first time a climber reaches the map without having chosen. */
 // (the two new ones are drawn over the first two's frames, in the same poses: js/scene.js gives them those two's measurements)
-const CHARS=[{id:"lumberjack",name:"Birch",desc:"Red beanie, plaid shirt and a beard you could get lost in."},
-  {id:"woman",name:"Juniper",desc:"Bobble hat, orange jacket and a scarf against the wind."},
-  {id:"modcut",name:"Onyx",base:"lumberjack",desc:"A pitch-black mod cut and his navy track jacket."},
-  {id:"redcat",name:"Ember",base:"woman",desc:"Fiery red hair and bangs, with Ash, her grey cat, on her shoulder."}];
+const CHARS=[{id:"lumberjack",name:"Birch",desc:tt("Red beanie, plaid shirt and a beard you could get lost in.")},
+  {id:"woman",name:"Juniper",desc:tt("Bobble hat, orange jacket and a scarf against the wind.")},
+  {id:"modcut",name:"Onyx",base:"lumberjack",desc:tt("A pitch-black mod cut and his navy track jacket.")},
+  {id:"redcat",name:"Ember",base:"woman",desc:tt("Fiery red hair and bangs, with Ash, her grey cat, on her shoulder.")}];
 const CHAR_DEFAULT=["lumberjack","woman"];
 function charOf(t,id){const ids=memberIds(t),i=Math.max(0,ids.indexOf(id)),m=t.members[id]||{},o=ids.find(x=>x!==id),om=o&&t.members[o]?.char;
   let c=CHARS.some(x=>x.id===m.char&&!x.soon)?m.char:CHAR_DEFAULT[i]||CHAR_DEFAULT[0];
@@ -228,7 +228,7 @@ function charOf(t,id){const ids=memberIds(t),i=Math.max(0,ids.indexOf(id)),m=t.m
   return c;}
 // (on the title screen, with no team yet: a rope team of one, so the same screen can show; the pick is kept on the
 // device and taken into the next team joined or made)
-function soloTeam(){const c=LS.get("char",null);return {members:{[S.uid||"me"]:{name:S.myName||"You",joined:1,...(CHARS.some(x=>x.id===c&&!x.soon)?{char:c}:{})}},exp:{},round:{phase:"map"}};}
+function soloTeam(){const c=LS.get("char",null);return {members:{[S.uid||"me"]:{name:S.myName||tt("You"),joined:1,...(CHARS.some(x=>x.id===c&&!x.soon)?{char:c}:{})}},exp:{},round:{phase:"map"}};}
 const csTeam=()=>S.team||soloTeam();
 function openCharTitle(){S.charOpen=true;CS.view=null;charScreen(soloTeam(),true);}
 // (a pick shows at once, before the server answers: CS.want is the climber chosen here, saved one at a time, and the
@@ -236,7 +236,7 @@ function openCharTitle(){S.charOpen=true;CS.view=null;charScreen(soloTeam(),true
 async function pickChar(id){if(TV())return;LS.set("char",id);if(!S.code){sfx("pop");charScreen(soloTeam(),true);if(typeof acctRender==="function")acctRender();return;}
   sfx("pop");CS.want=id;CS.wantAt=Date.now();if(CS.saving)return;CS.saving=true;
   try{let sent=null;while(CS.want&&CS.want!==sent){sent=CS.want;await fb.patch(`teams/${S.code}/members/${S.uid}`,{char:sent});}}
-  catch(e){toast("Couldn't save your climber.");CS.want=null;}
+  catch(e){toast(tt("Couldn't save your climber."));CS.want=null;}
   CS.saving=false;}
 // (my climber as shown: the pick still on its way to the server, else the team's record)
 function shownChar(t,id){const m=t.members[id];if(CS.want&&id===S.uid){if(m&&m.char===CS.want&&!CS.saving)CS.want=null;else if(Date.now()-CS.wantAt<15000)return CS.want;}return charOf(t,id);}
@@ -263,15 +263,15 @@ function charScreen(t,open){let el=$("#charPick");
   // (the climber on show is always my pick: choosing here picks at once, and a pick still on its way counts)
   CS.view=mine;
   const v=list.find(c=>c.id===CS.view)||list[0],taken=c=>pid&&c.id===theirs,key=[mine,theirs,pid&&nameOf(pid),v.id].join("|");
-  if(!el){el=document.createElement("div");el.id="charPick";el.className="gscreen charpick";el.setAttribute("role","dialog");el.setAttribute("aria-label","Choose your climber");
+  if(!el){el=document.createElement("div");el.id="charPick";el.className="gscreen charpick";el.setAttribute("role","dialog");el.setAttribute("aria-label",tt("Choose your climber"));
     el.innerHTML=`<div class="gs-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cs-wrap"><div class="gs-eyebrow">Choose your climber</div>
-        <div class="cs-stage"><button class="cs-arrow l" type="button" aria-label="Previous climber">◀</button>
+      <div class="cs-wrap"><div class="gs-eyebrow">${tt("Choose your climber")}</div>
+        <div class="cs-stage"><button class="cs-arrow l" type="button" aria-label="${tt("Previous climber")}">◀</button>
           <div class="cs-hero"><div class="cs-glow" aria-hidden="true"></div><div class="cs-ped" aria-hidden="true"></div><img class="cs-fig" alt=""><div class="cs-burst" aria-hidden="true"></div></div>
-          <button class="cs-arrow r" type="button" aria-label="Next climber">▶</button></div>
-        <div class="cs-name"></div><div class="cs-sub"></div>
-        <div class="cs-roster" role="listbox" aria-label="Climbers"></div>
-        <button class="btn rope cs-go" id="cpDone">Let's climb</button></div>`;
+          <button class="cs-arrow r" type="button" aria-label="${tt("Next climber")}">▶</button></div>
+        <div class="cs-name" lang="en"></div><div class="cs-sub"></div>
+        <div class="cs-roster" role="listbox" aria-label="${tt("Climbers")}"></div>
+        <button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div>`;
     gsOpen(el);
     const step=d=>{const L=CHARS.filter(c=>!c.soon),T=csTeam(),P=S.team?partnerId(T):null;let k=L.findIndex(c=>c.id===CS.view);for(let n=0;n<L.length;n++){k=(k+d+L.length)%L.length;if(!(P&&L[k].id===charOf(T,P)))break;}
       CS.view=L[k].id;pickChar(CS.view);el.dataset.dir=d>0?"r":"l";charScreen(csTeam(),true);};
@@ -290,17 +290,17 @@ function charScreen(t,open){let el=$("#charPick");
   const fig=el.querySelector(".cs-fig");fig.src=asset(`assets/climbers/${v.id}/idle/${CS.frame}.png`);fig.alt=v.name;
   if(was&&was!==v.id){const h=el.querySelector(".cs-hero");h.classList.remove("swap","l","r");void h.offsetWidth;h.classList.add("swap",el.dataset.dir||"r");}
   el.querySelector(".cs-name").textContent=v.name;
-  el.querySelector(".cs-sub").innerHTML=v.id===mine?`<span class="me">You</span>`:"";
+  el.querySelector(".cs-sub").innerHTML=v.id===mine?`<span class="me">${tt("You")}</span>`:"";
   // (the cards are made once and then only updated, so a pick doesn't replay their entrance or reload the faces)
   const ro=el.querySelector(".cs-roster");
   if(ro.dataset.ids!==list.map(c=>c.id).join()){ro.dataset.ids=list.map(c=>c.id).join();
-    ro.innerHTML=list.map(c=>`<button class="cs-tile" role="option" data-id="${c.id}"><span class="cs-face" style="background-image:url('${charFace(c.id)}')"></span><b>${esc(c.name)}</b><em hidden></em></button>`).join("");
+    ro.innerHTML=list.map(c=>`<button class="cs-tile" role="option" data-id="${c.id}"><span class="cs-face" style="background-image:url('${charFace(c.id)}')"></span><b lang="en">${esc(c.name)}</b><em hidden></em></button>`).join("");
     ro.querySelectorAll(".cs-tile").forEach(b=>b.onclick=()=>{if(b.disabled||b.dataset.id===CS.view&&b.dataset.id===el.dataset.mine)return;
       const L=CHARS.filter(c=>!c.soon);el.dataset.dir=L.findIndex(c=>c.id===b.dataset.id)>L.findIndex(c=>c.id===CS.view)?"r":"l";CS.view=b.dataset.id;pickChar(CS.view);charScreen(csTeam(),true);});}
   ro.querySelectorAll(".cs-tile").forEach(b=>{const c=list.find(x=>x.id===b.dataset.id),tk=taken(c),on=c.id===mine,em=b.querySelector("em");
     b.classList.toggle("on",on);b.classList.toggle("taken",!!tk);b.disabled=!!tk;b.setAttribute("aria-selected",String(on));
     b.setAttribute("aria-label",c.name+(tk?`, ${nameOf(pid)}'s pick`:""));
-    const tag=tk?ptag(t,pid):on?(S.team?ptag(t,S.uid):"You"):"";em.hidden=!tag;em.textContent=tag;em.className=on&&!tk?"me":"";});
+    const tag=tk?ptag(t,pid):on?(S.team?ptag(t,S.uid):tt("You")):"";em.hidden=!tag;em.textContent=tag;em.className=on&&!tk?"me":"";});
   if(was!==v.id){const bu=el.querySelector(".cs-burst");bu.classList.remove("go");void bu.offsetWidth;bu.classList.add("go");}}
 // (called on every render: open it the first time a climber without a choice reaches the map; keep it up to date)
 function charCheck(t){const me=t.members[S.uid];if(!me||TV()){charScreen(null,false);return;}
@@ -321,31 +321,31 @@ function openProfile(){let el=$("#profPanel");
   // (already open: it stays as it is; one still fading out is replaced by a fresh one)
   if(el&&!el.dataset.closing){el.querySelector("#pfClose")?.focus({preventScroll:true});return;}sfx("pop");if(el)el.remove();
   const p=profile(),N=profNumbers(p),named=typeof acctNamed==="function"&&acctNamed(),u=named?ACCT.user:null,ch=CHARS.find(c=>c.id===myChar());
-  const via=u?({"google.com":"Google","password":"email"})[(u.providerData||[]).map(x=>x&&x.providerId).find(Boolean)]||"":"";
-  const since=u&&u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+  const via=u?({"google.com":"Google","password":tt("email")})[(u.providerData||[]).map(x=>x&&x.providerId).find(Boolean)]||"":"";
+  const since=u&&u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime).toLocaleDateString(LANG==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
   const best=Object.entries(p.peaks).filter(([k,v])=>MOUNTAINS[k]&&v.ms&&popc(v.g)===3).sort((a,b)=>a[1].ms-b[1].ms).slice(0,5);
   let tk=0;const tile=(lab,val,cls="")=>`<div class="pf-tile ${cls}" style="--k:${tk++}"><b>${val}</b><span>${lab}</span></div>`;
-  el=document.createElement("div");el.id="profPanel";el.className="gscreen profpanel";el.setAttribute("role","dialog");el.setAttribute("aria-label","Your profile");
+  el=document.createElement("div");el.id="profPanel";el.className="gscreen profpanel";el.setAttribute("role","dialog");el.setAttribute("aria-label",tt("Your profile"));
   el.innerHTML=`<div class="gs-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <div class="pf-wrap"><button class="ibtn pf-x" type="button" aria-label="Close">${ICON.x}</button>
-    <div class="gs-eyebrow">${named?"Your profile":"Guest climber"}</div>
-    <div class="pf-head"><div class="pf-av"><div class="cs-glow" aria-hidden="true"></div><img src="${avatarSrc(avatarOf())}" alt="Your avatar">${named?`<i class="pf-dot" title="Signed in"></i>`:""}</div>
-      <div class="pf-id"><div class="pf-name">${esc(S.myName||(u&&u.displayName)||"Climber")}</div>
-        <div class="pf-meta">${named?`<span class="pf-in">Signed in${via?` with ${via}`:""}</span> ${esc(u.email||"")}${since?` · since ${esc(since)}`:""}`:"Playing as a guest on this device"}</div>
-        <div class="pf-meta">Climbs as <b>${esc(ch.name)}</b> · <button class="linkbtn pf-chg" id="pfChar" type="button">Change climber</button></div></div></div>
+   <div class="pf-wrap"><button class="ibtn pf-x" type="button" aria-label="${tt("Close")}">${ICON.x}</button>
+    <div class="gs-eyebrow">${named?tt("Your profile"):tt("Guest climber")}</div>
+    <div class="pf-head"><div class="pf-av"><div class="cs-glow" aria-hidden="true"></div><img src="${avatarSrc(avatarOf())}" alt="${tt("Your avatar")}">${named?`<i class="pf-dot" title="${tt("Signed in")}"></i>`:""}</div>
+      <div class="pf-id"><div class="pf-name">${esc(S.myName||(u&&u.displayName)||tt("Climber"))}</div>
+        <div class="pf-meta">${named?`<span class="pf-in">${via?tt("Signed in with {via}",{via}):tt("Signed in")}</span> ${esc(u.email||"")}${since?" · "+tt("since {d}",{d:esc(since)}):""}`:tt("Playing as a guest on this device")}</div>
+        <div class="pf-meta">${tt("Climbs as <b>{name}</b>",{name:esc(ch.name)})} · <button class="linkbtn pf-chg" id="pfChar" type="button">${tt("Change climber")}</button></div></div></div>
     ${progressHtml(p)}
     ${badgesHtml(p)}
-    <div class="gs-label">Avatar</div>
-    <div class="pf-avs" role="radiogroup" aria-label="Avatar">${AVATARS.map(a=>`<button type="button" class="pf-avo ${a.id===avatarOf()?"on":""}" role="radio" aria-checked="${a.id===avatarOf()}" data-av="${a.id}" title="${esc(a.name)}"><img src="${avatarSrc(a.id)}" alt="${esc(a.name)}"></button>`).join("")}</div>
+    <div class="gs-label">${tt("Avatar")}</div>
+    <div class="pf-avs" role="radiogroup" aria-label="${tt("Avatar")}">${AVATARS.map(a=>`<button type="button" class="pf-avo ${a.id===avatarOf()?"on":""}" role="radio" aria-checked="${a.id===avatarOf()}" data-av="${a.id}" title="${esc(a.name)}"><img src="${avatarSrc(a.id)}" alt="${esc(a.name)}"></button>`).join("")}</div>
     <div class="pf-grid">
-      ${tile("Climbs played",N.played)}${tile("Summits",N.summits,"good")}${tile("Unfinished",N.unfinished)}
-      ${tile("Summit rate",N.played?N.rate+"%":"–")}${tile("Best score",N.best!=null?N.best:"–","gold")}${tile("Fastest summit",N.fastest?clockOf(N.fastest):"–")}
-      ${tile("Stars",`${N.stars}<small>/${Object.keys(MOUNTAINS).length*3}</small>`,"gold")}${tile("Maps",`${N.maps}<small>/${MAPS.length}</small>`)}${tile("Daily climbs",N.daily)}
-      ${tile("Questions",N.q)}${tile("Right",N.acc!=null?N.acc+"%":"–","good")}${tile("Falls",N.falls)}</div>
-    <div class="gs-label">Best three-star ascents</div>
-    ${best.length?`<ol class="lbl">${best.map(([k,v],i)=>`<li><i>${i+1}</i><b>${esc(MOUNTAINS[k].name)}</b><span>${fmtDur(v.ms)}</span></li>`).join("")}</ol>`:`<p class="note">Climb a mountain with no falls and no hooks to set one.</p>`}
-    <div class="pf-acts">${named?`<button class="btn ghost" id="pfOut">Sign out</button>`:`<button class="btn rope" id="pfIn">Sign in</button>`}<button class="btn" id="pfClose">Close</button></div>
-    <p class="note pf-foot">${named?"Saved to your account, on every device.":"Kept on this device only until you sign in."}</p></div>`;
+      ${tile(tt("Climbs played"),N.played)}${tile(tt("Summits"),N.summits,"good")}${tile(tt("Unfinished"),N.unfinished)}
+      ${tile(tt("Summit rate"),N.played?N.rate+"%":"–")}${tile(tt("Best score"),N.best!=null?N.best:"–","gold")}${tile(tt("Fastest summit"),N.fastest?clockOf(N.fastest):"–")}
+      ${tile(tt("Stars"),`${N.stars}<small>/${Object.keys(MOUNTAINS).length*3}</small>`,"gold")}${tile(tt("Maps"),`${N.maps}<small>/${MAPS.length}</small>`)}${tile(tt("Daily climbs"),N.daily)}
+      ${tile(tt("Questions"),N.q)}${tile(tt("Right"),N.acc!=null?N.acc+"%":"–","good")}${tile(tt("Falls"),N.falls)}</div>
+    <div class="gs-label">${tt("Best three-star ascents")}</div>
+    ${best.length?`<ol class="lbl">${best.map(([k,v],i)=>`<li><i>${i+1}</i><b>${esc(MOUNTAINS[k].name)}</b><span>${fmtDur(v.ms)}</span></li>`).join("")}</ol>`:`<p class="note">${tt("Climb a mountain with no falls and no hooks to set one.")}</p>`}
+    <div class="pf-acts">${named?`<button class="btn ghost" id="pfOut">${tt("Sign out")}</button>`:`<button class="btn rope" id="pfIn">${tt("Sign in")}</button>`}<button class="btn" id="pfClose">${tt("Close")}</button></div>
+    <p class="note pf-foot">${named?tt("Saved to your account, on every device."):tt("Kept on this device only until you sign in.")}</p></div>`;
   el.dataset.named=String(named);
   el.querySelectorAll(".pf-avo").forEach(b=>b.onclick=()=>{sfx("pop");setAvatar(b.dataset.av);
     el.querySelectorAll(".pf-avo").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",String(on));});

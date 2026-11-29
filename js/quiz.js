@@ -650,7 +650,10 @@ const PEAKS=[
  ["Grossglockner",3798,"Austria"],["Mount Fuji",3776,"Japan"],["Aoraki / Mount Cook",3724,"New Zealand"],["Teide",3715,"Tenerife"],
  ["Zugspitze",2962,"Germany"],["Mount Olympus",2918,"Greece"],["Mount St. Helens",2549,"Washington state"],["Galdhøpiggen",2469,"Norway"],
  ["Mount Sinai",2285,"Egypt"],["Mount Kosciuszko",2228,"Australia"],["Ben Nevis",1345,"Scotland"],["Vesuvius",1281,"Italy"],["Table Mountain",1085,"South Africa"]];
-const fmtM=m=>m.toLocaleString("en-US")+" m";
+const fmtM=m=>m.toLocaleString(typeof LANG!=="undefined"&&LANG==="tr"?"tr-TR":"en-US")+" m";
+// (each phone builds these questions in its own language: the peaks under their local names where they have one,
+// the places translated; the right answer is still the first option, so two languages agree on it)
+const pkN=p=>tt(p[0]),pkW=p=>tt(p[2]);
 // how far apart (as a share of the higher one) two peaks may be at each tier
 const GEN_GAP={1:[.4,9],2:[.18,.4],3:[.07,.18],4:[0,.07]};
 const gapOf=(a,b)=>Math.abs(PEAKS[a][1]-PEAKS[b][1])/Math.max(PEAKS[a][1],PEAKS[b][1]);
@@ -666,16 +669,16 @@ function genQuiz(tier){const kind=GEN_KINDS(tier)[Math.floor(Math.random()*GEN_K
 function genById(id,tier){const [,kind,arg]=id.split(":"),ix=arg.split(".").map(Number),P=ix.map(i=>PEAKS[i]);if(P.some(p=>!p))return null;
   const t=tier||+(id.split(":")[3]||2);
   if(kind==="higher"){const [a,b]=P[0][1]>P[1][1]?[P[0],P[1]]:[P[1],P[0]];
-    return {id,gen:kind,tier:t,cat:"Mountains",q:`Which is higher: ${P[0][0]} or ${P[1][0]}?`,o:[a[0],b[0]],
-      hint:`One of them is in ${a[2]}.`,x:`${a[0]} is ${fmtM(a[1])}; ${b[0]} is ${fmtM(b[1])}.`};}
-  if(kind==="order"){const s=[...P].sort((x,y)=>y[1]-x[1]),nm=a=>a.map(p=>p[0]).join(", ");
+    return {id,gen:kind,tier:t,cat:"Mountains",q:tt("Which is higher: {a} or {b}?",{a:pkN(P[0]),b:pkN(P[1])}),o:[pkN(a),pkN(b)],
+      hint:tt("One of them is in {place}.",{place:pkW(a)}),x:tt("{a} is {ha}; {b} is {hb}.",{a:pkN(a),ha:fmtM(a[1]),b:pkN(b),hb:fmtM(b[1])})};}
+  if(kind==="order"){const s=[...P].sort((x,y)=>y[1]-x[1]),nm=a=>a.map(pkN).join(", ");
     const wrong=[[s[1],s[0],s[2]],[s[0],s[2],s[1]],[s[2],s[1],s[0]],[s[1],s[2],s[0]],[s[2],s[0],s[1]]];
     const pick=[0,1,2,3,4].sort((x,y)=>((ix[0]*7+x*13)%5)-((ix[0]*7+y*13)%5)).slice(0,3).map(i=>wrong[i]);
-    return {id,gen:kind,tier:t,cat:"Mountains",q:"Put these from highest to lowest.",o:[nm(s),...pick.map(nm)],
-      hint:`${s[2][0]} is the lowest of the three.`,x:s.map(p=>`${p[0]} ${fmtM(p[1])}`).join(", ")+"."};}
+    return {id,gen:kind,tier:t,cat:"Mountains",q:tt("Put these from highest to lowest."),o:[nm(s),...pick.map(nm)],
+      hint:tt("{a} is the lowest of the three.",{a:pkN(s[2])}),x:s.map(p=>`${pkN(p)} ${fmtM(p[1])}`).join(", ")+"."};}
   if(kind==="near"){const p=P[0],w=p[1]>=5000?500:p[1]>=2500?400:300,slot=ix[1]%4,lo0=Math.floor(p[1]/w)*w-slot*w;
     const band=i=>{const a=lo0+i*w;return `${fmtM(a).replace(" m","")}–${fmtM(a+w)}`;},right=band(slot);
     const o=[right,...[0,1,2,3].filter(i=>i!==slot).map(band)];
-    return {id,gen:kind,tier:t,cat:"Mountains",q:`About how high is ${p[0]} (${p[2]})? Close enough counts.`,o,
-      hint:p[1]>=8000?"Over 8,000 m: one of the giants.":p[1]>=4000?`Higher than ${p[1]>=4807?"Mont Blanc":"3,776 m Mount Fuji"}.`:`Lower than Mont Blanc, 4,806 m.`,x:`${p[0]} is ${fmtM(p[1])} high.`};}
+    return {id,gen:kind,tier:t,cat:"Mountains",q:tt("About how high is {a} ({place})? Close enough counts.",{a:pkN(p),place:pkW(p)}),o,
+      hint:p[1]>=8000?tt("Over 8,000 m: one of the giants."):p[1]>=4000?(p[1]>=4807?tt("Higher than Mont Blanc."):tt("Higher than 3,776 m Mount Fuji.")):tt("Lower than Mont Blanc, 4,806 m."),x:tt("{a} is {h} high.",{a:pkN(p),h:fmtM(p[1])})};}
   return null;}

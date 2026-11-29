@@ -17,11 +17,18 @@ const PF=(()=>{const g={
   0:".#.|#.#|#.#|#.#|.#.",1:".#.|##.|.#.|.#.|###",2:"##.|..#|.#.|#..|###",3:"##.|..#|.#.|..#|##.",4:"#.#|#.#|###|..#|..#",
   5:"###|#..|##.|..#|##.",6:".##|#..|###|#.#|###",7:"###|..#|.#.|.#.|.#.",8:"###|#.#|###|#.#|###",9:"###|#.#|###|..#|##.",
   ".":".|.|.|.|#","!":"#|#|#|.|#","?":"##.|..#|.#.|...|.#."," ":"..|..|..|..|.."};
+  // (Turkish capitals: the base letter with a mark two rows above it (dots, a dot, a breve) or one below (a cedilla))
+  const MARK={"Ç":["C",null,".#.."],"Ş":["S",null,".#.."],"Ö":["O","#..#",null],"Ü":["U","#..#",null],"İ":["I",".#.",null],"Ğ":["G","#..#",null],
+    "Â":["A",".##.",null],"Î":["I",".#.",null],"Û":["U",".##.",null]};
   const rows=s=>s.split("|");
-  return {width(t){let w=0;for(const ch of t.toUpperCase()){const r=rows(g[ch]||g[" "]);w+=r[0].length+1;}return Math.max(0,w-1);},
+  const up=t=>String(t).toLocaleUpperCase(typeof LANG!=="undefined"&&LANG==="tr"?"tr-TR":"en-GB"),base=ch=>g[ch]||(MARK[ch]&&g[MARK[ch][0]])||g[" "];
+  return {width(t){let w=0;for(const ch of up(t)){const r=rows(base(ch));w+=r[0].length+1;}return Math.max(0,w-1);},
     draw(c,t,x,y,col,shadow){for(const pass of shadow?[1,0]:[0]){let cx=x;c.fillStyle=pass?shadow:col;
-      for(const ch of t.toUpperCase()){const r=rows(g[ch]||g[" "]);
-        r.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==="#")c.fillRect(cx+i+pass,y+j+pass,1,1);});cx+=r[0].length+1;}}}};})();
+      for(const ch of up(t)){const r=rows(base(ch)),m=MARK[ch];
+        r.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==="#")c.fillRect(cx+i+pass,y+j+pass,1,1);});
+        if(m){if(m[1])for(let i=0;i<m[1].length;i++)if(m[1][i]==="#")c.fillRect(cx+i+pass,y-2+pass,1,1);
+          if(m[2])for(let i=0;i<m[2].length;i++)if(m[2][i]==="#")c.fillRect(cx+i+pass,y+5+pass,1,1);}
+        cx+=r[0].length+1;}}}};})();
 
 // a canvas of the given native size, shown scaled up by whole pixels (see titleScale)
 function pixCanvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;c.className="pix";c.dataset.w=w;c.dataset.h=h;return c;}
@@ -37,7 +44,7 @@ function drawTitle(){const word="PINNACLE",gap=5,line=16,sp=7;let w=0;for(const 
     g.fillRect(dx,5+dy,line,1);g.fillRect(W-line+dx,5+dy,line,1);};
   put("rgba(36,44,104,.45)",1,1);put("#fbf6ec",0,0);return c;}
 // the logo: emblem, wordmark, rope and slogan, as one pixel-art picture
-const SLOGAN="SAME ROPE. SAME ANSWER.";
+const SLOGAN=tt("SAME ROPE. SAME ANSWER.");
 async function drawLogo(){
   try{await Promise.race([document.fonts.load('24px "Press Start 2P"'),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
   const word="PINNACLE",FS=24,WW=word.length*FS,sw=PF.width(SLOGAN),W=Math.max(WW+28,sw+4),H=98,c=pixCanvas(W,H),g=c.getContext("2d");
@@ -93,11 +100,11 @@ async function showHome(items,onPick){
   if(!home){home=document.createElement("div");home.id="home";document.body.appendChild(home);
     const bg=document.createElement("img");bg.id="menubg";bg.alt="";document.querySelector(".scene").appendChild(bg);
     bg.addEventListener("load",()=>{bg.classList.add("in");if(document.body.classList.contains("home"))TFX.start(bg);afterBoot(()=>{const h=document.getElementById("home");if(h)requestAnimationFrame(()=>h.classList.add("ready"));});});}
-  home.hidden=false;home.innerHTML=`<div class="tlogo" role="img" aria-label="Pinnacle. ${SLOGAN.toLowerCase()}"><div class="tslogan">${SLOGAN}</div></div><nav class="pmenu" aria-label="Main menu"></nav>`;
+  home.hidden=false;home.innerHTML=`<div class="tlogo" role="img" aria-label="Pinnacle. ${SLOGAN.toLocaleLowerCase(LANG)}"><div class="tslogan">${SLOGAN}</div></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav>`;
   home.querySelector(".tlogo").prepend(drawTitle());
   // the climber's rank and points in the corner, with the way to the next rank; a tap opens the profile
   if(typeof profPoints==="function"){const pts=profPoints(profile()),R=rankOf(pts);
-    home.insertAdjacentHTML("beforeend",`<button class="rankchip" type="button" aria-label="${esc(R.name)}, ${pts} points. Open your profile"><b>${esc(R.name)}</b><span>${pts.toLocaleString("en-GB")} pts</span><i><u style="width:${Math.round(R.k*100)}%"></u></i></button>`);
+    home.insertAdjacentHTML("beforeend",`<button class="rankchip" type="button" aria-label="${esc(tt("{rank}, {n} points. Open your profile",{rank:tt(R.name),n:pts}))}"><b>${esc(tt(R.name))}</b><span>${esc(tt("{n} pts",{n:pts.toLocaleString(LANG==="tr"?"tr-TR":"en-GB")}))}</span><i><u style="width:${Math.round(R.k*100)}%"></u></i></button>`);
     home.querySelector(".rankchip").onclick=()=>{sfx("pop");if(typeof openProfile==="function")openProfile();};}
   const nav=home.querySelector(".pmenu");
   for(const it of items){const b=document.createElement("button");b.className="pbtn";b.dataset.id=it.id;b.setAttribute("aria-label",it.label);
@@ -107,7 +114,7 @@ async function showHome(items,onPick){
   // browsers start sound only on a tap: until the music plays, a small hint invites one; when the theme starts, the
   // logo takes its first downbeat
   if(!home.querySelector(".taphint")&&!(SND.ctx&&SND.ctx.state==="running")&&SND.on&&(typeof MUSIC==="undefined"||MUSIC.on))
-    home.insertAdjacentHTML("beforeend",`<div class="taphint" aria-hidden="true">♪ Tap anywhere for music</div>`);
+    home.insertAdjacentHTML("beforeend",`<div class="taphint" aria-hidden="true">♪ ${tt("Tap anywhere for music")}</div>`);
   // (the menu's items rise in one after another, once the painting is there; seen before, straight away)
   nav.querySelectorAll(".pbtn").forEach((b,i)=>b.style.setProperty("--i",i));
   const bg=document.getElementById("menubg");if(bg&&bg.complete&&bg.naturalWidth){bg.classList.add("in");TFX.start(bg);afterBoot(()=>home.classList.add("ready"));}

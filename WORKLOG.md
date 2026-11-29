@@ -29,12 +29,27 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
   lammergeier, ruppell, hoodedseal, bristlecone, watermelonsnow, krummholz, sequoia, cushionplant, yellowleaves)
   want a human fact-check.
+- Turkish questions: translate all 612 into `js/lang/tr-quiz.js` in batches (tier 1 first); then a Turkish
+  speaker's read-through of `js/lang/tr.js` and the questions.
 - Owner to paste `database.rules.json` (question reports) and fact-check the 102 questions of 2026-11-28.
 - Partner finder (matchmaking) is planned by the owner; the game stays two-player only.
 - Known, accepted: the monitor flags kneeling/hammering at camp, turning to cheer, and the rope knot moving with a
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-11-29 — Turkish (interface)
+- Language layer `js/i18n.js` (`LANG`, `tt`, `tn`, `upper`, `quizText`, `setLang`), dictionary `js/lang/tr.js`
+  (~700 phrases), Settings → Language (English / Türkçe; first guess from the phone's language; switching reloads).
+  Every interface string in game/climber/title/scene/account/main/quiz-generator/content goes through `tt()`.
+- Each phone in its own language: the shared log stores the English phrase and parts (`logLine`/`logText`), radio
+  quick calls go out in English and show translated (`talkText`), results translate camp names on display.
+- Names stay English (owner): `lang="en"` on name elements. Pixel font: Turkish capitals; pop-up words get room for
+  marks; the pixel web font loads its extended range.
+- Questions: not yet translated (owner chose interface first, then all 612 in batches, easiest tiers first) — they
+  show in English until `I18NQ.tr[id]` has them (planned file `js/lang/tr-quiz.js`, loaded after tr.js).
+- `node tools/i18n/missing.js` lists untranslated phrases (0 now). Checked in Turkish: title, menus, settings,
+  climber select, map and its card, profile, question, hint, reveal with a fall, camp, summit, team menu.
 
 ### 2026-11-29 — zoom out instead of splitting the view
 - When the pair doesn't fit, the camera steps out a whole device pixel per art pixel at a time (crisp throughout),

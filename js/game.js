@@ -12,7 +12,7 @@ let SKEW=0;const now=()=>Date.now()+SKEW;
 const LEAD_MS=2200,SUSPENSE_MS=1400;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
-const fmt=n=>Math.round(n).toLocaleString("en-US").replace(/,/g," ");
+const fmt=n=>Math.round(n).toLocaleString("en-US").replace(/,/g,LANG==="tr"?".":" ");
 // an art file's address at the art's version (see index.html), so a changed picture is fetched fresh
 const asset=p=>window.AV?`${p}?${window.AV}`:p;
 // a line for screen readers (the live region #sr), said once per key so a re-render never repeats it
@@ -23,7 +23,7 @@ function say(text,key,html){if(key!=null){if(say._k===key)return;say._k=key;}con
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600);}
 // in the order they joined, so whoever made the team is player 1
 const memberIds=t=>{const m=t.members||{};return Object.keys(m).sort((a,b)=>(m[a].joined||0)-(m[b].joined||0)||(a<b?-1:a>b?1:0));};
-function nameOf(id){if(id===S.uid)return "You";return S.names[id]||"Partner";}
+function nameOf(id){if(id===S.uid)return tt("You");return S.names[id]||tt("Partner");}
 function partnerId(t){return memberIds(t).find(i=>i!==S.uid);}
 // in test mode each test player keeps its own settings, apart from the real game's
 const LS_PRE=window.TEST?`pinnacle.test.${TEST.as}.`:"pinnacle.";
@@ -122,7 +122,7 @@ const climbed=(t,id)=>!!(t.stats?.peaks||{})[id];
 // (the goals a mountain's ascents have met between them: each one, once won, stays won)
 const starsOf=(t,id)=>{const r=(t.stats?.peaks||{})[id];return !r?0:r.g!=null?popc(r.g):ascentStars({pts:r.pts||0});};
 const goalsWon=(t,id)=>{const r=(t.stats?.peaks||{})[id];return !r?0:r.g!=null?r.g:[0,1,3,7][ascentStars({pts:r.pts||0})];};
-const starRow=n=>`<span class="srow" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>i<n?ICON.star:ICON.starOff).join("")}</span>`;
+const starRow=n=>`<span class="srow" role="img" aria-label="${tt("{n} of 3 stars",{n})}">${[0,1,2].map(i=>i<n?ICON.star:ICON.starOff).join("")}</span>`;
 const mapDone=(t,mi)=>MAPS[mi].steps[MAPS[mi].steps.length-1].some(id=>climbed(t,id));
 // (a map opens once the one before is done; one a team was already on before the maps changed stays open)
 const mapOpen=(t,mi)=>mi===0||mapDone(t,mi-1)||MAPS[mi].steps.flat().some(k=>climbed(t,k));
@@ -167,11 +167,11 @@ function newExp(n,prev){return {v:2,n,m:null,choice:[null,null],pitch:0,anchor:0
 const ascentScore=run=>Math.max(0,Math.round(100*(run.right||0)/Math.max(1,run.q||0))-5*(run.falls||0)-2*(run.jerks||0));
 /* an ascent's three goals, a star each: reach the top (1), no falls (2), no hooks used (4); an ascent from before the
    goals is rated by its score */
-const GOALS=[{b:1,name:"Reach the top"},{b:2,name:"No falls"},{b:4,name:"No hooks used"}];
+const GOALS=[{b:1,name:tt("Reach the top")},{b:2,name:tt("No falls")},{b:4,name:tt("No hooks used")}];
 const goalsOf=run=>1|(run.falls>0?0:2)|(run.hu>0?0:4);
 const popc=g=>(g&1)+(g>>1&1)+(g>>2&1);
 const ascentStars=run=>{if(run.g!=null)return popc(run.g);if(run.hu!=null)return popc(goalsOf(run));const p=run.pts??ascentScore(run);return p>=85?3:p>=60?2:1;};
-const fmtDur=ms=>{const s=Math.round(ms/1000);return s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:s>=60?`${Math.floor(s/60)} min ${s%60} s`:`${s} s`;};
+const fmtDur=ms=>{const s=Math.round(ms/1000),H=tt("h"),M=tt("min"),X=tt("s");return s>=3600?`${Math.floor(s/3600)} ${H} ${Math.round(s%3600/60)} ${M}`:s>=60?`${Math.floor(s/60)} ${M} ${s%60} ${X}`:`${s} ${X}`;};
 
 /* ============================== QUESTION PICK ============================== */
 // the pitch's question: from this mountain's pool at the pitch's difficulty (set by the route: easy at the foot of
@@ -202,9 +202,9 @@ function dailyQuiz(day,tier,k){const pool=QUIZ.filter(q=>q.tier===tier),R=seeded
      loose  loose rock: hooks clipped within two pitches below won't hold, so a fall goes further
      calm   a calm spell: the hint is shown for free
    Never on a climb's very first pitch, nor on a daily climb */
-const EVENTS={storm:{name:"Storm",text:"A storm rolls in: less time on the clock.",cut:.6},
-  loose:{name:"Loose rock",text:"Loose rock: hooks in the last two pitches won't hold a fall."},
-  calm:{name:"Calm spell",text:"A calm spell: the hint is free."}};
+const EVENTS={storm:{name:tt("Storm"),text:tt("A storm rolls in: less time on the clock."),cut:.6},
+  loose:{name:tt("Loose rock"),text:tt("Loose rock: hooks in the last two pitches won't hold a fall.")},
+  calm:{name:tt("Calm spell"),text:tt("A calm spell: the hint is free.")}};
 const EVENT_SHARE=.15;
 function rollEvent(exp){if(!exp.pitch||exp.daily||Math.random()>=EVENT_SHARE)return null;const k=Object.keys(EVENTS);return k[Math.floor(Math.random()*k.length)];}
 // about one pitch in five gets a question made from real peaks' heights (see genQuiz)
@@ -263,8 +263,9 @@ function applyOutcome(t,o){
   const word=x=>x.charm?"was saved by the lucky charm":x.held?"held by the rope":x.loose&&!x.roped?"fell when the loose rock gave way":x.ok?(x.to>x.from?"climbed":"waited at the ledge"):x.caught?"slipped onto the hook":x.hooked?"fell to the hook":x.roped?"fell onto the rope":x.to<x.from?"fell":"came off";
   const headline=ids.map(id=>`${t.members[id]?.name||"Climber"} ${word(pl[id])}`).join(", ")+".";
   const log=(t.log||[]).slice(-39);
-  log.push({at:Date.now(),text:`${q.cat}: ${headline}`});
-  if(arrived)log.push({at:Date.now(),text:arrived==="summit"?`Stood on top of ${MT(exp).name}, ${fmt(mAlt(exp,ALT.top))} m!`:`Reached ${arrived}.`});
+  // (with each climber's name and what they did, so each phone can tell it in its own language)
+  log.push({at:Date.now(),text:`${q.cat}: ${headline}`,k:"@round",cat:q.cat,parts:ids.map(id=>[t.members[id]?.name||"Climber",word(pl[id])])});
+  if(arrived)log.push(arrived==="summit"?logLine("Stood on top of {m}, {alt} m!",{m:MT(exp).name,alt:fmt(mAlt(exp,ALT.top))}):logLine("Reached {camp}.",{camp:arrived}));
   return {...t,exp,stats,log,round:{...r,phase:"reveal",result:{right:o.right,picks:o.picks,pl,jerk,headline,arrived,from:before,to:exp.pitch},resolvedAt:now()}};}
 
 
@@ -277,7 +278,7 @@ async function guarded(fn){
       const next=await fn(t);if(!next)return;
       if(await fb.put("teams/"+S.code,next,etag))return;
     }
-  }catch(e){console.error(e);toast("Couldn't save that move. Check your connection and try again.");}
+  }catch(e){console.error(e);toast(tt("Couldn't save that move. Check your connection and try again."));}
   finally{S.acting=false;}
 }
 // the next pitch: its question is drawn, and after a short count (so both are ready) its clock starts. At the top of
@@ -328,7 +329,7 @@ function useScout(){
 }
 // at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms);
 // then the next stage, on the one route up from that camp, starts straight away
-const BONUS={hook:{name:"Extra hook",desc:"One more hook for the next stage."},chalk:{name:"Extra chalk",desc:"Wipe out two wrong answers once more."},scout:{name:"Extra hint",desc:"A second hint."}};
+const BONUS={hook:{name:tt("Extra hook"),en:"extra hook",desc:tt("One more hook for the next stage.")},chalk:{name:tt("Extra chalk"),en:"extra chalk",desc:tt("Wipe out two wrong answers once more.")},scout:{name:tt("Extra hint"),en:"extra hint",desc:tt("A second hint.")}};
 function campPick(k){
   const rid=S.team.round.id,route="A";
   guarded(t=>{const s=t.round.stage??needsChoice(t.exp);
@@ -336,12 +337,12 @@ function campPick(k){
     Object.assign(t.exp,{rope:MT(t.exp).hooks,chalk:1,scout:1,anchors:1});
     if(k==="hook")t.exp.rope++;else t.exp[k]++;
     t.exp.choice[s]=route;
-    t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`Rested at ${FORKS[s].camp}. Gear restocked, plus ${BONUS[k].name.toLowerCase()}.`});
+    t.log=t.log.slice(-39);t.log.push(logLine("Rested at {camp}. Gear restocked, plus {gear}.",{camp:FORKS[s].camp,gear:BONUS[k].en}));
     return startPitch(t);});
 }
 // a camp vote is the bonus gear
 async function campVote(part,val){if(TV())return;
-  try{await fb.patch(`teams/${S.code}/round/votes/${S.uid}`,{[part]:val});}catch(e){toast("Couldn't save your vote.");}
+  try{await fb.patch(`teams/${S.code}/round/votes/${S.uid}`,{[part]:val});}catch(e){toast(tt("Couldn't save your vote."));}
 }
 // on the map: each climber taps a mountain (their pick shows to both); the leader of the first pitch sets off, or
 // either of them once both picked the same one. Setting off fits the team out for it and starts the first pitch
@@ -350,12 +351,12 @@ function mapPick(t){const v=t.round.votes||{},ids=memberIds(t),mine=v[S.uid]?.mt
   return mine||(all.length&&all.every(x=>x&&x===all[0])?all[0]:null);}
 function chooseMountain(id){const rid=S.team.round.id;
   guarded(t=>{if(t.round.id!==rid||t.round.phase!=="map"||!MOUNTAINS[id]||!isOpen(t,id))return null;const m=MOUNTAINS[id];
-    t.exp.m=id;t.exp.rope=m.hooks;if(t.look?.charm&&charmOK(t))t.exp.charm=1;t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`Set off for ${m.name} (${m.label.toLowerCase()}), ${fmt(m.alt.top)} m.`});
+    t.exp.m=id;t.exp.rope=m.hooks;if(t.look?.charm&&charmOK(t))t.exp.charm=1;t.log=t.log.slice(-39);t.log.push(logLine("Set off for {m} ({label}), {alt} m.",{m:m.name,label:m.labelEn.toLowerCase(),alt:fmt(m.alt.top)}));
     return startPitch(t);});}
 // the daily climb, set off from the map like a mountain (once a day per team)
 function chooseDaily(){const rid=S.team.round.id,day=dayOf();
   guarded(t=>{if(t.round.id!==rid||t.round.phase!=="map"||(t.stats?.daily||{})[day])return null;const id=dailyMtn(day),m=MOUNTAINS[id];
-    Object.assign(t.exp,{m:id,daily:day,choice:DAILY.route.slice(),rope:m.hooks});t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`Set off on the daily climb: ${m.name}.`});
+    Object.assign(t.exp,{m:id,daily:day,choice:DAILY.route.slice(),rope:m.hooks});t.log=t.log.slice(-39);t.log.push(logLine("Set off on the daily climb: {m}.",{m:m.name}));
     return startPitch(t);});}
 // (the lucky charm: once the team (or the climber) has collected three maps; it forgives one fall a climb)
 const CHARM_MAPS=3;
@@ -370,7 +371,7 @@ function newExpedition(){
 async function submit(payload){
   const r=S.team.round;if(r.phase!=="answer")return;
   try{await fb.put(`answers/${S.code}/${r.id}/${S.uid}`,{roundId:r.id,uid:S.uid,at:Date.now(),...payload});}
-  catch(e){toast("Couldn't send your answer. Check your connection.");}
+  catch(e){toast(tt("Couldn't send your answer. Check your connection."));}
 }
 async function tryResolve(){
   if(S.resolving||!S.team)return;const rid=S.team.round.id;S.resolving=true;
@@ -396,28 +397,35 @@ const APP={evt:null,
   installed:()=>LS.get("installed",0)===1||["standalone","fullscreen"].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true,
   ios:()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.evt=e;appSync();});
-addEventListener("appinstalled",()=>{APP.evt=null;LS.set("installed",1);appSync();toast("Pinnacle is on your home screen.");});
+addEventListener("appinstalled",()=>{APP.evt=null;LS.set("installed",1);appSync();toast(tt("Pinnacle is on your home screen."));});
 const SHARE_ICON=`<svg class="shareic" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1v10M4.5 4.5 8 1l3.5 3.5M5 7H2v10h12V7h-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
 function appHtml(){
-  if(APP.installed())return `<p class="note">Pinnacle is installed. Open it from your home screen for the full-screen game.</p>`;
-  const why=`<p class="note">Put Pinnacle on your home screen: it opens full screen like any other app, starts faster and copes with a weak connection. Nothing to download from a store.</p>`;
-  if(APP.evt)return why+`<button class="btn rope" id="appInstall" type="button">Install Pinnacle</button>`;
-  if(APP.ios())return why+`<ol class="appsteps"><li>Tap <b>Share</b> ${SHARE_ICON} in Safari's toolbar.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
-    <p class="note">On iPhone this works in Safari: open the game there first if you're in another browser.</p>`;
-  return why+`<ol class="appsteps"><li>Open your browser's menu (<b>⋮</b> or <b>⋯</b>).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;}
+  if(APP.installed())return `<p class="note">${tt("Pinnacle is installed. Open it from your home screen for the full-screen game.")}</p>`;
+  const why=`<p class="note">${tt("Put Pinnacle on your home screen: it opens full screen like any other app, starts faster and copes with a weak connection. Nothing to download from a store.")}</p>`;
+  if(APP.evt)return why+`<button class="btn rope" id="appInstall" type="button">${tt("Install Pinnacle")}</button>`;
+  if(APP.ios())return why+`<ol class="appsteps"><li>${tt("Tap <b>Share</b> {icon} in Safari's toolbar.",{icon:SHARE_ICON})}</li><li>${tt("Choose <b>Add to Home Screen</b>, then <b>Add</b>.")}</li></ol>
+    <p class="note">${tt("On iPhone this works in Safari: open the game there first if you're in another browser.")}</p>`;
+  return why+`<ol class="appsteps"><li>${tt("Open your browser's menu (<b>⋮</b> or <b>⋯</b>).")}</li><li>${tt("Choose <b>Install app</b> or <b>Add to Home screen</b>.")}</li></ol>`;}
 function appSync(){const b=$("#appBody");if(b)b.innerHTML=appHtml();}
 document.addEventListener("click",async e=>{if(!e.target.closest||!e.target.closest("#appInstall")||!APP.evt)return;sfx("pop");
   const ev=APP.evt;APP.evt=null;try{await ev.prompt();const c=await ev.userChoice;if(c&&c.outcome==="accepted")LS.set("installed",1);}catch(err){}appSync();});
 
-function settingsHtml(){return `<div class="setrow">Tips <button class="btn ghost" data-set="tips">Show again</button></div>
-  <div class="setrow">Sound <button class="btn ghost" data-set="snd"></button></div>
-  <div class="setrow">Music <button class="btn ghost" data-set="mus"></button></div>
-  <div class="setrow vol"><label for="volFx">Effects volume</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol",1)*100)}"></div>
-  <div class="setrow vol"><label for="volMu">Music volume</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol",1)*100)}"></div>
-  ${document.documentElement.requestFullscreen?`<div class="setrow">Fullscreen <button class="btn ghost" data-set="fs"></button></div>`:""}
-  <div class="setrow">Privacy <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">Read</a></div>`;}
+function settingsHtml(){return `<div class="setrow"><label for="langSel">${tt("Language")}</label><select id="langSel" class="langsel">${LANGS.map(l=>`<option value="${l.id}" ${l.id===LANG?"selected":""}>${l.name}</option>`).join("")}</select></div>
+  <div class="setrow">${tt("Tips")} <button class="btn ghost" data-set="tips">${tt("Show again")}</button></div>
+  <div class="setrow">${tt("Sound")} <button class="btn ghost" data-set="snd"></button></div>
+  <div class="setrow">${tt("Music")} <button class="btn ghost" data-set="mus"></button></div>
+  <div class="setrow vol"><label for="volFx">${tt("Effects volume")}</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol",1)*100)}"></div>
+  <div class="setrow vol"><label for="volMu">${tt("Music volume")}</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol",1)*100)}"></div>
+  ${document.documentElement.requestFullscreen?`<div class="setrow">${tt("Fullscreen")} <button class="btn ghost" data-set="fs"></button></div>`:""}
+  <div class="setrow">${tt("Privacy")} <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">${tt("Read")}</a></div>`;}
+// (changing the language reloads the game in it; the climb carries on where it was)
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="langSel")setLang(e.target.value);});
+// a line of the expedition log: kept in English in the team, which both phones read, with the phrase and its parts,
+// so each phone can show it in its own language (older lines have only the English text)
+const logLine=(k,v)=>({at:Date.now(),text:k.replace(/\{(\w+)\}/g,(m,x)=>v[x]),k,v});
+const logText=l=>{if(l.k==="@round"&&l.parts)return tt(l.cat)+": "+l.parts.map(([n,w])=>tt("{name} "+w,{name:n})).join(", ")+".";if(!l.k)return l.text;const v={...l.v};if(v.camp)v.camp=tt(v.camp);if(v.gear)v.gear=tt(v.gear);if(v.label)v.label=tt(v.label);return tt(l.k,v);};
 function syncSettings(){document.querySelectorAll("[data-set]").forEach(b=>{const k=b.dataset.set;if(k==="tips")return;
-  b.textContent=(k==="snd"?SND.on:k==="mus"?MUSIC.on:!!document.fullscreenElement)?"On":"Off";});}
+  b.textContent=(k==="snd"?SND.on:k==="mus"?MUSIC.on:!!document.fullscreenElement)?tt("On"):tt("Off");});}
 // (the volume sliders: saved, and heard at once; a tick of the effects while sliding so the level can be judged)
 document.addEventListener("input",e=>{const id=e.target&&e.target.id;if(id!=="volFx"&&id!=="volMu")return;const v=Math.max(0,Math.min(1,e.target.value/100));
   LS.set(id==="volFx"?"sfxVol":"musicVol",v);if(typeof sndVolumes==="function")sndVolumes();if(id==="volFx")sfx("pop");});
@@ -439,7 +447,7 @@ const TV=()=>S.mode==="tv",PAD=()=>S.mode==="pad";
 const padLink=code=>location.origin+location.pathname+"#pad-"+code;
 const setMode=m=>{S.mode=m||null;document.body.classList.toggle("tv",m==="tv");document.body.classList.toggle("pad",m==="pad");
   if(typeof FX!=="undefined"&&FX.fit)requestAnimationFrame(()=>FX.fit&&FX.fit());}; // (the big screen lays the climb out differently)
-const qrHtml=code=>typeof QR!=="undefined"?QR.svg(padLink(code),{label:"QR code to join with your phone"}):"";
+const qrHtml=code=>typeof QR!=="undefined"?QR.svg(padLink(code),{label:tt("QR code to join with your phone")}):"";
 function renderLobby(invite){
   if(typeof MUSIC!=="undefined")MUSIC.want(true,"home"); // the full theme on the home screen (js/music.js)
   $("#teambar").innerHTML="";$("#homeBtn").hidden=true;$("#hud").hidden=true;
@@ -447,53 +455,53 @@ function renderLobby(invite){
   // the title screen (js/title.js) holds the menu; each menu item opens its own panel here, over the painting.
   // The name card shows with every panel that needs it (data-for)
   main.innerHTML=`
-    <button class="linkbtn back" id="backBtn">◀ Back</button>
-    ${invite?(invite.pad?`<div class="card" data-for="secJoin"><h3>Your phone is the controller</h3><p class="note">The climb plays on the big screen. Add your name below, then press Join.</p></div>`
-      :`<div class="card invite" id="secInv">${invite.char&&typeof avatarSrc==="function"?`<img class="invav" src="${avatarSrc(invite.char)}" alt="">`:""}<h3>${invite.by?`${esc(invite.by)} is waiting on the rope`:"You're invited"}</h3>
-        <p class="note">Join <strong>${esc(invite.name)}</strong> and climb together.</p>
-        <input type="text" id="invName" maxlength="24" placeholder="Your name" value="${esc(S.myName)}" autocomplete="nickname" aria-label="Your name"><button class="btn rope invgo" id="invJoin">${invite.by?`Join ${esc(invite.by)}`:"Join the rope team"}</button><div class="err" id="invErr"></div></div>`):""}
-    <div class="card" data-for="secNew secJoin secCont"><h3>Your name</h3>
-      <input type="text" id="myname" maxlength="24" placeholder="What your partner sees" value="${esc(S.myName)}" autocomplete="nickname">
+    <button class="linkbtn back" id="backBtn">◀ ${tt("Back")}</button>
+    ${invite?(invite.pad?`<div class="card" data-for="secJoin"><h3>${tt("Your phone is the controller")}</h3><p class="note">${tt("The climb plays on the big screen. Add your name below, then press Join.")}</p></div>`
+      :`<div class="card invite" id="secInv">${invite.char&&typeof avatarSrc==="function"?`<img class="invav" src="${avatarSrc(invite.char)}" alt="">`:""}<h3>${invite.by?tt("{name} is waiting on the rope",{name:esc(invite.by)}):tt("You're invited")}</h3>
+        <p class="note">${tt("Join <strong>{team}</strong> and climb together.",{team:esc(invite.name)})}</p>
+        <input type="text" id="invName" maxlength="24" placeholder="${tt("Your name")}" value="${esc(S.myName)}" autocomplete="nickname" aria-label="${tt("Your name")}"><button class="btn rope invgo" id="invJoin">${invite.by?tt("Join {name}",{name:esc(invite.by)}):tt("Join the rope team")}</button><div class="err" id="invErr"></div></div>`):""}
+    <div class="card" data-for="secNew secJoin secCont"><h3>${tt("Your name")}</h3>
+      <input type="text" id="myname" maxlength="24" placeholder="${tt("What your partner sees")}" value="${esc(S.myName)}" autocomplete="nickname">
     </div>
-    ${S.myTeams.length?`<div class="card" id="secCont"><h3>Continue expedition</h3><div class="teams">${S.myTeams.map(x=>`<button class="teamrow" data-code="${esc(x.code)}"><b>${esc(x.name)}</b><span>${esc(x.code)}</span></button>`).join("")}</div></div>`:""}
-    <div class="card" id="secJoin"><h3>Join team</h3>
-      <div class="row"><input type="text" id="jcode" maxlength="6" placeholder="Team code" autocomplete="off" style="text-transform:uppercase" value="${invite?esc(invite.code):""}"><button class="btn ${invite?"rope":""}" id="joinBtn">Join</button></div>
+    ${S.myTeams.length?`<div class="card" id="secCont"><h3>${tt("Continue expedition")}</h3><div class="teams">${S.myTeams.map(x=>`<button class="teamrow" data-code="${esc(x.code)}"><b>${esc(x.name)}</b><span>${esc(x.code)}</span></button>`).join("")}</div></div>`:""}
+    <div class="card" id="secJoin"><h3>${tt("Join team")}</h3>
+      <div class="row"><input type="text" id="jcode" maxlength="6" placeholder="${tt("Team code")}" autocomplete="off" style="text-transform:uppercase" value="${invite?esc(invite.code):""}"><button class="btn ${invite?"rope":""}" id="joinBtn">${tt("Join")}</button></div>
       <div class="err" id="joinErr"></div><div id="seats"></div>
     </div>
-    <div class="card" id="secNew"><h3>New expedition</h3>
-      <label class="note" for="tname">Rope team name</label>
-      <input type="text" id="tname" maxlength="32" placeholder="e.g. Summit Seekers">
-      <button class="btn ${invite?"":"rope"}" id="createBtn">Create rope team</button>
+    <div class="card" id="secNew"><h3>${tt("New expedition")}</h3>
+      <label class="note" for="tname">${tt("Rope team name")}</label>
+      <input type="text" id="tname" maxlength="32" placeholder="${tt("e.g. Summit Seekers")}">
+      <button class="btn ${invite?"":"rope"}" id="createBtn">${tt("Create rope team")}</button>
       <div class="err" id="createErr"></div>
     </div>
-    <div class="card" id="secTv"><h3>Play on a big screen</h3>
-      <p class="note">This screen shows the climb and the questions. Each climber scans a QR code with their phone, and the phone becomes the controller.</p>
-      <button class="btn rope" id="tvBtn">Show the QR code</button>
-      <p class="note" style="margin-top:14px">Already climbing? Put a team on this screen with its code:</p>
-      <div class="row"><input type="text" id="tvcode" maxlength="6" placeholder="Team code" autocomplete="off" style="text-transform:uppercase"><button class="btn" id="tvOpenBtn">Show team</button></div>
+    <div class="card" id="secTv"><h3>${tt("Play on a big screen")}</h3>
+      <p class="note">${tt("This screen shows the climb and the questions. Each climber scans a QR code with their phone, and the phone becomes the controller.")}</p>
+      <button class="btn rope" id="tvBtn">${tt("Show the QR code")}</button>
+      <p class="note" style="margin-top:14px">${tt("Already climbing? Put a team on this screen with its code:")}</p>
+      <div class="row"><input type="text" id="tvcode" maxlength="6" placeholder="${tt("Team code")}" autocomplete="off" style="text-transform:uppercase"><button class="btn" id="tvOpenBtn">${tt("Show team")}</button></div>
       <div class="err" id="tvErr"></div>
     </div>
-    <div class="card" id="secHow"><h3>How to play</h3>
-      <p class="note">You and your partner pick a mountain on the map and climb it together, one question per pitch, from base camp to the summit.</p>
+    <div class="card" id="secHow"><h3>${tt("How to play")}</h3>
+      <p class="note">${tt("You and your partner pick a mountain on the map and climb it together, one question per pitch, from base camp to the summit.")}</p>
       <ul class="qrules">
-        <li><b>Your own climb.</b> Every question has four answers. You both lock one in, in secret. Answer right and you climb a pitch; wrong, and you fall.</li>
-        <li><b>The rope.</b> You're tied together and can be at most ${MAX_GAP} pitches apart. Get further ahead and the rope jerks and holds you until your partner catches up, so help each other.</li>
-        <li><b>Hooks.</b> During a question, clip a hook into the wall where you hang. It stays there: a fall, yours or your partner's, stops at the highest hook below. With no hook below, you fall back to the last camp (the rope catches you ${MAX_GAP} pitches below your partner).</li>
-        <li><b>Gear.</b> Chalk wipes out two wrong answers. A hint gives you a clue.</li>
-        <li><b>Maps.</b> ${MAPS.map(M=>esc(M.name)).join(", ")}: six mountains each, along a trail. Climb one to open the next step, sometimes one mountain, sometimes a choice of two. Climb a map's summit to collect it and open the next. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.</li>
-        <li><b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.</li>
-        <li><b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.</li></ul></div>
-    <div class="card" id="secProf"><h3>Climber profile</h3><div id="profBody">${typeof profileHtml==="function"?profileHtml():""}</div></div>
-    <div class="card" id="secAcct"><h3>Account</h3><div id="acctBody" class="acct"></div></div>
-    <div class="card" id="secApp"><h3>Get the app</h3><div id="appBody">${appHtml()}</div></div>
-    <div class="card" id="secSet"><h3>Settings</h3>
+        <li>${tt("<b>Your own climb.</b> Every question has four answers. You both lock one in, in secret. Answer right and you climb a pitch; wrong, and you fall.")}</li>
+        <li>${tt("<b>The rope.</b> You're tied together and can be at most {n} pitches apart. Get further ahead and the rope jerks and holds you until your partner catches up, so help each other.",{n:MAX_GAP})}</li>
+        <li>${tt("<b>Hooks.</b> During a question, clip a hook into the wall where you hang. It stays there: a fall, yours or your partner's, stops at the highest hook below. With no hook below, you fall back to the last camp (the rope catches you {n} pitches below your partner).",{n:MAX_GAP})}</li>
+        <li>${tt("<b>Gear.</b> Chalk wipes out two wrong answers. A hint gives you a clue.")}</li>
+        <li>${tt("<b>Maps.</b> {maps}: six mountains each, along a trail. Climb one to open the next step, sometimes one mountain, sometimes a choice of two. Climb a map's summit to collect it and open the next. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.",{maps:MAPS.map(M=>esc(M.name)).join(", ")})}</li>
+        <li>${tt("<b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.")}</li>
+        <li>${tt("<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.")}</li></ul></div>
+    <div class="card" id="secProf"><h3>${tt("Climber profile")}</h3><div id="profBody">${typeof profileHtml==="function"?profileHtml():""}</div></div>
+    <div class="card" id="secAcct"><h3>${tt("Account")}</h3><div id="acctBody" class="acct"></div></div>
+    <div class="card" id="secApp"><h3>${tt("Get the app")}</h3><div id="appBody">${appHtml()}</div></div>
+    <div class="card" id="secSet"><h3>${tt("Settings")}</h3>
       ${settingsHtml()}
     </div>`;
   drawTopo(null);
   $("#myname").onchange=readName;
   $("#createBtn").onclick=createTeam;
   $("#tvBtn").onclick=()=>openScreen(randCode());
-  const tvOpen=()=>{const c=($("#tvcode").value||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$("#tvErr").textContent="Team codes are 6 letters and digits.";return;}openScreen(c);};
+  const tvOpen=()=>{const c=($("#tvcode").value||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$("#tvErr").textContent=tt("Team codes are 6 letters and digits.");return;}openScreen(c);};
   $("#tvOpenBtn").onclick=tvOpen;$("#tvcode").onkeydown=e=>{if(e.key==="Enter")tvOpen();};
   $("#joinBtn").onclick=()=>joinTeam();
   $("#jcode").onkeydown=e=>{if(e.key==="Enter")joinTeam();};
@@ -510,9 +518,9 @@ function renderLobby(invite){
   $("#backBtn").onclick=()=>{sfx("pop");close();};
   main.onkeydown=e=>{if(e.key==="Escape")close();};
   // (Continue says where the climber is: the next map to work on and the stars won there)
-  const where=typeof profWhere==="function"?profWhere(profile()):null,wsub=where?(where.all?`All maps collected · ${where.stars} of ${where.of} stars`:`Next: ${where.name} · ${where.stars} of ${where.of} stars`):"";
-  showHome([...(S.myTeams.length?[{id:"secCont",label:"Continue",sub:wsub}]:[]),{id:"secNew",label:"New expedition"},{id:"secTv",label:"Big screen"},{id:"secJoin",label:"Join team"},
-    {id:"secHow",label:"How to play"},...(APP.installed()?[]:[{id:"secApp",label:"Get the app"}]),{id:"secSet",label:"Settings"}],open);
+  const where=typeof profWhere==="function"?profWhere(profile()):null,wsub=where?(where.all?tt("All maps collected · {s} of {of} stars",{s:where.stars,of:where.of}):tt("Next: {map} · {s} of {of} stars",{map:where.name,s:where.stars,of:where.of})):"";
+  showHome([...(S.myTeams.length?[{id:"secCont",label:tt("Continue"),sub:wsub}]:[]),{id:"secNew",label:tt("New expedition")},{id:"secTv",label:tt("Big screen")},{id:"secJoin",label:tt("Join team")},
+    {id:"secHow",label:tt("How to play")},...(APP.installed()?[]:[{id:"secApp",label:tt("Get the app")}]),{id:"secSet",label:tt("Settings")}],open);
   // (the title is rebuilt with no panel open, as when a sign-in completes and the account's teams come in: its logo and
   // menu come back, unless a sheet such as the profile is still open over it; left stepped aside, the title was empty)
   if(!invite&&!document.querySelector(".gscreen:not([data-closing])"))homeMenu(true);
@@ -525,40 +533,40 @@ function renderLobby(invite){
   syncSettings();
 }
 async function createTeam(){
-  const err=$("#createErr");const me=readName();if(!me){err.textContent="Add your name first.";$("#myname").focus();return;}
-  const name=($("#tname").value||"").trim()||"Rope Team";const code=randCode();
+  const err=$("#createErr");const me=readName();if(!me){err.textContent=tt("Add your name first.");$("#myname").focus();return;}
+  const name=($("#tname").value||"").trim()||tt("Rope Team");const code=randCode();
   const btn=$("#createBtn");btn.disabled=true;
   const t={name,code,createdAt:Date.now(),createdBy:S.uid,members:{[S.uid]:{name:me,joined:Date.now()}},
     exp:newExp(1),round:{id:0,phase:"map",votes:{}},log:[{at:Date.now(),text:`${name} roped up and opened the map.`}],stats:{rounds:0,summits:0,falls:0}};
   try{await fb.put("teams/"+code,t);rememberTeam(code,name);openTeam(code);}
-  catch(e){err.textContent="Couldn't create the team. Check your connection and try again.";btn.disabled=false;}
+  catch(e){err.textContent=tt("Couldn't create the team. Check your connection and try again.");btn.disabled=false;}
 }
 async function joinTeam(){
   const code=($("#jcode").value||"").trim().toUpperCase();const err=$("#joinErr");err.textContent="";$("#seats").innerHTML="";
-  if(!/^[A-Z0-9]{6}$/.test(code)){err.textContent="Team codes are 6 letters and digits.";return;}
-  const me=readName();if(!me){err.textContent="Add your name first.";$("#myname").focus();return;}
+  if(!/^[A-Z0-9]{6}$/.test(code)){err.textContent=tt("Team codes are 6 letters and digits.");return;}
+  const me=readName();if(!me){err.textContent=tt("Add your name first.");$("#myname").focus();return;}
   try{
     const {val,etag}=await fb.getTagged("teams/"+code);const t=fixTeam(val);
     if(!t&&S.wantPad===code){ // (the big screen only shows the code: the first phone to scan it makes the team)
-      const nt={name:"Rope Team",code,createdAt:Date.now(),createdBy:S.uid,members:{[S.uid]:{name:me,joined:Date.now()}},
+      const nt={name:tt("Rope Team"),code,createdAt:Date.now(),createdBy:S.uid,members:{[S.uid]:{name:me,joined:Date.now()}},
         exp:newExp(1),round:{id:0,phase:"map",votes:{}},log:[{at:Date.now(),text:`${me} roped up and opened the map.`}],stats:{rounds:0,summits:0,falls:0}};
-      if(!(await fb.put("teams/"+code,nt,etag))){err.textContent="Someone else just joined. Press Join again.";return;}
+      if(!(await fb.put("teams/"+code,nt,etag))){err.textContent=tt("Someone else just joined. Press Join again.");return;}
       rememberTeam(code,nt.name);openTeam(code);return;}
-    if(!t){err.textContent="No rope team with that code.";return;}
+    if(!t){err.textContent=tt("No rope team with that code.");return;}
     const ids=Object.keys(t.members);
     if(ids.includes(S.uid)){rememberTeam(code,t.name);openTeam(code);return;}
     if(ids.length>=2&&simOf(t)){delete t.members[SIM];if(t.exp.up[SIM]!=null){t.exp.up[S.uid]=t.exp.up[SIM];delete t.exp.up[SIM];}
       if(t.round.leader===SIM)t.round.leader=S.uid;if(t.round.votes[SIM]){t.round.votes[S.uid]=t.round.votes[SIM];delete t.round.votes[SIM];}}
     else if(ids.length>=2){
-      err.textContent="This rope team already has two climbers. Playing on a new device? Take over your own place:";
+      err.textContent=tt("This rope team already has two climbers. Playing on a new device? Take over your own place:");
       $("#seats").innerHTML=`<div class="actions" style="margin-top:8px">${ids.map(id=>`<button class="btn ghost" data-id="${esc(id)}">I'm ${esc(t.members[id].name||"this climber")}</button>`).join("")}</div>`;
       $("#seats").querySelectorAll("button").forEach(b=>b.onclick=()=>takeSeat(code,b.dataset.id));
       return;}
     t.members[S.uid]={name:me,joined:Date.now()};
     t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`${me} clipped into the rope.`});
-    if(!(await fb.put("teams/"+code,t,etag))){err.textContent="The team just changed. Press Join again.";return;}
+    if(!(await fb.put("teams/"+code,t,etag))){err.textContent=tt("The team just changed. Press Join again.");return;}
     rememberTeam(code,t.name);openTeam(code);
-  }catch(e){err.textContent="Couldn't join. Check your connection and try again.";}
+  }catch(e){err.textContent=tt("Couldn't join. Check your connection and try again.");}
 }
 async function takeSeat(code,old){
   const err=$("#joinErr");
@@ -567,9 +575,9 @@ async function takeSeat(code,old){
     if(t.round.leader===old)t.round.leader=S.uid;
     if(t.exp.up[old]!=null){t.exp.up[S.uid]=t.exp.up[old];delete t.exp.up[old];}
     if(t.round.votes[old]){t.round.votes[S.uid]=t.round.votes[old];delete t.round.votes[old];}
-    if(!(await fb.put("teams/"+code,t,etag))){err.textContent="The team just changed. Try again.";return;}
+    if(!(await fb.put("teams/"+code,t,etag))){err.textContent=tt("The team just changed. Try again.");return;}
     rememberTeam(code,t.name);openTeam(code);
-  }catch(e){err.textContent="Couldn't take over that place. Try again.";}
+  }catch(e){err.textContent=tt("Couldn't take over that place. Try again.");}
 }
 
 /* ============================== GAME SESSION ============================== */
@@ -607,13 +615,13 @@ function updateOnline(){const n=now();S.online=new Set(Object.entries(S.pres||{}
 function openTeam(code){
   const pad=S.wantPad===code;closeTeam();setMode(pad?"pad":null);
   S.code=code;hideHome();$("#main").hidden=false;if(typeof MUSIC!=="undefined")MUSIC.want(true,"climb");try{history.replaceState(null,"",(pad?"#pad-":"#t-")+code);}catch(e){}
-  const main=$("#main");main.className="";main.innerHTML=`<div class="panel"><p class="note">Clipping in…</p></div>`;
+  const main=$("#main");main.className="";main.innerHTML=`<div class="panel"><p class="note">${tt("Clipping in…")}</p></div>`;
   let first=true;
   S.unsubTeam=fb.listen("teams/"+code,raw=>{
     const t=fixTeam(raw);
-    if(!t||!t.members[S.uid]){if(first||S.team){toast(t?"You're not on this rope team.":"That rope team doesn't exist.");goLobby();}return;}
+    if(!t||!t.members[S.uid]){if(first||S.team){toast(t?tt("You're not on this rope team."):tt("That rope team doesn't exist."));goLobby();}return;}
     joinSeen(S.team,t);first=false;S.team=t;S.names={};
-    for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||"Partner";
+    for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||tt("Partner");
     if(t.round.id!==S.ansRound)subAnswers(t.round.id);
     render();if(t.round.phase==="pre")climbOn();
   });
@@ -627,13 +635,13 @@ function openScreen(code){
   const main=$("#main");main.hidden=false;
   const waiting=()=>{S.team=null;S.panelKey=null;$("#hud").hidden=true;document.body.classList.remove("atmap");renderWorld(null);drawTopo(null);$("#teambar").innerHTML="";$("#homeBtn").hidden=false;
     main.className="tvwait";main.innerHTML=`<div class="panel tvcard"><div class="tvqr">${qrHtml(code)}</div>
-      <div><div class="clabel">Play on this screen</div><div class="qtitle">Scan to climb</div>
-      <ol class="tvsteps"><li>Point your phone's camera at the code.</li><li>Add your name and press Join.</li><li>Your phone is the controller; the climb plays here.</li></ol>
-      <p class="note">Two climbers can rope up. No camera? Open the game on your phone, choose Join team and type <strong>${esc(code)}</strong>.</p></div></div>`;};
+      <div><div class="clabel">${tt("Play on this screen")}</div><div class="qtitle">${tt("Scan to climb")}</div>
+      <ol class="tvsteps"><li>${tt("Point your phone's camera at the code.")}</li><li>${tt("Add your name and press Join.")}</li><li>${tt("Your phone is the controller; the climb plays here.")}</li></ol>
+      <p class="note">${tt("Two climbers can rope up. No camera? Open the game on your phone, choose Join team and type <strong>{code}</strong>.",{code:esc(code)})}</p></div></div>`;};
   waiting();
   S.unsubTeam=fb.listen("teams/"+code,raw=>{const t=fixTeam(raw);if(t)joinSeen(S.team,t);
     if(!t||!memberIds(t).length){if(S.team||main.className!=="tvwait")waiting();return;}
-    S.team=t;S.names={};for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||"Climber";
+    S.team=t;S.names={};for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||tt("Climber");
     if(t.round.id!==S.ansRound)subAnswers(t.round.id);render();});
   beat();S.presTimer=setInterval(beat,25000);WAKE.on();
   S.unsubPres=fb.listen(`presence/${code}`,p=>{S.pres=p||{};updateOnline();});
@@ -681,36 +689,36 @@ function portrait(L){if(PORT.has(L))return PORT.get(L);
 function mapHtml(t){
   const e=t.exp,L=lens(e),tot=total(e),at=e.pitch,dim=["s0","s1","s2"],camps=campStops(e);
   const pit=(gi,n,live)=>`<span class="pit ${live?(gi<at?"done":gi===at?"now":""):""}">${n}${live&&(e.hooks||[]).includes(gi+1)?ICON.hook:""}</span>`;
-  const stop=(icon,name,alt,i)=>`<div class="mrow">${icon}<div class="mstop ${i===at?"here":""}">${name}<small>${fmt(alt)} m${i===at?" · you are here":""}${e.anchor===i&&i>0?" · falls stop here":""}</small></div></div>`;
+  const stop=(icon,name,alt,i)=>`<div class="mrow">${icon}<div class="mstop ${i===at?"here":""}">${name}<small>${fmt(alt)} m${i===at?" · "+tt("you are here"):""}${e.anchor===i&&i>0?" · "+tt("falls stop here"):""}</small></div></div>`;
   const stage=(s,start)=>{let h="";
-    if(s===0)h=`<div class="mopt"><b>Approach</b>${stageTiers(e,0).map((k,i)=>pit(start+i,i+1,1)).join("")}</div>`;
+    if(s===0)h=`<div class="mopt"><b>${tt("Approach")}</b>${stageTiers(e,0).map((k,i)=>pit(start+i,i+1,1)).join("")}</div>`;
     else{const opt=FORKS[s-1].A,live=!!e.choice[s-1];
-      h=`<div class="mopt"><b>${opt.name}</b>${stageTiers(e,s,"A").map((k,i)=>pit(start+i,i+1,live)).join("")}</div>`;}
+      h=`<div class="mopt"><b>${tt(opt.name)}</b>${stageTiers(e,s,"A").map((k,i)=>pit(start+i,i+1,live)).join("")}</div>`;}
     return `<div class="mstage ${dim[s]}">${h}</div>`;};
   const c1=L[0],c2=L[0]+(L[1]||0);
-  return `<h3>Route map</h3><div class="map">
-    ${stop(ICON.flag,"Summit",mAlt(e,ALT.top),e.choice[1]?tot:-1)}${stage(2,c2)}
-    ${stop(ICON.tent,"Camp II",mAlt(e,ALT.c2),e.choice[0]?c2:-1)}${stage(1,c1)}
-    ${stop(ICON.tent,"Camp I",mAlt(e,ALT.c1),c1)}${stage(0,0)}
-    ${stop(ICON.tent,"Base camp",mAlt(e,ALT.base),0)}</div>
-    <div class="mlegend"><span><span class="pit done"></span> climbed</span><span><span class="pit now" style="animation:none"></span> this pitch</span><span>${ICON.hook} hook</span></div>`;}
-const stars=run=>{const n=ascentStars(run);return `<span class="stars" role="img" aria-label="${n} of 3 stars">${ICON.star.repeat(n)}${ICON.starOff.repeat(3-n)}</span>`;};
+  return `<h3>${tt("Route map")}</h3><div class="map">
+    ${stop(ICON.flag,tt("Summit"),mAlt(e,ALT.top),e.choice[1]?tot:-1)}${stage(2,c2)}
+    ${stop(ICON.tent,tt("Camp II"),mAlt(e,ALT.c2),e.choice[0]?c2:-1)}${stage(1,c1)}
+    ${stop(ICON.tent,tt("Camp I"),mAlt(e,ALT.c1),c1)}${stage(0,0)}
+    ${stop(ICON.tent,tt("Base camp"),mAlt(e,ALT.base),0)}</div>
+    <div class="mlegend"><span><span class="pit done"></span> ${tt("climbed")}</span><span><span class="pit now" style="animation:none"></span> ${tt("this pitch")}</span><span>${ICON.hook} ${tt("hook")}</span></div>`;}
+const stars=run=>{const n=ascentStars(run);return `<span class="stars" role="img" aria-label="${tt("{n} of 3 stars",{n})}">${ICON.star.repeat(n)}${ICON.starOff.repeat(3-n)}</span>`;};
 
 /* ============================== THE MENU ==============================
    Over the climb: the route map, the team's record and log, the settings, the invite and the way out. */
 function openMenu(){const t=S.team,el=$("#menu");if(!t||!el)return;
   const st=t.stats||{},b=st.best,two=memberIds(t).length>1;
   const row=(k,v)=>`<div class="line"><span class="who">${k}</span><span class="what">${v}</span></div>`;
-  el.innerHTML=`<div class="panel msheet" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="mhead"><div><div class="clabel">Rope team · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn" id="menuX" type="button" aria-label="Close">${ICON.x}</button></div>
+  el.innerHTML=`<div class="panel msheet" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
+    <div class="mhead"><div><div class="clabel">${tt("Rope team")} · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn" id="menuX" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
     <div class="mbody">
       <section>${mapHtml(t)}</section>
-      <section><h3>Team record</h3><div class="lines">${row("Summits",st.summits||0)}${b?row("Best ascent",`${stars(b)} ${b.right}/${b.q} right${b.ms?` · ${fmtDur(b.ms)}`:""}`):""}${row("Questions",st.rounds||0)}${two?row("In sync",st.synced||0):""}${row("Falls",st.falls||0)}</div></section>
-      <section><h3>Expedition log</h3><ol class="log">${t.log.slice(-12).reverse().map(l=>`<li>${esc(l.text)}</li>`).join("")}</ol></section>
-      <section><h3>Settings</h3>${settingsHtml()}</section>
+      <section><h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"),st.summits||0)}${b?row(tt("Best ascent"),`${stars(b)} ${tt("{r}/{q} right",{r:b.right,q:b.q})}${b.ms?` · ${fmtDur(b.ms)}`:""}`):""}${row(tt("Questions"),st.rounds||0)}${two?row(tt("In sync"),st.synced||0):""}${row(tt("Falls"),st.falls||0)}</div></section>
+      <section><h3>${tt("Expedition log")}</h3><ol class="log">${t.log.slice(-12).reverse().map(l=>`<li>${esc(logText(l))}</li>`).join("")}</ol></section>
+      <section><h3>${tt("Settings")}</h3>${settingsHtml()}</section>
       ${simHtml(t)}
     </div>
-    <div class="actions mfoot"><button class="btn rope" id="menuBack">Back to the climb</button><button class="btn" id="menuInvite">${two?"Share invite link":"Invite partner"}</button><button class="btn ghost" id="menuLeave">Leave to title</button></div></div>`;
+    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two?tt("Share invite link"):tt("Invite partner")}</button><button class="btn ghost" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
   el.hidden=false;syncSettings();sfx("pop");
   el.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>setSim(b.dataset.sim==="off"?null:+b.dataset.sim));
   $("#menuX").onclick=$("#menuBack").onclick=closeMenu;$("#menuInvite").onclick=invite;$("#menuLeave").onclick=goLobby;
@@ -721,16 +729,16 @@ function openMenu(){const t=S.team,el=$("#menu");if(!t||!el)return;
 const SIM="sim",SIM_RATES=[25,50,75,100];
 const simOf=t=>t&&t.members&&t.members[SIM]&&t.members[SIM].sim!=null?t.members[SIM]:null;
 function simHtml(t){const sm=simOf(t),n=memberIds(t).length;if(TV()||(!sm&&n>1))return "";
-  return `<section><h3>Simulated partner</h3><p class="simnote">${sm?"A stand-in is on the rope with you. It answers right this often:":"Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?"}</p>
-    <div class="actions simrow">${SIM_RATES.map(r=>`<button class="btn ${sm&&sm.sim===r?"rope":"ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm?`<button class="btn ghost" data-sim="off">Remove</button>`:""}</div></section>`;}
+  return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm?tt("A stand-in is on the rope with you. It answers right this often:"):tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
+    <div class="actions simrow">${SIM_RATES.map(r=>`<button class="btn ${sm&&sm.sim===r?"rope":"ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm?`<button class="btn ghost" data-sim="off">${tt("Remove")}</button>`:""}</div></section>`;}
 function setSim(rate){
   guarded(t=>{const sm=simOf(t);
     if(rate==null){if(!sm)return null;delete t.members[SIM];if(t.exp.up)delete t.exp.up[SIM];delete t.round.votes[SIM];if(t.round.leader===SIM)t.round.leader=S.uid;
-      t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:"The simulated partner left the rope."});return t;}
+      t.log=t.log.slice(-39);t.log.push(logLine("The simulated partner left the rope.",{}));return t;}
     if(sm){sm.sim=rate;return t;}
     if(memberIds(t).length>1)return null;
-    t.members[SIM]={name:"Sim climber",joined:Date.now(),sim:rate};
-    t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`A simulated partner clipped in (right ${rate}% of the time).`});return t;}).then(()=>{closeMenu();setTimeout(updateOnline,600);toast(rate==null?"Simulated partner removed":`Simulated partner: right ${rate}% of the time`);});}
+    t.members[SIM]={name:tt("Sim climber"),joined:Date.now(),sim:rate};
+    t.log=t.log.slice(-39);t.log.push(logLine("A simulated partner clipped in (right {rate}% of the time).",{rate}));return t;}).then(()=>{closeMenu();setTimeout(updateOnline,600);toast(rate==null?tt("Simulated partner removed"):tt("Simulated partner: right {rate}% of the time",{rate}));});}
 // (run from the tick, by the one real climber: the stand-in's answer a few seconds into the question, and its votes)
 function simTick(t){const sm=simOf(t);if(!sm||!t.members[S.uid])return;const r=t.round;
   if(r.phase==="answer"){if(S.answers[SIM]||S._simSent===r.id)return;
@@ -747,18 +755,18 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 // it is when the player leaves the game to wait, so that's when the game asks to tell them when their partner joins
 async function invite(){const t=S.team;if(!t)return;const l=inviteLink(t.code);askNotify();
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){
-    try{await navigator.share({title:"Pinnacle",text:`Rope up with me on Pinnacle (team code ${t.code})`,url:l});return;}catch(e){if(e&&e.name==="AbortError")return;}}
-  try{await navigator.clipboard.writeText(l);toast("Invite link copied");}catch(e){toast("Invite link: "+l);}}
+    try{await navigator.share({title:"Pinnacle",text:tt("Rope up with me on Pinnacle (team code {code})",{code:t.code}),url:l});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(l);toast(tt("Invite link copied"));}catch(e){toast(tt("Invite link: {link}",{link:l}));}}
 
 /* ---------- someone joins the rope team: everyone already on it hears about it at once (a word, a fanfare, a buzz).
    With the game in the background the tab's title blinks, and, where the player has allowed it, the phone shows a
    notification (only while the page is still open somewhere: there is no push server). ---------- */
 function joinSeen(was,t){if(!was||was.code!==t.code||window.TEST)return;
   const fresh=Object.keys(t.members).filter(id=>!was.members[id]&&id!==S.uid&&id!==SIM);if(!fresh.length)return;
-  const name=(t.members[fresh[0]].name||"Your partner").slice(0,24),msg=TV()?`${name} roped up!`:`${name} joined the rope! You can climb together now.`;
+  const name=(t.members[fresh[0]].name||tt("Your partner")).slice(0,24),msg=TV()?tt("{name} roped up!",{name}):tt("{name} joined the rope! You can climb together now.",{name});
   toast(msg);sfx("fanfare");if(typeof buzz==="function")buzz("arrive");
   if(document.visibilityState==="hidden"){titleBlink(`${name} joined!`);
-    if("Notification" in window&&Notification.permission==="granted"){const o={body:`${name} joined ${t.name||"your rope team"}. Time to climb.`,icon:"assets/icon-192.png",tag:"join-"+t.code};
+    if("Notification" in window&&Notification.permission==="granted"){const o={body:tt("{name} joined {team}. Time to climb.",{name,team:t.name||tt("your rope team")}),icon:"assets/icon-192.png",tag:"join-"+t.code};
       (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null)).then(r=>r?r.showNotification("Pinnacle",o):new Notification("Pinnacle",o)).catch(()=>{});}}}
 // (the title takes turns with the news until the player comes back)
 function titleBlink(text){const base=document.title.replace(/^● .*? · /,"");let on=false;clearInterval(titleBlink.t);
@@ -780,8 +788,8 @@ function renderBar(){
   const t=S.team;if(!t){$("#teambar").innerHTML="";return;}
   const ids=memberIds(t);$("#teambar").classList.toggle("full",ids.length>1);
   $("#teambar").innerHTML=`<span class="teamname">${esc(t.name)}</span>
-   <button class="chip" id="codeChip" title="Copy invite link">${esc(t.code)}<span class="long"> · copy invite link</span></button>
-   <span class="climbers">${ids.map(id=>`<span class="climber"><i class="dot ${id===S.uid||S.online.has(id)?"on":""}"></i>${esc(nameOf(id))}</span>`).join("")}${ids.length<2?'<span class="climber"><i class="dot"></i>Waiting for partner</span>':""}</span>`;
+   <button class="chip" id="codeChip" title="${tt("Copy invite link")}">${esc(t.code)}<span class="long"> · ${tt("copy invite link")}</span></button>
+   <span class="climbers">${ids.map(id=>`<span class="climber"><i class="dot ${id===S.uid||S.online.has(id)?"on":""}"></i>${esc(nameOf(id))}</span>`).join("")}${ids.length<2?`<span class="climber"><i class="dot"></i>${tt("Waiting for partner")}</span>`:""}</span>`;
   $("#codeChip").onclick=invite;
   // (phones: the radio opens from the bar, where a dot shows a message waiting)
   const rb=$("#radioBtn");if(rb){rb.hidden=ids.length<2||TV();rb.classList.toggle("unread",!!S.unread&&!S.radioOpen);rb.setAttribute("aria-pressed",!!S.radioOpen);}
@@ -790,9 +798,9 @@ function renderBar(){
 function render(){
   const t=S.team;if(!t)return;renderBar();
   const main=$("#main");
-  if(!main.classList.contains("game2")){main.className="game2";main.innerHTML=`<button class="qgrab" id="qgrab" type="button" aria-expanded="true"><span>Less</span></button><div class="panel qpanel" id="panel"></div><div class="card radio2" id="radio"></div>`;S.hudHtml=S.radioKey=null;
+  if(!main.classList.contains("game2")){main.className="game2";main.innerHTML=`<button class="qgrab" id="qgrab" type="button" aria-expanded="true"><span>${tt("Less")}</span></button><div class="panel qpanel" id="panel"></div><div class="card radio2" id="radio"></div>`;S.hudHtml=S.radioKey=null;
     // (on a phone, the cards after a question can fold down to how it went and the button on, so the climb has the screen)
-    const gb=$("#qgrab");const sync=()=>{const m=!!LS.get("qmin",false);document.body.classList.toggle("qmin",m);gb.setAttribute("aria-expanded",String(!m));gb.firstChild.textContent=m?"More":"Less";};
+    const gb=$("#qgrab");const sync=()=>{const m=!!LS.get("qmin",false);document.body.classList.toggle("qmin",m);gb.setAttribute("aria-expanded",String(!m));gb.firstChild.textContent=m?tt("More"):tt("Less");};
     gb.onclick=()=>{LS.set("qmin",!LS.get("qmin",false));sfx("pop");sync();};sync();}
   // a result seen as it happens waits a beat: the answers show first, then (with the climb) how it went
   const r=t.round;
@@ -822,14 +830,14 @@ function renderHud(t){
   const lost=S.prevRope!=null&&S.prevRope>e.rope&&S.prevN===e.n?S.prevRope:e.rope;S.prevRope=e.rope;S.prevN=e.n;
   const n=Math.max(MT(e).hooks,e.rope,lost);
   // (each climber's own pitch under their name; the one ahead is framed in red)
-  const who=ids.map(id=>{const p=posOf(e,id),s2=stageOf(e,p);return `<div class="who ${pid&&p===top&&gap!==0?"lead":""}"><img class="port" src="${portrait(lookOf(t,id))}" alt=""><div><div class="nm">${ptag(t,id)} ${esc(S.names[id]||nameOf(id))}${id===S.uid?" (you)":""}</div>
-    <span class="role belay">Pitch ${Math.min(s2.i+1,s2.n)}/${s2.n}</span></div></div>`;}).join("");
-  const hearts=`<div class="hearts ${lost>e.rope?"spend":""}" title="Hooks left to clip: a fall stops at the highest hook below you." aria-label="${e.rope} hooks left">${e.rope?ICON.hook:ICON.hookUsed}<span class="hlbl">Hooks</span><b>${e.rope}</b></div>`;
+  const who=ids.map(id=>{const p=posOf(e,id),s2=stageOf(e,p);return `<div class="who ${pid&&p===top&&gap!==0?"lead":""}"><img class="port" src="${portrait(lookOf(t,id))}" alt=""><div><div class="nm">${ptag(t,id)} ${esc(S.names[id]||nameOf(id))}${id===S.uid?" "+tt("(you)"):""}</div>
+    <span class="role belay">${tt("Pitch {i}/{n}",{i:Math.min(s2.i+1,s2.n),n:s2.n})}</span></div></div>`;}).join("");
+  const hearts=`<div class="hearts ${lost>e.rope?"spend":""}" title="${tt("Hooks left to clip: a fall stops at the highest hook below you.")}" aria-label="${tt("{n} hooks left",{n:e.rope})}">${e.rope?ICON.hook:ICON.hookUsed}<span class="hlbl">${tt("Hooks")}</span><b>${e.rope}</b></div>`;
   // (the hooks left show on the hook button with the other gear, not up here)
   const html=`<div class="hud-l">${who}</div>
-   <div class="hud-r"><div class="stat">${ICON.mtn}<span class="k">Alt</span><span class="v">${fmt(alt)} m</span></div>
-     ${pid?`<div class="stat">${ICON.rope}<span class="k">Gap</span><span class="v">${Math.abs(gap)}/${MAX_GAP}</span></div>`:""}
-     <div class="stat">${ICON.flag}<span class="k">Pitch</span><span class="v">${Math.min(so.i+1,so.n)}/${so.n}</span></div></div>`;
+   <div class="hud-r"><div class="stat">${ICON.mtn}<span class="k">${tt("Alt")}</span><span class="v">${fmt(alt)} m</span></div>
+     ${pid?`<div class="stat">${ICON.rope}<span class="k">${tt("Gap")}</span><span class="v">${Math.abs(gap)}/${MAX_GAP}</span></div>`:""}
+     <div class="stat">${ICON.flag}<span class="k">${tt("Pitch")}</span><span class="v">${Math.min(so.i+1,so.n)}/${so.n}</span></div></div>`;
   if(S.hudHtml!==html){S.hudHtml=html;$("#hud").innerHTML=html;}
 }
 // seconds left on a question's clock: more than its length during the count before it starts, below zero once it's over
@@ -843,7 +851,7 @@ function panelArt(t){const m=t.exp.m&&MOUNTAINS[t.exp.m],A=MAPS[m?m.map:currentM
 // difficulty as filled and empty triangles: k of n (questions and routes out of 4, mountains out of 3)
 const tierMarks=(k,n=4)=>`<span class="tier" aria-label="difficulty ${k} of ${n}">${"▲".repeat(k)}<i>${"▲".repeat(n-k)}</i></span>`;
 // "Stage 2 · Pitch 3/5": where a pitch sits on the whole climb
-const pitchLabel=(e,p)=>{const so=stageOf(e,p);return `Stage ${so.s+1} · Pitch ${Math.min(so.i+1,so.n)}/${so.n}`;};
+const pitchLabel=(e,p)=>{const so=stageOf(e,p);return tt("Stage {s} · Pitch {i}/{n}",{s:so.s+1,i:Math.min(so.i+1,so.n),n:so.n});};
 
 function renderPanel(t){
   const r=t.round,e=t.exp,panel=$("#panel"),mine=S.answers[S.uid];
@@ -856,7 +864,7 @@ function renderPanel(t){
   // (where the question and its answers sit now, so after the redraw they can glide from there)
   const was=(r.phase==="answer"||r.phase==="reveal")&&S.flipRid===r.id?flipFirst(panel):null;S.flipRid=r.id;
   if(S.step!==step){S.step=step;$("#main").scrollTop=0;panel.classList.remove("enter","cont");void panel.offsetWidth;panel.classList.add(same?"cont":"enter");}
-  panel.innerHTML=r.phase==="map"?mapView(t):r.phase==="ready"?readyView(t):r.phase==="pre"?`<p class="note">Setting off…</p>`:r.phase==="answer"?answerView(t,mine):r.phase==="reveal"?revealView(t):r.phase==="camp"?campView(t):summitView(t);
+  panel.innerHTML=r.phase==="map"?mapView(t):r.phase==="ready"?readyView(t):r.phase==="pre"?`<p class="note">${tt("Setting off…")}</p>`:r.phase==="answer"?answerView(t,mine):r.phase==="reveal"?revealView(t):r.phase==="camp"?campView(t):summitView(t);
   wirePanel(t);updateDynamic(t);if(was)flipLast(panel,was);
   // the result lands with a sound of its own
   if(r.phase==="reveal"&&S.sus!==r.id&&S.susDone===r.id&&S.stung!==r.id){S.stung=r.id;if(!TV()){const x=r.result?.pl?.[S.uid];buzz(x?.held?"jerk":x?.ok?"right":"wrong");}sfx((TV()?Object.values(r.result?.pl||{}).some(x=>x.ok):r.result?.pl?.[S.uid]?.ok)?"right":"wrong");}
@@ -870,35 +878,36 @@ function frameQ(t,main){return `<div class="qwrap">${panelArt(t)}<div class="qma
 function readyView(t){
   const solo=memberIds(t).length<2;
   const m=MT(t.exp);
-  return frameQ(t,`<div class="qhead"><span>Expedition ${t.exp.n} · ${esc(QUIZ_THEME)}</span></div>
+  return frameQ(t,`<div class="qhead"><span>${tt("Expedition {n}",{n:t.exp.n})} · ${esc(tt(QUIZ_THEME))}</span></div>
    <div class="qtitle">${esc(m.name)}</div>
-   <p class="qsub">From base camp at ${fmt(m.alt.base)} m to the summit at ${fmt(m.alt.top)} m, one question per pitch.</p>
-   ${solo?`<p class="note">Your partner joins with the invite link or the code <strong>${esc(t.code)}</strong>. Climbing alone works too.</p>`:""}
-   <div class="actions"><button class="btn rope" id="goBtn">Start the climb</button>${solo?`<button class="btn" id="inviteBtn">Invite partner</button>`:""}</div>`);
+   <p class="qsub">${tt("From base camp at {a} m to the summit at {b} m, one question per pitch.",{a:fmt(m.alt.base),b:fmt(m.alt.top)})}</p>
+   ${solo?`<p class="note">${tt("Your partner joins with the invite link or the code <strong>{code}</strong>. Climbing alone works too.",{code:esc(t.code)})}</p>`:""}
+   <div class="actions"><button class="btn rope" id="goBtn">${tt("Start the climb")}</button>${solo?`<button class="btn" id="inviteBtn">${tt("Invite partner")}</button>`:""}</div>`);
 }
 // where the rope stands between you and your partner, as a tag: level, or how far ahead or behind you are
 function gapTag(t){const e=t.exp,pid=partnerId(t);if(!pid)return "";const g=posOf(e,S.uid)-posOf(e,pid),full=Math.abs(g)>=MAX_GAP;
-  return `<span class="role ${full?"lead":"belay"}" title="You're roped together: at most ${MAX_GAP} pitches apart.">${g===0?"Level":`${Math.abs(g)} ${g>0?"ahead":"behind"}`}${full?" · rope tight":""}</span>`;}
+  return `<span class="role ${full?"lead":"belay"}" title="${tt("You're roped together: at most {n} pitches apart.",{n:MAX_GAP})}">${g===0?tt("Level"):g>0?tt("{n} ahead",{n:Math.abs(g)}):tt("{n} behind",{n:Math.abs(g)})}${full?" · "+tt("rope tight"):""}</span>`;}
 // the big screen's question: the same, with nothing to press and both climbers' progress under it
-function tvAnswerView(t){const r=t.round,q=quizById(r.qid),e=t.exp,cut=r.cut||[];
+function tvAnswerView(t){const r=t.round,q=quizText(quizById(r.qid)),e=t.exp,cut=r.cut||[];
   if(now()<r.startedAt)return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,e.pitch)}</span></div>
-   <div class="getready"><div><div class="qtitle">${esc(q.cat)}</div>${tierMarks(q.tier)}</div><div class="count" id="count" aria-hidden="true"></div></div>
-   <p class="qsub">Answer on your phones. Right answers climb; stay within ${MAX_GAP} pitches of each other.</p>`);
+   <div class="getready"><div><div class="qtitle">${esc(tt(q.cat))}</div>${tierMarks(q.tier)}</div><div class="count" id="count" aria-hidden="true"></div></div>
+   <p class="qsub">${tt("Answer on your phones. Right answers climb; stay within {n} pitches of each other.",{n:MAX_GAP})}</p>`);
   const opts=r.order.map((k,i)=>`<div class="qopt ${cut.includes(i)?"cut":""}"><b>${LETTERS[i]}</b><span>${esc(q.o[k])}</span></div>`).join("");
-  return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,e.pitch)} · ${esc(q.cat)}</span><span class="qtime" id="qtime"></span></div>
+  return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,e.pitch)} · ${esc(tt(q.cat))}</span><span class="qtime" id="qtime"></span></div>
    <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>
-   ${r.scout?`<div class="hint"><b>Hint:</b> ${esc(q.hint)}</div>`:""}${r.hook?`<div class="hooked">${ICON.hook}<span><b>${esc(S.names[r.hookBy]||"A climber")} clipped a hook at ${fmt(altOf(e,r.hookAt??e.pitch))} m.</b> Falls from there or above stop at it.</span></div>`:""}
+   ${r.scout?`<div class="hint"><b>${tt("Hint")}:</b> ${esc(q.hint)}</div>`:""}${r.hook?`<div class="hooked">${ICON.hook}<span><b>${tt("{name} clipped a hook at {alt} m.",{name:esc(S.names[r.hookBy]||tt("A climber")),alt:fmt(altOf(e,r.hookAt??e.pitch))})}</b> ${tt("Falls from there or above stop at it.")}</span></div>`:""}
    <div class="qfoot"><span class="note" id="partnerTxt"></span></div><div class="timer"><i id="timerBar"></i></div>`);}
-const third=s=>String(s).replace(/\byou were\b/g,"they were").replace(/\bYou keep\b/g,"They keep").replace(/\bYour partner\b/g,"Their partner").replace(/\byou\b/g,"them");
+// (the big screen tells each climber's result about them, not to them; the Turkish phrases are already neutral)
+const third=s=>LANG!=="en"?String(s):String(s).replace(/\byou were\b/g,"they were").replace(/\bYou keep\b/g,"They keep").replace(/\bYour partner\b/g,"Their partner").replace(/\byou\b/g,"them");
 function answerView(t,mine){if(TV())return tvAnswerView(t);
-  const r=t.round,q=quizById(r.qid),e=t.exp,ids=memberIds(t),solo=ids.length<2,cut=r.cut||[],pos=posOf(e,S.uid),pid=partnerId(t);
+  const r=t.round,q=quizText(quizById(r.qid)),e=t.exp,ids=memberIds(t),solo=ids.length<2,cut=r.cut||[],pos=posOf(e,S.uid),pid=partnerId(t);
   const gap=pid?pos-posOf(e,pid):0,atCap=pos>=capOf(e)&&pid&&gap>0;
   // the count before the clock starts: what the question is about and how hard, so both are ready together
-  const brief=solo?"Answer right to climb a pitch.":atCap?`You're waiting on the ledge for ${esc(nameOf(pid))}. Help them up: talk it over on the radio.`
-    :gap>=MAX_GAP?`The rope is tight: you can't climb until ${esc(nameOf(pid))} catches up. Help them get this one right.`
-    :gap<=-MAX_GAP?`The rope is tight: ${esc(nameOf(pid))} can't climb until you catch up.`:`Answer right to climb. Stay within ${MAX_GAP} pitches of each other.`;
+  const pn=esc(nameOf(pid)),brief=solo?tt("Answer right to climb a pitch."):atCap?tt("You're waiting on the ledge for {name}. Help them up: talk it over on the radio.",{name:pn})
+    :gap>=MAX_GAP?tt("The rope is tight: you can't climb until {name} catches up. Help them get this one right.",{name:pn})
+    :gap<=-MAX_GAP?tt("The rope is tight: {name} can't climb until you catch up.",{name:pn}):tt("Answer right to climb. Stay within {n} pitches of each other.",{n:MAX_GAP});
   if(now()<r.startedAt)return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,pos)}</span>${gapTag(t)}</div>
-   <div class="getready"><div><div class="qtitle">${esc(q.cat)}</div>${tierMarks(q.tier)}</div><div class="count" id="count" aria-hidden="true"></div></div>
+   <div class="getready"><div><div class="qtitle">${esc(tt(q.cat))}</div>${tierMarks(q.tier)}</div><div class="count" id="count" aria-hidden="true"></div></div>
    ${r.ev?`<div class="wev ${r.ev}"><b>${EVENTS[r.ev].name}</b> ${esc(EVENTS[r.ev].text.split(": ")[1]||"")}</div>`:""}<p class="qsub">${brief}</p>`);
   const sel=mine?mine.choice:S.local.choice;
   const opts=r.order.map((k,i)=>`<button class="qopt ${cut.includes(i)?"cut":""} ${sel===i?"sel":""}" data-i="${i}" ${cut.includes(i)||mine?"disabled":""}><b>${LETTERS[i]}</b><span>${esc(q.o[k])}</span></button>`).join("");
@@ -907,56 +916,57 @@ function answerView(t,mine){if(TV())return tvAnswerView(t);
   const gearImg=k=>`<i class="gslot"><img class="gimg" src="${asset(`assets/ui/gear-${k}.png`)}" alt=""></i>`;
   const hookHere=(e.hooks||[]).includes(pos)&&pos>(e.anchor||0);
   const gear=`<div class="qgear">
-    <button class="gbtn ${hookHere?"on":""}" id="hookBtn" aria-label="${hookHere?"A hook is clipped here":`Clip a hook here, ${e.rope} left`}" title="Clip a hook into the wall where you hang: a fall then stops here, not at the last camp" ${canHook(e,S.uid)?"":"disabled"}>${gearImg("hook")}<span>${hookHere?"Clipped":"Hook"}</span><b>${e.rope}</b></button>
-    <button class="gbtn" id="chalkBtn" aria-label="Chalk, ${e.chalk} left" title="Chalk: wipes out two wrong answers" ${e.chalk>0&&!r.cut&&r.order.length>3?"":"disabled"}>${gearImg("chalk")}<span>Chalk</span><b>${e.chalk}</b></button>
-    <button class="gbtn" id="scoutBtn" aria-label="Hint, ${e.scout} left" title="Hint: a clue for this question" ${e.scout>0&&!r.scout?"":"disabled"}>${gearImg("hint")}<span>Hint</span><b>${e.scout}</b></button></div>`;
-  const hint=r.scout?`<div class="hint"><b>${r.free?"Calm spell, a free hint":"Hint"}:</b> ${esc(q.hint)}</div>`:"";
+    <button class="gbtn ${hookHere?"on":""}" id="hookBtn" aria-label="${hookHere?tt("A hook is clipped here"):tt("Clip a hook here, {n} left",{n:e.rope})}" title="${tt("Clip a hook into the wall where you hang: a fall then stops here, not at the last camp")}" ${canHook(e,S.uid)?"":"disabled"}>${gearImg("hook")}<span>${hookHere?tt("Clipped"):tt("Hook")}</span><b>${e.rope}</b></button>
+    <button class="gbtn" id="chalkBtn" aria-label="${tt("Chalk, {n} left",{n:e.chalk})}" title="${tt("Chalk: wipes out two wrong answers")}" ${e.chalk>0&&!r.cut&&r.order.length>3?"":"disabled"}>${gearImg("chalk")}<span>${tt("Chalk")}</span><b>${e.chalk}</b></button>
+    <button class="gbtn" id="scoutBtn" aria-label="${tt("Hint, {n} left",{n:e.scout})}" title="${tt("Hint: a clue for this question")}" ${e.scout>0&&!r.scout?"":"disabled"}>${gearImg("hint")}<span>${tt("Hint")}</span><b>${e.scout}</b></button></div>`;
+  const hint=r.scout?`<div class="hint"><b>${r.free?tt("Calm spell, a free hint"):tt("Hint")}:</b> ${esc(q.hint)}</div>`:"";
   const ev=r.ev&&r.ev!=="calm"?`<div class="wev ${r.ev}"><b>${EVENTS[r.ev].name}</b> ${esc(EVENTS[r.ev].text.split(": ")[1]||"")}</div>`:"";
-  const hooked=r.hook?`<div class="hooked">${ICON.hook}<span><b>${r.hookBy===S.uid?"You clipped a hook":`${esc(nameOf(r.hookBy))} clipped a hook`} at ${fmt(altOf(e,r.hookAt??pos))} m.</b> ${(r.hookAt??pos)<=pos?"A fall now stops there.":"It is above you: it catches you once you are past it."}</span></div>`:"";
-  const tight=!solo&&(gap>=MAX_GAP||atCap)?`<div class="hooked tight">${ICON.rope}<span><b>${atCap?"You're at the ledge.":"The rope is tight."}</b> You can't climb until ${esc(nameOf(pid))} catches up.</span></div>`:"";
-  return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,pos)} · ${esc(q.cat)}</span>${gapTag(t)}<span class="qtime" id="qtime"></span></div>
+  const hkAlt=fmt(altOf(e,r.hookAt??pos)),hooked=r.hook?`<div class="hooked">${ICON.hook}<span><b>${r.hookBy===S.uid?tt("You clipped a hook at {alt} m.",{alt:hkAlt}):tt("{name} clipped a hook at {alt} m.",{name:esc(nameOf(r.hookBy)),alt:hkAlt})}</b> ${(r.hookAt??pos)<=pos?tt("A fall now stops there."):tt("It is above you: it catches you once you are past it.")}</span></div>`:"";
+  const tight=!solo&&(gap>=MAX_GAP||atCap)?`<div class="hooked tight">${ICON.rope}<span><b>${atCap?tt("You're at the ledge."):tt("The rope is tight.")}</b> ${tt("You can't climb until {name} catches up.",{name:pn})}</span></div>`:"";
+  return frameQ(t,`<div class="qhead"><span>${pitchLabel(e,pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}<span class="qtime" id="qtime"></span></div>
    <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>
    ${ev}${hint}${hooked}${tight}
-   <div class="qfoot">${gear}${mine?`<div class="wait">Locked in: <strong>${mine.choice==null?"no answer":LETTERS[mine.choice]}</strong></div>`:`<button class="btn rope" id="lockBtn" ${sel==null?"disabled":""}>Lock in</button>`}<span class="note" id="partnerTxt"></span></div>
+   <div class="qfoot">${gear}${mine?`<div class="wait">${tt("Locked in:")} <strong>${mine.choice==null?tt("no answer"):LETTERS[mine.choice]}</strong></div>`:`<button class="btn rope" id="lockBtn" ${sel==null?"disabled":""}>${tt("Lock in")}</button>`}<span class="note" id="partnerTxt"></span></div>
    <div class="timer"><i id="timerBar"></i></div>`);
 }
 // how a round went for one climber, in words: [tone, icon, headline, detail]
-function outcomeOf(t,id,o){const x=(o.pl||{})[id]||{},e=t.exp,pid=memberIds(t).find(i=>i!==id),you=id===S.uid,mate=pid?esc(you?nameOf(pid):"their partner"):"",L=lens(e);
-  const where=p=>p===0?"base camp":p===L[0]?"Camp I":L[1]&&p===L[0]+L[1]?"Camp II":(e.hooks||[]).includes(p)?`the hook at ${fmt(altOf(e,p))} m`:`${fmt(altOf(e,p))} m`,no=x.none?"No answer":"Wrong";
-  if(x.held)return ["warn",ICON.rope,"Right, but the rope holds you.",`${MAX_GAP} pitches ahead is as far as it goes. Wait for ${mate} to catch up.`];
-  if(x.ok&&x.to>x.from)return ["good",ICON.up,"Right! Up a pitch.",`Up to ${fmt(altOf(e,x.to))} m.`];
-  if(x.ok)return ["good",ICON.tent,"Right! Waiting on the ledge.",`${mate||"Your partner"} still has to get here.`];
-  if(x.caught)return ["warn",ICON.hook,`${no}, but the hook held.`,"You keep your height."];
-  if(x.roped)return ["bad",ICON.rope,`${no}. The rope caught you.`,`Fell to ${where(x.to)}, ${MAX_GAP} pitches below ${mate}.`];
-  if(x.hooked)return ["bad",ICON.hook,`${no}. Caught by a hook.`,`Fell to ${where(x.to)}.`];
-  if(x.to<x.from)return ["bad",ICON.anchor,`${no}. Off the wall!`,`No hook below you: fell to ${where(x.to)}.`];
-  return ["bad",ICON.anchor,`${no}. No way up this time.`,`You were already at ${where(x.to)}.`];}
+function outcomeOf(t,id,o){const x=(o.pl||{})[id]||{},e=t.exp,pid=memberIds(t).find(i=>i!==id),you=id===S.uid,mate=pid?esc(you?nameOf(pid):tt("their partner")):"",L=lens(e);
+  const where=p=>p===0?tt("base camp"):p===L[0]?tt("Camp I"):L[1]&&p===L[0]+L[1]?tt("Camp II"):(e.hooks||[]).includes(p)?tt("the hook at {alt} m",{alt:fmt(altOf(e,p))}):`${fmt(altOf(e,p))} m`,no=x.none?tt("No answer"):tt("Wrong");
+  if(x.held)return ["warn",ICON.rope,tt("Right, but the rope holds you."),tt("{n} pitches ahead is as far as it goes. Wait for {name} to catch up.",{n:MAX_GAP,name:mate})];
+  if(x.ok&&x.to>x.from)return ["good",ICON.up,tt("Right! Up a pitch."),tt("Up to {alt} m.",{alt:fmt(altOf(e,x.to))})];
+  if(x.ok)return ["good",ICON.tent,tt("Right! Waiting on the ledge."),tt("{name} still has to get here.",{name:mate||tt("Your partner")})];
+  if(x.caught)return ["warn",ICON.hook,tt("{no}, but the hook held.",{no}),tt("You keep your height.")];
+  if(x.roped)return ["bad",ICON.rope,tt("{no}. The rope caught you.",{no}),tt("Fell to {where}, {n} pitches below {name}.",{where:where(x.to),n:MAX_GAP,name:mate})];
+  if(x.hooked)return ["bad",ICON.hook,tt("{no}. Caught by a hook.",{no}),tt("Fell to {where}.",{where:where(x.to)})];
+  if(x.to<x.from)return ["bad",ICON.anchor,tt("{no}. Off the wall!",{no}),tt("No hook below you: fell to {where}.",{where:where(x.to)})];
+  return ["bad",ICON.anchor,tt("{no}. No way up this time.",{no}),tt("You were already at {where}.",{where:where(x.to)})];}
 // what this round earned this climber, under the result (js/climber.js keeps the points)
 function ptsLine(t,o){if(typeof roundPts!=="function"||!t.members[S.uid])return "";const g=roundPts(t,S.uid,o),top=o.arrived==="summit"&&t.exp.m&&!t.exp.daily?summitPts(t.exp.m):0;
-  if(!g&&!top)return "";return `<p class="ptsgain">${g?`+${g} points`:""}${g&&top?" · ":""}${top?`+${top} for the summit`:""}</p>`;}
+  if(!g&&!top)return "";return `<p class="ptsgain">${g?tt("+{n} points",{n:g}):""}${g&&top?" · ":""}${top?tt("+{n} for the summit",{n:top}):""}</p>`;}
 function revealView(t){
-  const r=t.round,o=r.result||{},q=quizById(r.qid),e=t.exp,ids=memberIds(t),sus=S.sus===r.id,picks=o.picks||{},mine=(o.pl||{})[S.uid]||{},pid=partnerId(t);
+  const r=t.round,o=r.result||{},q=quizText(quizById(r.qid)),e=t.exp,ids=memberIds(t),sus=S.sus===r.id,picks=o.picks||{},mine=(o.pl||{})[S.uid]||{},pid=partnerId(t);
   const atCamp=needsChoice(e)>=0,atTop=!atCamp&&e.pitch>=total(e),canAnchor=false;
   // (for the beat before the result, both answers show as picked, and nothing says yet which was right)
   const opts=r.order.map((k,i)=>{const who=ids.filter(id=>picks[id]===i),tags=who.map(id=>`<em class="${id===S.uid?"lead":"belay"}">${ptag(t,id)}</em>`).join("");
     return `<div class="qopt ${sus?(who.length?"sel":""):i===o.right?"right":who.length?"wrong":""}"><b>${LETTERS[i]}</b><span>${esc(q.o[k])}</span>${tags}</div>`;}).join("");
-  const head=`<div class="qhead"><span>${pitchLabel(e,mine.from??e.pitch)} · ${esc(q.cat)}</span>${!sus&&o.jerk?`<span class="jerk">ROPE JERK!</span>`:""}</div>
+  const head=`<div class="qhead"><span>${pitchLabel(e,mine.from??e.pitch)} · ${esc(tt(q.cat))}</span>${!sus&&o.jerk?`<span class="jerk">${tt("ROPE JERK!")}</span>`:""}</div>
    <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>`;
   // (the beat before the result: a word that gives nothing away, and only mentions the rope when it does hold someone)
-  if(sus)return frameQ(t,head+`<div class="result wait"><div><b class="dots">${o.jerk?"The rope goes tight":"Testing the holds"}</b></div></div>`);
+  if(sus)return frameQ(t,head+`<div class="result wait"><div><b class="dots">${o.jerk?tt("The rope goes tight"):tt("Testing the holds")}</b></div></div>`);
   // (shown as the climb starts, so an arrival is told as the push to it: the scene then shows them getting there)
-  const oc=o.arrived==="summit"?["good",ICON.flag,"Both right! Up to the summit.","Watch them top out."]:o.arrived?["good",ICON.tent,`Both right! Up to ${o.arrived}.`,"Time to make camp."]:outcomeOf(t,S.uid,o);
-  if(TV()){const rows=o.arrived?`<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${o.arrived==="summit"?"The summit is in reach.":"Camp tonight."}</span></div></div>`
-      :ids.map(id=>{const c=outcomeOf(t,id,o);return `<div class="result ${c[0]} tvres">${c[1]}<div><b>${ptag(t,id)} ${esc(S.names[id]||"Climber")}: ${third(c[2])}</b><span>${third(c[3])}</span></div></div>`;}).join("");
-    return frameQ(t,head+rows+`${q.x?`<p class="fact">${esc(q.x)}</p>`:""}<p class="note">${atCamp?"Press Make camp on a phone.":atTop?"Press Stand on top on a phone.":`Next question<span id="nextIn"></span>`}</p>`);}
+  const oc=o.arrived==="summit"?["good",ICON.flag,tt("Both right! Up to the summit."),tt("Watch them top out.")]:o.arrived?["good",ICON.tent,tt("Both right! Up to {camp}.",{camp:tt(o.arrived)}),tt("Time to make camp.")]:outcomeOf(t,S.uid,o);
+  if(TV()){const rows=o.arrived?`<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${o.arrived==="summit"?tt("The summit is in reach."):tt("Camp tonight.")}</span></div></div>`
+      :ids.map(id=>{const c=outcomeOf(t,id,o);return `<div class="result ${c[0]} tvres">${c[1]}<div><b>${ptag(t,id)} ${esc(S.names[id]||tt("Climber"))}: ${third(c[2])}</b><span>${third(c[3])}</span></div></div>`;}).join("");
+    return frameQ(t,head+rows+`${q.x?`<p class="fact">${esc(q.x)}</p>`:""}<p class="note">${atCamp?tt("Press Make camp on a phone."):atTop?tt("Press Stand on top on a phone."):`${tt("Next question")}<span id="nextIn"></span>`}</p>`);}
   const other=pid&&!o.arrived?outcomeOf(t,pid,o):null;
-  if(!sus)say([oc[2],oc[3],other?`${esc(nameOf(pid))}: ${other[2].replace(/ you\b/," them")}`:"",`The answer was ${esc(q.o[0])}.`].filter(Boolean).join(" "),"reveal"+r.id,true);
+  const them=s=>LANG==="en"?s.replace(/ you\b/," them"):s;
+  if(!sus)say([oc[2],oc[3],other?`${esc(nameOf(pid))}: ${them(other[2])}`:"",tt("The answer was {a}.",{a:esc(q.o[0])})].filter(Boolean).join(" "),"reveal"+r.id,true);
   return frameQ(t,head+`<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${oc[3]}</span></div></div>
    ${ptsLine(t,o)}
-   ${other?`<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${other[2].replace(/ you\b/," them")}</p>`:""}
+   ${other?`<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${them(other[2])}</p>`:""}
    ${q.x?`<p class="fact">${esc(q.x)}</p>`:""}
    ${reportHtml(r.qid)}
-   <div class="actions">${atCamp?`<button class="btn rope" id="nextBtn">Make camp</button>`:atTop?`<button class="btn rope" id="nextBtn">Stand on top</button>`:`<span class="autonext">Next question<span id="nextIn"></span></span>${canAnchor?`<button class="btn ghost" id="anchorBtn" title="A fall without a hook will drop you no lower than this">Place anchor (${e.anchors} left)</button>`:""}`}</div>`);
+   <div class="actions">${atCamp?`<button class="btn rope" id="nextBtn">${tt("Make camp")}</button>`:atTop?`<button class="btn rope" id="nextBtn">${tt("Stand on top")}</button>`:`<span class="autonext">${tt("Next question")}<span id="nextIn"></span></span>${canAnchor?`<button class="btn ghost" id="anchorBtn" title="${tt("A fall without a hook will drop you no lower than this")}">${tt("Place anchor ({n} left)",{n:e.anchors})}</button>`:""}`}</div>`);
 }
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
 // glowing), the picked one's details, the way to set off, and along the bottom the maps: collected, current, locked
@@ -969,13 +979,13 @@ function lookMap(dir){if(!S.team)return;const v=viewMap(S.team)+dir;if(v<0||v>=M
 function mapView(t){if(!PAD())return "";
   const r=t.round,votes=r.votes||{},ids=memberIds(t),mine=votes[S.uid]?.mtn;
   const mi=currentMap(t),M=MAPS[mi],done=mapDone(t,mi),next=done?M.steps.flat():nextOn(t,mi),pick=mapPick(t),m=pick&&MOUNTAINS[pick],can=m&&mayGo(t,pick);
-  const card=k=>{const x=MOUNTAINS[k];return `<button class="route mcard ${mine===k?"sel":""}" data-mtn="${k}"><h4>${esc(x.name)}</h4>
-    <span class="rmeta">${x.final?`${ICON.flag} Summit`:`Stop ${x.step+1} of ${M.steps.length}`}</span><span class="mfacts">${fmt(x.alt.top)} m · ${x.secs} s · ${x.hooks} hooks</span></button>`;};
-  return frameQ(t,`<div class="qhead"><span>${esc(M.name)} · Map ${mi+1} of ${MAPS.length}</span></div>
-   <p class="qsub">${next.length>1?"<b>The trail forks.</b> Choose your path.":"<b>Next stop on the trail.</b>"}</p>
+  const card=k=>{const x=MOUNTAINS[k];return `<button class="route mcard ${mine===k?"sel":""}" data-mtn="${k}"><h4 lang="en">${esc(x.name)}</h4>
+    <span class="rmeta">${x.final?`${ICON.flag} ${tt("Summit")}`:tt("Stop {i} of {n}",{i:x.step+1,n:M.steps.length})}</span><span class="mfacts">${fmt(x.alt.top)} m · ${x.secs} s · ${tn(x.hooks,"{n} hook","{n} hooks")}</span></button>`;};
+  return frameQ(t,`<div class="qhead"><span>${esc(M.name)} · ${tt("Map {i} of {n}",{i:mi+1,n:MAPS.length})}</span></div>
+   <p class="qsub">${next.length>1?tt("<b>The trail forks.</b> Choose your path."):tt("<b>Next stop on the trail.</b>")}</p>
    <div class="routes mts">${next.map(card).join("")}</div>
-   ${can?`<button class="btn rope" id="setOffBtn">Set off for ${esc(m.name)}</button>`:m?`<p class="note">Waiting for your partner to choose ${esc(m.name)} too.</p>`:""}
-   ${(t.stats?.daily||{})[dayOf()]?"":`<button class="btn" id="padDaily">Daily climb: ${esc(MOUNTAINS[dailyMtn(dayOf())].name)}</button>`}`);}
+   ${can?`<button class="btn rope" id="setOffBtn">${tt("Set off for {m}",{m:esc(m.name)})}</button>`:m?`<p class="note">${tt("Waiting for your partner to choose {m} too.",{m:esc(m.name)})}</p>`:""}
+   ${(t.stats?.daily||{})[dayOf()]?"":`<button class="btn" id="padDaily">${tt("Daily climb: {m}",{m:esc(MOUNTAINS[dailyMtn(dayOf())].name)})}</button>`}`);}
 // may this climber set off for k now (alone, leading this choice, or both chose it)?
 function mayGo(t,k){const ids=memberIds(t),v=t.round.votes||{},solo=ids.length<2,lead=solo||leaderOf(t)===S.uid||leaderOf(t)===SIM;
   return isOpen(t,k)&&(lead||ids.every(i=>i===S.uid||v[i]?.mtn===k));}
@@ -998,8 +1008,8 @@ function renderWorld(t){const el=$("#world");if(!el)return;const r=t&&t.round,on
     const M=MAPS[mi],A=M.art[shape],P=A.pins,open=mapOpen(t,mi),done=mapDone(t,mi),next=done||!open?[]:nextOn(t,mi);
     // a banner on each mountain: named where the team has been or can go, "???" further along the trail
     const pin=k=>{const m=MOUNTAINS[k],[x,y]=P[k],op=isOpen(t,k),known=op||climbed(t,k),tags=ids.filter(i=>votes[i]?.mtn===k).map(i=>`<em class="${i===S.uid?"me":""}">${ptag(t,i)}</em>`).join("");
-      return `<button class="wpin d${m.diff} ${votes[S.uid]?.mtn===k||S.mapPop===k?"sel":""} ${op?"":"lk"} ${pk[k]?"dn":""} ${next.includes(k)?"nx":""} ${y<A.h*.3?"low":""}" data-mtn="${k}" style="left:${100*x/A.w}%;top:${100*y/A.h}%" ${op&&!TV()?"":"disabled"} aria-label="${esc(known?m.name:"Unknown mountain")}${pk[k]?", climbed":op?", next stop":", further along the trail"}">
-        <span class="wflag" aria-hidden="true"></span><span class="wplate"><b>${known?esc(m.name):"???"}</b><small>${m.final?`${ICON.flag} Summit`:known?`Stop ${m.step+1}`:"Ahead"}</small>${known?starRow(starsOf(t,k)):""}${tags?`<span class="wtags">${tags}</span>`:""}</span></button>`;};
+      return `<button class="wpin d${m.diff} ${votes[S.uid]?.mtn===k||S.mapPop===k?"sel":""} ${op?"":"lk"} ${pk[k]?"dn":""} ${next.includes(k)?"nx":""} ${y<A.h*.3?"low":""}" data-mtn="${k}" style="left:${100*x/A.w}%;top:${100*y/A.h}%" ${op&&!TV()?"":"disabled"} aria-label="${esc(known?m.name:tt("Unknown mountain"))}${pk[k]?", "+tt("climbed"):op?", "+tt("next stop"):", "+tt("further along the trail")}">
+        <span class="wflag" aria-hidden="true"></span><span class="wplate"><b lang="en">${known?esc(m.name):"???"}</b><small>${m.final?`${ICON.flag} ${tt("Summit")}`:known?tt("Stop {i}",{i:m.step+1}):tt("Ahead")}</small>${known?starRow(starsOf(t,k)):""}${tags?`<span class="wtags">${tags}</span>`:""}</span></button>`;};
     if(fresh||!el.querySelector(".wmap")){
       // (sliding to another map: the old one is kept for a moment as a picture, frozen, and slides away)
       // (only the map on show is kept to slide out: any other left from a quick run of switches goes at once)
@@ -1013,7 +1023,7 @@ function renderWorld(t){const el=$("#world");if(!el)return;const r=t&&t.round,on
       if(!el.querySelector(".wnav"))el.insertAdjacentHTML("beforeend",`<div class="wlock" hidden></div><div class="wtools"></div><div class="wnav"></div><div class="wpop" hidden></div>`);
       const im=mapImg(A.src).cloneNode();im.alt=`A painted map of ${M.name}: six mountains along a winding trail`;
       const box=document.createElement("div");box.className=`wmap ${open?"":"locked"}`;box.dataset.shape=shape;box.dataset.map=mi;box.append(im);
-      box.insertAdjacentHTML("beforeend",`<canvas class="wfx" width="${A.w}" height="${A.h}" aria-hidden="true"></canvas><span class="wcamp" style="left:${100*A.camp[0]/A.w}%;top:${100*A.camp[1]/A.h}%">Camp</span><div class="wpins"></div>`);
+      box.insertAdjacentHTML("beforeend",`<canvas class="wfx" width="${A.w}" height="${A.h}" aria-hidden="true"></canvas><span class="wcamp" style="left:${100*A.camp[0]/A.w}%;top:${100*A.camp[1]/A.h}%">${tt("Camp")}</span><div class="wpins"></div>`);
       el.insertBefore(box,el.querySelector(".wlock"));S.liveMap=box;
       S.mapPan=null;if(!(S.mapPop||"").startsWith("@"))S.mapPop=null;S.mapSlide=0;
       if(ghost){const W=dx0?ghost.offsetWidth:el.getBoundingClientRect().width;box.style.animation="none";box.style.transition="none";box.style.transform=`translate3d(${dir*W+dx0}px,0,0)`;
@@ -1025,19 +1035,19 @@ function renderWorld(t){const el=$("#world");if(!el)return;const r=t&&t.round,on
     S.liveMap.querySelector(".wpins").innerHTML=M.steps.flat().map(pin).join("");
     // the map's own plate along the bottom: its name and place, the stops climbed, and arrows to the maps either side
     const reached=M.steps.filter(st=>st.some(k=>climbed(t,k))).length,got=M.steps.flat().reduce((a,k)=>a+starsOf(t,k),0);
-    el.querySelector(".wnav").innerHTML=`<button class="wnarrow" id="mapPrev" ${mi>0?"":"disabled"} aria-label="Previous map">◀</button>
-      <div class="wnplate"><b class="${M.name.length>12?"long":""}">${esc(M.name)}</b><small>Map ${mi+1} of ${MAPS.length} · ${M.label}${done?" · Collected":""}</small><small class="wntheme">${M.theme?esc(M.theme)+" questions":"Every kind of question"}</small>
-        <span class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${M.steps.length}" aria-valuenow="${reached}" aria-label="${reached} of ${M.steps.length} stops"><i style="width:${100*reached/M.steps.length}%"></i></span>
-        <span class="wpline"><span>${reached}/${M.steps.length} stops</span><span>${ICON.star}${got}/${M.steps.flat().length*3}</span></span>
+    el.querySelector(".wnav").innerHTML=`<button class="wnarrow" id="mapPrev" ${mi>0?"":"disabled"} aria-label="${tt("Previous map")}">◀</button>
+      <div class="wnplate"><b lang="en" class="${M.name.length>12?"long":""}">${esc(M.name)}</b><small>${tt("Map {i} of {n}",{i:mi+1,n:MAPS.length})} · ${M.label}${done?" · "+tt("Collected"):""}</small><small class="wntheme">${M.theme?tt(M.theme+" questions"):tt("Every kind of question")}</small>
+        <span class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${M.steps.length}" aria-valuenow="${reached}" aria-label="${tt("{i} of {n} stops",{i:reached,n:M.steps.length})}"><i style="width:${100*reached/M.steps.length}%"></i></span>
+        <span class="wpline"><span>${tt("{i}/{n} stops",{i:reached,n:M.steps.length})}</span><span>${ICON.star}${got}/${M.steps.flat().length*3}</span></span>
         <span class="wndots">${MAPS.map((X,k)=>`<i class="${k===mi?"on":""} ${mapDone(t,k)?"dn":mapOpen(t,k)?"op":""}"></i>`).join("")}</span></div>
-      <button class="wnarrow" id="mapNext" ${mi<MAPS.length-1?"":"disabled"} aria-label="Next map">▶</button>`;
+      <button class="wnarrow" id="mapNext" ${mi<MAPS.length-1?"":"disabled"} aria-label="${tt("Next map")}">▶</button>`;
     if(fresh&&!RM.matches){const pl=el.querySelector(".wnplate"),d=S.mapSlideSeen||0;pl?.animate([{opacity:0,transform:`translateX(${d*14}px)`},{opacity:1,transform:"none"}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});}
     el.querySelector("#mapPrev").onclick=()=>lookMap(-1);el.querySelector("#mapNext").onclick=()=>lookMap(1);
     // a map not reached yet: seen through, darker, under a lock
-    const lk=el.querySelector(".wlock");lk.hidden=open;if(!open)lk.innerHTML=`<div class="wlplate">${ICON.flag}<b>${esc(M.name)}</b><span>Complete ${esc(MAPS[mi-1].name)} to unlock</span></div>`;
+    const lk=el.querySelector(".wlock");lk.hidden=open;if(!open)lk.innerHTML=`<div class="wlplate">${ICON.flag}<b lang="en">${esc(M.name)}</b><span>${tt("Complete {map} to unlock",{map:esc(MAPS[mi-1].name)})}</span></div>`;
     S.liveMap.classList.toggle("locked",!open);
     // (on the big screen the phones choose; it only shows the map)
-    if(TV()&&open){lk.hidden=false;lk.innerHTML=`<div class="wlplate tvnote"><b>Choose on your phones</b><span>${next.length>1?"The trail forks: pick one of two mountains.":"Next stop: "+esc(MOUNTAINS[next[0]]?.name||"")}</span></div>`;lk.classList.add("tv");}else lk.classList.remove("tv");
+    if(TV()&&open){lk.hidden=false;lk.innerHTML=`<div class="wlplate tvnote"><b>${tt("Choose on your phones")}</b><span>${next.length>1?tt("The trail forks: pick one of two mountains."):tt("Next stop: {m}",{m:esc(MOUNTAINS[next[0]]?.name||"")})}</span></div>`;lk.classList.add("tv");}else lk.classList.remove("tv");
     el.querySelectorAll(".wpin").forEach(b=>b.onclick=e=>{e.stopPropagation();openPop(b.dataset.mtn);});
     {const tl=el.querySelector(".wtools");tl.classList.toggle("fresh",!!fresh);tl.innerHTML=typeof toolsHtml==="function"?toolsHtml(t):"";if(typeof wireTools==="function")wireTools(tl);}
     renderPop(t,mi,shape);
@@ -1052,21 +1062,21 @@ function renderPop(t,mi,shape){const el=$("#world .wpop");if(!el)return;const k=
   el.classList.remove("tool");
   if(!m||m.map!==mi||!isOpen(t,k)){el.hidden=true;return;}
   const ids=memberIds(t),votes=t.round.votes||{},mine=votes[S.uid]?.mtn===k,go=mayGo(t,k),pid=partnerId(t),theirs=pid&&votes[pid]?.mtn;
-  el.innerHTML=`<div class="wphead"><b>${esc(m.name)}</b><button class="ibtn wpx" type="button" aria-label="Close">${ICON.x}</button></div>
-    <small>${m.final?`${ICON.flag} Summit of ${esc(MAPS[mi].name)}`:`Stop ${m.step+1} of 4`} · ${fmt(m.alt.top)} m</small>
+  el.innerHTML=`<div class="wphead"><b lang="en">${esc(m.name)}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+    <small>${m.final?`${ICON.flag} ${tt("Summit of {map}",{map:esc(MAPS[mi].name)})}`:tt("Stop {i} of {n}",{i:m.step+1,n:4})} · ${fmt(m.alt.top)} m</small>
     <p>${esc(m.desc)}</p>
-    <div class="wpfacts"><span><b>${m.secs} s</b>to answer</span><span><b>${m.hooks}</b>hooks a stage</span><span>${tierMarks(Math.max(1,Math.min(4,2+m.tier)))}<i>questions</i></span></div>
-    <div class="ptabs" role="tablist">${[["stars","Stars"],["all","Fastest"],["week","Week"]].map(([id,n])=>`<button role="tab" data-tab="${id}" class="${(S.popTab||"stars")===id?"on":""}" aria-selected="${(S.popTab||"stars")===id}">${n}</button>`).join("")}</div>
+    <div class="wpfacts"><span><b>${m.secs} s</b>${tt("to answer")}</span><span><b>${m.hooks}</b>${tt("hooks a stage")}</span><span>${tierMarks(Math.max(1,Math.min(4,2+m.tier)))}<i>${tt("questions")}</i></span></div>
+    <div class="ptabs" role="tablist">${[["stars",tt("Stars")],["all",tt("Fastest")],["week",tt("Week")]].map(([id,n])=>`<button role="tab" data-tab="${id}" class="${(S.popTab||"stars")===id?"on":""}" aria-selected="${(S.popTab||"stars")===id}">${n}</button>`).join("")}</div>
     ${(S.popTab||"stars")==="stars"?`<div class="goals">${GOALS.map(G=>{const w=goalsWon(t,k)&G.b;return `<span class="${w?"on":""}">${w?ICON.star:ICON.starOff}${G.name}</span>`;}).join("")}</div>
-    ${climbed(t,k)?`<p class="note">Climbed ${t.stats.peaks[k].n}×${t.stats.peaks[k].ms?` · best ${fmtDur(t.stats.peaks[k].ms)}`:""}</p>`:""}`
-    :`<div class="lbbox" id="lbMtn"></div><p class="note">Fastest three-star ascents (no falls, no hooks), by rope team.</p>`}
-    ${go?`<button class="btn rope" id="popGo">Set off</button>`:mine?`<p class="note">Waiting for ${esc(nameOf(pid))} to choose it too.</p>`:`<button class="btn rope" id="popPick">Choose ${esc(m.name)}</button>${theirs&&theirs!==k?`<p class="note">${esc(nameOf(pid))} chose ${esc(MOUNTAINS[theirs].name)}.</p>`:""}`}`;
+    ${climbed(t,k)?`<p class="note">${tt("Climbed {n}×",{n:t.stats.peaks[k].n})}${t.stats.peaks[k].ms?` · ${tt("best {t}",{t:fmtDur(t.stats.peaks[k].ms)})}`:""}</p>`:""}`
+    :`<div class="lbbox" id="lbMtn"></div><p class="note">${tt("Fastest three-star ascents (no falls, no hooks), by rope team.")}</p>`}
+    ${go?`<button class="btn rope" id="popGo">${tt("Set off")}</button>`:mine?`<p class="note">${tt("Waiting for {name} to choose it too.",{name:esc(nameOf(pid))})}</p>`:`<button class="btn rope" id="popPick">${tt("Choose {m}",{m:esc(m.name)})}</button>${theirs&&theirs!==k?`<p class="note">${tt("{name} chose {m}.",{name:esc(nameOf(pid)),m:esc(MOUNTAINS[theirs].name)})}</p>`:""}`}`;
   el.hidden=false;
   el.querySelector(".wpx").onclick=()=>popAway();
   el.querySelector("#popGo")?.addEventListener("click",()=>{pickMountain(k);chooseMountain(k);S.mapPop=null;});
   el.querySelector("#popPick")?.addEventListener("click",()=>{pickMountain(k);});
   el.querySelectorAll(".ptabs button").forEach(b=>b.onclick=e=>{e.stopPropagation();S.popTab=b.dataset.tab;S.worldKey=null;renderWorld(S.team);});
-  const tab=S.popTab||"stars";if(tab!=="stars"&&typeof lbFill==="function")lbFill(el.querySelector("#lbMtn"),tab==="week"?`lbw/${weekOf()}/${k}`:`lb/${k}`,tab==="week"?"No three-star ascent this week yet.":"No three-star ascent yet. Be the first.");
+  const tab=S.popTab||"stars";if(tab!=="stars"&&typeof lbFill==="function")lbFill(el.querySelector("#lbMtn"),tab==="week"?`lbw/${weekOf()}/${k}`:`lb/${k}`,tab==="week"?tt("No three-star ascent this week yet."):tt("No three-star ascent yet. Be the first."));
   placePop();}
 // the card eases out (a short fade and drop) before the map forgets it; a tap meanwhile just finishes it
 function popAway(){const el=$("#world .wpop");if(!el||el.hidden||RM.matches){S.mapPop=null;S.worldKey=null;if(S.team)renderWorld(S.team);return;}
@@ -1304,28 +1314,28 @@ function campView(t){
   const who=(part,k)=>ids.filter(i=>votes[i]?.[part]===k).map(i=>esc(nameOf(i))).join(", ")||"&nbsp;";
   const bonus=k=>`<button class="route ${my.bonus===k?"sel":""}" data-part="bonus" data-k="${k}"><h4>${BONUS[k].name}</h4><span>${BONUS[k].desc}</span><span class="votes">${who("bonus",k)}</span></button>`;
   const ready=!!my.bonus,n=stageTiers(t.exp,s+1,"A").length;
-  return frameQ(t,`<div class="qhead"><span>${F.camp} · ${fmt(mAlt(t.exp,s?ALT.c2:ALT.c1))} m</span></div>
-   <div class="qtitle">Rest at ${F.camp}</div>
-   <p class="qsub">Camp is up and your gear is restocked. Pick one extra piece of gear for the ${n} pitches to ${F.next}${solo||TV()?"":`; ${lead?"you make":"your partner makes"} the call`}.</p>
-   <div class="clabel">Extra gear</div><div class="routes bonus">${bonus("hook")}${bonus("chalk")}${bonus("scout")}</div>
-   ${TV()?`<p class="note">Choose on your phones.</p>`:lead?`<button class="btn rope" id="campBtn" ${ready?"":"disabled"}>${ready?`Climb on to ${F.next}`:"Pick a piece of gear"}</button>`:`<p class="note">Waiting for your partner to decide.</p>`}`);
+  return frameQ(t,`<div class="qhead"><span>${tt(F.camp)} · ${fmt(mAlt(t.exp,s?ALT.c2:ALT.c1))} m</span></div>
+   <div class="qtitle">${tt("Rest at {camp}",{camp:tt(F.camp)})}</div>
+   <p class="qsub">${tt("Camp is up and your gear is restocked. Pick one extra piece of gear for the {n} pitches to {next}.",{n,next:tt(F.next)})}${solo||TV()?"":" "+(lead?tt("You make the call."):tt("Your partner makes the call."))}</p>
+   <div class="clabel">${tt("Extra gear")}</div><div class="routes bonus">${bonus("hook")}${bonus("chalk")}${bonus("scout")}</div>
+   ${TV()?`<p class="note">${tt("Choose on your phones.")}</p>`:lead?`<button class="btn rope" id="campBtn" ${ready?"":"disabled"}>${ready?tt("Climb on to {next}",{next:tt(F.next)}):tt("Pick a piece of gear")}</button>`:`<p class="note">${tt("Waiting for your partner to decide.")}</p>`}`);
 }
 // the end of the expedition: the summit, how the team climbed (a grade in stars, the numbers behind it), and a way
 // to tell someone
 function summitView(t){const e=t.exp,st=e.run||{},two=memberIds(t).length>1;
-  const via=[FORKS[0][e.choice[0]]?.name,FORKS[1][e.choice[1]]?.name].filter(Boolean).join(" and ");
+  const via=[FORKS[0][e.choice[0]]?.name,FORKS[1][e.choice[1]]?.name].filter(Boolean).map(x=>tt(x)).join(tt(" and "));
   const cell=(k,v)=>`<div class="scell"><b>${v}</b><span>${k}</span></div>`;
-  const grade=["","Made it to the top","A solid climb","A clean ascent"][ascentStars(st)],g=st.g??goalsOf(st);
-  return frameQ(t,`<div class="qhead"><span>Summit · ${fmt(mAlt(e,ALT.top))} m · Expedition ${e.n}</span></div>
-   <div class="qtitle">${e.daily?"Daily climb done!":`Top of ${esc(MT(e).name)}!`}</div>
-   ${e.daily?`<p class="qsub">${esc(MT(e).name)}${st.ms?` in ${fmtDur(st.ms)}`:""}. Today's fastest:</p><div class="lbbox" id="lbDailyTop"></div>`:""}
-   <div class="grade">${stars(st)}<b>${grade}</b>${st.best?`<span class="chip0 new">New team best</span>`:""}</div>
+  const grade=["",tt("Made it to the top"),tt("A solid climb"),tt("A clean ascent")][ascentStars(st)],g=st.g??goalsOf(st);
+  return frameQ(t,`<div class="qhead"><span>${tt("Summit")} · ${fmt(mAlt(e,ALT.top))} m · ${tt("Expedition {n}",{n:e.n})}</span></div>
+   <div class="qtitle">${e.daily?tt("Daily climb done!"):tt("Top of {m}!",{m:esc(MT(e).name)})}</div>
+   ${e.daily?`<p class="qsub">${esc(MT(e).name)}${st.ms?" · "+fmtDur(st.ms):""}. ${tt("Today's fastest:")}</p><div class="lbbox" id="lbDailyTop"></div>`:""}
+   <div class="grade">${stars(st)}<b>${grade}</b>${st.best?`<span class="chip0 new">${tt("New team best")}</span>`:""}</div>
    <div class="goals">${GOALS.map(G=>`<span class="${g&G.b?"on":""}">${g&G.b?ICON.star:ICON.starOff}${G.name}</span>`).join("")}</div>
-   ${st.newStars>0&&!e.daily?`<p class="note">${st.newStars===1?"A new star":`${st.newStars} new stars`} on ${esc(MT(e).name)}.</p>`:""}
-   ${via?`<p class="qsub">By way of ${esc(via)}.</p>`:""}
-   ${st.mapDone!=null?`<div class="result good">${ICON.flag}<div><b>${esc(MAPS[st.mapDone].name)} complete!</b><span>${MAPS[st.mapDone+1]?`The map joins your collection, and ${esc(MAPS[st.mapDone+1].name)} is open.`:"Every map is in your collection. You've climbed them all."}</span></div></div>`:""}
-   <div class="sgrid">${cell("Right",`${st.right||0}/${st.q||0}`)}${two?cell("In sync",st.synced||0)+cell("Rope jerks",st.jerks||0):""}${cell("Hooks held",st.slips||0)}${cell("Falls",st.falls||0)}${st.ms?cell("Time",fmtDur(st.ms)):""}</div>
-   ${TV()?`<p class="note">Press Back to the map on a phone for another climb.</p>`:`<div class="actions"><button class="btn rope" id="newExpBtn">Back to the map</button><button class="btn" id="shareBtn">Share</button></div>`}`);
+   ${st.newStars>0&&!e.daily?`<p class="note">${st.newStars===1?tt("A new star on {m}.",{m:esc(MT(e).name)}):tt("{n} new stars on {m}.",{n:st.newStars,m:esc(MT(e).name)})}</p>`:""}
+   ${via?`<p class="qsub">${tt("By way of {via}.",{via:esc(via)})}</p>`:""}
+   ${st.mapDone!=null?`<div class="result good">${ICON.flag}<div><b>${tt("{map} complete!",{map:esc(MAPS[st.mapDone].name)})}</b><span>${MAPS[st.mapDone+1]?tt("The map joins your collection, and {map} is open.",{map:esc(MAPS[st.mapDone+1].name)}):tt("Every map is in your collection. You've climbed them all.")}</span></div></div>`:""}
+   <div class="sgrid">${cell(tt("Right"),`${st.right||0}/${st.q||0}`)}${two?cell(tt("In sync"),st.synced||0)+cell(tt("Rope jerks"),st.jerks||0):""}${cell(tt("Hooks held"),st.slips||0)}${cell(tt("Falls"),st.falls||0)}${st.ms?cell(tt("Time"),fmtDur(st.ms)):""}</div>
+   ${TV()?`<p class="note">${tt("Press Back to the map on a phone for another climb.")}</p>`:`<div class="actions"><button class="btn rope" id="newExpBtn">${tt("Back to the map")}</button><button class="btn" id="shareBtn">${tt("Share")}</button></div>`}`);
 }
 /* The summit card: a picture to share, drawn in the game's own pixel art at 270 by 338 and scaled up 4x (a 1080 by
    1352 portrait, the shape social feeds show whole): the valley below, the snowy top with the team's pennant, both
@@ -1351,39 +1361,41 @@ function summitCard(t){const e=t.exp,st=e.run||{},m=MT(e),W=270,H=338,c=document
   g.fillStyle="rgba(10,13,23,.82)";g.fillRect(0,0,W,96);g.fillStyle="#f2b233";g.fillRect(0,96,W,2);
   const big=(txt,y,col,k)=>{const w=PF.width(txt)*k,x=(W-w)>>1,cv=document.createElement("canvas");cv.width=PF.width(txt)+2;cv.height=7;
     PF.draw(cv.getContext("2d"),txt,0,0,col,"#05080f");g.drawImage(cv,0,0,cv.width,cv.height,x,y,cv.width*k,cv.height*k);};
-  big("SUMMIT!",10,"#f2b233",4);big(m.name.toUpperCase(),38,"#efe3c4",2);
+  big(tt("SUMMIT!"),10,"#f2b233",4);big(m.name.toUpperCase(),38,"#efe3c4",2); // (a name: English capitals in any language)
   const n=ascentStars(st),sx=(W-3*20)>>1;for(let i=0;i<3;i++){const on=i<n;g.fillStyle=on?"#f2b233":"#4a5262";
     for(const [x,y,w,h] of [[8,0,2,3],[6,3,6,2],[0,5,18,2],[2,7,14,2],[4,9,10,2],[3,11,5,3],[10,11,5,3],[2,14,3,2],[13,14,3,2]])g.fillRect(sx+i*20+x,56+y,w,h);}
-  const f=st.falls||0;big(`${st.right||0} OF ${st.q||0} RIGHT  ${f} ${f===1?"FALL":"FALLS"}${st.ms?"  "+fmtDur(st.ms).toUpperCase():""}`,78,"#c7ccd4",1);
+  const f=st.falls||0;big(`${tt("{r} OF {q} RIGHT",{r:st.right||0,q:st.q||0})}  ${f===1?tt("1 FALL"):tt("{n} FALLS",{n:f})}${st.ms?"  "+upper(fmtDur(st.ms)):""}`,78,"#c7ccd4",1);
   // the game's name along the bottom
-  g.fillStyle="rgba(10,13,23,.82)";g.fillRect(0,H-26,W,26);big("PINNACLE",H-21,"#f2b233",2);big("SAME ROPE. SAME ANSWER.",H-8,"#efe3c4",1);
+  g.fillStyle="rgba(10,13,23,.82)";g.fillRect(0,H-26,W,26);big("PINNACLE",H-21,"#f2b233",2);big(tt("SAME ROPE. SAME ANSWER."),H-8,"#efe3c4",1);
   const out=document.createElement("canvas");out.width=W*4;out.height=H*4;const og=out.getContext("2d");og.imageSmoothingEnabled=false;og.drawImage(c,0,0,W*4,H*4);return out;}
 async function shareSummit(){const t=S.team;if(!t)return;const st=t.exp.run||{},f=st.falls||0;
-  const text=`We stood on top of ${MT(t.exp).name} (${MT(t.exp).label.toLowerCase()}) in Pinnacle: ${st.right||0} of ${st.q||0} questions right, ${f===1?"1 fall":f+" falls"}${st.ms?`, ${fmtDur(st.ms)}`:""}.`,url=location.origin+location.pathname;
+  const text=tt("We stood on top of {m} ({label}) in Pinnacle: {r} of {q} questions right, {falls}{time}.",{m:MT(t.exp).name,label:MT(t.exp).label.toLocaleLowerCase(LANG),r:st.right||0,q:st.q||0,falls:f===1?tt("1 fall"):tt("{n} falls",{n:f}),time:st.ms?", "+fmtDur(st.ms):""}),url=location.origin+location.pathname;
   // the picture, where the browser can share files (most phones); otherwise it's saved, and the text copied
   let file=null;try{const card=summitCard(t),blob=await new Promise(r=>card.toBlob(r,"image/png"));if(blob)file=new File([blob],"pinnacle-summit.png",{type:"image/png"});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Pinnacle",text:text+" "+url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
   if(navigator.share&&!file){try{await navigator.share({title:"Pinnacle",text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
   if(file){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-  try{await navigator.clipboard.writeText(text+" "+url);toast(file?"Picture saved, text copied":"Copied, ready to paste");}catch(e){toast(file?"Picture saved":text);}}
+  try{await navigator.clipboard.writeText(text+" "+url);toast(file?tt("Picture saved, text copied"):tt("Copied, ready to paste"));}catch(e){toast(file?tt("Picture saved"):text);}}
 
 /* the rope radio: messages and quick calls between the two, kept beside the round's answers (answers/<team>/<round>/_talk) */
 const talkOf=()=>Object.values(S.answers._talk||{}).filter(m=>m&&m.text).sort((a,b)=>a.at-b.at);
 const CALLS=["A?","B?","C?","D?","Not sure","Trust me","Clip a hook","Save it"];
+// (a quick call goes over the radio in English and each phone shows it in its own language; typed messages as typed)
+const talkText=s=>CALLS.includes(s)?tt(s):s;
 // (on the big screen the radio's place holds the way in: the QR code and who is on the rope)
 function renderTvJoin(t){const el=$("#radio"),ids=memberIds(t),full=ids.filter(i=>i!==SIM).length>=2,key="tv|"+ids.map(i=>i+(S.online.has(i)?1:0)+S.names[i]).join(",");
   if(S.radioKey===key)return;S.radioKey=key;el.classList.add("tvjoin");el.classList.remove("solo");
-  el.innerHTML=`<div class="rhead"><span>${full?"On the rope":"Scan to join"}</span><span>${esc(t.code)}</span></div>
+  el.innerHTML=`<div class="rhead"><span>${full?tt("On the rope"):tt("Scan to join")}</span><span>${esc(t.code)}</span></div>
     ${full?"":`<div class="tvqr small">${qrHtml(t.code)}</div>`}
-    <div class="tvwho">${ids.map(i=>`<span class="climber"><i class="dot ${S.online.has(i)?"on":""}"></i>${ptag(t,i)} · ${esc(S.names[i]||"Climber")}</span>`).join("")}${full?"":`<span class="climber"><i class="dot"></i>Waiting for a second climber</span>`}</div>`;}
+    <div class="tvwho">${ids.map(i=>`<span class="climber"><i class="dot ${S.online.has(i)?"on":""}"></i>${ptag(t,i)} · ${esc(S.names[i]||tt("Climber"))}</span>`).join("")}${full?"":`<span class="climber"><i class="dot"></i>${tt("Waiting for a second climber")}</span>`}</div>`;}
 function renderRadio(t){if(TV()){renderTvJoin(t);return;}
   const el=$("#radio"),solo=memberIds(t).length<2,key=[t.round.id,solo].join("|");
   if(S.radioKey===key){updateRadio(t);return;}S.radioKey=key;
   el.classList.toggle("solo",solo);el.classList.toggle("open",!!S.radioOpen);
-  el.innerHTML=`<div class="rhead"><span>Rope radio</span><span id="rstate"></span><button class="ibtn rclose" id="rclose" type="button" aria-label="Close the radio">${ICON.x}</button></div>
+  el.innerHTML=`<div class="rhead"><span>${tt("Rope radio")}</span><span id="rstate"></span><button class="ibtn rclose" id="rclose" type="button" aria-label="${tt("Close the radio")}">${ICON.x}</button></div>
    <div class="rlog" id="rlog"></div>
-   ${solo?`<p class="note">The radio links you to your partner once they've joined.</p>`:`<div class="calls">${CALLS.map(c=>`<button class="call" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-   <div class="row"><input type="text" id="rmsg" maxlength="60" autocomplete="off" placeholder="Say something…" aria-label="Message your partner"><button class="btn ghost" id="rsend">Send</button></div>`}`;
+   ${solo?`<p class="note">${tt("The radio links you to your partner once they've joined.")}</p>`:`<div class="calls">${CALLS.map(c=>`<button class="call" data-c="${esc(c)}">${esc(tt(c))}</button>`).join("")}</div>
+   <div class="row"><input type="text" id="rmsg" maxlength="60" autocomplete="off" placeholder="${tt("Say something…")}" aria-label="${tt("Message your partner")}"><button class="btn ghost" id="rsend">${tt("Send")}</button></div>`}`;
   $("#rclose").onclick=()=>toggleRadio(false);
   el.querySelectorAll(".call").forEach(b=>b.onclick=()=>sendTalk(b.dataset.c));
   const inp=$("#rmsg");if(inp){$("#rsend").onclick=()=>{sendTalk(inp.value);inp.value="";};inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendTalk(inp.value);inp.value="";}};}
@@ -1397,28 +1409,28 @@ function toggleRadio(open){const el=$("#radio");if(!el)return;S.radioOpen=open??
 function bubble(html){const b=$("#rbubble");if(!b)return;b.innerHTML=html;b.hidden=false;clearTimeout(bubble._t);bubble._t=setTimeout(()=>b.hidden=true,4500);}
 async function sendTalk(text){text=String(text||"").trim().replace(/\s+/g," ").slice(0,60);if(!text||!S.team)return;
   const r=S.team.round,k=talkOf().filter(m=>m.uid===S.uid).length;
-  try{await fb.put(`answers/${S.code}/${r.id}/_talk/${S.uid}_${k}`,{uid:S.uid,text,at:Date.now()});}catch(e){toast("Couldn't send that over the radio.");}}
+  try{await fb.put(`answers/${S.code}/${r.id}/_talk/${S.uid}_${k}`,{uid:S.uid,text,at:Date.now()});}catch(e){toast(tt("Couldn't send that over the radio."));}}
 function updateRadio(t){if(TV()){renderTvJoin(t);return;}const rl=$("#rlog");if(!rl)return;const msgs=talkOf();
   if(rl.dataset.n!==String(msgs.length)){const fresh=msgs.length>(+rl.dataset.n||0);rl.dataset.n=msgs.length;
-    rl.innerHTML=msgs.map(m=>`<div class="msg ${m.uid===S.uid?"me":""}"><b>${ptag(t,m.uid)}</b>${esc(m.text)}</div>`).join("")||`<div class="note">Nothing on the radio yet.</div>`;
+    rl.innerHTML=msgs.map(m=>`<div class="msg ${m.uid===S.uid?"me":""}"><b>${ptag(t,m.uid)}</b>${esc(talkText(m.text))}</div>`).join("")||`<div class="note">${tt("Nothing on the radio yet.")}</div>`;
     const last=msgs[msgs.length-1];rl.scrollTop=rl.scrollHeight;
-    if(fresh&&last&&last.uid!==S.uid){sfx("tug");if(!S.radioOpen){S.unread=(S.unread||0)+1;bubble(`<b>${esc(S.names[last.uid]||ptag(t,last.uid))}</b> ${esc(last.text)}`);renderBar();}}}
-  const pid=partnerId(t),st=$("#rstate");if(st)st.textContent=pid?(S.online.has(pid)?"partner online":"partner away"):"";}
+    if(fresh&&last&&last.uid!==S.uid){sfx("tug");if(!S.radioOpen){S.unread=(S.unread||0)+1;bubble(`<b>${esc(S.names[last.uid]||ptag(t,last.uid))}</b> ${esc(talkText(last.text))}`);renderBar();}}}
+  const pid=partnerId(t),st=$("#rstate");if(st)st.textContent=pid?(S.online.has(pid)?tt("partner online"):tt("partner away")):"";}
 
 // "Report this question": a wrong answer, an unclear question or a typo goes to reports/<question>/<player> for the
 // owner to read in the database console; each question is reported once from a device
 const repKey=qid=>String(qid||"").replace(/[^A-Za-z0-9:_-]/g,"_").slice(0,60);
-const REASONS=[["wrong","Wrong answer"],["unclear","Unclear"],["typo","Typo"]];
+const REASONS=[["wrong",tt("Wrong answer")],["unclear",tt("Unclear")],["typo",tt("Typo")]];
 function reportHtml(qid){if(!qid)return "";const done=(LS.get("reported",{})||{})[repKey(qid)];
-  return `<div class="qreport" data-q="${esc(repKey(qid))}">${done?`<span class="qrep-done">Reported. Thanks!</span>`:`<button class="qrep-open" type="button">Report this question</button>`}</div>`;}
+  return `<div class="qreport" data-q="${esc(repKey(qid))}">${done?`<span class="qrep-done">${tt("Reported. Thanks!")}</span>`:`<button class="qrep-open" type="button">${tt("Report this question")}</button>`}</div>`;}
 function wireReport(P){const box=P.querySelector(".qreport");if(!box)return;
   box.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const k=box.dataset.q;
-    if(b.classList.contains("qrep-open")){box.innerHTML=`<span>What's wrong?</span>${REASONS.map(([v,l])=>`<button type="button" data-why="${v}">${l}</button>`).join("")}<button type="button" class="qrep-x" aria-label="Cancel">${ICON.x}</button>`;box.querySelector("button")?.focus({preventScroll:true});return;}
-    if(b.classList.contains("qrep-x")){box.innerHTML=`<button class="qrep-open" type="button">Report this question</button>`;return;}
-    const why=b.dataset.why;if(!why)return;box.innerHTML=`<span class="qrep-done">Sending…</span>`;
+    if(b.classList.contains("qrep-open")){box.innerHTML=`<span>${tt("What's wrong?")}</span>${REASONS.map(([v,l])=>`<button type="button" data-why="${v}">${l}</button>`).join("")}<button type="button" class="qrep-x" aria-label="${tt("Cancel")}">${ICON.x}</button>`;box.querySelector("button")?.focus({preventScroll:true});return;}
+    if(b.classList.contains("qrep-x")){box.innerHTML=`<button class="qrep-open" type="button">${tt("Report this question")}</button>`;return;}
+    const why=b.dataset.why;if(!why)return;box.innerHTML=`<span class="qrep-done">${tt("Sending…")}</span>`;
     try{await acctWait();const uid=(ACCT.user&&ACCT.user.uid)||(window.TEST&&S.uid);if(!uid)throw 0;await fb.put(`reports/${k}/${uid}`,{why,at:Date.now()});
-      const m=LS.get("reported",{})||{};m[k]=why;LS.set("reported",m);box.innerHTML=`<span class="qrep-done">Reported. Thanks!</span>`;}
-    catch(err){box.innerHTML=`<span class="qrep-done">Couldn't send that. Try again later.</span>`;}});}
+      const m=LS.get("reported",{})||{};m[k]=why;LS.set("reported",m);box.innerHTML=`<span class="qrep-done">${tt("Reported. Thanks!")}</span>`;}
+    catch(err){box.innerHTML=`<span class="qrep-done">${tt("Couldn't send that. Try again later.")}</span>`;}});}
 
 function wirePanel(t){
   const r=t.round,P=$("#panel");wireReport(P);
@@ -1433,7 +1445,7 @@ function wirePanel(t){
   P.querySelectorAll(".mthumb[data-map]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;S.mapView=+b.dataset.map;sfx("pop");S.panelKey=null;if(S.team){renderPanel(S.team);renderWorld(S.team);}}));
   P.querySelector("#setOffBtn")?.addEventListener("click",()=>{const v=mapPick(t);if(v)chooseMountain(v);});
   P.querySelector("#padDaily")?.addEventListener("click",()=>chooseDaily());
-  if(t.round.phase==="summit"&&t.exp.daily&&typeof lbFill==="function")lbFill(P.querySelector("#lbDailyTop"),`lbd/${t.exp.daily}`,"You're the first today.");
+  if(t.round.phase==="summit"&&t.exp.daily&&typeof lbFill==="function")lbFill(P.querySelector("#lbDailyTop"),`lbd/${t.exp.daily}`,tt("You're the first today."));
   P.querySelector("#campBtn")?.addEventListener("click",()=>{const v=(t.round.votes||{})[S.uid];if(v?.bonus)campPick(v.bonus);});
   if(r.phase!=="answer")return;
   P.querySelector("#hookBtn")?.addEventListener("click",()=>{sfx("clip");useHook();});
@@ -1447,17 +1459,17 @@ function updateDynamic(t){
   const r=t.round;updateRadio(t);if(r.phase!=="answer"){if(typeof MUSIC!=="undefined")MUSIC.tension(false);return;}
   // the count before the clock starts, a tick for each number
   if(now()<r.startedAt){const c=$("#count"),n=String(Math.ceil((r.startedAt-now())/1000));if(c&&c.textContent!==n){c.textContent=n;sfx("tick");if(!RM.matches)c.animate([{transform:"scale(1.5)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:260,easing:"cubic-bezier(.22,1,.36,1)"});}
-    say(`Next question in ${n} seconds.`,"count"+r.id);return;}
+    say(tt("Next question in {n} seconds.",{n}),"count"+r.id);return;}
   {const q=quizById(r.qid);if(q)say(`${q.q} ${r.order.map((k,i)=>`${LETTERS[i]}: ${q.o[k]}.`).join(" ")}`,"q"+r.id);}
   const rem=remaining(r),bar=$("#timerBar"),txt=$("#qtime"),ptx=$("#partnerTxt");
   if(typeof MUSIC!=="undefined")MUSIC.tension(rem>0&&rem<=10&&!memberIds(t).every(i=>S.answers[i]));
   if(bar)bar.style.width=Math.max(0,Math.min(100,100*rem/r.dur))+"%";
   if(txt){txt.textContent=clock(rem);txt.classList.toggle("low",rem<=10);}
-  if(rem>0&&rem<=10&&!S.answers[S.uid]&&!TV())say("Ten seconds left.","low"+r.id);
+  if(rem>0&&rem<=10&&!S.answers[S.uid]&&!TV())say(tt("Ten seconds left."),"low"+r.id);
   // the last five seconds tick, for whoever hasn't locked in yet
   const s=Math.ceil(rem);if(rem>0&&s<=5&&(TV()?!memberIds(t).every(i=>S.answers[i]):!S.answers[S.uid])&&S._beep!==r.id+":"+s){S._beep=r.id+":"+s;sfx("tick");buzz("tick");}
   const pid=partnerId(t);
-  if(ptx)ptx.textContent=TV()?memberIds(t).map(i=>`${ptag(t,i)} ${S.names[i]||"Climber"}: ${S.answers[i]?"locked in":"thinking…"}`).join("   ·   "):pid?(S.answers[pid]?`${nameOf(pid)} is locked in`:`${nameOf(pid)} is thinking…`):"";
+  if(ptx)ptx.textContent=TV()?memberIds(t).map(i=>`${ptag(t,i)} ${S.names[i]||tt("Climber")}: ${S.answers[i]?tt("locked in"):tt("thinking…")}`).join("   ·   "):pid?(S.answers[pid]?tt("{name} is locked in",{name:nameOf(pid)}):tt("{name} is thinking…",{name:nameOf(pid)})):"";
 }
 
 /* ============================== FIRST CLIMB TIPS ==============================
@@ -1465,13 +1477,13 @@ function updateDynamic(t){
    result, the rope, the radio, a camp, a hook clipped. Each shows once on this device (and never on the big screen);
    "Got it" moves on, "Skip tips" turns them all off. They wait for the panel to settle, and never cover the answers. */
 const TIPS=[
-  {id:"map",when:t=>t.round.phase==="map"&&!PAD()&&mapOpen(t,viewMap(t)),at:"#world .wpin.nx, #world .wnav",text:"Tap a mountain's banner to choose it. Use the arrows (or swipe) to see the maps ahead: finish one to unlock the next."},
-  {id:"answer",when:t=>t.round.phase==="answer"&&now()>t.round.startedAt+600&&!S.answers[S.uid],at:"#panel .qopts",text:"Tap an answer, then Lock in. Your partner answers too, in secret. Right climbs a pitch; wrong falls."},
-  {id:"hook",when:t=>t.round.phase==="answer"&&now()>t.round.startedAt+600&&!S.answers[S.uid]&&!$("#hookBtn")?.disabled&&S.tipsSeen.has("answer"),at:"#hookBtn",text:"Not sure? Clip a hook. It stays in the wall where you are, and a fall stops at it instead of at the last camp."},
-  {id:"result",when:t=>t.round.phase==="reveal"&&S.sus!==t.round.id&&S.susDone===t.round.id,at:"#panel .result",text:"Right answers climb, wrong ones fall to the highest hook below you, or the last camp. The next question comes by itself."},
-  {id:"rope",when:t=>{const p=partnerId(t);return p&&t.round.phase==="answer"&&Math.abs(posOf(t.exp,S.uid)-posOf(t.exp,p))>=2;},at:"#panel .qhead .role, #panel .qhead",text:`You're roped together: ${MAX_GAP} pitches apart is the limit. Get further ahead and the rope holds you until your partner catches up.`},
-  {id:"radio",when:t=>!!partnerId(t)&&t.round.phase==="answer"&&S.tipsSeen.has("answer"),at:"#radio .calls, #radioBtn, #radio",text:"Climbing apart? Talk on the rope radio: quick calls or a message."},
-  {id:"camp",when:t=>t.round.phase==="camp",at:"#panel .routes",text:"At camp your gear is restocked. Pick one extra piece of gear for the climb on."}];
+  {id:"map",when:t=>t.round.phase==="map"&&!PAD()&&mapOpen(t,viewMap(t)),at:"#world .wpin.nx, #world .wnav",text:tt("Tap a mountain's banner to choose it. Use the arrows (or swipe) to see the maps ahead: finish one to unlock the next.")},
+  {id:"answer",when:t=>t.round.phase==="answer"&&now()>t.round.startedAt+600&&!S.answers[S.uid],at:"#panel .qopts",text:tt("Tap an answer, then Lock in. Your partner answers too, in secret. Right climbs a pitch; wrong falls.")},
+  {id:"hook",when:t=>t.round.phase==="answer"&&now()>t.round.startedAt+600&&!S.answers[S.uid]&&!$("#hookBtn")?.disabled&&S.tipsSeen.has("answer"),at:"#hookBtn",text:tt("Not sure? Clip a hook. It stays in the wall where you are, and a fall stops at it instead of at the last camp.")},
+  {id:"result",when:t=>t.round.phase==="reveal"&&S.sus!==t.round.id&&S.susDone===t.round.id,at:"#panel .result",text:tt("Right answers climb, wrong ones fall to the highest hook below you, or the last camp. The next question comes by itself.")},
+  {id:"rope",when:t=>{const p=partnerId(t);return p&&t.round.phase==="answer"&&Math.abs(posOf(t.exp,S.uid)-posOf(t.exp,p))>=2;},at:"#panel .qhead .role, #panel .qhead",text:tt("You're roped together: {n} pitches apart is the limit. Get further ahead and the rope holds you until your partner catches up.",{n:MAX_GAP})},
+  {id:"radio",when:t=>!!partnerId(t)&&t.round.phase==="answer"&&S.tipsSeen.has("answer"),at:"#radio .calls, #radioBtn, #radio",text:tt("Climbing apart? Talk on the rope radio: quick calls or a message.")},
+  {id:"camp",when:t=>t.round.phase==="camp",at:"#panel .routes",text:tt("At camp your gear is restocked. Pick one extra piece of gear for the climb on.")}];
 S.tipsSeen=new Set(LS.get("tips",[]));S.tipsOff=LS.get("tipsOff",false);
 function coach(t){const el=$("#coach");if(TV()||S.tipsOff||!t){if(el)el.hidden=true;return;}
   if(S.tip&&!S.tip.when(t))S.tip=null; // (the moment passed: the tip goes, and comes back next time)
@@ -1484,7 +1496,7 @@ function placeTip(tip){if(!tip||S.tip!==tip)return;let el=$("#coach"),fresh=fals
   if(!el){el=document.createElement("div");el.id="coach";el.className="coach";el.setAttribute("role","dialog");document.body.appendChild(el);fresh=true;}
   const target=tip.at.split(",").map(s=>$(s.trim())).find(x=>x&&x.getBoundingClientRect().width>0);if(!target){el.hidden=true;return;}
   if(fresh||S.tipShown!==tip.id||!el.querySelector(".cok")){if(S.tipShown!==tip.id)sfx("pop");S.tipShown=tip.id;
-    el.innerHTML=`<p>${esc(tip.text)}</p><div class="cact"><button class="linkbtn cskip" type="button">Skip tips</button><button class="btn rope cok" type="button">Got it</button></div><i class="carrow"></i>`;
+    el.innerHTML=`<p>${esc(tip.text)}</p><div class="cact"><button class="linkbtn cskip" type="button">${tt("Skip tips")}</button><button class="btn rope cok" type="button">${tt("Got it")}</button></div><i class="carrow"></i>`;
     el.querySelector(".cok").onclick=()=>{S.tipsSeen.add(tip.id);LS.set("tips",[...S.tipsSeen]);S.tip=null;el.hidden=true;if(S.team)coach(S.team);};
     el.querySelector(".cskip").onclick=()=>{S.tipsOff=true;LS.set("tipsOff",true);S.tip=null;el.hidden=true;};}
   el.hidden=false;
@@ -1505,7 +1517,7 @@ function placeTip(tip){if(!tip||S.tip!==tip)return;let el=$("#coach"),fresh=fals
   el.querySelector(".carrow").style.left=Math.max(14,Math.min(w-22,r.left+r.width/2-x-6))+"px";}
 addEventListener("resize",()=>{if(S.tip)placeTip(S.tip);});
 // (from the menu: show the tips again)
-function resetTips(){S.tipsSeen=new Set();S.tipsOff=false;LS.set("tips",[]);LS.set("tipsOff",false);S.tip=null;S.tipShown=null;toast("Tips will show again");if(S.team)coach(S.team);}
+function resetTips(){S.tipsSeen=new Set();S.tipsOff=false;LS.set("tips",[]);LS.set("tipsOff",false);S.tip=null;S.tipShown=null;toast(tt("Tips will show again"));if(S.team)coach(S.team);}
 
 // the result's beat is over: the panel shows how it went, at the moment the scene starts to play it
 function revealNow(id){if(S.sus===id){S.sus=null;S.susDone=id;if(S.team)render();}}
