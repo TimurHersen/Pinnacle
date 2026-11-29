@@ -46,8 +46,8 @@ test(`the rope jerk: nobody gets more than ${MAX_GAP} pitches ahead`,()=>{
   assert.equal(n.round.result.pl.a.held,true);assert.equal(n.round.result.jerk,true);assert.equal(n.exp.run.jerks,1);});
 
 test(`the rope catches a fall ${MAX_GAP} pitches below the partner`,()=>{
-  // a waits at Camp I (pitch 5); b, two below, falls toward base camp and is caught by the rope
-  const n=play(team({pitch:2,up:{a:3}}),RIGHT,WRONG);
+  // a waits at Camp I (pitch 5); b, the rope's length below, falls toward base camp and is caught by the rope
+  const n=play(team({pitch:5-MAX_GAP,up:{a:MAX_GAP}}),RIGHT,WRONG);
   assert.equal(pos(n,"a"),5);assert.equal(pos(n,"b"),5-MAX_GAP);assert.equal(n.round.result.pl.b.roped,true);});
 
 test("nobody climbs past a camp until both are there",()=>{

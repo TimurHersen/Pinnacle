@@ -155,7 +155,7 @@ function nextStop(exp){const L=lens(exp);if(exp.pitch<L[0])return L[0];
 /* Each climber has their own place on the route. exp.pitch is the pitch both have reached (the lower climber's);
    exp.up says how many pitches above it each one is. The rope lets them get MAX_GAP pitches apart and no more, and
    nobody climbs past a camp (or the top) until both are there. */
-const MAX_GAP=3;
+const MAX_GAP=2; // (was 3 until 2026-11-29: the owner wants the two kept closer together)
 const capOf=exp=>needsChoice(exp)>=0?exp.pitch:Math.max(exp.pitch,nextStop(exp));
 const posOf=(exp,id)=>Math.min(exp.pitch+Math.min(MAX_GAP,Math.max(0,(exp.up||{})[id]|0)),capOf(exp));
 // an expedition: the pitch reached, the last camp (anchor: no fall goes below it), the hooks clipped into the wall
@@ -612,7 +612,7 @@ function openTeam(code){
   S.unsubTeam=fb.listen("teams/"+code,raw=>{
     const t=fixTeam(raw);
     if(!t||!t.members[S.uid]){if(first||S.team){toast(t?"You're not on this rope team.":"That rope team doesn't exist.");goLobby();}return;}
-    first=false;S.team=t;S.names={};
+    joinSeen(S.team,t);first=false;S.team=t;S.names={};
     for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||"Partner";
     if(t.round.id!==S.ansRound)subAnswers(t.round.id);
     render();if(t.round.phase==="pre")climbOn();
@@ -631,7 +631,7 @@ function openScreen(code){
       <ol class="tvsteps"><li>Point your phone's camera at the code.</li><li>Add your name and press Join.</li><li>Your phone is the controller; the climb plays here.</li></ol>
       <p class="note">Two climbers can rope up. No camera? Open the game on your phone, choose Join team and type <strong>${esc(code)}</strong>.</p></div></div>`;};
   waiting();
-  S.unsubTeam=fb.listen("teams/"+code,raw=>{const t=fixTeam(raw);
+  S.unsubTeam=fb.listen("teams/"+code,raw=>{const t=fixTeam(raw);if(t)joinSeen(S.team,t);
     if(!t||!memberIds(t).length){if(S.team||main.className!=="tvwait")waiting();return;}
     S.team=t;S.names={};for(const [id,m] of Object.entries(t.members))S.names[id]=m.name||"Climber";
     if(t.round.id!==S.ansRound)subAnswers(t.round.id);render();});
@@ -743,11 +743,31 @@ function simTick(t){const sm=simOf(t);if(!sm||!t.members[S.uid])return;const r=t
       fb.put(`teams/${S.code}/round/votes/${SIM}`,mine).catch(()=>{S._simVote=null;});}}}
 function closeMenu(){const el=$("#menu");if(el&&!el.hidden){el.hidden=true;el.innerHTML="";}}
 addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
-// the invite: on a phone it goes out through the share sheet (messages, mail…); elsewhere the link is copied
-async function invite(){const t=S.team;if(!t)return;const l=inviteLink(t.code);
+// the invite: on a phone it goes out through the share sheet (messages, mail…); elsewhere the link is copied. Sending
+// it is when the player leaves the game to wait, so that's when the game asks to tell them when their partner joins
+async function invite(){const t=S.team;if(!t)return;const l=inviteLink(t.code);askNotify();
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){
     try{await navigator.share({title:"Pinnacle",text:`Rope up with me on Pinnacle (team code ${t.code})`,url:l});return;}catch(e){if(e&&e.name==="AbortError")return;}}
   try{await navigator.clipboard.writeText(l);toast("Invite link copied");}catch(e){toast("Invite link: "+l);}}
+
+/* ---------- someone joins the rope team: everyone already on it hears about it at once (a word, a fanfare, a buzz).
+   With the game in the background the tab's title blinks, and, where the player has allowed it, the phone shows a
+   notification (only while the page is still open somewhere: there is no push server). ---------- */
+function joinSeen(was,t){if(!was||was.code!==t.code||window.TEST)return;
+  const fresh=Object.keys(t.members).filter(id=>!was.members[id]&&id!==S.uid&&id!==SIM);if(!fresh.length)return;
+  const name=(t.members[fresh[0]].name||"Your partner").slice(0,24),msg=TV()?`${name} roped up!`:`${name} joined the rope! You can climb together now.`;
+  toast(msg);sfx("fanfare");if(typeof buzz==="function")buzz("arrive");
+  if(document.visibilityState==="hidden"){titleBlink(`${name} joined!`);
+    if("Notification" in window&&Notification.permission==="granted"){const o={body:`${name} joined ${t.name||"your rope team"}. Time to climb.`,icon:"assets/icon-192.png",tag:"join-"+t.code};
+      (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null)).then(r=>r?r.showNotification("Pinnacle",o):new Notification("Pinnacle",o)).catch(()=>{});}}}
+// (the title takes turns with the news until the player comes back)
+function titleBlink(text){const base=document.title.replace(/^● .*? · /,"");let on=false;clearInterval(titleBlink.t);
+  titleBlink.t=setInterval(()=>{on=!on;document.title=on?`● ${text} · ${base}`:base;},1000);
+  const back=()=>{if(document.visibilityState!=="visible")return;clearInterval(titleBlink.t);document.title=base;document.removeEventListener("visibilitychange",back);};
+  document.addEventListener("visibilitychange",back);}
+// (asked once, from a tap, and only where notifications exist; a "no" is never asked again)
+function askNotify(){if(!("Notification" in window)||Notification.permission!=="default"||LS.get("askedNotify",0))return;LS.set("askedNotify",1);
+  try{Notification.requestPermission().catch(()=>{});}catch(e){}}
 
 /* ============================== RENDER ==============================
    As in the concept sheet: the climb fills the screen, the HUD sits along the top (both climbers' portraits and

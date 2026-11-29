@@ -15,11 +15,11 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Decisions (keep these unless the owner says otherwise)
 
-- **The rope jerk stays strong.** A climber who answers right but is already 3 pitches ahead is held with the full
+- **The rope jerk stays strong.** A climber who answers right but is already MAX_GAP (2 since 2026-11-29, was 3) pitches ahead is held with the full
   jolt, shake (1.8), "ROPE JERK!" pop-up and caption. It is deliberate: it stops climbers getting too far apart.
   Polish around it, never soften it.
 - **The rope is a quiet, state-driven cord**: 1 px core + 1 px shade in tones from the kit colour, no outline, slack
-  set by the gap (loose loop when level, straight at 3 pitches), still unless something happens.
+  set by the gap (loose loop when level, straight at MAX_GAP pitches), still unless something happens.
 - **Motion has a purpose.** No effect just to look busy; reduced motion turns ambient motion off.
 - Pixel art stays crisp: whole device pixels per art pixel (phones scale by device pixels, e.g. 1.33 CSS px).
 
@@ -35,6 +35,16 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-11-29 — rope limit 2 pitches; "partner joined" notice
+- `MAX_GAP` 3 → 2 (owner). Everything reads the constant (rules, HUD "Gap x/2", tips, captions, rope slack);
+  the rope-catch test now builds its case from `MAX_GAP`.
+- Someone joining a rope team: everyone already on it gets a toast, fanfare and buzz (`joinSeen`, from the team
+  listener; also on the big screen). In the background the tab title blinks and, if allowed, a system notification
+  shows (via the service worker; tapping it returns to the game). Permission is asked once, when sharing the invite
+  (`askNotify`). No push server: it only fires while the page is still alive somewhere. Checked live (team UTXJT5).
+- Split view is NOT removed: two pitches are 256–448 art px (pitches 128–224 px), plus ~106 px for heads and boots,
+  against ~300 art px of open height on a phone. Options for the owner in the session notes.
 
 ### 2026-11-29 — "Get the app" in the title menu
 - New menu item and card (`APP`, `appHtml`, `appSync` in game.js): Chrome/Edge/Android get an "Install Pinnacle"
