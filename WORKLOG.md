@@ -39,6 +39,16 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-30 — map art sets: Sunstone Canyons first
+- A map can have its own art set (`THEMES` in scene.js: backdrop `valley`, `rock-low`, `rock-high`, `ledge`, `ground`
+  in `assets/themes/<map>/`, and `snow:false` for maps without snow). `loadTheme(id)` loads it when the team moves
+  to a mountain on that map (from `drawTopo`); maps without a set keep the original art. Stale loads are dropped.
+- Without snow (`FX.noSnow`): no snow caps, snowy ledges, summit snow or snowy signs; the wall's middle zone is the
+  low and high rock half and half, so it pales on the way up.
+- Sunstone Canyons (PixelLab, 60 generations): a canyon backdrop (384x688, spires, arches, river, sunset), the
+  rock, high rock and ledge repainted as sandstone from the originals (shapes kept, so footing lines up), and the
+  ground recoloured to dry grass and red earth (free). The other five maps follow once the owner has seen this one.
+
 ### 2026-11-29 — Turkish (interface)
 - Language layer `js/i18n.js` (`LANG`, `tt`, `tn`, `upper`, `quizText`, `setLang`), dictionary `js/lang/tr.js`
   (~700 phrases), Settings → Language (English / Türkçe; first guess from the phone's language; switching reloads).

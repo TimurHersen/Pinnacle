@@ -146,12 +146,14 @@ function drawCloud(g,x,y,s,seed){
 
 /* ---------- generated art (PixelLab): the valley backdrop, a near treeline and two granite textures ----------
    Each loads in the background; until it has, the painted version above (and the painted rock below) stands in. */
-const ART={},CLOUD_N=3,TENT_UP=9;
+const ART={themeTok:0},CLOUD_N=3,TENT_UP=9;
+/* maps with their own art: the folder of their backdrop, rock, ledge and ground, and whether their heights carry snow */
+const THEMES={canyon:{dir:"assets/themes/canyon/",snow:false}};
+let loadTheme=()=>{};
 (function loadArt(){
   const pixels=im=>{const [,g]=mk(im.width,im.height);g.drawImage(im,0,0);return {w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data};},
     rgb=(p,x,y)=>{const i=(y*p.w+x)*4;return `rgb(${p.d[i]},${p.d[i+1]},${p.d[i+2]})`;},
     load=(src,fn)=>{const im=new Image();im.onload=()=>fn(im);im.src=src;};
-  load(asset("assets/valley.png"),im=>{const p=pixels(im);ART.sky=rgb(p,im.width>>1,0);ART.valleyFoot=rgb(p,4,im.height-1);ART.valley=im;});
   // high on the mountain the same art turns wintry: moss and grass (green-dominant pixels) become snow by brightness,
   // and the rock is cooled halfway to a blue-grey of its own brightness
   const wintry=d=>{for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],gr=d[i+1],b=d[i+2],l=r*.3+gr*.59+b*.11;
@@ -161,24 +163,34 @@ const ART={},CLOUD_N=3,TENT_UP=9;
   // mossy granite as painted; bare pale granite (the same, greyed and lightened, its moss gone to lichen); and its
   // wintry copy, cold and dark with snow where the moss was. Each carries its average colour, which the wall is
   // pulled toward a little so the climbers stand out against it
-  load(asset("assets/rock-low.png"),im=>{const lo=pixels(im),mid=pixels(im),hi=pixels(im);
-    for(let i=0,d=mid.d;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=r*.3+g*.59+b*.11,moss=g>r+6&&g>b+6,v=moss?l*.9+50:l*.92+38;
+  // camp ledges: Camp I as drawn; Camp II with its grass and moss turned to snow and its rock cooled to blue-grey
+  // (the ledge's walkable span: the columns whose top lies within a few pixels of the surface, where a tent can stand)
+  // the art that belongs to the map being climbed: the backdrop, the wall's rock, the camp ledge and the valley floor.
+  // A map with its own art set (THEMES) has these in its own folder; the others use the original ones. Loaded at the
+  // start and again whenever the team moves to a mountain on another map; until the new set is in, the old one shows
+  loadTheme=id=>{const th={snow:true,...(THEMES[id]||{})},tok=++ART.themeTok,ok=()=>tok!==ART.themeTok,
+      src=n=>asset((THEMES[id]?THEMES[id].dir:"assets/")+n+".png");FX.noSnow=!th.snow;
+  load(src("valley"),im=>{if(ok())return;const p=pixels(im);ART.sky=rgb(p,im.width>>1,0);ART.valleyFoot=rgb(p,4,im.height-1);ART.valley=im;});
+  load(src("rock-low"),im=>{if(ok())return;const lo=pixels(im),mid=pixels(im),hi=pixels(im);
+    if(!th.snow)for(let i=0,d=mid.d;i<d.length;i+=4)d[i+3]=0; // (no snow: the middle zone is made below, from both paintings)
+    else for(let i=0,d=mid.d;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=r*.3+g*.59+b*.11,moss=g>r+6&&g>b+6,v=moss?l*.9+50:l*.92+38;
       d[i]=Math.min(255,v*1.02);d[i+1]=Math.min(255,v);d[i+2]=Math.min(255,v*.95);}
-    wintry(hi.d);
-    {const d=hi.d,W=hi.w,H=hi.h,src=lo.d,L=k=>src[k]*.3+src[k+1]*.59+src[k+2]*.11;
+    if(th.snow)wintry(hi.d);
+    if(th.snow){const d=hi.d,W=hi.w,H=hi.h,src=lo.d,L=k=>src[k]*.3+src[k+1]*.59+src[k+2]*.11;
       for(let y=2;y<H-3;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4;
         if(L(k)>95&&L(k-W*4)<62){const n=2+((x*7+y*3)%3);for(let j=0;j<n;j++){const q=k+j*W*4;if(L(q)<62)break;
           const c=j<n-1?[242,245,247]:[191,210,230];d[q]=c[0];d[q+1]=c[1];d[q+2]=c[2];}}}}
     const mean=p=>{let r=0,g=0,b=0;const N=p.w*p.h;for(let k=0;k<N*4;k+=4){r+=p.d[k];g+=p.d[k+1];b+=p.d[k+2];}p.mean=[r/N,g/N,b/N];};
     for(const p of [lo,mid,hi])mean(p);
-    ART.zones=[lo,mid,hi];ART.rockLo=lo;FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;
+    ART.zones=th.snow?[lo,mid,hi]:[lo,lo,lo];ART.rockLo=lo;FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;
     // (the top of the mountain has its own painting of the same slabs, iced over; the wintry copy stands in until it loads)
-    load(asset("assets/rock-high.png"),im2=>{const ice=pixels(im2);mean(ice);ART.zones=[lo,mid,ice];FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;});});
+    load(src("rock-high"),im2=>{if(ok())return;const ice=pixels(im2);mean(ice);
+      // (a map without snow: its middle zone is the low and high paintings half and half, so the rock pales on the way up)
+      if(!th.snow){for(let i=0,d=mid.d;i<d.length;i+=4){d[i]=(lo.d[i]+ice.d[i])>>1;d[i+1]=(lo.d[i+1]+ice.d[i+1])>>1;d[i+2]=(lo.d[i+2]+ice.d[i+2])>>1;d[i+3]=255;}mean(mid);}
+      ART.zones=[lo,mid,ice];FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;});});
   // the walkable surface of a platform image: the first opaque row down its middle
   const surface=p=>{const x=p.w>>1;for(let y=0;y<p.h;y++)if(p.d[(y*p.w+x)*4+3]>40)return y;return 0;};
-  // camp ledges: Camp I as drawn; Camp II with its grass and moss turned to snow and its rock cooled to blue-grey
-  // (the ledge's walkable span: the columns whose top lies within a few pixels of the surface, where a tent can stand)
-  load(asset("assets/ledge.png"),im=>{const p=pixels(im),d=p.d;ART.ledgeTop=surface(p);
+  load(src("ledge"),im=>{if(ok())return;const p=pixels(im),d=p.d;ART.ledgeTop=surface(p);
     // the image came with a ring of logs (an old fire pit) on its grass; it is painted over with the plain grass
     // just to its right
     for(let y=0;y<32;y++)for(let x=60;x<109;x++){const i=(y*p.w+x)*4,j=i+50*4;for(let k=0;k<4;k++)d[i+k]=d[j+k];}
@@ -191,7 +203,11 @@ const ART={},CLOUD_N=3,TENT_UP=9;
     // which is where the camp's height sits, so feet and the tent stand on the grass, not on the tufts
     let gy=ART.ledgeTop;for(;gy<p.h;gy++){let n=0;for(let x=a;x<=b;x++)if(d[(gy*p.w+x)*4+3]>200)n++;if(n>=.95*(b-a+1))break;}ART.ledgeGround=gy;
     const canvasOf=()=>{const [c,g]=mk(p.w,p.h),id=g.createImageData(p.w,p.h);id.data.set(d);g.putImageData(id,0,0);return c;};
-    ART.ledge=canvasOf();wintry(d);ART.ledgeSnow=canvasOf();FX.camps={};});
+    ART.ledge=canvasOf();if(th.snow)wintry(d);ART.ledgeSnow=canvasOf();FX.camps={};});
+  load(src("ground"),im=>{if(ok())return;const p=pixels(im);ART.groundTop=surface(p);let y=p.h-1;
+    const full=y=>{for(let x=0;x<p.w;x++)if(p.d[(y*p.w+x)*4+3]<250)return false;return true;};
+    while(y>ART.groundTop&&!full(y))y--;ART.ground=im;ART.soilAt=y;ART.soil=rgb(p,p.w>>1,y);FX.base=null;});};
+  loadTheme(null);
   load(asset("assets/tent.png"),im=>{ART.tent=im;FX.camps={};FX.base=null;});
   // the tent going up: eight frames from a flat heap of canvas and poles to (the ninth) the pitched tent above,
   // all on the pitched tent's own canvas
@@ -207,9 +223,7 @@ const ART={},CLOUD_N=3,TENT_UP=9;
   // the base-camp meadow: a grass-and-soil strip repeated along the valley floor, solid soil below it
   // (solid soil fills in from the strip's deepest row that is opaque all the way across, in that row's colour, so
   // the strip's ragged lower edge never shows the scenery behind it)
-  load(asset("assets/ground.png"),im=>{const p=pixels(im);ART.groundTop=surface(p);let y=p.h-1;
-    const full=y=>{for(let x=0;x<p.w;x++)if(p.d[(y*p.w+x)*4+3]<250)return false;return true;};
-    while(y>ART.groundTop&&!full(y))y--;ART.ground=im;ART.soilAt=y;ART.soil=rgb(p,p.w>>1,y);FX.base=null;});})();
+})();
 // the backdrop is one tall painting: the valley at the bottom, a sea of clouds above it and the high sky above that.
 // At base camp its foot stands just under the meadow, in the open part of the screen; as the team climbs the view
 // pans up it, through the clouds, so that at the summit its top is at the top of the screen
@@ -250,7 +264,7 @@ const SX=64+FACE[2],peakTop=x=>TOPY-26+Math.abs(x-SX)*.42+(hash(x>>2,77)<.5?0:1)
 // granite as irregular slabs: a jittered Voronoi grid (cells a little wider than tall), each cell lit along its
 // upper-left rim and shaded along its lower-right one, with dark cracks between cells; moss or snow on the tops
 function rockAt(wx,wy){
-  const u=uOf(wy),cold=u>.6,snowy=u>.74,pal=cold?C.cold:C.rock,CW=40,CH=30,gx=Math.floor(wx/CW),gy=Math.floor(wy/CH);
+  const u=uOf(wy),cold=u>.6&&!FX.noSnow,snowy=u>.74&&!FX.noSnow,pal=cold?C.cold:C.rock,CW=40,CH=30,gx=Math.floor(wx/CW),gy=Math.floor(wy/CH);
   let d1=1e9,d2=1e9,bx=0,by=0,id=0;
   for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const cx=gx+i,cy=gy+j,
     sx=(cx+.15+hash(cx,cy*7+1)*.7)*CW,sy=(cy+.15+hash(cx*3,cy+5)*.7)*CH,dx=wx-sx,dy=(wy-sy)*1.15,d=Math.sqrt(dx*dx+dy*dy);
@@ -306,9 +320,9 @@ function* paintChunkGen(ci){
       if(wx===L)col=C.crack;
       // the generated granite: warm and mossy low down, cold and snowy high up, with a dithered seam between
       else if(tex){v=rockCell(wx,wy);if(wx===L+1)v=v.map(k=>k+(255-k)*.12|0);}
-      else if(wx<=L+2)col=uOf(wy)>.74&&hash(wy>>1,8)<.5?C.snow:uOf(wy)>.6?C.coldL:C.rockL;
+      else if(wx<=L+2)col=FX.noSnow?C.rockL:uOf(wy)>.74&&hash(wy>>1,8)<.5?C.snow:uOf(wy)>.6?C.coldL:C.rockL;
       else col=rockAt(wx,wy);
-      if(wy-peakTop(wx)<1)col=C.snowS;else if(wy-peakTop(wx)<5)col=C.snow; // snow on the summit ridge
+      if(FX.noSnow){if(wy-peakTop(wx)<1)col=C.rockL;}else if(wy-peakTop(wx)<1)col=C.snowS;else if(wy-peakTop(wx)<5)col=C.snow; // snow on the summit ridge (bare rock on a map without snow)
       if(col)v=hex(col);const i=(py*(w+CHK_X0)+px)*4;d[i]=v[0];d[i+1]=v[1];d[i+2]=v[2];d[i+3]=255;}}
   g.putImageData(id,0,0);yield;yield* wallFeatures(g,ci,yTop,x0,w);return c;}
 /* Over the slabs, each stretch of wall gets a few features of its own, placed by its own hash so they never
@@ -335,7 +349,7 @@ function* wallFeatures(g,ci,yTop,x0,w){
   const nl=rnd(2)<.75?1+(rnd(4)<.4?1:0):0;
   for(let k=0;k<nl;k++){yield;const wy=yTop+12+R0(rnd(100+k)*(CHK-30)),e=rockEdge(wy),wx=R0(e+CLEAR+4+rnd(110+k)*Math.max(20,w-CLEAR-110)),lw=18+R0(rnd(120+k)*28);
     if(!inRock(wx,wy)||!inRock(wx+lw,wy))continue;
-    const u=uOf(wy),snowy=u>ZONE_HIGH,mid=u>ZONE_MID,y=wy-yTop,x=X(wx);
+    const u=uOf(wy),snowy=u>ZONE_HIGH&&!FX.noSnow,mid=u>ZONE_MID,y=wy-yTop,x=X(wx);
     col("rgba(20,14,10,.5)");g.fillRect(x+1,y+4,lw,3);           // the shadow it throws
     col(snowy?"#6e7a8c":"#5e4e3c");g.fillRect(x,y+1,lw,3);       // the lip
     col(snowy?"#c8d2de":"#a99272");g.fillRect(x,y,lw,1);col(snowy?"#9aa6b8":"#86705a");g.fillRect(x,y+1,lw,1);
@@ -1035,7 +1049,7 @@ function drawTent(g,x,y){if(ART.tent)g.drawImage(ART.tent,x,y-boxOf(ART.tent).y1
 const ledgeW=()=>ART.ledge?ART.ledgeW||ART.ledge.width:0,ledgeL=()=>30-ledgeW();
 function campLayer(k,cy){if(FX.camps[k])return FX.camps[k];
   // (the buttress under the ledge, painted with the cliff, fills in between the ledge's back end and the wall)
-  const x1=30,x0=Math.min(-176,ledgeL()-8),y0=cy-110,y1=cy+100,[c,g]=mk(x1-x0,y1-y0),X=x=>x-x0,Y=y=>y-y0,snow=k==="c2";
+  const x1=30,x0=Math.min(-176,ledgeL()-8),y0=cy-110,y1=cy+100,[c,g]=mk(x1-x0,y1-y0),X=x=>x-x0,Y=y=>y-y0,snow=k==="c2"&&!FX.noSnow;
   if(ART.ledge){const L=snow?ART.ledgeSnow:ART.ledge,W=ledgeW();g.drawImage(L,0,0,W,L.height,X(ledgeL()),Y(cy-ART.ledgeGround),W,L.height);}
   else for(let x=-170;x<x1;x++){const end=x<-160?(x+170)/10:1,th=R0((9+hash(x>>2,5)*4)*end);
     for(let y=0;y<=th;y++){let col=rockAt(x,cy+y+400);if(y===th)col=C.crack;else if(y>=th-1)col=C.rockD;
@@ -1111,7 +1125,7 @@ function drawSummit(g,t,ox,oy){const fx=SX-18,fy=R0(peakTop(fx))+1,fc=FX.flagC||
   for(const [dx,dy,w,col] of [[-4,-2,4,C.metalD],[1,-3,5,C.metal],[-2,-5,4,"#9aa2b0"],[-5,0,11,INK]])rect(g,fx+dx+ox,fy+dy+oy,w,dy===0?1:2,col);
   // the sign's post stands on the ridge just in from the cliff edge (which leans right near the top), and its board
   // reaches out left over the drop so it never hides the flag
-  const sx=Math.max(SX-62,rockEdge(TOPY)+6),sy=R0(peakTop(sx));drawSign(g,signpost(tt("SUMMIT"),18,{snow:true,post:6}),sx+ox,sy+oy);}
+  const sx=Math.max(SX-62,rockEdge(TOPY)+6),sy=R0(peakTop(sx));drawSign(g,signpost(tt("SUMMIT"),18,{snow:!FX.noSnow,post:6}),sx+ox,sy+oy);}
 // the route's hardware: a steel hanger bolted to the rock every few holds all the way up, and on the ones between
 // the two climbers a quickdraw (a carabiner on the bolt, a short red sling, and the carabiner the rope runs through)
 const QD=[0,9]; // where the rope runs, from the bolt
@@ -1136,7 +1150,7 @@ function holds(g,ox,oy,vy0,vy1){if(!FX.exp||FX.mode!=="game"||!FX.A)return;const
   for(let k=k0;k<=k1;k+=2){const base=-k*CYC_H-CYC_PELV;
     for(const [y0,hand] of [[base+G.grip[0]+2,1],[base-CYC_H+G.sole,0]]){const y=R0(y0);if(y>-8||y<TOPY+30||[-IDX_C1*HS,-IDX_C2*HS].some(c=>y>=c-2&&y<c+40))continue;
       if(y<vy0-6||y>vy1+6)continue;
-      const e=rockEdge(y),snowy=uOf(y)>ZONE_HIGH,out=hand?3:2,h=hand?3:2,x=e-out+ox,yy=y+oy,lit=snowy?C.snow:"#a08a6c",mid=snowy?C.snowS:"#7d6a52";
+      const e=rockEdge(y),snowy=uOf(y)>ZONE_HIGH&&!FX.noSnow,out=hand?3:2,h=hand?3:2,x=e-out+ox,yy=y+oy,lit=snowy?C.snow:"#a08a6c",mid=snowy?C.snowS:"#7d6a52";
       rect(g,x,yy,out+1,h,mid);rect(g,x,yy,out+1,1,lit);rect(g,x,yy+h,out+1,1,"#2a1e16");
       if(hand&&y>top-20)dot(g,x+1,yy,"#f4f1e8");}}}
 /* ---------- setup, loop and frame ---------- */
@@ -1741,6 +1755,8 @@ function drawTopo(t){
   const prev=FX.state;FX.state=st;
   // (the mountain sets the snow line: the wall is repainted when it changes)
   const sn=MT(exp).snow;if(FX.snow!==sn){FX.snow=sn;FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;FX.camps={};}
+  {const M=MAPS.find(M=>M.steps.flat().includes(exp.m)),th=M&&THEMES[M.id]?M.id:null;
+    if(FX.theme!==th){FX.theme=th;loadTheme(th);FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;FX.camps={};FX.base=null;FX.signs=null;}}
   if(FX.mode!=="game"||!prev||prev.n!==st.n||prev.m!==st.m){FX.mode="game";FX.litAt={};if(r.phase!=="map"){FX.leadWant=leadOf(t);applyLead(FX.leadWant);}snap(exp,t);return;}
   // (a change of lead goes into the queue, ahead of the sequence that shows it)
   if(r.phase!=="map"){const L=leadOf(t);if(L&&L!==FX.leadWant){FX.leadWant=L;enqueue(()=>applyLead(L));}}
