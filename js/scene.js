@@ -170,7 +170,10 @@ let loadTheme=()=>{};
   // start and again whenever the team moves to a mountain on another map; until the new set is in, the old one shows
   loadTheme=id=>{const th={snow:true,...(THEMES[id]||{})},tok=++ART.themeTok,ok=()=>tok!==ART.themeTok,
       src=n=>asset((THEMES[id]?THEMES[id].dir:"assets/")+n+".png");FX.noSnow=!th.snow;
-  load(src("valley"),im=>{if(ok())return;const p=pixels(im);ART.sky=rgb(p,im.width>>1,0);ART.valleyFoot=rgb(p,4,im.height-1);ART.valley=im;});
+  load(src("valley"),im=>{if(ok())return;const p=pixels(im);ART.sky=rgb(p,im.width>>1,0);
+    // (below the painting: the colour most of its bottom edge has, not one corner pixel, which may be a dark tree)
+    const cnt=new Map();for(let x=0;x<p.w;x+=2)for(let y=p.h-4;y<p.h;y++){const i=(y*p.w+x)*4,k=(p.d[i]>>4)+"|"+(p.d[i+1]>>4)+"|"+(p.d[i+2]>>4);const c=cnt.get(k)||{n:0,x,y};c.n++;cnt.set(k,c);}
+    const top=[...cnt.values()].sort((a,b)=>b.n-a.n)[0];ART.valleyFoot=top?rgb(p,top.x,top.y):rgb(p,4,p.h-1);ART.valley=im;});
   load(src("rock-low"),im=>{if(ok())return;const lo=pixels(im),mid=pixels(im),hi=pixels(im);
     if(!th.snow)for(let i=0,d=mid.d;i<d.length;i+=4)d[i+3]=0; // (no snow: the middle zone is made below, from both paintings)
     else for(let i=0,d=mid.d;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=r*.3+g*.59+b*.11,moss=g>r+6&&g>b+6,v=moss?l*.9+50:l*.92+38;
@@ -237,7 +240,9 @@ function drawValley(g,w,h,climb){const V=ART.valley,y=valleyY(h,climb),x0=R0(FX.
   // reach once the camera has moved along the upper stages, and an unpainted strip kept every old frame, so the
   // confetti and the birds left trails in it)
   for(let k=Math.floor(-x0/V.width),k1=Math.floor((w-1-x0)/V.width);k<=k1;k++){const x=x0+k*V.width;
-    if(k&1){g.save();g.translate(x+V.width,y);g.scale(-1,1);g.drawImage(V,0,0);g.restore();}else g.drawImage(V,x,y);}}
+    if(k&1){g.save();g.translate(x+V.width,y);g.scale(-1,1);g.drawImage(V,0,0);g.restore();}else g.drawImage(V,x,y);
+    // (a painting shorter than the view's depth carries on below its foot as its own mirror image, not a flat colour)
+    if(y+V.height<h){g.save();g.translate(k&1?x+V.width:x,y+2*V.height);g.scale(k&1?-1:1,-1);g.drawImage(V,0,0);g.restore();}}}
 // a texture pixel, the texture mirrored at every edge so neighbouring tiles always meet; its outermost pixel ring
 // (a flat border line on some generated images) is left out, so a mirror never doubles it into a stripe
 function texAt(T,x,y){const m=(v,n)=>{n-=2;v=(v%(2*n)+2*n)%(2*n);return 1+(v<n?v:2*n-1-v);},i=(m(y,T.h)*T.w+m(x,T.w))*4;return [T.d[i],T.d[i+1],T.d[i+2]];}
