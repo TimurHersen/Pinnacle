@@ -39,12 +39,18 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
-### 2026-11-30 — Onyx is one person in every animation
-- His frames had been redrawn in separate batches that came out as two looks (tan skin and long hair vs fair skin
-  and a short mod cut). Climb, look and walk were fixed on 2026-11-20; now the other 112 frames (idle, drink, sit,
-  slump, land, belay, dangle, fall, tumble, yank, cheer, mantle, rest, work, yes) went through PixelLab's
-  edit_animation with one instruction, 4 same-size frames a call (`art/tools/onyx-redraw.py`, ~290 generations).
-  Poses and boxes are unchanged (one slump frame 3 px narrower). His idle has its four breathing frames again.
+### 2026-11-30 — Onyx is one person in every animation (redone from one reference)
+- The first redraw (edit_animation, text instruction, 4 frames a call) still varied: each call reads the text its own
+  way and repaints over frames that already differed (tan vs fair skin, stubble, face shape). Text-based and
+  repaint tools (edit_image, edit_animation, transfer_outfit on his own frames) keep each frame's old features.
+- Now every frame is drawn by `animate_with_skeleton_v3` from ONE reference picture (his dangle frame 1, chosen by
+  the owner), posed by the skeleton read from Birch's same frame (`estimate_skeleton`), so he keeps one identity and
+  Birch's poses (the climbing geometry is Birch's). `art/tools/onyx-skeleton.py` (with `art/tools/px.py`); all 140
+  frames, ~75 generations. Don't describe a rope in belay/yank (the game draws it); props (hammer, bottle) come
+  from the description. Front view (`south.png`, faces and avatar) repainted from the same reference.
+- Checked: frames sit within 0-2 px of the old ones (hammering and two tumble frames 4-6 px, placed by the feet);
+  QA playthroughs with Onyx and Ember show the same monitor flags as Birch's baseline, no page errors.
+- This is the method for any future reskinned climber: one reference picture + skeletons, never text-only edits.
 
 ### 2026-11-30 — map art sets: Sunstone Canyons first
 - A map can have its own art set (`THEMES` in scene.js: backdrop `valley`, `rock-low`, `rock-high`, `ledge`, `ground`
