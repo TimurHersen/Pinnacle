@@ -241,8 +241,11 @@ function drawValley(g,w,h,climb){const V=ART.valley,y=valleyY(h,climb),x0=R0(FX.
   // confetti and the birds left trails in it)
   for(let k=Math.floor(-x0/V.width),k1=Math.floor((w-1-x0)/V.width);k<=k1;k++){const x=x0+k*V.width;
     if(k&1){g.save();g.translate(x+V.width,y);g.scale(-1,1);g.drawImage(V,0,0);g.restore();}else g.drawImage(V,x,y);
-    // (a painting shorter than the view's depth carries on below its foot as its own mirror image, not a flat colour)
-    if(y+V.height<h){g.save();g.translate(k&1?x+V.width:x,y+2*V.height);g.scale(k&1?-1:1,-1);g.drawImage(V,0,0);g.restore();}}}
+  }
+  // (a painting shorter than the view's depth: under its foot the valley floor's own colour darkens in a few stepped
+  // bands into the soil's, like the shadowed depth of the valley, so no flat slab and no mirrored copy shows)
+  const y1=y+V.height;if(y1<h&&ART.soil){const a=(ART.valleyFoot.match(/\d+/g)||[]).map(Number),b=(ART.soil.match(/\d+/g)||[]).map(Number),N=6,BAND=10;
+    for(let i=0;i<N;i++){const t=(i+1)/N,c=a.map((v,j)=>R0(v+((b[j]??v)-v)*t));rect(g,0,y1+i*BAND,w,i<N-1?BAND:Math.max(BAND,h-y1-i*BAND),`rgb(${c})`);}}}
 // a texture pixel, the texture mirrored at every edge so neighbouring tiles always meet; its outermost pixel ring
 // (a flat border line on some generated images) is left out, so a mirror never doubles it into a stripe
 function texAt(T,x,y){const m=(v,n)=>{n-=2;v=(v%(2*n)+2*n)%(2*n);return 1+(v<n?v:2*n-1-v);},i=(m(y,T.h)*T.w+m(x,T.w))*4;return [T.d[i],T.d[i+1],T.d[i+2]];}

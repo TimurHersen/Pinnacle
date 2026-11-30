@@ -69,8 +69,8 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 - Sunstone Canyons (PixelLab, 60 generations): a canyon backdrop (384x688, spires, arches, river, sunset), the
   rock, high rock and ledge repainted as sandstone from the originals (shapes kept, so footing lines up), and the
   ground recoloured to dry grass and red earth (free). The other five maps follow once the owner has seen this one.
-- A backdrop shorter than the view's depth (the canyon's is 688 px) carries on below its foot as its own mirror
-  image; the fill under it is the bottom edge's main colour, not a corner pixel.
+- A backdrop shorter than the view's depth (the canyon's is 688 px): under its foot, its bottom edge's main colour
+  darkens in six stepped bands into the soil colour (a mirrored copy was tried and showed upside down; removed).
 
 ### 2026-11-29 — Turkish (interface)
 - Language layer `js/i18n.js` (`LANG`, `tt`, `tn`, `upper`, `quizText`, `setLang`), dictionary `js/lang/tr.js`
