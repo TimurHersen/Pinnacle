@@ -39,6 +39,13 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-30 — Onyx is one person in every animation
+- His frames had been redrawn in separate batches that came out as two looks (tan skin and long hair vs fair skin
+  and a short mod cut). Climb, look and walk were fixed on 2026-11-20; now the other 112 frames (idle, drink, sit,
+  slump, land, belay, dangle, fall, tumble, yank, cheer, mantle, rest, work, yes) went through PixelLab's
+  edit_animation with one instruction, 4 same-size frames a call (`art/tools/onyx-redraw.py`, ~290 generations).
+  Poses and boxes are unchanged (one slump frame 3 px narrower). His idle has its four breathing frames again.
+
 ### 2026-11-30 — map art sets: Sunstone Canyons first
 - A map can have its own art set (`THEMES` in scene.js: backdrop `valley`, `rock-low`, `rock-high`, `ledge`, `ground`
   in `assets/themes/<map>/`, and `snow:false` for maps without snow). `loadTheme(id)` loads it when the team moves
