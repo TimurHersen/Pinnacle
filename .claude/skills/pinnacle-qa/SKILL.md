@@ -12,6 +12,7 @@ cloud sessions). Run from the repository root. Pass `PORT=81xx` to run two at on
 | Need | Command | Read |
 |---|---|---|
 | Glitches in play | `PORT=8131 node tools/qa/play.js <seed> <desktop\|phone> <startPitch> <rounds>` | one JSON line: `errs`, `mon[].log` |
+| Same, with chosen climbers | `CHARS=modcut,redcat PORT=8131 node tools/qa/play.js ...` (P1,P2) | `chars` shows who played |
 | Every screen, 3 sizes | `node tools/qa/screens.js qa-out` | `qa-out/sheet_phone.png`, `sheet_land.png`, `sheet_desk.png` |
 | Motion frame by frame | `node tools/qa/capture.js qa-frames wall,jerk,hook,fall` then `python3 tools/qa/sheet.py out.png 'qa-frames/climb_*.png' 3 30 0 230 400 1 10` | contact sheet |
 | Map paging stays level | `node tools/qa/mapnav.js` | one `top` value per size |

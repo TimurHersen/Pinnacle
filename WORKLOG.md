@@ -39,18 +39,26 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-11-30 — skill: making a climber (pinnacle-climber)
+- New project skill `.claude/skills/pinnacle-climber`: a new or fixed climber is drawn from one approved reference
+  picture along a base climber's skeletons; costs, steps, pitfalls (no rope in the description, 4 frames inline then
+  downloads, check faces zoomed). Tools: `art/tools/climber-skeleton.py` (general, replaces onyx-skeleton.py),
+  `art/tools/climber-check.py` (missing/size/edge/shift report, faces.png and bodies.png), `art/tools/px.py`.
+- `tools/qa/play.js` takes `CHARS=a,b` to play with chosen climbers. Onyx's reference: `art/reference/onyx-ref.png`.
+
 ### 2026-11-30 — Onyx is one person in every animation (redone from one reference)
 - The first redraw (edit_animation, text instruction, 4 frames a call) still varied: each call reads the text its own
   way and repaints over frames that already differed (tan vs fair skin, stubble, face shape). Text-based and
   repaint tools (edit_image, edit_animation, transfer_outfit on his own frames) keep each frame's old features.
 - Now every frame is drawn by `animate_with_skeleton_v3` from ONE reference picture (his dangle frame 1, chosen by
   the owner), posed by the skeleton read from Birch's same frame (`estimate_skeleton`), so he keeps one identity and
-  Birch's poses (the climbing geometry is Birch's). `art/tools/onyx-skeleton.py` (with `art/tools/px.py`); all 140
+  Birch's poses (the climbing geometry is Birch's). `art/tools/climber-skeleton.py` (with `art/tools/px.py`; reference saved as `art/reference/onyx-ref.png`); all 140
   frames, ~75 generations. Don't describe a rope in belay/yank (the game draws it); props (hammer, bottle) come
   from the description. Front view (`south.png`, faces and avatar) repainted from the same reference.
 - Checked: frames sit within 0-2 px of the old ones (hammering and two tumble frames 4-6 px, placed by the feet);
   QA playthroughs with Onyx and Ember show the same monitor flags as Birch's baseline, no page errors.
-- This is the method for any future reskinned climber: one reference picture + skeletons, never text-only edits.
+- This is the method for any future climber: the `pinnacle-climber` skill (one reference picture + skeletons,
+  `climber-check.py`, `CHARS=... node tools/qa/play.js`), never text-only edits.
 
 ### 2026-11-30 — map art sets: Sunstone Canyons first
 - A map can have its own art set (`THEMES` in scene.js: backdrop `valley`, `rock-low`, `rock-high`, `ledge`, `ground`
