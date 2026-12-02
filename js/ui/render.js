@@ -3,90 +3,257 @@
    roles, the team's hooks as hearts, the gear row, altitude and rope), and the question interface is a framed panel
    along the bottom with the rope radio beside it. */
 // the chalk bag and the scout's binoculars, drawn to read at the size of a thumb
-ICON.chalk=pix(["..w.w.w...","...wwww...","..kwcwwk..",".kkkkkkkk.",".kbbbbbbk.","kbbBbbbbbk","kbbbbbBbbk","kbBbbbbbbk","kbbbbbbbbk",".kbbbbbbk.","..kkkkkk.."]);
-ICON.scout=pix(["...kkkk...","..kyyyyk..",".kyywyyyk.",".kyyyyyyk.",".kyyyyyyk.","..kyyyyk..","...kyyk...","...kGGk...","...kggk...","....kk...."]);
-function renderBar(){
-  const t=S.team;if(!t){$("#teambar").innerHTML="";return;}
-  const ids=memberIds(t);$("#teambar").classList.toggle("full",ids.length>1);
-  $("#teambar").innerHTML=`<span class="teamname">${esc(t.name)}</span>
+ICON.chalk = pix([
+  "..w.w.w...",
+  "...wwww...",
+  "..kwcwwk..",
+  ".kkkkkkkk.",
+  ".kbbbbbbk.",
+  "kbbBbbbbbk",
+  "kbbbbbBbbk",
+  "kbBbbbbbbk",
+  "kbbbbbbbbk",
+  ".kbbbbbbk.",
+  "..kkkkkk.."
+]);
+ICON.scout = pix([
+  "...kkkk...",
+  "..kyyyyk..",
+  ".kyywyyyk.",
+  ".kyyyyyyk.",
+  ".kyyyyyyk.",
+  "..kyyyyk..",
+  "...kyyk...",
+  "...kGGk...",
+  "...kggk...",
+  "....kk...."
+]);
+function renderBar() {
+  const t = S.team;
+  if (!t) {
+    $("#teambar").innerHTML = "";
+    return;
+  }
+  const ids = memberIds(t);
+  $("#teambar").classList.toggle("full", ids.length > 1);
+  $("#teambar").innerHTML = `<span class="teamname">${esc(t.name)}</span>
    <button class="chip" id="codeChip" title="${tt("Copy invite link")}">${esc(t.code)}<span class="long"> · ${tt("copy invite link")}</span></button>
-   <span class="climbers">${ids.map(id=>`<span class="climber"><i class="dot ${id===S.uid||S.online.has(id)?"on":""}"></i>${esc(nameOf(id))}</span>`).join("")}${ids.length<2?`<span class="climber"><i class="dot"></i>${tt("Waiting for partner")}</span>`:""}</span>`;
-  $("#codeChip").onclick=invite;
+   <span class="climbers">${ids.map(id => `<span class="climber"><i class="dot ${id === S.uid || S.online.has(id) ? "on" : ""}"></i>${esc(nameOf(id))}</span>`).join("")}${ids.length < 2 ? `<span class="climber"><i class="dot"></i>${tt("Waiting for partner")}</span>` : ""}</span>`;
+  $("#codeChip").onclick = invite;
   // (phones: the radio opens from the bar, where a dot shows a message waiting)
-  const rb=$("#radioBtn");if(rb){rb.hidden=ids.length<2||TV();rb.classList.toggle("unread",!!S.unread&&!S.radioOpen);rb.setAttribute("aria-pressed",!!S.radioOpen);}
-  $("#homeBtn").hidden=false;
+  const rb = $("#radioBtn");
+  if (rb) {
+    rb.hidden = ids.length < 2 || TV();
+    rb.classList.toggle("unread", !!S.unread && !S.radioOpen);
+    rb.setAttribute("aria-pressed", !!S.radioOpen);
+  }
+  $("#homeBtn").hidden = false;
 }
-function render(){
-  const t=S.team;if(!t)return;renderBar();
-  const main=$("#main");
-  if(!main.classList.contains("game2")){main.className="game2";main.innerHTML=`<button class="qgrab" id="qgrab" type="button" aria-expanded="true"><span>${tt("Less")}</span></button><div class="panel qpanel" id="panel"></div><div class="card radio2" id="radio"></div>`;S.hudHtml=S.radioKey=null;
+function render() {
+  const t = S.team;
+  if (!t) return;
+  renderBar();
+  const main = $("#main");
+  if (!main.classList.contains("game2")) {
+    main.className = "game2";
+    main.innerHTML = `<button class="qgrab" id="qgrab" type="button" aria-expanded="true"><span>${tt("Less")}</span></button><div class="panel qpanel" id="panel"></div><div class="card radio2" id="radio"></div>`;
+    S.hudHtml = S.radioKey = null;
     // (on a phone, the cards after a question can fold down to how it went and the button on, so the climb has the screen)
-    const gb=$("#qgrab");const sync=()=>{const m=!!LS.get("qmin",false);document.body.classList.toggle("qmin",m);gb.setAttribute("aria-expanded",String(!m));gb.firstChild.textContent=m?tt("More"):tt("Less");};
-    gb.onclick=()=>{LS.set("qmin",!LS.get("qmin",false));sfx("pop");sync();};sync();}
+    const gb = $("#qgrab");
+    const sync = () => {
+      const m = !!LS.get("qmin", false);
+      document.body.classList.toggle("qmin", m);
+      gb.setAttribute("aria-expanded", String(!m));
+      gb.firstChild.textContent = m ? tt("More") : tt("Less");
+    };
+    gb.onclick = () => {
+      LS.set("qmin", !LS.get("qmin", false));
+      sfx("pop");
+      sync();
+    };
+    sync();
+  }
   // a result seen as it happens waits a beat: the answers show first, then (with the climb) how it went
-  const r=t.round;
+  const r = t.round;
   // (the scene says when: once its own beat is over and the climb starts, see revealNow; if the scene is still busy
   // with something before it, the result shows after a while all the same)
-  if(r.phase==="reveal"&&S.seen&&S.seen.id===r.id&&S.seen.phase==="answer"){S.sus=r.id;setTimeout(()=>revealNow(r.id),SUSPENSE_MS*3);}
-  S.seen={id:r.id,phase:r.phase};for(const ph of ["answer","reveal","camp","summit","map"])document.body.classList.toggle("ph-"+ph,r.phase===ph);
-  if(typeof climberSeen==="function")climberSeen(t);
-  if(typeof charCheck==="function")charCheck(t);
+  if (r.phase === "reveal" && S.seen && S.seen.id === r.id && S.seen.phase === "answer") {
+    S.sus = r.id;
+    setTimeout(() => revealNow(r.id), SUSPENSE_MS * 3);
+  }
+  S.seen = { id: r.id, phase: r.phase };
+  for (const ph of ["answer", "reveal", "camp", "summit", "map"])
+    document.body.classList.toggle("ph-" + ph, r.phase === ph);
+  if (typeof climberSeen === "function") climberSeen(t);
+  if (typeof charCheck === "function") charCheck(t);
   // (the partner's climber is remembered, so the title screen shows this rope team on its cliff)
-  {const pid=partnerId(t),pc=pid&&typeof charOf==="function"?charOf(t,pid):null;if(pc&&LS.get("partnerChar",null)!==pc)LS.set("partnerChar",pc);}
-  if(typeof MUSIC!=="undefined"){const m=r.phase==="map"?"map":r.phase==="camp"?"camp":r.phase==="summit"?"summit":"climb";
-    if(m==="climb")MUSIC.level(stageOf(t.exp,Math.max(...memberIds(t).map(i=>posOf(t.exp,i)),0)).s);if(m!=="climb")MUSIC.tension(false);if(m==="map"&&MUSIC.map)MUSIC.map(viewMap(t));MUSIC.want(true,m);}
-  const atMap=r.phase==="map";$("#hud").hidden=atMap;document.body.classList.toggle("atmap",atMap);
+  {
+    const pid = partnerId(t),
+      pc = pid && typeof charOf === "function" ? charOf(t, pid) : null;
+    if (pc && LS.get("partnerChar", null) !== pc) LS.set("partnerChar", pc);
+  }
+  if (typeof MUSIC !== "undefined") {
+    const m = r.phase === "map" ? "map" : r.phase === "camp" ? "camp" : r.phase === "summit" ? "summit" : "climb";
+    if (m === "climb") MUSIC.level(stageOf(t.exp, Math.max(...memberIds(t).map(i => posOf(t.exp, i)), 0)).s);
+    if (m !== "climb") MUSIC.tension(false);
+    if (m === "map" && MUSIC.map) MUSIC.map(viewMap(t));
+    MUSIC.want(true, m);
+  }
+  const atMap = r.phase === "map";
+  $("#hud").hidden = atMap;
+  document.body.classList.toggle("atmap", atMap);
   // (on the map the painting has the whole screen: no panel, except on a phone that's the big screen's controller)
-  document.body.classList.toggle("mapfull",atMap&&!PAD());drawTopo(t);if(S.sus!==r.id&&!atMap)renderHud(t);renderPanel(t);renderRadio(t);renderWorld(t);coach(t);
+  document.body.classList.toggle("mapfull", atMap && !PAD());
+  drawTopo(t);
+  if (S.sus !== r.id && !atMap) renderHud(t);
+  renderPanel(t);
+  renderRadio(t);
+  renderWorld(t);
+  coach(t);
 }
 // who leads this pitch (or the next one, between pitches)
-function leaderOf(t){const r=t.round,ids=memberIds(t);return ["pre","answer","reveal"].includes(r.phase)?r.leader:ids[(r.id+1)%ids.length];}
+function leaderOf(t) {
+  const r = t.round,
+    ids = memberIds(t);
+  return ["pre", "answer", "reveal"].includes(r.phase) ? r.leader : ids[(r.id + 1) % ids.length];
+}
 // player 1 (who made the team) climbs in red, player 2 in yellow
-const lookOf=(t,id)=>memberIds(t).indexOf(id)>0?LOOK.mate:LOOK.me;
-const ptag=(t,id)=>"P"+(memberIds(t).indexOf(id)+1);
-function renderHud(t){
-  const e=t.exp,ids=memberIds(t),me=ids.includes(S.uid)?S.uid:ids[0],pos=posOf(e,me),alt=altOf(e,pos),so=stageOf(e,pos),pid=ids.find(i=>i!==me);
-  const gap=pid?pos-posOf(e,pid):0,top=Math.max(...ids.map(i=>posOf(e,i)));
+const lookOf = (t, id) => (memberIds(t).indexOf(id) > 0 ? LOOK.mate : LOOK.me);
+const ptag = (t, id) => "P" + (memberIds(t).indexOf(id) + 1);
+function renderHud(t) {
+  const e = t.exp,
+    ids = memberIds(t),
+    me = ids.includes(S.uid) ? S.uid : ids[0],
+    pos = posOf(e, me),
+    alt = altOf(e, pos),
+    so = stageOf(e, pos),
+    pid = ids.find(i => i !== me);
+  const gap = pid ? pos - posOf(e, pid) : 0,
+    top = Math.max(...ids.map(i => posOf(e, i)));
   // a hook that was spent since the last render cracks away
-  const lost=S.prevRope!=null&&S.prevRope>e.rope&&S.prevN===e.n?S.prevRope:e.rope;S.prevRope=e.rope;S.prevN=e.n;
-  const n=Math.max(MT(e).hooks,e.rope,lost);
+  const lost = S.prevRope != null && S.prevRope > e.rope && S.prevN === e.n ? S.prevRope : e.rope;
+  S.prevRope = e.rope;
+  S.prevN = e.n;
+  const n = Math.max(MT(e).hooks, e.rope, lost);
   // (each climber's own pitch under their name; the one ahead is framed in red)
-  const who=ids.map(id=>{const p=posOf(e,id),s2=stageOf(e,p);return `<div class="who ${pid&&p===top&&gap!==0?"lead":""}"><img class="port" src="${portrait(lookOf(t,id))}" alt=""><div><div class="nm">${ptag(t,id)} ${esc(S.names[id]||nameOf(id))}${id===S.uid?" "+tt("(you)"):""}</div>
-    <span class="role belay">${tt("Pitch {i}/{n}",{i:Math.min(s2.i+1,s2.n),n:s2.n})}</span></div></div>`;}).join("");
-  const hearts=`<div class="hearts ${lost>e.rope?"spend":""}" title="${tt("Hooks left to clip: a fall stops at the highest hook below you.")}" aria-label="${tt("{n} hooks left",{n:e.rope})}">${e.rope?ICON.hook:ICON.hookUsed}<span class="hlbl">${tt("Hooks")}</span><b>${e.rope}</b></div>`;
+  const who = ids
+    .map(id => {
+      const p = posOf(e, id),
+        s2 = stageOf(e, p);
+      return `<div class="who ${pid && p === top && gap !== 0 ? "lead" : ""}"><img class="port" src="${portrait(lookOf(t, id))}" alt=""><div><div class="nm">${ptag(t, id)} ${esc(S.names[id] || nameOf(id))}${id === S.uid ? " " + tt("(you)") : ""}</div>
+    <span class="role belay">${tt("Pitch {i}/{n}", { i: Math.min(s2.i + 1, s2.n), n: s2.n })}</span></div></div>`;
+    })
+    .join("");
+  const hearts = `<div class="hearts ${lost > e.rope ? "spend" : ""}" title="${tt("Hooks left to clip: a fall stops at the highest hook below you.")}" aria-label="${tt("{n} hooks left", { n: e.rope })}">${e.rope ? ICON.hook : ICON.hookUsed}<span class="hlbl">${tt("Hooks")}</span><b>${e.rope}</b></div>`;
   // (the hooks left show on the hook button with the other gear, not up here)
-  const html=`<div class="hud-l">${who}</div>
+  const html = `<div class="hud-l">${who}</div>
    <div class="hud-r"><div class="stat">${ICON.mtn}<span class="k">${tt("Alt")}</span><span class="v">${fmt(alt)} m</span></div>
-     ${pid?`<div class="stat">${ICON.rope}<span class="k">${tt("Gap")}</span><span class="v">${Math.abs(gap)}/${MAX_GAP}</span></div>`:""}
-     <div class="stat">${ICON.flag}<span class="k">${tt("Pitch")}</span><span class="v">${Math.min(so.i+1,so.n)}/${so.n}</span></div></div>`;
-  if(S.hudHtml!==html){S.hudHtml=html;$("#hud").innerHTML=html;}
+     ${pid ? `<div class="stat">${ICON.rope}<span class="k">${tt("Gap")}</span><span class="v">${Math.abs(gap)}/${MAX_GAP}</span></div>` : ""}
+     <div class="stat">${ICON.flag}<span class="k">${tt("Pitch")}</span><span class="v">${Math.min(so.i + 1, so.n)}/${so.n}</span></div></div>`;
+  if (S.hudHtml !== html) {
+    S.hudHtml = html;
+    $("#hud").innerHTML = html;
+  }
 }
 // seconds left on a question's clock: more than its length during the count before it starts, below zero once it's over
-function remaining(r){return (r.startedAt+r.dur*1000-now())/1000;}
-const clock=rem=>{const s=Math.max(0,Math.ceil(rem));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+function remaining(r) {
+  return (r.startedAt + r.dur * 1000 - now()) / 1000;
+}
+const clock = rem => {
+  const s = Math.max(0, Math.ceil(rem));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
 // the question panel's picture: the mountain being climbed, cut from the map at its own pixel size (the camp while
 // the team is still choosing)
-function panelArt(t){const m=t.exp.m&&MOUNTAINS[t.exp.m],A=MAPS[m?m.map:currentMap(t)].art.wide,[cx,cy]=m?[A.pins[m.id][0],A.pins[m.id][1]+26]:A.camp;
-  const x=Math.max(0,Math.min(A.w-112,cx-56)),y=Math.max(0,Math.min(A.h-88,cy-44));
-  return `<div class="qart"><i style="background-image:url('${asset(A.src)}');background-position:${-x}px ${-y}px"></i></div>`;}
+function panelArt(t) {
+  const m = t.exp.m && MOUNTAINS[t.exp.m],
+    A = MAPS[m ? m.map : currentMap(t)].art.wide,
+    [cx, cy] = m ? [A.pins[m.id][0], A.pins[m.id][1] + 26] : A.camp;
+  const x = Math.max(0, Math.min(A.w - 112, cx - 56)),
+    y = Math.max(0, Math.min(A.h - 88, cy - 44));
+  return `<div class="qart"><i style="background-image:url('${asset(A.src)}');background-position:${-x}px ${-y}px"></i></div>`;
+}
 // difficulty as filled and empty triangles: k of n (questions and routes out of 4, mountains out of 3)
-const tierMarks=(k,n=4)=>`<span class="tier" aria-label="difficulty ${k} of ${n}">${"▲".repeat(k)}<i>${"▲".repeat(n-k)}</i></span>`;
+const tierMarks = (k, n = 4) =>
+  `<span class="tier" aria-label="difficulty ${k} of ${n}">${"▲".repeat(k)}<i>${"▲".repeat(n - k)}</i></span>`;
 // "Stage 2 · Pitch 3/5": where a pitch sits on the whole climb
-const pitchLabel=(e,p)=>{const so=stageOf(e,p);return tt("Stage {s} · Pitch {i}/{n}",{s:so.s+1,i:Math.min(so.i+1,so.n),n:so.n});};
+const pitchLabel = (e, p) => {
+  const so = stageOf(e, p);
+  return tt("Stage {s} · Pitch {i}/{n}", { s: so.s + 1, i: Math.min(so.i + 1, so.n), n: so.n });
+};
 
-function renderPanel(t){
-  const r=t.round,e=t.exp,panel=$("#panel"),mine=S.answers[S.uid];
-  const key=[S.mode||"",S.mapView,r.id,r.phase,!!mine,memberIds(t).length,r.phase==="camp"||r.phase==="map"?JSON.stringify(r.votes||{}):"",JSON.stringify(t.stats?.peaks||{}),r.resolvedAt||"",String(r.cut),!!r.scout,!!r.hook,r.phase==="answer"&&now()<r.startedAt,S.sus===r.id,e.chalk,e.scout,e.rope,JSON.stringify(e.up||{}),(e.hooks||[]).join("."),Object.values(S.names).join(",")].join("|");
-  if(key===S.panelKey){updateDynamic(t);return;}
-  if(S.panelKey&&S.panelKey.split("|")[1]!==String(r.id))S.local={};S.panelKey=key;S.local=S.local||{};
+function renderPanel(t) {
+  const r = t.round,
+    e = t.exp,
+    panel = $("#panel"),
+    mine = S.answers[S.uid];
+  const key = [
+    S.mode || "",
+    S.mapView,
+    r.id,
+    r.phase,
+    !!mine,
+    memberIds(t).length,
+    r.phase === "camp" || r.phase === "map" ? JSON.stringify(r.votes || {}) : "",
+    JSON.stringify(t.stats?.peaks || {}),
+    r.resolvedAt || "",
+    String(r.cut),
+    !!r.scout,
+    !!r.hook,
+    r.phase === "answer" && now() < r.startedAt,
+    S.sus === r.id,
+    e.chalk,
+    e.scout,
+    e.rope,
+    JSON.stringify(e.up || {}),
+    (e.hooks || []).join("."),
+    Object.values(S.names).join(",")
+  ].join("|");
+  if (key === S.panelKey) {
+    updateDynamic(t);
+    return;
+  }
+  if (S.panelKey && S.panelKey.split("|")[1] !== String(r.id)) S.local = {};
+  S.panelKey = key;
+  S.local = S.local || {};
   // a new step of the round starts at its top (on a phone the panel is a sheet that scrolls)
   // (and its parts ease in)
-  const step=r.id+"|"+r.phase,same=S.step&&S.step.split("|")[0]===String(r.id)&&S.step.endsWith("|answer")&&r.phase==="reveal";
+  const step = r.id + "|" + r.phase,
+    same = S.step && S.step.split("|")[0] === String(r.id) && S.step.endsWith("|answer") && r.phase === "reveal";
   // (where the question and its answers sit now, so after the redraw they can glide from there)
-  const was=(r.phase==="answer"||r.phase==="reveal")&&S.flipRid===r.id?flipFirst(panel):null;S.flipRid=r.id;
-  if(S.step!==step){S.step=step;$("#main").scrollTop=0;panel.classList.remove("enter","cont");void panel.offsetWidth;panel.classList.add(same?"cont":"enter");}
-  panel.innerHTML=r.phase==="map"?mapView(t):r.phase==="ready"?readyView(t):r.phase==="pre"?`<p class="note">${tt("Setting off…")}</p>`:r.phase==="answer"?answerView(t,mine):r.phase==="reveal"?revealView(t):r.phase==="camp"?campView(t):summitView(t);
-  wirePanel(t);updateDynamic(t);if(was)flipLast(panel,was);
+  const was = (r.phase === "answer" || r.phase === "reveal") && S.flipRid === r.id ? flipFirst(panel) : null;
+  S.flipRid = r.id;
+  if (S.step !== step) {
+    S.step = step;
+    $("#main").scrollTop = 0;
+    panel.classList.remove("enter", "cont");
+    void panel.offsetWidth;
+    panel.classList.add(same ? "cont" : "enter");
+  }
+  panel.innerHTML =
+    r.phase === "map"
+      ? mapView(t)
+      : r.phase === "ready"
+        ? readyView(t)
+        : r.phase === "pre"
+          ? `<p class="note">${tt("Setting off…")}</p>`
+          : r.phase === "answer"
+            ? answerView(t, mine)
+            : r.phase === "reveal"
+              ? revealView(t)
+              : r.phase === "camp"
+                ? campView(t)
+                : summitView(t);
+  wirePanel(t);
+  updateDynamic(t);
+  if (was) flipLast(panel, was);
   // the result lands with a sound of its own
-  if(r.phase==="reveal"&&S.sus!==r.id&&S.susDone===r.id&&S.stung!==r.id){S.stung=r.id;if(!TV()){const x=r.result?.pl?.[S.uid];buzz(x?.held?"jerk":x?.ok?"right":"wrong");}sfx((TV()?Object.values(r.result?.pl||{}).some(x=>x.ok):r.result?.pl?.[S.uid]?.ok)?"right":"wrong");}
+  if (r.phase === "reveal" && S.sus !== r.id && S.susDone === r.id && S.stung !== r.id) {
+    S.stung = r.id;
+    if (!TV()) {
+      const x = r.result?.pl?.[S.uid];
+      buzz(x?.held ? "jerk" : x?.ok ? "right" : "wrong");
+    }
+    sfx((TV() ? Object.values(r.result?.pl || {}).some(x => x.ok) : r.result?.pl?.[S.uid]?.ok) ? "right" : "wrong");
+  }
 }

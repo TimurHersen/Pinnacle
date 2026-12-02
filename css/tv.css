@@ -1,90 +1,453 @@
 /* ---------- the big screen (body.tv) and the phone as its controller (body.pad) ---------- */
-.qr{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
 /* waiting for the first climber: the code, large, in the middle of the screen */
-#main.tvwait{top:50%;left:50%;right:auto;bottom:auto;width:min(760px,calc(100% - 2*var(--edge)));max-height:calc(100% - 110px);transform:translate(-50%,-46%);overflow:auto;padding:0;background:none;border:0}
-.tvcard{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:26px;align-items:center}
-.tvqr{background:#fff;padding:6px;border:2px solid var(--cream);box-shadow:var(--frame)}
-.tvqr.small{width:150px;justify-self:center;padding:4px}
-.tvsteps{margin:12px 0;padding-left:22px;display:grid;gap:6px;font-size:18px;color:var(--ink)}
-@media (max-width:700px){.tvcard{grid-template-columns:1fr;gap:14px}.tvcard .tvqr{width:min(240px,70%);justify-self:center}}
+#main.tvwait {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: min(760px, calc(100% - 2 * var(--edge)));
+  max-height: calc(100% - 110px);
+  transform: translate(-50%, -46%);
+  overflow: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.tvcard {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: 26px;
+  align-items: center;
+}
+.tvqr {
+  background: #fff;
+  padding: 6px;
+  border: 2px solid var(--cream);
+  box-shadow: var(--frame);
+}
+.tvqr.small {
+  width: 150px;
+  justify-self: center;
+  padding: 4px;
+}
+.tvsteps {
+  margin: 12px 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .tvcard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tvcard .tvqr {
+    width: min(240px, 70%);
+    justify-self: center;
+  }
+}
 /* during the climb the radio's column holds the way in and who is on the rope; nothing in the panel is pressed here */
-.tvjoin{display:grid;gap:10px}.tvjoin .tvwho{display:grid;gap:6px;font-size:15px;color:var(--muted)}
-body.tv #panel{pointer-events:none}body.tv #panel .route{cursor:default}
-body.tv .tvres{padding:8px 12px}body.tv .tvres+.tvres{margin-top:-2px}
-@media (min-width:900px) and (min-height:521px){body.tv .qtext{font-size:26px}body.tv .qopt{font-size:21px;padding:12px 14px}body.tv #partnerTxt{font-size:17px}}
-@media (max-width:899px),(max-height:520px){body.tv #main>.radio2.tvjoin{display:grid;grid-template-columns:auto 1fr;align-items:center}body.tv .tvjoin .rhead{grid-column:1/-1}body.tv .tvqr.small{width:96px}}
+.tvjoin {
+  display: grid;
+  gap: 10px;
+}
+.tvjoin .tvwho {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+body.tv #panel {
+  pointer-events: none;
+}
+body.tv #panel .route {
+  cursor: default;
+}
+body.tv .tvres {
+  padding: 8px 12px;
+}
+body.tv .tvres + .tvres {
+  margin-top: -2px;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body.tv .qtext {
+    font-size: 26px;
+  }
+  body.tv .qopt {
+    font-size: 21px;
+    padding: 12px 14px;
+  }
+  body.tv #partnerTxt {
+    font-size: 17px;
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body.tv #main > .radio2.tvjoin {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  body.tv .tvjoin .rhead {
+    grid-column: 1/-1;
+  }
+  body.tv .tvqr.small {
+    width: 96px;
+  }
+}
 /* the controller: no climb on the phone (it plays on the big screen), the question and its buttons fill the screen */
-body.pad .scene,body.pad #world,body.pad #hud,body.pad #fx{display:none!important}
-body.pad{background:var(--panel)}
-body.pad #main.game2{top:calc(58px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;max-height:none;grid-template-columns:1fr;align-content:start;align-items:start;overflow-y:auto;
-  padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:2px solid var(--cream)}
-body.pad .qart{display:none}body.pad .qpanel{padding:2px;border:0;box-shadow:none}
-body.pad .qtext{font-size:18px}
-body.pad .qopts{grid-template-columns:1fr;gap:10px}
-body.pad .qopt{min-height:62px;font-size:19px;padding:10px 14px}
-body.pad .qopt b{width:30px;height:30px;font-size:15px}
-body.pad #lockBtn{min-height:54px;font-size:18px;flex:1 1 100%}
-body.pad .qfoot{flex-wrap:wrap}
-body.pad #main.game2 .routes.mts{grid-template-columns:1fr}
+body.pad .scene,
+body.pad #world,
+body.pad #hud,
+body.pad #fx {
+  display: none !important;
+}
+body.pad {
+  background: var(--panel);
+}
+body.pad #main.game2 {
+  top: calc(58px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: none;
+  grid-template-columns: 1fr;
+  align-content: start;
+  align-items: start;
+  overflow-y: auto;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--panel);
+  border-top: 2px solid var(--cream);
+}
+body.pad .qart {
+  display: none;
+}
+body.pad .qpanel {
+  padding: 2px;
+  border: 0;
+  box-shadow: none;
+}
+body.pad .qtext {
+  font-size: 18px;
+}
+body.pad .qopts {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+body.pad .qopt {
+  min-height: 62px;
+  font-size: 19px;
+  padding: 10px 14px;
+}
+body.pad .qopt b {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+body.pad #lockBtn {
+  min-height: 54px;
+  font-size: 18px;
+  flex: 1 1 100%;
+}
+body.pad .qfoot {
+  flex-wrap: wrap;
+}
+body.pad #main.game2 .routes.mts {
+  grid-template-columns: 1fr;
+}
 
 /* the big screen, wide: the question panel and the way in stack in a column down the right edge, so the climb has
-   the whole height to the left of it and both climbers stay in view (js/scene.js frames them in what is left) */
-@media (min-width:900px) and (min-height:521px){
-  #main.game2{top:calc(12px + env(safe-area-inset-top,0px));bottom:12px;left:auto;right:var(--edgeR);width:min(34vw,560px);
-    grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;align-items:end;overflow:visible}
+   the whole height to the left of it and both climbers stay in view (js/scene/camera.js frames them in what is left) */
+@media (min-width: 900px) and (min-height: 521px) {
+  #main.game2 {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    bottom: 12px;
+    left: auto;
+    right: var(--edgeR);
+    width: min(34vw, 560px);
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    align-items: end;
+    overflow: visible;
+  }
   /* (the panel scrolls inside itself if it's taller than the column, so the top of a long camp choice never goes
   off the screen; the radio stays under it) */
-  #main.game2>.qpanel{max-height:100%;overflow-y:auto;align-self:end}
-  #main.game2 .route{padding:8px 12px}#main.game2 .routes{gap:6px;margin:4px 0 8px}
-  #main.game2 .qwrap{grid-template-columns:1fr}#main.game2 .qart{display:none}
-  #main.game2 .qopts{grid-template-columns:1fr}
-  #main.game2 .routes{grid-template-columns:1fr 1fr}#main.game2 .routes.bonus{grid-template-columns:repeat(3,1fr)}#main.game2 .routes.mts{grid-template-columns:1fr}
-  #main.game2 .route{font-size:14px;line-height:1.3}#main.game2 .route h4{font-size:13px}
+  #main.game2 > .qpanel {
+    max-height: 100%;
+    overflow-y: auto;
+    align-self: end;
+  }
+  #main.game2 .route {
+    padding: 8px 12px;
+  }
+  #main.game2 .routes {
+    gap: 6px;
+    margin: 4px 0 8px;
+  }
+  #main.game2 .qwrap {
+    grid-template-columns: 1fr;
+  }
+  #main.game2 .qart {
+    display: none;
+  }
+  #main.game2 .qopts {
+    grid-template-columns: 1fr;
+  }
+  #main.game2 .routes {
+    grid-template-columns: 1fr 1fr;
+  }
+  #main.game2 .routes.bonus {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #main.game2 .routes.mts {
+    grid-template-columns: 1fr;
+  }
+  #main.game2 .route {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  #main.game2 .route h4 {
+    font-size: 13px;
+  }
   /* (only while the question column is there: on the map the bar runs to the right corner) */
-  body:not(.atmap):has(#main.game2) .bar{right:calc(min(34vw,560px) + var(--edgeR) + 12px)}
-  body:not(.atmap):has(#main.game2) .hud{right:calc(min(34vw,560px) + var(--edgeR) + 12px)}
+  body:not(.atmap):has(#main.game2) .bar {
+    right: calc(min(34vw, 560px) + var(--edgeR) + 12px);
+  }
+  body:not(.atmap):has(#main.game2) .hud {
+    right: calc(min(34vw, 560px) + var(--edgeR) + 12px);
+  }
 }
 
 /* the hooks in the top bar: one carabiner, the word and the count; a hook spent shakes it */
-.hearts .hlbl{font:600 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--cream);margin-left:2px}
-.hearts.spend .px{animation:hookspend .6s steps(6)}
-@keyframes hookspend{0%,100%{transform:none}20%{transform:translateX(-2px) rotate(-12deg)}40%{transform:translateX(2px) rotate(10deg)}60%{transform:translateX(-1px) rotate(-6deg)}}
-@media (max-width:899px),(max-height:520px){.hearts .hlbl{display:none}}
+.hearts .hlbl {
+  font: 600 13px/1 var(--body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-left: 2px;
+}
+.hearts.spend .px {
+  animation: hookspend 0.6s steps(6);
+}
+@keyframes hookspend {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-2px) rotate(-12deg);
+  }
+  40% {
+    transform: translateX(2px) rotate(10deg);
+  }
+  60% {
+    transform: translateX(-1px) rotate(-6deg);
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .hearts .hlbl {
+    display: none;
+  }
+}
 
 /* readable on a phone: nothing under 12px, the result and the tags at their full size, the partner's line and the
    fact in the cream ink rather than the muted grey (the pixel head font runs small: it gets one size up) */
-@media (max-width:899px),(max-height:520px){
-  .qhead{font-size:13px}.qhead .role{font-size:12px}.qtime{font-size:13px}
-  .qopt b{width:22px;height:22px;font-size:12px}.qopt em{font-size:10px;padding:3px 5px}
-  .qfoot .note,.mateline{font-size:14px;color:var(--cream)}
-  .fact{font-size:14px;color:var(--ink)}
-  .result b{font-size:13px}.result span{font-size:14px}
-  .grade b{font-size:12px}.scell b{font-size:14px}.scell span{font-size:12px}
-  .route h4{font-size:14px}.mfacts,.mrec{font-size:13px}
-  .wpin b{font-size:10px}.wpin small{font-size:12px}.wcamp{font-size:10px}.wtags em{font-size:10px}
-  .clabel{font-size:13px}
+@media (max-width: 899px), (max-height: 520px) {
+  .qhead {
+    font-size: 13px;
+  }
+  .qhead .role {
+    font-size: 12px;
+  }
+  .qtime {
+    font-size: 13px;
+  }
+  .qopt b {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+  .qopt em {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+  .qfoot .note,
+  .mateline {
+    font-size: 14px;
+    color: var(--cream);
+  }
+  .fact {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .result b {
+    font-size: 13px;
+  }
+  .result span {
+    font-size: 14px;
+  }
+  .grade b {
+    font-size: 12px;
+  }
+  .scell b {
+    font-size: 14px;
+  }
+  .scell span {
+    font-size: 12px;
+  }
+  .route h4 {
+    font-size: 14px;
+  }
+  .mfacts,
+  .mrec {
+    font-size: 13px;
+  }
+  .wpin b {
+    font-size: 10px;
+  }
+  .wpin small {
+    font-size: 12px;
+  }
+  .wcamp {
+    font-size: 10px;
+  }
+  .wtags em {
+    font-size: 10px;
+  }
+  .clabel {
+    font-size: 13px;
+  }
 }
 /* the hooks in the bar and the gear row: the carabiner drawn larger, so it reads at a glance */
-.hearts .px{width:22px;height:24px}.gbtn .px{width:20px;height:22px}
-@media (max-width:899px),(max-height:520px){.hearts .px{width:20px;height:22px}.gbtn .px{width:18px;height:20px}}
+.hearts .px {
+  width: 22px;
+  height: 24px;
+}
+.gbtn .px {
+  width: 20px;
+  height: 22px;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .hearts .px {
+    width: 20px;
+    height: 22px;
+  }
+  .gbtn .px {
+    width: 18px;
+    height: 20px;
+  }
+}
 /* the column on a wide screen: the round's button stays in view at the bottom of the panel however long it is, and
    the radio is kept short under it */
-@media (min-width:900px) and (min-height:521px){
-  #main.game2 .qmain>.actions,#main.game2 .qmain>.qfoot{position:sticky;bottom:-18px;z-index:1;background:var(--panel);padding:8px 0 10px;margin-bottom:-10px;box-shadow:0 -10px 8px -6px var(--panel)}
-  #main.game2 .qmain>.btn{position:sticky;bottom:0;z-index:1;box-shadow:var(--frame),0 0 0 8px var(--panel)}
-  #main.game2>.radio2{padding:8px 12px;gap:6px}#main.game2>.radio2 .rlog{max-height:54px;min-height:0}
-  #main.game2>.radio2 .calls{gap:4px}#main.game2>.radio2 .call{padding:4px 7px;font-size:12px}
+@media (min-width: 900px) and (min-height: 521px) {
+  #main.game2 .qmain > .actions,
+  #main.game2 .qmain > .qfoot {
+    position: sticky;
+    bottom: -18px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 8px 0 10px;
+    margin-bottom: -10px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+  #main.game2 .qmain > .btn {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    box-shadow:
+      var(--frame),
+      0 0 0 8px var(--panel);
+  }
+  #main.game2 > .radio2 {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  #main.game2 > .radio2 .rlog {
+    max-height: 54px;
+    min-height: 0;
+  }
+  #main.game2 > .radio2 .calls {
+    gap: 4px;
+  }
+  #main.game2 > .radio2 .call {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
 }
 
 /* first-climb tips: a small card with an arrow pointing at the thing it's about */
-.coach{position:fixed;z-index:9;background:var(--panel);color:var(--ink);border:2px solid var(--gold);box-shadow:var(--frame);padding:12px 14px 10px;
-  font:500 15px/1.4 var(--body);animation:coach-in var(--t-base) var(--ease-out) both}
-@keyframes coach-in{from{transform:translateY(6px);opacity:0}}
-.coach[hidden]{display:none}.coach p{margin:0 0 8px}
-.coach .cact{display:flex;justify-content:space-between;align-items:center;gap:10px}.coach .btn{padding:8px 14px}
-.coach .cskip{font-size:13px;padding:6px 8px}
-.coach .carrow{position:absolute;bottom:-9px;width:12px;height:12px;background:var(--panel);border:2px solid var(--gold);border-top:0;border-left:0;transform:rotate(45deg)}
-.coach.below .carrow{bottom:auto;top:-9px;transform:rotate(225deg)}
-.coach.right .carrow{bottom:auto;left:auto;right:-9px;transform:rotate(-45deg)}
-.coach.inline{position:static;width:auto;margin:0 0 10px;animation:none}.coach.inline .carrow{left:24px}
-
+.coach {
+  position: fixed;
+  z-index: 9;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: var(--frame);
+  padding: 12px 14px 10px;
+  font: 500 15px/1.4 var(--body);
+  animation: coach-in var(--t-base) var(--ease-out) both;
+}
+@keyframes coach-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+.coach[hidden] {
+  display: none;
+}
+.coach p {
+  margin: 0 0 8px;
+}
+.coach .cact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.coach .btn {
+  padding: 8px 14px;
+}
+.coach .cskip {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.coach .carrow {
+  position: absolute;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
+.coach.below .carrow {
+  bottom: auto;
+  top: -9px;
+  transform: rotate(225deg);
+}
+.coach.right .carrow {
+  bottom: auto;
+  left: auto;
+  right: -9px;
+  transform: rotate(-45deg);
+}
+.coach.inline {
+  position: static;
+  width: auto;
+  margin: 0 0 10px;
+  animation: none;
+}
+.coach.inline .carrow {
+  left: 24px;
+}

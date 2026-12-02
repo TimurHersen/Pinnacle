@@ -1,5 +1,5 @@
 /* ============================== THE QUIZ ==============================
-   One theme for all three mountains (the mountain only shifts the difficulty, see MOUNTAINS in js/content.js).
+   One theme for all three mountains (the mountain only shifts the difficulty, see MOUNTAINS in js/data/content.js).
    Every question has four options, the first one right (the game shuffles them per round), a category, a
    difficulty tier (1 at the foot of the wall up to 4 on the summit push; each route sets the tier of its pitches,
    see FORKS), a hint that both climbers see when the team spends a hint, and a line (x) shown with the

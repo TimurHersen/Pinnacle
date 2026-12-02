@@ -11,46 +11,116 @@
    forgives one fall a climb. The team's choice is kept on the team (t.look), so both climbers see the same rope. */
 
 /* ---------- profile ---------- */
-function profile(){const p=LS.get("profile",null)||{};
-  for(const k of ["peaks","maps","seen","daily","started","runs","pts","days","ach"])p[k]=p[k]&&typeof p[k]==="object"?p[k]:{};return p;}
-function profMerge(a,b){const o={peaks:{},maps:{},seen:{},daily:{},started:{},runs:{},pts:{},days:{},ach:{}};
-  for(const P of [a,b]){if(!P)continue;
-    Object.assign(o.seen,P.seen||{});Object.assign(o.maps,P.maps||{});Object.assign(o.started,P.started||{});Object.assign(o.runs,P.runs||{});
-    for(const [k,v] of Object.entries(P.peaks||{})){const m=o.peaks[k]||{g:0};o.peaks[k]={g:(m.g|v.g)||0,...((m.ms||v.ms)?{ms:Math.min(m.ms||Infinity,v.ms||Infinity)}:{})};}
-    for(const [k,v] of Object.entries(P.daily||{})){const m=o.daily[k];if(!m||(v.ms&&v.ms<m.ms))o.daily[k]=v;}
+function profile() {
+  const p = LS.get("profile", null) || {};
+  for (const k of ["peaks", "maps", "seen", "daily", "started", "runs", "pts", "days", "ach"])
+    p[k] = p[k] && typeof p[k] === "object" ? p[k] : {};
+  return p;
+}
+function profMerge(a, b) {
+  const o = { peaks: {}, maps: {}, seen: {}, daily: {}, started: {}, runs: {}, pts: {}, days: {}, ach: {} };
+  for (const P of [a, b]) {
+    if (!P) continue;
+    Object.assign(o.seen, P.seen || {});
+    Object.assign(o.maps, P.maps || {});
+    Object.assign(o.started, P.started || {});
+    Object.assign(o.runs, P.runs || {});
+    for (const [k, v] of Object.entries(P.peaks || {})) {
+      const m = o.peaks[k] || { g: 0 };
+      o.peaks[k] = { g: m.g | v.g || 0, ...(m.ms || v.ms ? { ms: Math.min(m.ms || Infinity, v.ms || Infinity) } : {}) };
+    }
+    for (const [k, v] of Object.entries(P.daily || {})) {
+      const m = o.daily[k];
+      if (!m || (v.ms && v.ms < m.ms)) o.daily[k] = v;
+    }
     // (points per expedition only ever grow, so the larger of two devices' tallies is the true one)
-    for(const [k,v] of Object.entries(P.pts||{})){const m=o.pts[k];if(!m||(v&&v.v>m.v))o.pts[k]=v;}
-    Object.assign(o.days,P.days||{});
+    for (const [k, v] of Object.entries(P.pts || {})) {
+      const m = o.pts[k];
+      if (!m || (v && v.v > m.v)) o.pts[k] = v;
+    }
+    Object.assign(o.days, P.days || {});
     // (badges, once earned, are kept: the earliest date wins)
-    for(const [k,v] of Object.entries(P.ach||{}))o.ach[k]=o.ach[k]?Math.min(o.ach[k],v):v;
-    if(P.avatar)o.avatar=P.avatar;}
-  return o;}
-function profSave(p){LS.set("profile",p);
-  if(typeof acctNamed==="function"&&acctNamed())fb.put("users/"+ACCT.user.uid+"/profile",p).catch(()=>{});}
+    for (const [k, v] of Object.entries(P.ach || {})) o.ach[k] = o.ach[k] ? Math.min(o.ach[k], v) : v;
+    if (P.avatar) o.avatar = P.avatar;
+  }
+  return o;
+}
+function profSave(p) {
+  LS.set("profile", p);
+  if (typeof acctNamed === "function" && acctNamed()) fb.put("users/" + ACCT.user.uid + "/profile", p).catch(() => {});
+}
 // the player's avatar: a face for the account icon and the profile, any climber's or Ash the cat's (until one is
 // picked, the face of the climber they play)
-const AVATARS=[{id:"lumberjack",name:"Birch"},{id:"woman",name:"Juniper"},{id:"modcut",name:"Onyx"},{id:"redcat",name:"Ember"},{id:"ash",name:"Ash"}];
-function avatarOf(){const a=profile().avatar;return AVATARS.some(x=>x.id===a)?a:myChar();}
-const avatarSrc=id=>asset(`assets/avatars/${id}.png`);
-function setAvatar(id){if(!AVATARS.some(x=>x.id===id))return;const p=profile();p.avatar=id;profSave(p);if(typeof acctRender==="function")acctRender();}
+const AVATARS = [
+  { id: "lumberjack", name: "Birch" },
+  { id: "woman", name: "Juniper" },
+  { id: "modcut", name: "Onyx" },
+  { id: "redcat", name: "Ember" },
+  { id: "ash", name: "Ash" }
+];
+function avatarOf() {
+  const a = profile().avatar;
+  return AVATARS.some(x => x.id === a) ? a : myChar();
+}
+const avatarSrc = id => asset(`assets/avatars/${id}.png`);
+function setAvatar(id) {
+  if (!AVATARS.some(x => x.id === id)) return;
+  const p = profile();
+  p.avatar = id;
+  profSave(p);
+  if (typeof acctRender === "function") acctRender();
+}
 // (signing in: the account's profile and this device's become one)
-async function profSync(uid){try{const r=await fb.get("users/"+uid+"/profile");const p=profMerge(profile(),r);LS.set("profile",p);await fb.put("users/"+uid+"/profile",p);}catch(e){}}
-const profSummits=p=>Object.keys(p.seen).length;
-function profNumbers(p){const runs=Object.values(p.runs),sum=k=>runs.reduce((a,r)=>a+(r[k]||0),0),summits=profSummits(p);
-  const played=Math.max(Object.keys(p.started).length,summits),best=runs.reduce((a,r)=>Math.max(a,r.pts||0),0);
-  const fastest=Object.values(p.peaks).reduce((a,v)=>v.ms&&v.ms<a?v.ms:a,Infinity),q=sum("q");
-  return {played,summits,unfinished:Math.max(0,played-summits),rate:played?Math.round(100*summits/played):0,best:runs.length?best:null,
-    fastest:fastest<Infinity?fastest:null,stars:profStars(p),maps:Object.keys(p.maps).length,daily:Object.keys(p.daily).length,
-    q,acc:q?Math.round(100*sum("right")/q):null,falls:sum("falls")};}
-const profStars=p=>Object.values(p.peaks).reduce((a,v)=>a+popc(v.g||0),0);
+async function profSync(uid) {
+  try {
+    const r = await fb.get("users/" + uid + "/profile");
+    const p = profMerge(profile(), r);
+    LS.set("profile", p);
+    await fb.put("users/" + uid + "/profile", p);
+  } catch (e) {}
+}
+const profSummits = p => Object.keys(p.seen).length;
+function profNumbers(p) {
+  const runs = Object.values(p.runs),
+    sum = k => runs.reduce((a, r) => a + (r[k] || 0), 0),
+    summits = profSummits(p);
+  const played = Math.max(Object.keys(p.started).length, summits),
+    best = runs.reduce((a, r) => Math.max(a, r.pts || 0), 0);
+  const fastest = Object.values(p.peaks).reduce((a, v) => (v.ms && v.ms < a ? v.ms : a), Infinity),
+    q = sum("q");
+  return {
+    played,
+    summits,
+    unfinished: Math.max(0, played - summits),
+    rate: played ? Math.round((100 * summits) / played) : 0,
+    best: runs.length ? best : null,
+    fastest: fastest < Infinity ? fastest : null,
+    stars: profStars(p),
+    maps: Object.keys(p.maps).length,
+    daily: Object.keys(p.daily).length,
+    q,
+    acc: q ? Math.round((100 * sum("right")) / q) : null,
+    falls: sum("falls")
+  };
+}
+const profStars = p => Object.values(p.peaks).reduce((a, v) => a + popc(v.g || 0), 0);
 
 // the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
-function progressHtml(p){const pts=profPoints(p),R=rankOf(pts),sk=profStreak(p),fmtN=n=>n.toLocaleString("en-GB");
-  const maps=MAPS.map((M,i)=>{const ks=M.steps.flat(),st=ks.reduce((a,k)=>a+popc((p.peaks[k]||{}).g||0),0),of=ks.length*3,got=!!p.maps[i];
-    return `<li class="${got?"got":""}"><b lang="en">${esc(M.name)}</b><span class="pf-jbar"><i style="width:${Math.round(100*st/of)}%"></i></span><span>${ICON.star}${st}/${of}</span>${got?`<em>${tt("Collected")}</em>`:""}</li>`;}).join("");
-  return `<div class="pf-prog"><div class="pf-rk"><b>${esc(R.name)}</b><span>${tt("{n} points",{n:fmtN(pts)})}</span></div>
-    <span class="pf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(R.k*100)}" aria-label="${tt("Progress to the next rank")}"><i style="width:${Math.round(R.k*100)}%"></i></span>
-    <div class="pf-next">${R.next?tt("{n} to {rank}",{n:fmtN(R.next-pts),rank:esc(R.nextName)}):tt("The highest rank")}${sk?" · "+tt("{n}-day streak",{n:sk}):""}</div>
+function progressHtml(p) {
+  const pts = profPoints(p),
+    R = rankOf(pts),
+    sk = profStreak(p),
+    fmtN = n => n.toLocaleString("en-GB");
+  const maps = MAPS.map((M, i) => {
+    const ks = M.steps.flat(),
+      st = ks.reduce((a, k) => a + popc((p.peaks[k] || {}).g || 0), 0),
+      of = ks.length * 3,
+      got = !!p.maps[i];
+    return `<li class="${got ? "got" : ""}"><b lang="en">${esc(M.name)}</b><span class="pf-jbar"><i style="width:${Math.round((100 * st) / of)}%"></i></span><span>${ICON.star}${st}/${of}</span>${got ? `<em>${tt("Collected")}</em>` : ""}</li>`;
+  }).join("");
+  return `<div class="pf-prog"><div class="pf-rk"><b>${esc(R.name)}</b><span>${tt("{n} points", { n: fmtN(pts) })}</span></div>
+    <span class="pf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(R.k * 100)}" aria-label="${tt("Progress to the next rank")}"><i style="width:${Math.round(R.k * 100)}%"></i></span>
+    <div class="pf-next">${R.next ? tt("{n} to {rank}", { n: fmtN(R.next - pts), rank: esc(R.nextName) }) : tt("The highest rank")}${sk ? " · " + tt("{n}-day streak", { n: sk }) : ""}</div>
     <p class="pf-how">${tt("Right answers 10–25 · both right +5 · summit 100–350 · star 40 · map 250 · daily climb 75")}</p></div>
-    <div class="gs-label">${tt("Journey")}</div><ol class="pf-journey">${maps}</ol>`;}
-
+    <div class="gs-label">${tt("Journey")}</div><ol class="pf-journey">${maps}</ol>`;
+}

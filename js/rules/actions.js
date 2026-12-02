@@ -1,119 +1,250 @@
 /* ============================== ACTIONS ============================== */
-async function guarded(fn){
-  if(S.acting)return;S.acting=true;
-  try{
-    for(let attempt=0;attempt<3;attempt++){
-      const {val,etag}=await fb.getTagged("teams/"+S.code);const t=fixTeam(val);if(!t)return;
-      const next=await fn(t);if(!next)return;
-      if(await fb.put("teams/"+S.code,next,etag))return;
+async function guarded(fn) {
+  if (S.acting) return;
+  S.acting = true;
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { val, etag } = await fb.getTagged("teams/" + S.code);
+      const t = fixTeam(val);
+      if (!t) return;
+      const next = await fn(t);
+      if (!next) return;
+      if (await fb.put("teams/" + S.code, next, etag)) return;
     }
-  }catch(e){console.error(e);toast(tt("Couldn't save that move. Check your connection and try again."));}
-  finally{S.acting=false;}
+  } catch (e) {
+    console.error(e);
+    toast(tt("Couldn't save that move. Check your connection and try again."));
+  } finally {
+    S.acting = false;
+  }
 }
 // the next pitch: its question is drawn, and after a short count (so both are ready) its clock starts. At the top of
 // a stage the team makes camp and picks the route on; at the top of the last one they're on the summit.
-function startPitch(t){
-  const ids=memberIds(t),id=(t.round?.id||0)+1,exp=t.exp,nc=needsChoice(exp);
-  if(nc>=0)return {...t,round:{id,phase:"camp",stage:nc,votes:{}}};
-  if(exp.pitch>=total(exp))return {...t,round:{id,phase:"summit"}};
-  const tier=tierAt(exp,exp.pitch);let q;
-  if(exp.daily){const k=(exp.dq||{})[tier]||0;exp.dq={...(exp.dq||{}),[tier]:k+1};q=dailyQuiz(exp.daily,tier,k);}
-  else{const gq=Math.random()<GEN_SHARE?genQuiz(tier):null;q=gq?{...gq,id:gq.id+":"+tier}:pickQuiz(tier,exp.used,themeOf(exp));}exp.used=[...exp.used,q.id].slice(-100);if(!exp.t0)exp.t0=now();
-  const ev=rollEvent(exp),dur=window.TEST?.secs()||MT(exp).secs;
-  return {...t,exp,round:{id,phase:"answer",qid:q.id,leader:ids[id%ids.length],order:shuffled4(q.o.length),startedAt:now()+LEAD_MS,
-    dur:ev==="storm"?Math.max(12,Math.round(dur*EVENTS.storm.cut)):dur,...(ev?{ev}:{}),...(ev==="calm"?{scout:true,free:true}:{})}};}
-function advance(withAnchor){
-  const rid=S.team.round.id;
-  guarded(t=>{
-    if(t.round.id!==rid)return null;
-    return startPitch(t);});
+function startPitch(t) {
+  const ids = memberIds(t),
+    id = (t.round?.id || 0) + 1,
+    exp = t.exp,
+    nc = needsChoice(exp);
+  if (nc >= 0) return { ...t, round: { id, phase: "camp", stage: nc, votes: {} } };
+  if (exp.pitch >= total(exp)) return { ...t, round: { id, phase: "summit" } };
+  const tier = tierAt(exp, exp.pitch);
+  let q;
+  if (exp.daily) {
+    const k = (exp.dq || {})[tier] || 0;
+    exp.dq = { ...(exp.dq || {}), [tier]: k + 1 };
+    q = dailyQuiz(exp.daily, tier, k);
+  } else {
+    const gq = Math.random() < GEN_SHARE ? genQuiz(tier) : null;
+    q = gq ? { ...gq, id: gq.id + ":" + tier } : pickQuiz(tier, exp.used, themeOf(exp));
+  }
+  exp.used = [...exp.used, q.id].slice(-100);
+  if (!exp.t0) exp.t0 = now();
+  const ev = rollEvent(exp),
+    dur = window.TEST?.secs() || MT(exp).secs;
+  return {
+    ...t,
+    exp,
+    round: {
+      id,
+      phase: "answer",
+      qid: q.id,
+      leader: ids[id % ids.length],
+      order: shuffled4(q.o.length),
+      startedAt: now() + LEAD_MS,
+      dur: ev === "storm" ? Math.max(12, Math.round(dur * EVENTS.storm.cut)) : dur,
+      ...(ev ? { ev } : {}),
+      ...(ev === "calm" ? { scout: true, free: true } : {})
+    }
+  };
+}
+function advance(withAnchor) {
+  const rid = S.team.round.id;
+  guarded(t => {
+    if (t.round.id !== rid) return null;
+    return startPitch(t);
+  });
 }
 // a hook: either climber can clip one while the question is open, into the wall where they hang. It stays there for
 // the rest of the climb: a fall (theirs or their partner's) from there or above stops at it
-const canHook=(exp,id)=>{const p=posOf(exp,id);return exp.rope>0&&p>(exp.anchor||0)&&!(exp.hooks||[]).includes(p);};
-function useHook(){
-  const rid=S.team.round.id;
-  guarded(t=>{const r=t.round;if(r.id!==rid||r.phase!=="answer"||!t.members[S.uid]||!canHook(t.exp,S.uid))return null;
-    const at=posOf(t.exp,S.uid);t.exp.rope--;t.exp.hooks=[...t.exp.hooks,at].sort((a,b)=>a-b);t.exp.run={...(t.exp.run||{}),hu:((t.exp.run||{}).hu||0)+1};
-    return {...t,round:{...r,hook:true,hookBy:S.uid,hookAt:at}};});
+const canHook = (exp, id) => {
+  const p = posOf(exp, id);
+  return exp.rope > 0 && p > (exp.anchor || 0) && !(exp.hooks || []).includes(p);
+};
+function useHook() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    const r = t.round;
+    if (r.id !== rid || r.phase !== "answer" || !t.members[S.uid] || !canHook(t.exp, S.uid)) return null;
+    const at = posOf(t.exp, S.uid);
+    t.exp.rope--;
+    t.exp.hooks = [...t.exp.hooks, at].sort((a, b) => a - b);
+    t.exp.run = { ...(t.exp.run || {}), hu: ((t.exp.run || {}).hu || 0) + 1 };
+    return { ...t, round: { ...r, hook: true, hookBy: S.uid, hookAt: at } };
+  });
 }
 // (a team saved while the game still asked about the hook before each question goes straight on to the question)
-function climbOn(){
-  const rid=S.team.round.id;
-  guarded(t=>{if(t.round.id!==rid||t.round.phase!=="pre")return null;
-    return {...t,round:{...t.round,phase:"answer",order:shuffled4((quizById(t.round.qid)?.o||[0,0,0,0]).length),startedAt:now()+LEAD_MS,dur:window.TEST?.secs()||MT(t.exp).secs}};});
+function climbOn() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    if (t.round.id !== rid || t.round.phase !== "pre") return null;
+    return {
+      ...t,
+      round: {
+        ...t.round,
+        phase: "answer",
+        order: shuffled4((quizById(t.round.qid)?.o || [0, 0, 0, 0]).length),
+        startedAt: now() + LEAD_MS,
+        dur: window.TEST?.secs() || MT(t.exp).secs
+      }
+    };
+  });
 }
 // chalk: two wrong options crumble away, for both climbers
-function useChalk(){
-  const rid=S.team.round.id;
-  guarded(t=>{const r=t.round;if(r.id!==rid||r.phase!=="answer"||r.cut||t.exp.chalk<=0||r.order.length<4)return null;
-    const wrong=[0,1,2,3].filter(i=>r.order[i]!==0).sort(()=>Math.random()-.5).slice(0,2);
-    t.exp.chalk--;return {...t,round:{...r,cut:wrong}};});
+function useChalk() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    const r = t.round;
+    if (r.id !== rid || r.phase !== "answer" || r.cut || t.exp.chalk <= 0 || r.order.length < 4) return null;
+    const wrong = [0, 1, 2, 3]
+      .filter(i => r.order[i] !== 0)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 2);
+    t.exp.chalk--;
+    return { ...t, round: { ...r, cut: wrong } };
+  });
 }
 // the route scout: a hint for the question, shown to both
-function useScout(){
-  const rid=S.team.round.id;
-  guarded(t=>{const r=t.round;if(r.id!==rid||r.phase!=="answer"||r.scout||t.exp.scout<=0)return null;
-    t.exp.scout--;return {...t,round:{...r,scout:true}};});
+function useScout() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    const r = t.round;
+    if (r.id !== rid || r.phase !== "answer" || r.scout || t.exp.scout <= 0) return null;
+    t.exp.scout--;
+    return { ...t, round: { ...r, scout: true } };
+  });
 }
 // at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms);
 // then the next stage, on the one route up from that camp, starts straight away
-const BONUS={hook:{name:tt("Extra hook"),en:"extra hook",desc:tt("One more hook for the next stage.")},chalk:{name:tt("Extra chalk"),en:"extra chalk",desc:tt("Wipe out two wrong answers once more.")},scout:{name:tt("Extra hint"),en:"extra hint",desc:tt("A second hint.")}};
-function campPick(k){
-  const rid=S.team.round.id,route="A";
-  guarded(t=>{const s=t.round.stage??needsChoice(t.exp);
-    if(t.round.id!==rid||t.round.phase!=="camp"||!BONUS[k]||!FORKS[s]?.[route]?.tiers)return null;
-    Object.assign(t.exp,{rope:MT(t.exp).hooks,chalk:1,scout:1,anchors:1});
-    if(k==="hook")t.exp.rope++;else t.exp[k]++;
-    t.exp.choice[s]=route;
-    t.log=t.log.slice(-39);t.log.push(logLine("Rested at {camp}. Gear restocked, plus {gear}.",{camp:FORKS[s].camp,gear:BONUS[k].en}));
-    return startPitch(t);});
+const BONUS = {
+  hook: { name: tt("Extra hook"), en: "extra hook", desc: tt("One more hook for the next stage.") },
+  chalk: { name: tt("Extra chalk"), en: "extra chalk", desc: tt("Wipe out two wrong answers once more.") },
+  scout: { name: tt("Extra hint"), en: "extra hint", desc: tt("A second hint.") }
+};
+function campPick(k) {
+  const rid = S.team.round.id,
+    route = "A";
+  guarded(t => {
+    const s = t.round.stage ?? needsChoice(t.exp);
+    if (t.round.id !== rid || t.round.phase !== "camp" || !BONUS[k] || !FORKS[s]?.[route]?.tiers) return null;
+    Object.assign(t.exp, { rope: MT(t.exp).hooks, chalk: 1, scout: 1, anchors: 1 });
+    if (k === "hook") t.exp.rope++;
+    else t.exp[k]++;
+    t.exp.choice[s] = route;
+    t.log = t.log.slice(-39);
+    t.log.push(logLine("Rested at {camp}. Gear restocked, plus {gear}.", { camp: FORKS[s].camp, gear: BONUS[k].en }));
+    return startPitch(t);
+  });
 }
 // a camp vote is the bonus gear
-async function campVote(part,val){if(TV())return;
-  try{await fb.patch(`teams/${S.code}/round/votes/${S.uid}`,{[part]:val});}catch(e){toast(tt("Couldn't save your vote."));}
+async function campVote(part, val) {
+  if (TV()) return;
+  try {
+    await fb.patch(`teams/${S.code}/round/votes/${S.uid}`, { [part]: val });
+  } catch (e) {
+    toast(tt("Couldn't save your vote."));
+  }
 }
 // on the map: each climber taps a mountain (their pick shows to both); the leader of the first pitch sets off, or
 // either of them once both picked the same one. Setting off fits the team out for it and starts the first pitch
-function pickMountain(id){if(!MOUNTAINS[id]||!S.team||!isOpen(S.team,id))return;sfx("pop");campVote("mtn",id);}
-function mapPick(t){const v=t.round.votes||{},ids=memberIds(t),mine=v[S.uid]?.mtn,all=ids.map(i=>v[i]?.mtn);
-  return mine||(all.length&&all.every(x=>x&&x===all[0])?all[0]:null);}
-function chooseMountain(id){const rid=S.team.round.id;
-  guarded(t=>{if(t.round.id!==rid||t.round.phase!=="map"||!MOUNTAINS[id]||!isOpen(t,id))return null;const m=MOUNTAINS[id];
-    t.exp.m=id;t.exp.rope=m.hooks;if(t.look?.charm&&charmOK(t))t.exp.charm=1;t.log=t.log.slice(-39);t.log.push(logLine("Set off for {m} ({label}), {alt} m.",{m:m.name,label:m.labelEn.toLowerCase(),alt:fmt(m.alt.top)}));
-    return startPitch(t);});}
+function pickMountain(id) {
+  if (!MOUNTAINS[id] || !S.team || !isOpen(S.team, id)) return;
+  sfx("pop");
+  campVote("mtn", id);
+}
+function mapPick(t) {
+  const v = t.round.votes || {},
+    ids = memberIds(t),
+    mine = v[S.uid]?.mtn,
+    all = ids.map(i => v[i]?.mtn);
+  return mine || (all.length && all.every(x => x && x === all[0]) ? all[0] : null);
+}
+function chooseMountain(id) {
+  const rid = S.team.round.id;
+  guarded(t => {
+    if (t.round.id !== rid || t.round.phase !== "map" || !MOUNTAINS[id] || !isOpen(t, id)) return null;
+    const m = MOUNTAINS[id];
+    t.exp.m = id;
+    t.exp.rope = m.hooks;
+    if (t.look?.charm && charmOK(t)) t.exp.charm = 1;
+    t.log = t.log.slice(-39);
+    t.log.push(
+      logLine("Set off for {m} ({label}), {alt} m.", { m: m.name, label: m.labelEn.toLowerCase(), alt: fmt(m.alt.top) })
+    );
+    return startPitch(t);
+  });
+}
 // the daily climb, set off from the map like a mountain (once a day per team)
-function chooseDaily(){const rid=S.team.round.id,day=dayOf();
-  guarded(t=>{if(t.round.id!==rid||t.round.phase!=="map"||(t.stats?.daily||{})[day])return null;const id=dailyMtn(day),m=MOUNTAINS[id];
-    Object.assign(t.exp,{m:id,daily:day,choice:DAILY.route.slice(),rope:m.hooks});t.log=t.log.slice(-39);t.log.push(logLine("Set off on the daily climb: {m}.",{m:m.name}));
-    return startPitch(t);});}
+function chooseDaily() {
+  const rid = S.team.round.id,
+    day = dayOf();
+  guarded(t => {
+    if (t.round.id !== rid || t.round.phase !== "map" || (t.stats?.daily || {})[day]) return null;
+    const id = dailyMtn(day),
+      m = MOUNTAINS[id];
+    Object.assign(t.exp, { m: id, daily: day, choice: DAILY.route.slice(), rope: m.hooks });
+    t.log = t.log.slice(-39);
+    t.log.push(logLine("Set off on the daily climb: {m}.", { m: m.name }));
+    return startPitch(t);
+  });
+}
 // (the lucky charm: once the team (or the climber) has collected three maps; it forgives one fall a climb)
-const CHARM_MAPS=3;
-function charmOK(t){return mapsGot(t)>=CHARM_MAPS;}
-function mapsGot(t){const mine=typeof profile==="function"?Object.keys(profile().maps).length:0;return Math.max(mine,MAPS.filter((M,i)=>mapDone(t,i)).length);}
-function newExpedition(){
-  const rid=S.team.round.id;
-  guarded(t=>{if(t.round.id!==rid)return null;
-    t.exp=newExp((t.exp?.n||1)+1,t.exp);t.log=t.log.slice(-39);t.log.push({at:Date.now(),text:`Expedition ${t.exp.n} begins at base camp.`});
-    return {...t,round:{id:rid+1,phase:"map",votes:{}}};});
+const CHARM_MAPS = 3;
+function charmOK(t) {
+  return mapsGot(t) >= CHARM_MAPS;
 }
-async function submit(payload){
-  const r=S.team.round;if(r.phase!=="answer")return;
-  try{await fb.put(`answers/${S.code}/${r.id}/${S.uid}`,{roundId:r.id,uid:S.uid,at:Date.now(),...payload});}
-  catch(e){toast(tt("Couldn't send your answer. Check your connection."));}
+function mapsGot(t) {
+  const mine = typeof profile === "function" ? Object.keys(profile().maps).length : 0;
+  return Math.max(mine, MAPS.filter((M, i) => mapDone(t, i)).length);
 }
-async function tryResolve(){
-  if(S.resolving||!S.team)return;const rid=S.team.round.id;S.resolving=true;
-  try{
-    const {val,etag}=await fb.getTagged("teams/"+S.code);const t=fixTeam(val);
-    if(!t||t.round.id!==rid||t.round.phase!=="answer")return;
-    const ans=(await fb.get(`answers/${S.code}/${rid}`))||{};
-    const ok=await fb.put("teams/"+S.code,applyOutcome(t,judge(t,ans)),etag);
+function newExpedition() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    if (t.round.id !== rid) return null;
+    t.exp = newExp((t.exp?.n || 1) + 1, t.exp);
+    t.log = t.log.slice(-39);
+    t.log.push({ at: Date.now(), text: `Expedition ${t.exp.n} begins at base camp.` });
+    return { ...t, round: { id: rid + 1, phase: "map", votes: {} } };
+  });
+}
+async function submit(payload) {
+  const r = S.team.round;
+  if (r.phase !== "answer") return;
+  try {
+    await fb.put(`answers/${S.code}/${r.id}/${S.uid}`, { roundId: r.id, uid: S.uid, at: Date.now(), ...payload });
+  } catch (e) {
+    toast(tt("Couldn't send your answer. Check your connection."));
+  }
+}
+async function tryResolve() {
+  if (S.resolving || !S.team) return;
+  const rid = S.team.round.id;
+  S.resolving = true;
+  try {
+    const { val, etag } = await fb.getTagged("teams/" + S.code);
+    const t = fixTeam(val);
+    if (!t || t.round.id !== rid || t.round.phase !== "answer") return;
+    const ans = (await fb.get(`answers/${S.code}/${rid}`)) || {};
+    const ok = await fb.put("teams/" + S.code, applyOutcome(t, judge(t, ans)), etag);
     // (rounds without a question, at camp or on the map, keep radio messages too, so the ten rounds below the last
     // two are cleared in one go)
-    if(ok){const old={};for(let i=rid-12;i<=rid-3;i++)if(i>=0)old[i]=null;if(Object.keys(old).length)fb.patch(`answers/${S.code}`,old).catch(()=>{});}
-  }catch(e){console.error(e);}
-  finally{S.resolving=false;}
+    if (ok) {
+      const old = {};
+      for (let i = rid - 12; i <= rid - 3; i++) if (i >= 0) old[i] = null;
+      if (Object.keys(old).length) fb.patch(`answers/${S.code}`, old).catch(() => {});
+    }
+  } catch (e) {
+    console.error(e);
+  } finally {
+    S.resolving = false;
+  }
 }
-
-

@@ -16,4 +16,6 @@ description: The checklist for committing a change to Pinnacle: tests, cache ver
 6. Commit straight on `main` and `git push origin main` (no session branch; the owner asked for this). If the
    push is rejected because `main` moved, `git pull --rebase origin main` and push again.
 
-Code style: dense one-line JavaScript, no build step, comments in plain prose explaining why. Match it.
+Code style: no build step; formatted by Prettier (`.prettierrc.json`: 120 columns, one statement per line), comments
+in plain prose explaining why. After editing, format what you touched: `npx prettier@3 --write <files>` (js/data/quiz.js
+and js/lang/ are left as they are, see `.prettierignore`).

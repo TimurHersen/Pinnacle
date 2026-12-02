@@ -39,6 +39,15 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-02 — refactor step 2: formatted by Prettier, one statement per line (nothing else changed)
+- `.prettierrc.json` (120 columns) and `.prettierignore` (js/data/quiz.js and js/lang/ stay as they are). Every js and
+  css file formatted: 6,240 lines averaging 96 characters (longest 1,791) became 22,680 averaging 32 (longest 472).
+- Proven the same: each js file parses to the same program as before (AST compared, comments in order), each css file
+  to the same rules (whitespace and number spelling normalized); load-order check, rules tests and playthroughs as
+  before. One orphan unclosed comment line in css/title.css removed (it hid nothing).
+- Comments that named the old files (js/game.js, js/scene.js, ...) now name the new ones. code=144.
+- Next: files still over ~400 lines get split at their section seams, then ES modules (step 3), then the rules file.
+
 ### 2026-12-02 — refactor step 1: one job per file, in folders (nothing else changed)
 - Save point: commit 279f17b (the last `main` before the refactor; the proxy refuses tag pushes, so no tag).
 - `game.js`, `scene.js`, `climber.js`, `title.js`, `quiz.js` and `style.css` were cut at their section seams into

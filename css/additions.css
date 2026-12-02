@@ -1,74 +1,443 @@
 /* the title's entrance, on the theme's tempo (100 BPM: a beat is 600 ms): the logo drops and lands, the slogan
    follows a beat later, then the menu rises an item to each eighth note. Played as entrance animations only
    (fill backwards), so hover, press and the away state keep working as before. */
-@keyframes tland{0%{opacity:0;transform:translate(-50%,-24px)}55%{opacity:1;transform:translate(-50%,4px)}75%{transform:translate(-50%,-1px)}100%{opacity:1;transform:translate(-50%,0)}}
-@keyframes tfadeup{from{opacity:0;transform:translateY(6px)}to{opacity:.8;transform:none}}
-@keyframes prise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#home.ready:not(.away) .tlogo{animation:tland .6s cubic-bezier(.2,.8,.25,1) backwards}
-#home.ready:not(.away) .tslogan{animation:tfadeup .45s ease-out .6s backwards}
-#home.ready:not(.away) .pbtn{animation:prise .32s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(1.2s + var(--i,0)*.3s)}
+@keyframes tland {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -24px);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, 4px);
+  }
+  75% {
+    transform: translate(-50%, -1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes tfadeup {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0.8;
+    transform: none;
+  }
+}
+@keyframes prise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#home.ready:not(.away) .tlogo {
+  animation: tland 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+#home.ready:not(.away) .tslogan {
+  animation: tfadeup 0.45s ease-out 0.6s backwards;
+}
+#home.ready:not(.away) .pbtn {
+  animation: prise 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(1.2s + var(--i, 0) * 0.3s);
+}
 /* the theme's first downbeat: a flash of light through the lettering and a small bounce */
-@keyframes thit{0%{filter:brightness(1.9) drop-shadow(0 0 10px rgba(255,236,170,.9));translate:0 -4px}40%{filter:brightness(1.25) drop-shadow(0 0 4px rgba(255,236,170,.5));translate:0 1px}100%{filter:none;translate:0 0}}
-#home .tlogo.hit canvas{animation:thit .9s cubic-bezier(.2,.8,.25,1)}
+@keyframes thit {
+  0% {
+    filter: brightness(1.9) drop-shadow(0 0 10px rgba(255, 236, 170, 0.9));
+    translate: 0 -4px;
+  }
+  40% {
+    filter: brightness(1.25) drop-shadow(0 0 4px rgba(255, 236, 170, 0.5));
+    translate: 0 1px;
+  }
+  100% {
+    filter: none;
+    translate: 0 0;
+  }
+}
+#home .tlogo.hit canvas {
+  animation: thit 0.9s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
 /* the hint to tap for music: a small line at the foot of the screen, breathing on the beat, gone once the music plays */
-.taphint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;font:400 16px/1 var(--head,"Pinnacle Head");letter-spacing:.08em;
-  color:#fffbea;text-shadow:0 2px 0 rgba(20,22,60,.55);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-#home.ready .taphint{opacity:.9;animation:tbreath 1.2s ease-in-out 2.6s infinite}
-#home .taphint.gone,#home.away .taphint{opacity:0!important;animation:none}
-@keyframes tbreath{0%,100%{opacity:.9}50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){#home .tlogo,#home .tslogan,#home .pbtn,#home .tlogo.hit canvas,#home .taphint{animation:none!important}}
+.taphint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 6;
+  font: 400 16px/1 var(--head, "Pinnacle Head");
+  letter-spacing: 0.08em;
+  color: #fffbea;
+  text-shadow: 0 2px 0 rgba(20, 22, 60, 0.55);
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#home.ready .taphint {
+  opacity: 0.9;
+  animation: tbreath 1.2s ease-in-out 2.6s infinite;
+}
+#home .taphint.gone,
+#home.away .taphint {
+  opacity: 0 !important;
+  animation: none;
+}
+@keyframes tbreath {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .tlogo,
+  #home .tslogan,
+  #home .pbtn,
+  #home .tlogo.hit canvas,
+  #home .taphint {
+    animation: none !important;
+  }
+}
 
 /* points: the round's gain under its result, the rank chip on the title, and the profile's progress and journey */
-.ptsgain{margin:6px 0 0;font:400 18px/1.1 var(--head,"Pinnacle Head");letter-spacing:.04em;color:#f2b233;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.rankchip{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:6;display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:baseline;
-  padding:7px 10px 8px;background:var(--pc,#f7efdc);color:var(--pcInk,#1f2a6b);border:0;box-shadow:inset 0 0 0 2px var(--pcInk,#1f2a6b),0 3px 0 rgba(30,36,90,.35);cursor:pointer;text-align:left;
-  opacity:0;transition:opacity .4s .9s;pointer-events:auto}
-#home.ready .rankchip{opacity:1}#home.away .rankchip{opacity:0!important;pointer-events:none;transition-delay:0s}
-.rankchip b{font:400 18px/1 var(--head,"Pinnacle Head");letter-spacing:.04em}.rankchip span{font:600 12px/1 var(--body);opacity:.75}
-.rankchip i{grid-column:1/-1;display:block;height:5px;background:rgba(31,42,107,.18);margin-top:3px}.rankchip u{display:block;height:100%;background:#f2b233}
-.pbtn .psub{display:block;font:600 clamp(13px,2vh,16px)/1.2 var(--body);letter-spacing:.02em;opacity:.85;margin-top:3px;text-shadow:0 1px 0 rgba(20,22,60,.5)}
-.pf-prog{display:grid;gap:6px;margin:14px 0 4px;padding:12px 14px;background:rgba(31,42,107,.06);box-shadow:inset 0 0 0 2px var(--pcInk,#1f2a6b)}
-.pf-rk{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pf-rk b{font:400 26px/1 var(--head);letter-spacing:.03em}.pf-rk span{font:600 15px/1 var(--body)}
-.pf-bar{display:block;height:10px;background:rgba(31,42,107,.15)}.pf-bar i{display:block;height:100%;background:#f2b233;box-shadow:inset 0 -2px 0 #c4861a}
-.pf-next{font-size:14px}.pf-how{margin:2px 0 0;font-size:12.5px;opacity:.75}
-.pf-journey{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:5px}
-.pf-journey li{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.pf-journey li em{grid-column:1/-1;font-style:normal;font-size:12px;color:#2f6656;margin-top:-4px}
-.pf-journey .px{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
-.pf-jbar{display:block;height:8px;background:rgba(31,42,107,.15)}.pf-jbar i{display:block;height:100%;background:#f2b233}
-.pf-journey li.got b{color:#2f6656}
+.ptsgain {
+  margin: 6px 0 0;
+  font: 400 18px/1.1 var(--head, "Pinnacle Head");
+  letter-spacing: 0.04em;
+  color: #f2b233;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.rankchip {
+  position: fixed;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 7px 10px 8px;
+  background: var(--pc, #f7efdc);
+  color: var(--pcInk, #1f2a6b);
+  border: 0;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk, #1f2a6b),
+    0 3px 0 rgba(30, 36, 90, 0.35);
+  cursor: pointer;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.4s 0.9s;
+  pointer-events: auto;
+}
+#home.ready .rankchip {
+  opacity: 1;
+}
+#home.away .rankchip {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+.rankchip b {
+  font: 400 18px/1 var(--head, "Pinnacle Head");
+  letter-spacing: 0.04em;
+}
+.rankchip span {
+  font: 600 12px/1 var(--body);
+  opacity: 0.75;
+}
+.rankchip i {
+  grid-column: 1/-1;
+  display: block;
+  height: 5px;
+  background: rgba(31, 42, 107, 0.18);
+  margin-top: 3px;
+}
+.rankchip u {
+  display: block;
+  height: 100%;
+  background: #f2b233;
+}
+.pbtn .psub {
+  display: block;
+  font: 600 clamp(13px, 2vh, 16px)/1.2 var(--body);
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  margin-top: 3px;
+  text-shadow: 0 1px 0 rgba(20, 22, 60, 0.5);
+}
+.pf-prog {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  background: rgba(31, 42, 107, 0.06);
+  box-shadow: inset 0 0 0 2px var(--pcInk, #1f2a6b);
+}
+.pf-rk {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.pf-rk b {
+  font: 400 26px/1 var(--head);
+  letter-spacing: 0.03em;
+}
+.pf-rk span {
+  font: 600 15px/1 var(--body);
+}
+.pf-bar {
+  display: block;
+  height: 10px;
+  background: rgba(31, 42, 107, 0.15);
+}
+.pf-bar i {
+  display: block;
+  height: 100%;
+  background: #f2b233;
+  box-shadow: inset 0 -2px 0 #c4861a;
+}
+.pf-next {
+  font-size: 14px;
+}
+.pf-how {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+.pf-journey {
+  list-style: none;
+  margin: 6px 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.pf-journey li {
+  display: grid;
+  grid-template-columns: minmax(7em, auto) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+.pf-journey li em {
+  grid-column: 1/-1;
+  font-style: normal;
+  font-size: 12px;
+  color: #2f6656;
+  margin-top: -4px;
+}
+.pf-journey .px {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+  margin-right: 3px;
+}
+.pf-jbar {
+  display: block;
+  height: 8px;
+  background: rgba(31, 42, 107, 0.15);
+}
+.pf-jbar i {
+  display: block;
+  height: 100%;
+  background: #f2b233;
+}
+.pf-journey li.got b {
+  color: #2f6656;
+}
 /* the invite: who is waiting, their climber's face, and one big button */
-.card.invite{display:grid;justify-items:center;text-align:center;gap:8px}
-.card.invite h3{font-size:clamp(22px,5vw,30px)!important;line-height:1.1}
-.invav{width:84px;height:84px;image-rendering:pixelated;box-shadow:inset 0 0 0 3px var(--pcInk,#1f2a6b)}
-.invgo{width:100%;font-size:20px!important;padding:14px!important}
-@media (max-width:600px){.rankchip{padding:5px 8px 6px}.rankchip b{font-size:15px}}
-@media (max-width:600px){.taphint{bottom:calc(38px + env(safe-area-inset-bottom,0px));font-size:15px}}
-.card.invite input{width:100%;text-align:center;font-size:18px}
+.card.invite {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.card.invite h3 {
+  font-size: clamp(22px, 5vw, 30px) !important;
+  line-height: 1.1;
+}
+.invav {
+  width: 84px;
+  height: 84px;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 3px var(--pcInk, #1f2a6b);
+}
+.invgo {
+  width: 100%;
+  font-size: 20px !important;
+  padding: 14px !important;
+}
+@media (max-width: 600px) {
+  .rankchip {
+    padding: 5px 8px 6px;
+  }
+  .rankchip b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .taphint {
+    bottom: calc(38px + env(safe-area-inset-bottom, 0px));
+    font-size: 15px;
+  }
+}
+.card.invite input {
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+}
 
 /* right and wrong are never colour alone: a tick on the right answer, a cross on a wrong pick, after its letter */
-.qopt.right>b::after,.qopt.wrong>b::after{display:inline-block;margin-left:4px;font:700 .95em/1 system-ui,sans-serif}
-.qopt.right>b::after{content:"\2713"}.qopt.wrong>b::after{content:"\2715"}
-.setrow.vol{gap:12px}.setrow.vol input[type=range]{flex:1;max-width:180px;accent-color:#f2b233;height:28px}
+.qopt.right > b::after,
+.qopt.wrong > b::after {
+  display: inline-block;
+  margin-left: 4px;
+  font:
+    700 0.95em/1 system-ui,
+    sans-serif;
+}
+.qopt.right > b::after {
+  content: "\2713";
+}
+.qopt.wrong > b::after {
+  content: "\2715";
+}
+.setrow.vol {
+  gap: 12px;
+}
+.setrow.vol input[type="range"] {
+  flex: 1;
+  max-width: 180px;
+  accent-color: #f2b233;
+  height: 28px;
+}
 
 /* badges in the profile: earned ones in colour, the rest greyed with what earns them */
-.gs-label small{font:600 12px/1 var(--body);opacity:.7;margin-left:6px;letter-spacing:0}
-.pf-badges{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.pf-badges li{display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;padding:7px 8px;background:rgba(31,42,107,.06);box-shadow:inset 0 0 0 2px rgba(31,42,107,.25)}
-.pf-badges li i{grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;background:rgba(31,42,107,.12)}
-.pf-badges li i .px{width:20px;height:20px}
-.pf-badges li b{font-size:13.5px;line-height:1.15}.pf-badges li span{font-size:11.5px;line-height:1.2;opacity:.75}
-.pf-badges li:not(.on){opacity:.55}.pf-badges li:not(.on) i{filter:grayscale(1) brightness(1.15)}
-.pf-badges li.on{box-shadow:inset 0 0 0 2px #c4861a;background:rgba(242,178,51,.14)}.pf-badges li.on i{background:#2a3570;box-shadow:inset 0 -2px 0 #1a2150}
+.gs-label small {
+  font: 600 12px/1 var(--body);
+  opacity: 0.7;
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+.pf-badges {
+  list-style: none;
+  margin: 6px 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+.pf-badges li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  background: rgba(31, 42, 107, 0.06);
+  box-shadow: inset 0 0 0 2px rgba(31, 42, 107, 0.25);
+}
+.pf-badges li i {
+  grid-row: 1/3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(31, 42, 107, 0.12);
+}
+.pf-badges li i .px {
+  width: 20px;
+  height: 20px;
+}
+.pf-badges li b {
+  font-size: 13.5px;
+  line-height: 1.15;
+}
+.pf-badges li span {
+  font-size: 11.5px;
+  line-height: 1.2;
+  opacity: 0.75;
+}
+.pf-badges li:not(.on) {
+  opacity: 0.55;
+}
+.pf-badges li:not(.on) i {
+  filter: grayscale(1) brightness(1.15);
+}
+.pf-badges li.on {
+  box-shadow: inset 0 0 0 2px #c4861a;
+  background: rgba(242, 178, 51, 0.14);
+}
+.pf-badges li.on i {
+  background: #2a3570;
+  box-shadow: inset 0 -2px 0 #1a2150;
+}
 
 /* "Report this question" under the answer's fact: quiet until opened */
-.qreport{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;color:var(--muted)}
-.qreport button{font:600 13px/1.2 var(--body);padding:6px 9px;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}
-.qreport .qrep-open{border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;opacity:.7}
-.qreport .qrep-x{border:0;padding:6px}.qreport .qrep-x .px{width:10px;height:10px}
-.qreport button:hover,.qreport button:focus-visible{opacity:1}
+.qreport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.qreport button {
+  font: 600 13px/1.2 var(--body);
+  padding: 6px 9px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.qreport .qrep-open {
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.7;
+}
+.qreport .qrep-x {
+  border: 0;
+  padding: 6px;
+}
+.qreport .qrep-x .px {
+  width: 10px;
+  height: 10px;
+}
+.qreport button:hover,
+.qreport button:focus-visible {
+  opacity: 1;
+}
 
 /* "Get the app": the install button, or the two steps on iPhone */
-.appsteps{margin:10px 0 6px;padding-left:22px;display:grid;gap:8px;font-size:15px}
-.appsteps .shareic{width:15px;height:17px;vertical-align:-3px;margin:0 2px;color:#2f6bd8}
-#secApp .btn{margin-top:10px;width:100%}
+.appsteps {
+  margin: 10px 0 6px;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.appsteps .shareic {
+  width: 15px;
+  height: 17px;
+  vertical-align: -3px;
+  margin: 0 2px;
+  color: #2f6bd8;
+}
+#secApp .btn {
+  margin-top: 10px;
+  width: 100%;
+}

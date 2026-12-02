@@ -1,54 +1,160 @@
 /* ============================== THE MENU ==============================
    Over the climb: the route map, the team's record and log, the settings, the invite and the way out. */
-function openMenu(){const t=S.team,el=$("#menu");if(!t||!el)return;
-  const st=t.stats||{},b=st.best,two=memberIds(t).length>1;
-  const row=(k,v)=>`<div class="line"><span class="who">${k}</span><span class="what">${v}</span></div>`;
-  el.innerHTML=`<div class="panel msheet" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
+function openMenu() {
+  const t = S.team,
+    el = $("#menu");
+  if (!t || !el) return;
+  const st = t.stats || {},
+    b = st.best,
+    two = memberIds(t).length > 1;
+  const row = (k, v) => `<div class="line"><span class="who">${k}</span><span class="what">${v}</span></div>`;
+  el.innerHTML = `<div class="panel msheet" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
     <div class="mhead"><div><div class="clabel">${tt("Rope team")} · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn" id="menuX" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
     <div class="mbody">
       <section>${mapHtml(t)}</section>
-      <section><h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"),st.summits||0)}${b?row(tt("Best ascent"),`${stars(b)} ${tt("{r}/{q} right",{r:b.right,q:b.q})}${b.ms?` · ${fmtDur(b.ms)}`:""}`):""}${row(tt("Questions"),st.rounds||0)}${two?row(tt("In sync"),st.synced||0):""}${row(tt("Falls"),st.falls||0)}</div></section>
-      <section><h3>${tt("Expedition log")}</h3><ol class="log">${t.log.slice(-12).reverse().map(l=>`<li>${esc(logText(l))}</li>`).join("")}</ol></section>
+      <section><h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"), st.summits || 0)}${b ? row(tt("Best ascent"), `${stars(b)} ${tt("{r}/{q} right", { r: b.right, q: b.q })}${b.ms ? ` · ${fmtDur(b.ms)}` : ""}`) : ""}${row(tt("Questions"), st.rounds || 0)}${two ? row(tt("In sync"), st.synced || 0) : ""}${row(tt("Falls"), st.falls || 0)}</div></section>
+      <section><h3>${tt("Expedition log")}</h3><ol class="log">${t.log
+        .slice(-12)
+        .reverse()
+        .map(l => `<li>${esc(logText(l))}</li>`)
+        .join("")}</ol></section>
       <section><h3>${tt("Settings")}</h3>${settingsHtml()}</section>
       ${simHtml(t)}
     </div>
-    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two?tt("Share invite link"):tt("Invite partner")}</button><button class="btn ghost" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
-  el.hidden=false;syncSettings();sfx("pop");
-  el.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>setSim(b.dataset.sim==="off"?null:+b.dataset.sim));
-  $("#menuX").onclick=$("#menuBack").onclick=closeMenu;$("#menuInvite").onclick=invite;$("#menuLeave").onclick=goLobby;
-  el.onclick=e=>{if(e.target===el)closeMenu();};$("#menuBack").focus({preventScroll:true});}
+    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two ? tt("Share invite link") : tt("Invite partner")}</button><button class="btn ghost" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
+  el.hidden = false;
+  syncSettings();
+  sfx("pop");
+  el.querySelectorAll("[data-sim]").forEach(
+    b => (b.onclick = () => setSim(b.dataset.sim === "off" ? null : +b.dataset.sim))
+  );
+  $("#menuX").onclick = $("#menuBack").onclick = closeMenu;
+  $("#menuInvite").onclick = invite;
+  $("#menuLeave").onclick = goLobby;
+  el.onclick = e => {
+    if (e.target === el) closeMenu();
+  };
+  $("#menuBack").focus({ preventScroll: true });
+}
 /* A simulated partner, for trying the two-climber game alone: a member of the team (id SIM) that this player's
    game answers for, right as often as the chosen hit rate, and that votes the way this player does on the map and
    at camp. A real partner who joins takes its place on the rope. */
-const SIM="sim",SIM_RATES=[25,50,75,100];
-const simOf=t=>t&&t.members&&t.members[SIM]&&t.members[SIM].sim!=null?t.members[SIM]:null;
-function simHtml(t){const sm=simOf(t),n=memberIds(t).length;if(TV()||(!sm&&n>1))return "";
-  return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm?tt("A stand-in is on the rope with you. It answers right this often:"):tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
-    <div class="actions simrow">${SIM_RATES.map(r=>`<button class="btn ${sm&&sm.sim===r?"rope":"ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm?`<button class="btn ghost" data-sim="off">${tt("Remove")}</button>`:""}</div></section>`;}
-function setSim(rate){
-  guarded(t=>{const sm=simOf(t);
-    if(rate==null){if(!sm)return null;delete t.members[SIM];if(t.exp.up)delete t.exp.up[SIM];delete t.round.votes[SIM];if(t.round.leader===SIM)t.round.leader=S.uid;
-      t.log=t.log.slice(-39);t.log.push(logLine("The simulated partner left the rope.",{}));return t;}
-    if(sm){sm.sim=rate;return t;}
-    if(memberIds(t).length>1)return null;
-    t.members[SIM]={name:tt("Sim climber"),joined:Date.now(),sim:rate};
-    t.log=t.log.slice(-39);t.log.push(logLine("A simulated partner clipped in (right {rate}% of the time).",{rate}));return t;}).then(()=>{closeMenu();setTimeout(updateOnline,600);toast(rate==null?tt("Simulated partner removed"):tt("Simulated partner: right {rate}% of the time",{rate}));});}
+const SIM = "sim",
+  SIM_RATES = [25, 50, 75, 100];
+const simOf = t => (t && t.members && t.members[SIM] && t.members[SIM].sim != null ? t.members[SIM] : null);
+function simHtml(t) {
+  const sm = simOf(t),
+    n = memberIds(t).length;
+  if (TV() || (!sm && n > 1)) return "";
+  return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm ? tt("A stand-in is on the rope with you. It answers right this often:") : tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
+    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ${sm && sm.sim === r ? "rope" : "ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm ? `<button class="btn ghost" data-sim="off">${tt("Remove")}</button>` : ""}</div></section>`;
+}
+function setSim(rate) {
+  guarded(t => {
+    const sm = simOf(t);
+    if (rate == null) {
+      if (!sm) return null;
+      delete t.members[SIM];
+      if (t.exp.up) delete t.exp.up[SIM];
+      delete t.round.votes[SIM];
+      if (t.round.leader === SIM) t.round.leader = S.uid;
+      t.log = t.log.slice(-39);
+      t.log.push(logLine("The simulated partner left the rope.", {}));
+      return t;
+    }
+    if (sm) {
+      sm.sim = rate;
+      return t;
+    }
+    if (memberIds(t).length > 1) return null;
+    t.members[SIM] = { name: tt("Sim climber"), joined: Date.now(), sim: rate };
+    t.log = t.log.slice(-39);
+    t.log.push(logLine("A simulated partner clipped in (right {rate}% of the time).", { rate }));
+    return t;
+  }).then(() => {
+    closeMenu();
+    setTimeout(updateOnline, 600);
+    toast(
+      rate == null ? tt("Simulated partner removed") : tt("Simulated partner: right {rate}% of the time", { rate })
+    );
+  });
+}
 // (run from the tick, by the one real climber: the stand-in's answer a few seconds into the question, and its votes)
-function simTick(t){const sm=simOf(t);if(!sm||!t.members[S.uid])return;const r=t.round;
-  if(r.phase==="answer"){if(S.answers[SIM]||S._simSent===r.id)return;
-    if(S._simFor!==r.id){S._simFor=r.id;S._simAt=r.startedAt+Math.min(2000+Math.random()*6000,Math.max(500,r.dur*1000-1500));}
-    if(now()<S._simAt)return;S._simSent=r.id;
-    const right=r.order.indexOf(0),cut=Array.isArray(r.cut)?r.cut:[],wrong=r.order.map((k,i)=>i).filter(i=>i!==right&&!cut.includes(i)),ok=Math.random()*100<sm.sim;
-    fb.put(`answers/${S.code}/${r.id}/${SIM}`,{roundId:r.id,uid:SIM,at:Date.now(),choice:ok||!wrong.length?right:wrong[Math.floor(Math.random()*wrong.length)]}).catch(()=>{S._simSent=null;});}
-  else if(r.phase==="map"||r.phase==="camp"){const mine=(r.votes||{})[S.uid],its=(r.votes||{})[SIM],k=JSON.stringify(mine||null);
-    if(mine&&k!==JSON.stringify(its||null)&&S._simVote!==r.id+k&&Date.now()-(S._simVoteAt||0)>800){S._simVote=r.id+k;S._simVoteAt=Date.now();
-      fb.put(`teams/${S.code}/round/votes/${SIM}`,mine).catch(()=>{S._simVote=null;});}}}
-function closeMenu(){const el=$("#menu");if(el&&!el.hidden){el.hidden=true;el.innerHTML="";}}
-addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+function simTick(t) {
+  const sm = simOf(t);
+  if (!sm || !t.members[S.uid]) return;
+  const r = t.round;
+  if (r.phase === "answer") {
+    if (S.answers[SIM] || S._simSent === r.id) return;
+    if (S._simFor !== r.id) {
+      S._simFor = r.id;
+      S._simAt = r.startedAt + Math.min(2000 + Math.random() * 6000, Math.max(500, r.dur * 1000 - 1500));
+    }
+    if (now() < S._simAt) return;
+    S._simSent = r.id;
+    const right = r.order.indexOf(0),
+      cut = Array.isArray(r.cut) ? r.cut : [],
+      wrong = r.order.map((k, i) => i).filter(i => i !== right && !cut.includes(i)),
+      ok = Math.random() * 100 < sm.sim;
+    fb.put(`answers/${S.code}/${r.id}/${SIM}`, {
+      roundId: r.id,
+      uid: SIM,
+      at: Date.now(),
+      choice: ok || !wrong.length ? right : wrong[Math.floor(Math.random() * wrong.length)]
+    }).catch(() => {
+      S._simSent = null;
+    });
+  } else if (r.phase === "map" || r.phase === "camp") {
+    const mine = (r.votes || {})[S.uid],
+      its = (r.votes || {})[SIM],
+      k = JSON.stringify(mine || null);
+    if (
+      mine &&
+      k !== JSON.stringify(its || null) &&
+      S._simVote !== r.id + k &&
+      Date.now() - (S._simVoteAt || 0) > 800
+    ) {
+      S._simVote = r.id + k;
+      S._simVoteAt = Date.now();
+      fb.put(`teams/${S.code}/round/votes/${SIM}`, mine).catch(() => {
+        S._simVote = null;
+      });
+    }
+  }
+}
+function closeMenu() {
+  const el = $("#menu");
+  if (el && !el.hidden) {
+    el.hidden = true;
+    el.innerHTML = "";
+  }
+}
+addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMenu();
+});
 // the invite: on a phone it goes out through the share sheet (messages, mail…); elsewhere the link is copied. Sending
 // it is when the player leaves the game to wait, so that's when the game asks to tell them when their partner joins
-async function invite(){const t=S.team;if(!t)return;const l=inviteLink(t.code);askNotify();
-  if(navigator.share&&matchMedia("(pointer:coarse)").matches){
-    try{await navigator.share({title:"Pinnacle",text:tt("Rope up with me on Pinnacle (team code {code})",{code:t.code}),url:l});return;}catch(e){if(e&&e.name==="AbortError")return;}}
-  try{await navigator.clipboard.writeText(l);toast(tt("Invite link copied"));}catch(e){toast(tt("Invite link: {link}",{link:l}));}}
-
+async function invite() {
+  const t = S.team;
+  if (!t) return;
+  const l = inviteLink(t.code);
+  askNotify();
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+    try {
+      await navigator.share({
+        title: "Pinnacle",
+        text: tt("Rope up with me on Pinnacle (team code {code})", { code: t.code }),
+        url: l
+      });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(l);
+    toast(tt("Invite link copied"));
+  } catch (e) {
+    toast(tt("Invite link: {link}", { link: l }));
+  }
+}

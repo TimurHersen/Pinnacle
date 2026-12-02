@@ -1,0 +1,9 @@
+# data: one question or one phrase per line already reads best
+js/data/quiz.js
+js/lang/
+# not the game's code
+node_modules/
+art/
+assets/
+tools/
+test/
