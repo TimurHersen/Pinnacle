@@ -81,12 +81,12 @@ input[type=text]{cursor:text;width:13em}
   <div class="seat" id="seat1"><header><span>P1 · Red</span><button data-reload="1">Reload</button></header><div class="box"><iframe id="f1" title="Player 1"></iframe></div></div>
   <div class="seat" id="seat2"><header><span>P2 · Yellow</span><button data-reload="2">Reload</button></header><div class="box"><iframe id="f2" title="Player 2"></iframe></div></div>
 </div>
-<script src="js/testdb.js"></script>
+<script src="js/test/testdb.js"></script>
 <script>const LS={get:(k,d)=>d,set(){}}; // the sound engine reads its settings from here</script>
-<script src="js/audio.js"></script>
-<script src="js/music.js"></script>
+<script src="js/audio/sfx.js"></script>
+<script src="js/audio/music.js"></script>
 <script>
-// the shared database both frames play on (js/testdb.js), starting with a fresh two-player team at base camp
+// the shared database both frames play on (js/test/testdb.js), starting with a fresh two-player team at base camp
 const db=window.TESTDB=new TestDB();
 // (on a phone: one climber at a time, the frame filling the screen at its real size)
 const NARROW=matchMedia("(max-width:760px)").matches;
@@ -192,7 +192,7 @@ function showStatus(t){const el=document.getElementById("status");if(!t){el.text
     res?`<span class="res">Last: ${res.headline}${res.jerk?" + rope jerk":""}</span>`:"",msg?`<span class="res">${msg}</span>`:""].filter(Boolean).join("<span>·</span>");}
 db.listen("teams/TEST01",j=>showStatus(JSON.parse(j)));
 
-/* the home screen's theme (js/music.js), to listen to without leaving the test page */
+/* the home screen's theme (js/audio/music.js), to listen to without leaving the test page */
 {const b=document.getElementById("themeBtn");let on=false;
   b.onclick=()=>{sndStart();if(SND.ctx&&SND.ctx.state==="suspended")SND.ctx.resume();on=!on;MUSIC.want(on);
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Stop theme":"Preview theme";};}

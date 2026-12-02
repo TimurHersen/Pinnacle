@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 # grid2.py map shape x0 y0 x1 y1 [routes]: zoomed grid, painted path colour (if given) in magenta, current routes in yellow
 m,s=sys.argv[1],sys.argv[2];x0,y0,x1,y1=map(int,sys.argv[3:7]);cols=json.loads(sys.argv[7]) if len(sys.argv)>7 else []
-pins=json.loads(subprocess.check_output(['node','-e',f"const fs=require('fs');global.window={{}};eval(fs.readFileSync('js/content.js','utf8').replace(/^const /gm,'var '));const M=MAPS.find(x=>x.id==='{m}');console.log(JSON.stringify({{camp:M.art['{s}'].camp,pins:M.art['{s}'].pins}}))"]))
+pins=json.loads(subprocess.check_output(['node','-e',f"const fs=require('fs');global.window={{}};eval(fs.readFileSync('js/data/content.js','utf8').replace(/^const /gm,'var '));const M=MAPS.find(x=>x.id==='{m}');console.log(JSON.stringify({{camp:M.art['{s}'].camp,pins:M.art['{s}'].pins}}))"]))
 a=np.asarray(Image.open(f'assets/maps/{m}-{s}.png').convert('RGB')).copy()
 for c in cols:a[(a==c).all(-1)]=[255,0,255]
 im=Image.fromarray(a);W=x1-x0;SC=max(2,min(4,1300//W))

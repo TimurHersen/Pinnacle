@@ -1,0 +1,227 @@
+/* the game's two fonts, hosted with it: Jersey 10 for headings, buttons and labels, Jersey 15 for text. They draw
+   smaller than the fonts they replaced, so each is scaled once here (size-adjust), and every size in this file keeps
+   its meaning */
+@font-face{font-family:"Pinnacle Head";src:url("../assets/fonts/jersey10-latin.woff2") format("woff2");size-adjust:180%;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinnacle Head";src:url("../assets/fonts/jersey10-ext.woff2") format("woff2");size-adjust:180%;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Pinnacle Pixel";src:url("../assets/fonts/jersey10-latin.woff2") format("woff2");font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinnacle Pixel";src:url("../assets/fonts/jersey10-ext.woff2") format("woff2");font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Pinnacle Body";src:url("../assets/fonts/jersey15-latin.woff2") format("woff2");size-adjust:118%;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinnacle Body";src:url("../assets/fonts/jersey15-ext.woff2") format("woff2");size-adjust:118%;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+/* Pinnacle UI kit: 16-bit mountain adventure, after the concept sheet.
+   Near-black navy panels with a cream pixel line and a hard drop shadow; one bitmap face (Press Start 2P, used at
+   multiples of 8px so it stays on its grid) for labels and headings, one readable pixel face (Pixelify Sans) for
+   questions and explanations; gold for the main action, red for the leader. Square corners everywhere.
+   Layout: the climb fills the window; the play column sits on the left over the valley, the HUD floats over the
+   open part of the scene, the cliff stays clear on the right. On phones the column becomes a bottom sheet. */
+:root{
+  /* near-black teal panels, a pale frame line and warm gold labels, picked from the concept sheet */
+  /* (the title painting's colours: dusk indigo for panels, periwinkle lines, cream lettering, the flag's gold and red) */
+  /* (the summit postcard: cream card stock, navy ink, the flag's red for labels, a sky blue for highlights) */
+  --navy:#ece2c6;--panel:#f7efdc;--panel2:#f1e7cf;--panel3:#e6d9b8;--line:#2b3474;
+  --cream:#2b3474;--ink:#2b3474;--muted:#5d649c;--dim:#8f93b8;
+  --gold:#e8584a;--goldD:#b03a30;--goldL:#fff3df;--orange:#e8792b;--red:#e8584a;--redD:#9a2e2a;
+  --good:#3f8a5a;--goodD:#2a6040;--warn:#c88a20;--bad:#d64535;--ice:#3c78d8;
+  --pc:#f7efdc;--pcInk:#2b3474;--pcRed:#e8584a;
+  --head:"Pinnacle Head","Trebuchet MS",sans-serif;--body:"Pinnacle Body","Trebuchet MS",system-ui,sans-serif;
+  --edge:max(12px,env(safe-area-inset-left,0px));--edgeR:max(12px,env(safe-area-inset-right,0px));--colW:min(440px,38vw);
+  /* the frame: a black keyline outside the pale line, a dark gap and a dim teal line inside it, and a hard shadow */
+  --frame:0 5px 0 rgba(30,36,90,.28);
+  color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.4 var(--body);-webkit-font-smoothing:none}
+button,input{font:inherit;color:inherit}
+/* touch: no grey flash or double-tap zoom on a tap, and a long press never selects a button's label */
+button,input,.bar,.hud{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.bar,.hud{-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.px{display:inline-block;width:1em;height:1em;vertical-align:-.15em;image-rendering:pixelated}
+
+/* the scene */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#4479c6}
+.scene canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* the shared frame: cream line, navy keyline, hard shadow */
+.panel,.card,.hud .who,.hud .hearts,.hud-r,.bar .team,.brand,.linkbtn,.ibtn,.toast{background:var(--panel);color:var(--ink);border:2px solid var(--cream);box-shadow:var(--frame)}
+
+/* top bar */
+.bar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--edgeR) 8px var(--edge);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .spacer{flex:1}
+/* the title screen already carries the logo, so the bar's badge only shows once a climb is open */
+body:has(#main.lobby) .brand{display:none}
+.brand{margin:0;font:400 16px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;padding:10px 12px 8px;color:var(--cream);flex:none;text-shadow:2px 2px 0 var(--goldD)}
+.bar .team{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px 6px 12px}
+.bar .team:empty{display:none}
+.teamname{font:600 15px/1.3 var(--body);letter-spacing:.06em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip{font:600 15px/1.3 var(--body);letter-spacing:.06em;background:var(--navy);border:2px solid var(--line);padding:6px 8px;cursor:pointer;white-space:nowrap}
+@media (hover:hover){.chip:hover{border-color:var(--gold)}}
+.climbers{display:flex;gap:10px;font-size:14px;color:var(--muted);white-space:nowrap}
+.climber{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;background:var(--line)}
+.dot.on{background:var(--good)}
+.linkbtn{font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer;flex:none}
+.ibtn{width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.ibtn svg{width:24px;height:24px}
+.ibtn[aria-pressed="false"] .on,.ibtn[aria-pressed="true"] .off{display:none}
+@media (hover:hover){.linkbtn:hover,.ibtn:hover{background:var(--panel2)}}
+.linkbtn:active,.ibtn:active,.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 2px var(--navy),2px 2px 0 2px rgba(5,7,13,.75)}
+
+/* the play column (left) and the HUD over the open scene */
+#main{position:fixed;z-index:4;top:calc(70px + env(safe-area-inset-top,0px));left:var(--edge);bottom:14px;width:var(--colW);overflow-y:auto;overscroll-behavior:contain;
+  display:grid;gap:16px;align-content:start;padding:2px 8px 12px 2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.hud{position:fixed;z-index:3;top:calc(70px + env(safe-area-inset-top,0px));left:calc(var(--colW) + 2*var(--edge) + 16px);right:var(--edgeR);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.hud-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.hud .who{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
+.port{width:44px;height:44px;image-rendering:pixelated;border:2px solid var(--cream);background:#4479c6;flex:none}
+.hud .nm{font:600 15px/1.3 var(--body);letter-spacing:.06em;color:var(--cream);max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:4px}
+.hud .hearts{display:flex;gap:4px;padding:8px 10px}
+.hearts .px{width:20px;height:20px}
+.hearts{align-items:center}.hearts .spent{opacity:.45;display:inline-flex}.hearts b{font:400 12px/1 var(--head);color:var(--gold);margin-left:4px}
+.hud-r{display:grid;padding:4px 12px;min-width:200px}
+.stat{display:grid;grid-template-columns:22px auto 1fr;align-items:center;gap:8px;padding:6px 0;font:600 15px/1.3 var(--body);letter-spacing:.06em}
+.stat+.stat{border-top:2px solid var(--line)}
+.stat .px{width:20px;height:16px}
+.stat .k{color:var(--muted);text-transform:uppercase}
+.stat .v{color:var(--cream);text-align:right;font:400 16px/1 var(--head);letter-spacing:0;white-space:nowrap}
+
+/* panels and cards */
+.panel,.card{padding:18px;min-width:0}
+.card{display:grid;gap:12px;align-content:start}
+.card h3{margin:0;font:600 15px/1.3 var(--body);letter-spacing:.06em;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+/* a small status tag in an eyebrow (e.g. "No radio"), kept whole when the line wraps */
+.chip0{white-space:nowrap;padding:3px 6px;border:2px solid var(--line);color:var(--muted)}
+.eyebrow{font:600 15px/1.3 var(--body);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:16px;margin:0;max-width:62ch}
+.note strong{color:var(--cream);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>input{flex:1;min-width:0}
+input[type=text],input[type=number]{background:var(--navy);color:var(--cream);border:2px solid var(--line);padding:10px 12px;font-size:18px;width:100%;border-radius:0}
+input::placeholder{color:var(--dim)}
+input:focus{border-color:var(--gold);outline:none}
+.err{color:var(--bad);font-size:15px;margin-top:6px;min-height:1em}
+
+/* buttons: dark with a cream line; the main action is a gold slab */
+.btn{font:600 15px/1.3 var(--body);letter-spacing:.06em;letter-spacing:.04em;text-transform:uppercase;background:var(--navy);color:var(--cream);border:2px solid var(--cream);padding:12px 14px;cursor:pointer;white-space:nowrap;box-shadow:var(--frame)}
+@media (hover:hover){.btn:hover{background:var(--panel2)}}
+.btn.rope{background:var(--gold);color:#1b1408;border-color:var(--goldL);box-shadow:inset 0 -3px 0 var(--goldD),var(--frame)}
+@media (hover:hover){.btn.rope:hover{background:#ffc94d}}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none}
+@media (hover:hover){.btn.ghost:hover{border-color:var(--cream)}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.qopt:active:not(:disabled):not(div),.opt:active:not(:disabled),.route:active,.teamrow:active,.call:active,.chip:active,.gbtn:active:not(:disabled){background:var(--panel3)}
+
+/* roles never rely on colour alone: they carry a word and a mark */
+.role{display:inline-block;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px}
+.role.lead{background:var(--red);color:#fff;border:2px solid var(--cream)}
+.role.lead::before{content:"▲ "}
+.role.belay{background:var(--navy);color:var(--gold);border:2px solid var(--gold)}
+.role.belay::before{content:"⚓ "}
+
+/* timer as a row of pixel blocks */
+.timer{height:12px;background:var(--navy);border:2px solid var(--line);margin:2px 0 0;padding:2px}
+.timer i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 8px);transition:width .5s steps(8)}
+.wait{margin-top:12px;padding:10px 12px;border:2px dashed var(--line);background:var(--navy);color:var(--muted);font-size:16px}
+.wait strong{color:var(--cream)}
+
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;margin:0;padding:2px 0 0;text-align:left;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.rhead span{color:var(--muted)}
+.rlog{display:grid;gap:6px;max-height:140px;overflow:auto;margin:10px 0}
+/* the rope radio's messages */
+.msg{justify-self:start;max-width:88%;background:var(--panel2);border:2px solid var(--line);padding:4px 10px;font-size:16px;line-height:1.3;color:var(--cream)}
+.msg.me{justify-self:end;background:#2a2412;border-color:#6b5420}
+
+
+/* reveal */
+@keyframes hl-pop{from{transform:scale(.92);opacity:0}}
+.votes{font-size:14px;color:var(--muted)}
+.lines{display:grid;gap:0;margin:10px 0 14px}
+.line{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:2px solid var(--line)}
+.line .who{font:600 15px/1.3 var(--body);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line .what{color:var(--cream);overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* camp: choosing a route */
+.routes{display:grid;gap:10px;margin:12px 0}
+.route{display:grid;gap:4px;text-align:left;padding:12px;background:var(--navy);border:2px solid var(--line);color:var(--cream);cursor:pointer}
+@media (hover:hover){.route:hover{border-color:var(--cream)}}
+.route.sel{border-color:var(--gold);background:#2a2412}
+.route h4{margin:0;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+
+/* lobby: the title screen and menu */
+#main.lobby{gap:16px}
+.teams{display:grid;gap:6px}
+.teamrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--navy);border:2px solid var(--line);color:var(--cream);cursor:pointer;text-align:left;width:100%}
+@media (hover:hover){.teamrow:hover{border-color:var(--gold)}}
+.teamrow span{font:600 15px/1.3 var(--body);letter-spacing:.06em;color:var(--gold)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase}
+
+/* route map, as in the concept: summit at the top, camps as stops, every pitch as a block */
+.map{display:grid;gap:4px}
+.mrow{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center}
+.mrow .px{width:22px;height:22px}
+.mstop{font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.mstop small{font-size:13px;color:var(--muted);margin-left:6px}
+.mstop.here{color:var(--gold)}
+.mstage{display:grid;gap:6px;padding:8px 8px 8px 10px;margin-left:10px;border-left:2px dotted var(--line)}
+.mstage.s0{background:linear-gradient(90deg,rgba(60,122,60,.2),transparent)}
+.mstage.s1{background:linear-gradient(90deg,rgba(150,140,130,.2),transparent)}
+.mstage.s2{background:linear-gradient(90deg,rgba(159,208,240,.18),transparent)}
+.mopt{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.mopt.off{opacity:.4}
+.mopt>b{font:600 15px/1.3 var(--body);letter-spacing:.06em;font-weight:400;color:var(--muted);margin-right:6px;min-width:8.5em;text-transform:uppercase}
+.pit{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;font:600 15px/1.3 var(--body);letter-spacing:.06em;border:2px solid var(--line);background:var(--navy);color:var(--muted)}
+.pit.done{background:var(--goodD);border-color:var(--good);color:var(--cream)}
+.pit.now{background:var(--gold);border-color:var(--goldL);color:#1b1408;animation:blink 1s steps(2) infinite}
+.pit .px{position:absolute;right:-8px;top:-8px;width:14px;height:14px}
+@keyframes blink{50%{background:var(--goldD)}}
+.mlegend{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;align-items:center}
+.mlegend .pit{vertical-align:middle;margin-right:4px;width:12px;height:12px}
+
+
+/* scene overlays: pixel title cards, captions and confetti */
+.fx{position:fixed;z-index:2;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;container-type:size}
+/* (title cards sit in the top of the open scene, clear of the climbers) */
+.tcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5%;gap:14px;animation:tc-out .3s var(--ease-in,ease-in) 2.2s forwards}
+.tcard b{font:400 min(6cqw,40px)/1 var(--head);color:var(--gold);text-shadow:0 4px 0 var(--goldD),4px 8px 0 var(--navy);white-space:nowrap;text-transform:uppercase}
+.tcard.bad b{color:#ff8a6a;text-shadow:0 4px 0 var(--redD),4px 8px 0 var(--navy)}
+.tcard.good b{color:#9be36d;text-shadow:0 4px 0 #2f6a2a,4px 8px 0 var(--navy)}
+.tcard b span{display:inline-block;animation:tc-letter .42s var(--ease-pop,ease-out) both;animation-delay:calc(var(--i)*40ms)}
+.tcard small{font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:var(--panel);border:2px solid var(--cream);padding:10px 14px;box-shadow:var(--frame);animation:tc-sub .32s .3s var(--ease-out,ease-out) both}
+@keyframes tc-letter{from{transform:translateY(-.7em);opacity:0}}
+@keyframes tc-sub{from{transform:translateY(8px);opacity:0}}
+@keyframes tc-out{to{opacity:0}}
+.cap{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:var(--panel);border:2px solid var(--cream);
+  padding:10px 14px;box-shadow:var(--frame);white-space:nowrap;animation:cap 2.8s linear forwards}
+@keyframes cap{0%{opacity:0;transform:translate(-50%,6px)}7%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.conf{position:absolute;left:var(--x);top:-4%;width:8px;height:8px;background:var(--c);animation:conf var(--dur) steps(14) var(--d) both}
+@keyframes conf{from{top:-4%;transform:none}to{top:104%;transform:translateX(var(--dr))}}
+@media (prefers-reduced-motion:reduce){.tcard b span,.tcard small,.cap,.result,.count,.pit.now,.qpanel.enter .qmain>*,.msheet{animation:none}.timer i{transition:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 14px;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;z-index:20}
+
+/* phones and narrow windows: the column becomes a bottom sheet; the bar and the HUD share one row along the top
+   (portraits and hooks on the left; the radio, sound and the menu on the right) */
+@media (max-width:899px),(max-height:520px){
+  :root{--colW:auto}
+  body{font-size:16px}
+  #main{top:auto;left:0;right:0;bottom:0;width:auto;max-height:56vh;max-height:56dvh;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));gap:12px;
+    background:var(--panel);border-top:2px solid var(--cream);box-shadow:0 -2px 0 2px var(--navy)}
+  #main>.panel,#main>.card{border:0;box-shadow:none;padding:8px 4px}
+  #main.lobby>.card+.card{border-top:2px dashed var(--line)}
+  .hud,body:has(#main.game2) .hud{top:calc(12px + env(safe-area-inset-top,0px));left:var(--edge);right:auto;gap:6px;align-items:center;min-height:40px}
+  .hud-l{flex-wrap:nowrap;gap:5px}
+  .hud .who{padding:2px}.hud .who>div{display:none}.port{width:30px;height:30px}
+  .hud .hearts{padding:5px 6px;gap:2px}.hearts .px{width:20px;height:20px}
+  .hud-r,.brand,.bar .team,#fsBtn{display:none}
+  .linkbtn{padding:10px}.ibtn{width:36px;height:36px}
+}
+

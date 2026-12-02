@@ -1,0 +1,64 @@
+/* ---------- the big screen, seen across a room ----------
+   On a large display the climb's side column (the question, the answers, the result, the camp's choice, the summit
+   card) is drawn larger as one piece, so every text in it keeps its proportions and reads from the back of the room;
+   the climb takes the rest of the screen (the scene measures the column, see sceneArea in js/scene.js). */
+@media (min-width:1600px) and (min-height:900px){body.tv #main.game2{zoom:1.35}}
+/* (and a large monitor or projector driven from one device: the same, a little less, as it is also read up close) */
+@media (min-width:1600px) and (min-height:900px){body:not(.tv):not(.pad) #main.game2{zoom:1.2}}
+/* (the title's panels and the profile and climber sheets, on a large display: the same, so the setup reads too) */
+@media (min-width:1600px) and (min-height:900px){#main.lobby,.gscreen .pf-wrap,.gscreen .cs-wrap{zoom:1.3}}
+
+/* the gear under the question: each item's icon with its count beside it and its name below, on every screen size */
+#main .qgear .gbtn{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;justify-items:center;align-items:center;column-gap:4px;row-gap:3px;padding:4px 8px!important;min-height:0}
+#main .qgear .gbtn .px{grid-column:1;grid-row:1}
+#main .qgear .gbtn b{grid-column:2;grid-row:1;font-size:13px}
+#main .qgear .gbtn span{display:block!important;grid-column:1/3;grid-row:2;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+#main .qgear .gbtn b{color:#ffd36b!important}
+
+/* the gear as pack slots: each item in a dark bevelled slot, its count in a gold badge on the corner, its name below;
+   an item that can't be used now is dimmed, a hook clipped here has a gold slot */
+#main .qgear .gbtn{display:flex!important;flex-direction:column;align-items:center;gap:6px!important;padding:2px 4px!important;background:transparent!important;border:0!important;position:relative}
+#main .qgear .gslot{position:relative;display:grid;place-items:center;width:44px;height:44px;background:#1c2340;border:3px solid #0a0d1c;border-radius:4px;
+  box-shadow:inset 2px 2px 0 #39437a,inset -2px -2px 0 #11152b}
+#main .qgear .gimg{width:32px;height:32px;image-rendering:pixelated;display:block}
+#main .qgear .gbtn b{position:absolute;top:30px;left:calc(50% + 12px);width:20px;height:20px;display:grid;place-items:center;border-radius:50%;
+  background:#0a0d1c;border:2px solid #ffd36b;color:#ffd36b!important;font:400 13px/1 var(--head)}
+#main .qgear .gbtn span{display:block!important;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+#main .qgear .gbtn:disabled{opacity:.45}
+#main .qgear .gbtn.on .gslot{border-color:#ffd36b;box-shadow:inset 2px 2px 0 #6a5a2a,inset -2px -2px 0 #2a2412}
+#main .qgear .gbtn.on:disabled{opacity:1}
+#main .qgear .gbtn:not(:disabled):active .gslot{transform:translateY(1px);box-shadow:inset -2px -2px 0 #39437a,inset 2px 2px 0 #11152b}
+
+/* the climber select on a short screen (a phone on its side): the figure on the left, its name, the roster and the
+   button on the right, so all of it fits without the figure running into its name; and anywhere, the figure never
+   grows taller than the space it stands in */
+.cs-fig{max-height:100%}
+@media (max-height:520px) and (orientation:landscape){
+  .charpick .cs-wrap{width:min(860px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:20px;row-gap:6px;align-items:center}
+  .charpick .gs-eyebrow{grid-column:1/-1}
+  .charpick .cs-stage{grid-column:1;grid-row:2/6}
+  .charpick .cs-hero{height:min(62vh,300px)}
+  .charpick .cs-fig{height:92%;width:auto;max-width:100%}
+  .charpick .cs-name,.charpick .cs-sub,.charpick .cs-roster,.charpick .cs-go{grid-column:2}
+  .charpick .cs-name{font-size:clamp(30px,7vh,44px)}
+  .charpick .cs-roster{margin-top:4px;gap:6px}
+  .charpick .cs-face{width:44px;height:44px;background-size:204px 204px;background-position:-80px -14px}
+  .charpick .cs-tile b{font-size:12px}
+  .charpick .cs-go{margin-top:4px;padding:10px;font-size:17px}}
+
+/* the title menu at rest: the first item (the way into the game) keeps its markers, nudging in and out a pixel or
+   two, so the menu reads as live even on a phone, where nothing is ever hovered; hovering or focusing another item
+   moves the markers there */
+@keyframes pnudge{0%,100%{translate:0 0}50%{translate:3px 0}}
+@keyframes pnudger{0%,100%{translate:0 0}50%{translate:-3px 0}}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child{color:#ffe08a}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::before{opacity:1;animation:pnudge 1.4s steps(2,jump-none) infinite}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::after{opacity:1;animation:pnudger 1.4s steps(2,jump-none) infinite}
+@media (prefers-reduced-motion:reduce){#home .pbtn::before,#home .pbtn::after{animation:none!important}}
+
+/* the map plate: one column the plate's own width, so nothing inside can stretch it past its frame; the map's
+   number and level on one line and its kind of questions on the next */
+.wnplate{grid-template-columns:minmax(0,1fr)}
+.wnplate small{overflow:hidden;text-overflow:ellipsis}
+.wnplate .wntheme{margin-top:-2px;opacity:.85}
+

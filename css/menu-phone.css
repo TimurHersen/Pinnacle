@@ -1,0 +1,70 @@
+/* ---------- the menu over the climb: route map, team record, log, settings, and the way out ---------- */
+.overlay{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:rgba(2,8,14,.74);
+  padding:max(12px,env(safe-area-inset-top,0px)) var(--edgeR) max(12px,env(safe-area-inset-bottom,0px)) var(--edge)}
+.msheet{width:min(560px,100%);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:16px;animation:step-in var(--t-panel) var(--ease-out) both}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mhead .qtitle{margin-top:6px;overflow-wrap:anywhere}
+.mbody{overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;align-content:start;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mbody h3{margin:0 0 8px;font:600 15px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.mbody .lines{margin:0}.mbody .setrow+.setrow{margin-top:8px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.log li:first-child{color:var(--cream)}
+
+@media (max-width:1100px){.qwrap{grid-template-columns:1fr}.qart{display:none}}
+/* phones in a climb: a small question box, so the climbers keep most of the screen. Everything in it is tightened,
+   the gear shrinks to three icon buttons beside the move to make (which stays pinned to the bottom of the box if it
+   ever has to scroll), and the radio stays tucked away until its button in the bar opens it */
+@media (max-width:899px),(max-height:520px){
+  #main.game2{left:0;right:0;bottom:0;grid-template-columns:1fr;max-height:60vh;max-height:60dvh;overflow-y:auto;gap:8px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:2px solid var(--cream)}
+  .qart{display:none}
+  .qpanel{padding:2px}
+  .qmain{gap:6px}
+  .qhead{font-size:12px;gap:6px}
+  .qhead .role{font-size:11px;padding:1px 5px}
+  .qtime{font-size:12px;padding:4px 6px}
+  .qtitle{font-size:16px}
+  .qsub,.qrules,.hint,.fact{font-size:14px}
+  .qrules{gap:2px}
+  .qtext{font-size:16px;padding:7px 10px}
+  .qopts{gap:6px}
+  .qopt{padding:6px 8px;gap:8px;font-size:15px;min-height:42px}
+  .qopt b{width:20px;height:20px;font-size:11px}
+  .qopt em{font-size:8px;padding:3px 4px}
+  .hint{padding:6px 10px}
+  .qfoot{gap:8px}
+  .qgear{gap:6px}
+  .qfoot{display:grid;grid-template-columns:1fr;gap:6px}.qgear{display:grid;grid-template-columns:repeat(3,1fr)}
+  .gbtn{grid-template-columns:18px auto auto;justify-content:center;gap:6px;padding:0 8px;border-color:var(--line);min-height:42px}.gbtn span{font-size:14px}.gbtn .px{width:18px;height:18px}
+  #lockBtn{width:100%;min-height:46px}
+  .qfoot .note{font-size:13px;line-height:1.25;flex-basis:6em}
+  .timer{display:none}
+  .wait{margin:0;padding:8px 10px;font-size:14px}
+  .getready{padding:8px 12px}.count{font-size:24px}
+  .result{padding:8px 10px;gap:10px}.result b{font-size:11px}.result span{font-size:13px}.result .px{width:22px;height:22px}
+  .grade b{font-size:10px}.stars .px{width:18px;height:18px}
+  .sgrid{grid-template-columns:repeat(3,1fr)}.scell{padding:6px 8px}.scell b{font-size:12px}.scell span{font-size:11px}
+  /* camp fits one screen: the two routes side by side, the three pieces of gear in a row */
+  .routes{margin:6px 0;gap:6px}.route{padding:8px 10px;font-size:14px;line-height:1.3;align-content:start}.route h4{font-size:13px}
+  #main.game2 .routes{grid-template-columns:1fr 1fr}#main.game2 .routes.bonus{grid-template-columns:repeat(3,1fr)}
+  .btn{padding:10px 12px}
+  .qmain>.actions,.qmain>.qfoot{position:sticky;bottom:-8px;z-index:1;background:var(--panel);padding:6px 0 8px;margin-bottom:-8px;box-shadow:0 -10px 8px -6px var(--panel)}
+  .qmain>.btn{position:sticky;bottom:2px;z-index:1;box-shadow:var(--frame),0 0 0 8px var(--panel)}
+  .qmain>.btn:disabled{opacity:1;background:var(--panel2);color:var(--dim);border-color:var(--line);box-shadow:0 0 0 8px var(--panel)}
+  /* the radio: shut until asked for, then under the question with a button of its own to put it away again */
+  #main>.radio2{display:none;padding:6px 4px 4px;border-top:2px dashed var(--line)}
+  #main>.radio2.open{display:grid}
+  .rclose{display:grid;width:32px;height:32px;box-shadow:none;border-color:var(--line)}.rclose .px{width:12px;height:12px}
+  .radio2 .rlog{max-height:72px;min-height:0}
+  .calls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.call{flex:none}
+  .msheet{padding:12px;gap:10px}.mbody{gap:16px}
+  #radioBtn{display:grid}
+  .rbubble{display:block;position:fixed;z-index:5;left:var(--edge);top:calc(62px + env(safe-area-inset-top,0px));max-width:min(320px,calc(100% - 2*var(--edge)));padding:6px 10px;
+    background:var(--panel2);border:2px solid var(--gold);box-shadow:var(--frame);color:var(--cream);font-size:15px;line-height:1.3;animation:hl-pop .24s var(--ease-out) both}
+  .rbubble b{color:var(--gold);font-weight:600;margin-right:4px}
+}
+@media (max-width:340px){.qopts,#main.game2 .routes,#main.game2 .routes.bonus{grid-template-columns:1fr}}
+
+/* text for screen readers only */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+

@@ -6,31 +6,32 @@ Play it at **https://timurhersen.github.io/Pinnacle/**
 
 ## How it works
 
-- Plain HTML, CSS and JavaScript with no build step: `index.html` loads `css/style.css` and the scripts in `js/` in order.
-  - `js/content.js`: the route (stages, camps, how hard each pitch is) and the maps (`MAPS`): six painted regions
-    (`assets/maps/`) of six mountains each, along a trail of four stops (one mountain, a fork of two, another fork, then the map's summit).
-    The team travels the trail: after each climb it walks on to that stop, and can go on only to the next one(s);
-    climbing the summit collects the map and opens the next. The map is alive (`MAPFX` in `js/game.js`) and fills the
-    screen: tap a mountain's banner to choose it, and scroll or swipe to look at the maps ahead. Each mountain's
-    difficulty, time per question, hooks and heights follow from how far along the maps it is (`MOUNTAINS`).
-  - `js/quiz.js`: the questions, each with a hint and a line shown with the answer
-  - `js/game.js`: team state, Firebase, judging, the lobby, the play panels and the menu
-  - `js/audio.js`, `js/music.js`: synthesised sound effects and the theme
-  - `js/title.js`: the title screen
-  - `js/scene.js`: the pixel-art climb on a `<canvas>` (one canvas pixel per art pixel, scaled up by a whole number)
-  - `js/main.js`: boot
+- Plain HTML, CSS and JavaScript with no build step: `index.html` loads the stylesheets in `css/` and the scripts in
+  `js/` in order (its lists are the load order). One job per file, in folders by kind:
+  - `js/data/`: the route and the maps (`content.js`: six painted regions in `assets/maps/`, six mountains each,
+    along a trail of four stops) and the questions (`quiz.js`, each with a hint and a line shown with the answer).
+    Each mountain's difficulty, time per question, hooks and heights follow from how far along the maps it is.
+  - `js/rules/`: how a climb works: the route, picking and making questions, judging a round, the player's actions,
+    the profile, points and badges.
+  - `js/core/`: state, storage, the database, languages (`i18n.js`) and the game's tick. `js/net/`: the team
+    session, accounts and leaderboards.
+  - `js/ui/`: the title screen, the lobby, the panels, the living map (`map-fx.js`), the menu, radio, tips and profile.
+  - `js/scene/`: the pixel-art climb on a `<canvas>` (one canvas pixel per art pixel, scaled up by a whole number):
+    backdrop, cliff, climbers, rope, camera, camp and the director that plays each round out.
+  - `js/audio/`: synthesised sound effects and the music. `js/lang/`: the Turkish translation. `js/main.js`: boot.
+  - The code map for working on it is `.claude/skills/pinnacle-codebase/SKILL.md`.
 - Browsers keep the game's files between visits, at a version set in `index.html`:
   - when anything in `css/` or `js/` changes, raise `window.V` (`code=…`)
   - when a picture under `assets/` is changed or added, raise `window.AV` (and the same number on the loading screen's image there)
 - Two ways to play: each climber on their own device, or on a big screen (title menu → Big screen). The big screen
-  shows the climb and a QR code (`js/qr.js`); a phone that scans it joins as a controller. Links: `#t-CODE` an invite,
+  shows the climb and a QR code (`js/ui/qr.js`); a phone that scans it joins as a controller. Links: `#t-CODE` an invite,
   `#tv-CODE` the big screen, `#pad-CODE` a controller.
 - `WORKLOG.md` records what has been done, the standing decisions and what is open; `CLAUDE.md` and `.claude/skills/`
   guide AI sessions (code map, QA, commit checklist, map trails). `tools/qa/` holds the visual and glitch checks.
 - `test.html` plays both climbers side by side on an in-memory database, with controls to jump around the climb.
 - `node test/rules.test.js` checks the climb's rules (answers, falls, hooks, the rope, camps, the summit score) and the question pool. It needs only Node, nothing to install; run it before every change to `js/game.js`, `js/content.js` or `js/quiz.js`.
 - Rope teams, answers and who's online are stored in a Firebase Realtime Database, read and written over its REST API (no SDK).
-- Accounts (`js/account.js`, optional): Firebase Authentication, email and password or Google. Every visitor is
+- Accounts (`js/net/account.js`, optional): Firebase Authentication, email and password or Google. Every visitor is
   signed in as an anonymous guest from the start, and creating an account keeps that guest's progress. An account
   remembers its player id and rope teams at `users/<account id>`, so they follow it to any device. Switched on by
   pasting the web app's `apiKey` into `FIREBASE_WEB`; until then the game runs without sign-in.

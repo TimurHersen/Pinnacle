@@ -4,7 +4,8 @@
 const fs=require("fs"),path=require("path"),lang=process.argv[2]||"tr";
 global.I18N={};eval(fs.readFileSync(`js/lang/${lang}.js`,"utf8"));const D=I18N[lang];
 const used=new Set();
-for(const f of fs.readdirSync("js").filter(f=>f.endsWith(".js")&&f!=="i18n.js")){const s=fs.readFileSync(path.join("js",f),"utf8");
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(e.name==="lang"?[]:walk(path.join(d,e.name))):e.name.endsWith(".js")?[path.join(d,e.name)]:[]);
+for(const f of walk("js").filter(f=>!f.endsWith("i18n.js"))){const s=fs.readFileSync(f,"utf8");
   for(const m of s.matchAll(/\btt\("((?:[^"\\]|\\.)*)"/g))used.add(m[1].replace(/\\"/g,'"').replace(/\\'/g,"'"));
   for(const m of s.matchAll(/\btn\([^,]+,"((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"/g)){used.add(m[1]);used.add(m[2]);}}
 const DYNAMIC=k=>/ questions$|^\{name\} |^(Camp I|Camp II|the summit|summit|extra \w+|easy|medium|hard|expert)$/.test(k)||k==="{name} ";

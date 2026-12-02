@@ -7,7 +7,7 @@ description: How Pinnacle's map trails are laid and rebuilt (art/maps/routes.jso
 
 - Source of truth: `art/maps/routes.json`, per `"<map>|<wide|tall>"`: `camp`, `feet` (each mountain's stop),
   `J` (junctions J0–J2 where the trail forks and rejoins) and `e` (each leg `from>to` → list of waypoints between
-  its two ends, in painting pixels). Steps per map are in `js/content.js` (`MAPS[].steps`).
+  its two ends, in painting pixels). Steps per map are in `js/data/content.js` (`MAPS[].steps`).
 - Rebuild: `python3 art/tools/trails2.py qa-out/trails` (writes `assets/maps/trails.json`, plus previews of every
   route on its painting). Then raise `window.AV` and the boot image's `?art=` in `index.html`.
 - Inspect: `python3 art/tools/mapgrid.py <map> <wide|tall> x0 y0 x1 y1` → `qa-out/grid_<map>_<shape>.png`, a zoomed

@@ -1,0 +1,108 @@
+/* THE DIRECTOR. The climbers' moves come as sequences (a result played out, a climb to new places, the summit,
+   breaking camp). Each one starts from where the last one left the climbers, so they run strictly one after another:
+   a new one waits in the queue until the one before has finished, and while any wait the whole scene plays faster
+   (catch-up) so it never falls far behind the game. Only a real cut (opening a team, a new mountain: snap, the
+   lobby's demo) cancels what is under way, through the channel id; no sequence is ever cut off in the middle. */
+const DIR={q:[],busy:false,gen:0};
+function enqueue(fn){DIR.q.push(fn);if(!DIR.busy)pump();}
+async function pump(){const gen=DIR.gen;DIR.busy=true;
+  while(DIR.q.length&&gen===DIR.gen){const fn=DIR.q.shift(),id=FX.ch.main;try{await fn(id);}catch(e){console.error(e);}}
+  if(gen===DIR.gen)DIR.busy=false;}
+// (a cut: whatever is queued is dropped, what is under way is cancelled, and a fresh queue starts; a sequence whose
+// tweens were thrown away with the old canvas can never hold the new queue up)
+function dirReset(){DIR.q.length=0;DIR.gen++;DIR.busy=false;FX.ch.main++;FX.runner=null;}
+async function runEvent(exp,o,t){
+  const id=FX.ch.main,A=FX.A,ok=()=>FX.ch.main===id,T=rigTargets(t);
+  const who=memberIds(t).map(u=>({r:rigOfId(t,u),x:(o.pl||{})[u]||{}})).filter(w=>w.r);
+  for(const w of who)puff(w.r.N.x+5,w.r.N.y-38);sfx("chalk");if(!(await wait(SUSPENSE_MS)))return;
+  if(typeof revealNow==="function")revealNow(t.round.id); // (the panel shows how it went as the climb starts)
+  // the rope jerk: the one too far ahead is snapped back onto their holds, the rope twangs, their partner feels it
+  const held=who.find(w=>w.x.held);
+  if(held){const hr=held.r,y0=hr.N.y,up=hr.mode==="climb";
+    if(up){hr.slide(hr.N.x,y0-9,.36);sfx("hup");if(!(await wait(360)))return;}
+    FX.ropeJerk=FX.time;FX.ropeJerkKind="jerk";FX.shake=Math.max(FX.shake,1.8);sfx("boing");sfx("thud");pebbles(hr);pebbles(hr);pop(hr,tt("ROPE JERK!"));
+    if(up)hr.slide(hr.N.x,y0,.1);
+    caption(tt("Rope jerk! {n} pitches ahead is as far as the rope goes",{n:MAX_GAP}));
+    hr.jolt(up?14:6);const other=who.find(w=>w!==held);if(other){other.r.yank();if(other.r.mode==="climb")other.r.jolt(8);}
+    if(!(await wait(950)))return;}
+  const side=[];
+  for(const w of who.filter(w=>w.x.fall)){const r=w.r,tg=T.get(r);
+    // still on the meadow or a ledge: a wrong answer doesn't get them onto the rock at all. They stay where they stand,
+    // shoulders down, and it doesn't hold the partner up.
+    if(r.mode==="stand"){caption(tt("Wrong answer. No way up this time"));
+      if(r.L.art&&r.L.art.slump){r.play([["slump",SLUMP_MS],["stand",650],["stand2",650]],1);r.calm();}}
+    else if(w.x.caught||tg>=r.hi){caption(w.x.caught?tt("Wrong hold, but the hook holds"):tt("Wrong hold!"));if(!(await fallRig(r,r.hi-1,r.hi,id,"main",true,w.x.caught?hookIdxAt(exp,w.x.to):null)))return;}
+    else{title(tt("WHOOPS!"),w.x.hooked?tt("Onto the hook at {alt} m",{alt:fmt(mAlt(exp,tg*HS/WK+ALT.base))}):tt("Down to {alt} m",{alt:fmt(mAlt(exp,tg*HS/WK+ALT.base))}),"bad");
+      if(!(await fallRig(r,tg,tg,id,"main",false,w.x.hooked?hookIdxAt(exp,w.x.to):null)))return;}}
+  const ups=who.filter(w=>!w.x.fall&&T.get(w.r)>w.r.hi).sort((a,b)=>T.get(b.r)-T.get(a.r));
+  const jobs=ups.map((w,k)=>wait(k*700).then(z=>z&&climbRig(w.r,T.get(w.r),stepMsFor(T.get(w.r)-w.r.hi),id)));
+  for(const j of [...jobs,...side])if(!(await j))return;
+  // both right, both up: a fist in the air
+  if(who.length>1&&who.every(w=>w.x.ok&&w.x.to>w.x.from)&&!o.arrived)for(const w of who){const r=w.r;
+    if(r.mode==="climb"&&r.L.art&&r.L.art.yes&&climbPhase(r.cy(),true).f===5){r.play([["yes",REST_MS],["hang",1e9]]);r.calm();}else if(r.mode==="stand")r.cheer=.9;}
+  // (anyone not yet where they belong, such as the partner drawn beside a lone climber, moves there)
+  for(const r of FX.rigs){const tg=T.get(r);if(ok()&&tg!=null&&r.hi!==tg&&r.mode!=="fall"&&!(await climbRig(r,tg,HOLD_MS,id)))return;}
+  if(o.arrived&&ok()){const to=idxOf(exp,exp.pitch);arrive(o.arrived,exp,to);
+    if(o.arrived==="summit")A.mate.cheer=1.8;else if(campOf(to))await makeCamp(to);}
+}
+async function runSummit(t){const A=FX.A,id=FX.ch.main;
+  for(const r of FX.rigs)if(r.hi<IDX_TOP||r.mode!=="stand"){if(!(await climbRig(r,IDX_TOP,HOLD_MS,id)))return;}
+  title(tt("TOP OF THE WORLD!"),`${MT(t.exp).name} · ${fmt(mAlt(t.exp,ALT.top))} m`,"camp");confetti(44);sfx("summit");
+  A.me.cheer=3.2;if(!(await wait(400)))return;A.mate.cheer=3;}
+async function runDemo(){ // lobby: a rope team climbs the whole cliff on a loop
+  dirReset();const id=FX.ch.main,A=FX.A,ok=()=>FX.ch.main===id,tot=total(DEMO);
+  placeTeam(DEMO,0);if(RM.matches)return;
+  while(ok()){placeTeam(DEMO,0);FX.cam=null;if(!(await wait(1500)))return;
+    for(let p=0;p<tot;p++){const to=idxOf(DEMO,p+1),ms=stepMsFor(to-A.me.hi),f=wait(700).then(r=>r&&climbRig(A.mate,mateIdx(to),ms,id));
+      if(!(await climbRig(A.me,to,ms,id)))return;
+      if(p===2&&!(await fallRig(A.me,A.me.hi-1,A.me.hi,id,"main",true)))return;
+      if(to>=IDX_TOP){A.me.cheer=2;pop(A.me,tt("SUMMIT!"));}
+      if(!(await f))return;
+      if(to>=IDX_TOP){A.mate.cheer=1.6;if(!(await wait(2600)))return;}
+      else if(campOf(to)){if(!(await makeCamp(to))||!(await wait(2200)))return;}
+      else if(!(await wait(600)))return;}
+    if(!(await wait(2500)))return;}}
+// (opened or reloaded while the team is at a camp: the camp is already up and they are asleep in it)
+function snap(exp,t){dirReset();const A=FX.A,ix=idxOf(exp,exp.pitch);placeTeam(exp,ix);
+  A.me.gear=exp.rope;if(t.round.phase==="summit"){A.me.cheer=2;A.mate.cheer=2;}
+  else if(campOf(ix)){FX.camp={k:campOf(ix),ix,cy:-ix*HS,tent:TENT_UP,sleep:true};FX.night=1;A.me.hidden=A.mate.hidden=true;}
+  else for(const [rg,tg] of rigTargets(t))if(rg&&tg!==ix)place(rg,tg); // (each at their own pitch)
+  FX.cam=null;}
+
+function drawTopo(t){
+  if(!ensureScene())return;
+  if(!t){FX.focus="me";FX.label=null;FX.lit={c1:1,c2:1};FX.litAt={};FX.A.me.gear=3;
+    if(FX.mode!=="lobby"){FX.mode="lobby";FX.exp=DEMO;setChars("lumberjack","woman");FX.cam=null;runDemo();}return;}
+  const exp=t.exp,r=t.round;FX.exp=exp;setOwn(t);
+  if(typeof charOf==="function"){const ids=memberIds(t),a=charOf(t,ids[0]);setChars(a,ids[1]?charOf(t,ids[1]):(a==="woman"?"lumberjack":"woman"));}
+  // (the team's kit: its rope colour and summit flag)
+  if(typeof ropeOf==="function"){Object.assign(ROPE,ropeOf(t).c);FX.flagC=flagOf(t).c;}FX.stormOn=r.phase==="answer"&&r.ev==="storm";
+  // the hooks in the wall, each where it was clipped; a new one drops in with a word from whoever clipped it
+  {const hs=(exp.hooks||[]).map(p=>hookIdxAt(exp,p)).filter(i=>i!=null),old=FX.hooks||[],fresh=hs.filter(i=>!old.includes(i));
+    if(fresh.length&&FX.mode==="game"&&r.phase==="answer"&&FX.hooksOf===exp.n){FX.hookNew=fresh[fresh.length-1];FX.hookAt=FX.time;if(r.hookBy!==(typeof S!=="undefined"&&S.uid))sfx("clip");const who=rigOfId(t,r.hookBy);if(who)pop(who,tt("CLIPPED!"));}
+    FX.hooks=hs;FX.hooksOf=exp.n;}
+  const reached=Math.max(idxOf(exp,exp.pitch),idxOf(exp,exp.anchor));
+  for(const [k,ix] of [["c1",IDX_C1],["c2",IDX_C2]]){const on=reached>=ix;if(on&&!FX.lit[k]&&FX.mode==="game")FX.litAt[k]=FX.time+1.6;FX.lit[k]=on;}
+  FX.focus=r.phase==="summit"?"summit":"me";
+  const tot=total(exp);
+  // (the goal marker stands at this player's own next pitch, while there is one to climb to)
+  const mine=posOf(exp,memberIds(t).includes(S.uid)?S.uid:memberIds(t)[0]);
+  FX.label=r.phase!=="summit"&&mine<tot&&mine<capOf(exp)?{i:idxOf(exp,mine+1),text:`P${stageOf(exp,mine).i+1}`}:null;
+  const st={n:exp.n,m:exp.m||"",pitch:exp.pitch,pos:memberIds(t).map(u=>posOf(exp,u)).join(","),res:r.phase==="reveal"?r.resolvedAt:null,phase:r.phase,gear:exp.rope};
+  const prev=FX.state;FX.state=st;
+  // (the mountain sets the snow line: the wall is repainted when it changes)
+  const sn=MT(exp).snow;if(FX.snow!==sn){FX.snow=sn;FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;FX.camps={};}
+  {const M=MAPS.find(M=>M.steps.flat().includes(exp.m)),th=M&&THEMES[M.id]?M.id:null;
+    if(FX.theme!==th){FX.theme=th;loadTheme(th);FX.chunks.clear();FX.chunkGen=(FX.chunkGen||0)+1;FX.camps={};FX.base=null;FX.signs=null;}}
+  if(FX.mode!=="game"||!prev||prev.n!==st.n||prev.m!==st.m){FX.mode="game";FX.litAt={};if(r.phase!=="map"){FX.leadWant=leadOf(t);applyLead(FX.leadWant);}snap(exp,t);return;}
+  // (a change of lead goes into the queue, ahead of the sequence that shows it)
+  if(r.phase!=="map"){const L=leadOf(t);if(L&&L!==FX.leadWant){FX.leadWant=L;enqueue(()=>applyLead(L));}}
+  // spent hooks leave the rack at once; a restock waits until the leader has pulled onto the camp ledge
+  if(st.gear<prev.gear)FX.A.me.gear=st.gear;
+  else if(st.gear>prev.gear)wait(2600,null).then(z=>{if(!z||FX.mode!=="game"||!FX.state||FX.state.n!==st.n||FX.state.gear!==st.gear)return;const me=FX.A.me;me.gear=st.gear;pop(me,tt("GEAR RESTOCKED!"));sfx("restock");});
+  if(st.res&&st.res!==prev.res&&r.result){const res=r.result;enqueue(()=>runEvent(exp,res,t));}
+  else if(st.pos!==prev.pos)enqueue(async id=>{const T=rigTargets(t);for(const rg of [FX.A.me,FX.A.mate]){const tg=T.get(rg);if(tg!=null&&tg!==rg.hi&&!(await climbRig(rg,tg,HOLD_MS,id)))return;}});
+  if(st.phase==="summit"&&prev.phase!=="summit")enqueue(()=>runSummit(t));
+  // morning: once the route on is picked, the team packs up camp before the next pitch
+  else if(prev.phase==="camp"&&st.phase!=="camp")enqueue(()=>FX.camp?leaveCamp():true);
+}

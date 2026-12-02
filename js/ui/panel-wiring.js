@@ -1,0 +1,40 @@
+function wirePanel(t){
+  const r=t.round,P=$("#panel");wireReport(P);
+  P.querySelector("#goBtn")?.addEventListener("click",()=>advance(false));
+  P.querySelector("#nextBtn")?.addEventListener("click",()=>advance(false));
+  P.querySelector("#anchorBtn")?.addEventListener("click",()=>advance(true));
+  P.querySelector("#newExpBtn")?.addEventListener("click",newExpedition);
+  P.querySelector("#shareBtn")?.addEventListener("click",shareSummit);
+  P.querySelector("#inviteBtn")?.addEventListener("click",invite);
+  P.querySelectorAll(".route[data-part]").forEach(b=>b.addEventListener("click",()=>{sfx("pop");campVote(b.dataset.part,b.dataset.k);}));
+  P.querySelectorAll(".route[data-mtn]").forEach(b=>b.addEventListener("click",()=>pickMountain(b.dataset.mtn)));
+  P.querySelectorAll(".mthumb[data-map]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;S.mapView=+b.dataset.map;sfx("pop");S.panelKey=null;if(S.team){renderPanel(S.team);renderWorld(S.team);}}));
+  P.querySelector("#setOffBtn")?.addEventListener("click",()=>{const v=mapPick(t);if(v)chooseMountain(v);});
+  P.querySelector("#padDaily")?.addEventListener("click",()=>chooseDaily());
+  if(t.round.phase==="summit"&&t.exp.daily&&typeof lbFill==="function")lbFill(P.querySelector("#lbDailyTop"),`lbd/${t.exp.daily}`,tt("You're the first today."));
+  P.querySelector("#campBtn")?.addEventListener("click",()=>{const v=(t.round.votes||{})[S.uid];if(v?.bonus)campPick(v.bonus);});
+  if(r.phase!=="answer")return;
+  P.querySelector("#hookBtn")?.addEventListener("click",()=>{sfx("clip");useHook();});
+  P.querySelector("#chalkBtn")?.addEventListener("click",useChalk);
+  P.querySelector("#scoutBtn")?.addEventListener("click",useScout);
+  P.querySelectorAll(".qopt[data-i]").forEach(b=>b.addEventListener("click",()=>{if(S.answers[S.uid])return;S.local.choice=+b.dataset.i;sfx("pop");buzz("pick");
+    P.querySelectorAll(".qopt").forEach(x=>x.classList.toggle("sel",x===b));const l=$("#lockBtn");if(l)l.disabled=false;}));
+  P.querySelector("#lockBtn")?.addEventListener("click",()=>{if(S.local.choice!=null&&!S.answers[S.uid]){sfx("lock");buzz("lock");submit({choice:S.local.choice});}});
+}
+function updateDynamic(t){
+  const r=t.round;updateRadio(t);if(r.phase!=="answer"){if(typeof MUSIC!=="undefined")MUSIC.tension(false);return;}
+  // the count before the clock starts, a tick for each number
+  if(now()<r.startedAt){const c=$("#count"),n=String(Math.ceil((r.startedAt-now())/1000));if(c&&c.textContent!==n){c.textContent=n;sfx("tick");if(!RM.matches)c.animate([{transform:"scale(1.5)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:260,easing:"cubic-bezier(.22,1,.36,1)"});}
+    say(tt("Next question in {n} seconds.",{n}),"count"+r.id);return;}
+  {const q=quizById(r.qid);if(q)say(`${q.q} ${r.order.map((k,i)=>`${LETTERS[i]}: ${q.o[k]}.`).join(" ")}`,"q"+r.id);}
+  const rem=remaining(r),bar=$("#timerBar"),txt=$("#qtime"),ptx=$("#partnerTxt");
+  if(typeof MUSIC!=="undefined")MUSIC.tension(rem>0&&rem<=10&&!memberIds(t).every(i=>S.answers[i]));
+  if(bar)bar.style.width=Math.max(0,Math.min(100,100*rem/r.dur))+"%";
+  if(txt){txt.textContent=clock(rem);txt.classList.toggle("low",rem<=10);}
+  if(rem>0&&rem<=10&&!S.answers[S.uid]&&!TV())say(tt("Ten seconds left."),"low"+r.id);
+  // the last five seconds tick, for whoever hasn't locked in yet
+  const s=Math.ceil(rem);if(rem>0&&s<=5&&(TV()?!memberIds(t).every(i=>S.answers[i]):!S.answers[S.uid])&&S._beep!==r.id+":"+s){S._beep=r.id+":"+s;sfx("tick");buzz("tick");}
+  const pid=partnerId(t);
+  if(ptx)ptx.textContent=TV()?memberIds(t).map(i=>`${ptag(t,i)} ${S.names[i]||tt("Climber")}: ${S.answers[i]?tt("locked in"):tt("thinking…")}`).join("   ·   "):pid?(S.answers[pid]?tt("{name} is locked in",{name:nameOf(pid)}):tt("{name} is thinking…",{name:nameOf(pid)})):"";
+}
+

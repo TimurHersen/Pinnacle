@@ -1,43 +1,58 @@
 ---
 name: pinnacle-codebase
-description: A map of Pinnacle's code (where each system lives and its key functions), so a change can go straight to the right lines instead of reading whole files. Use before reading or editing js/scene.js, js/game.js or js/title.js.
+description: A map of Pinnacle's code (which file holds each system and its key functions), so a change can go straight to the right file instead of reading or searching everything. Use before reading or editing anything under js/ or css/.
 ---
 
 # Where things are
 
-Plain HTML/CSS/JS, no build. `grep -n "^function name\|name(" js/file.js` then read only that range.
+Plain HTML/CSS/JS, no build. One job per file; `index.html` loads them in order (the list there is the load
+order: a file may only use, while it loads, what earlier files declared). To find a name: `grep -rn "function name\|const name" js/`.
 
-**js/scene.js** (the climb on a canvas, ~1700 lines)
-- Top: `FX` state, palette `C`, pixel helpers (`rect`, `pline`, `pdisc`), `loadArt` (valley, rock, ledge, tent).
-- Route geometry: `holdXY`, `boltXY`, `hookXY`, `rockEdge`, `idxOf`, `restSpot`, `mateIdx`, `rigTargets`.
-- Climber art: `CLIMB_GEO`, `MANTLE_SK`, `TIE_GEO`/`tieOf` (rope tie points per frame), `loadClimber`, `climbAt`.
-- `class Rig`: moves (`stepUp`, `topOut`, `lowerOff`, `walkTo`, `startFall`, `yank`, `jolt`), `update` (physics,
-  idle gestures, sitting), `artFrame` (which frame), `blit` (clip-change easing), `draw` (incl. mantle path).
-- Rope: `ropeTones`, `class Rope` (`update` slack springs keyed by pin id, `points`, `draw`, `knots`), `ropePins`,
-  `ropeSlack`, `ropeStep` (places climbers, then the rope).
-- Camera: `sceneArea`, `damp`, `updateCam` (pair framing, zoom out via `setZoom`, edge tag `paintOffTag`, split only on the big screen). Phone pixel scale in `ensureScene` → `fit`.
-- Frame: `frame` (time, lab, tweens), `paint`, `paintView` (draw order), `drawStorm`, `drawNight`.
-- Sequences: `makeCamp`, `leaveCamp`, `climbRig`, `downRig`, `caught`, `fallRig`, `runEvent` (a round's result
-  played out), `runSummit`, `runDemo`, `DIR`/`enqueue` (one sequence at a time), `drawTopo` (state → sequences).
+**js/core/** the plumbing
+- `i18n.js` (loaded first): `LANG`, `tt(phrase,{slots})`, `tn`, `upper`, `quizText`, `setLang`.
+- `base.js`: state `S`, `$`, `esc`, `fmt`, `asset`, `say`, `toast`, `LS` (local storage), `fb` (database REST +
+  listen), `conn`, `fixTeam`.
+- `tick.js`: the quarter-second tick, `nextAfterMs`, `autoNext`.
 
-**js/game.js** (state, Firebase, panels)
-- Rules: `MAX_GAP`, `newExp`, `judge`, `applyOutcome`, `pickQuiz`, `EVENTS`, `startPitch`, `advance`.
-- Panels: `answerView`, `outcomeOf`, `revealView`, `revealNow`/`tapNext`, `renderPanel`, HUD.
-- Map: `renderWorld`, `renderPop`/`placePop`, `MAPFX` (living map canvas: trails, team, clouds), `fitWorld`
-  (framing; `S.mapFocus`), drag/paging, `lookMap`.
-- Tips: `TIPS`, `coach`, `placeTip`. Tick: `nextAfterMs`, `autoNext`.
+**js/data/** what the game is made of: `content.js` (route `FORKS`/`ALT`, `MAPS`, `MOUNTAINS`), `quiz.js` (`QUIZ`:
+id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface), `tr-quiz.js` (questions).
 
-**js/title.js**: title menu (`showHome`, `homeMenu`), `TFX` (title painting's motion: flag, summit snow, mist,
-cloud rims, sky streaks, snowfall, pine sway, breath, birds). **js/climber.js**: profile, kit, character select
-(`charScreen`). **js/quiz.js**: `QUIZ` (id, tier 1–4, cat, q, o[0] right, hint, x), peak-height generator.
-**js/audio.js**: `sfx(kind)`, `buzz`, `sndUnlock` (iPhone silent switch). **js/music.js**: `MUSIC` (instrument presets `PR`, patterns `ARP`/`BASS`/`DR`, pieces in `S` as sections with chords and degree melodies; `want(on,mode)`, `map(i)`, `level`, `tension`, `play(id)`). **css/style.css**: later rules override earlier ones; append new rules at the
-end with a comment.
+**js/rules/** how a climb works (tested by `node test/rules.test.js`)
+- `route.js`: stages, pitches, `MT`, maps open/done, `posOf`, `MAX_GAP`, `newExp`, `GOALS`, `ascentStars`, `fmtDur`.
+- `questions.js`: `pickQuiz`, `quizById`, daily climb, `EVENTS`. `quiz-gen.js`: `PEAKS`, `genQuiz`, `genById`.
+- `judge.js`: `judge`, `applyOutcome` (a round's result). `actions.js`: `guarded`, `startPitch`, `advance`, hooks,
+  chalk, scout, camp votes, choosing mountains, `submit`, `tryResolve`.
+- `profile.js` (the climber's own record, merge), `points.js` (`RANKS`, `rankOf`, `pointsSeen`), `badges.js`.
 
-**Languages** (js/i18n.js, loaded first): `LANG` (this device's choice, Settings; first guess from the phone),
-`tt(phrase,{slots})` (English phrase as the key; falls back to English), `tn(n,one,many)`, `upper()` (Turkish İ),
-`quizText(q)` (a question in this phone's language, by id, from `I18NQ`), `setLang` (reloads). Dictionary:
-`js/lang/tr.js` (`I18N.tr`). Shared data stays English and is translated when shown: the expedition log (`logLine`
-/ `logText`), radio quick calls (`CALLS`, `talkText`), camp names in results. Names (maps, mountains, climbers) stay
-English and carry `lang="en"` so a Turkish page's uppercase styling doesn't dot their i's. Check with
-`node tools/i18n/missing.js`. The 5-pixel canvas font `PF` (title.js) draws Ç Ğ İ Ö Ş Ü from base letters + marks.
+**js/net/**: `session.js` (presence, `openTeam`, `openScreen`, answers), `account.js` (sign-in), `leaderboards.js`.
 
+**js/ui/** what the player sees
+- `title.js` (title menu `showHome`, `PF` 5-pixel font, logo) and `title-fx.js` (`TFX`: the painting's motion).
+- `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
+- `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
+  `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
+- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-fx.js` (`MAPFX`: trails, team, clouds), `map-fit.js`
+  (`fitWorld`, `placePins`, drag).
+- `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, portraits, route map),
+  `radio.js`, `report.js`, `tips.js` (`TIPS`, `coach`), `join-notice.js`.
+- Profile and kit: `profile-panel.js`, `profile-summary.js`, `climber-select.js` (`charScreen`, `CHARS`), `kit.js`.
+
+**js/scene/** the climb on a canvas
+- `state.js` (`FX`, constants), `pixels.js` (palette `C`, `rect`, `pline`, sprites), `backdrop.js` (valley, `ART`),
+  `cliff.js` (rock chunks), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
+- Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
+  `pixelSprite`), `rig.js` (`class Rig`: moves, physics, frames, draw).
+- `rope.js` (`class Rope`), `effects.js` (particles, pop-up words), `camp-art.js` (tents, signs, summit),
+  `loop.js` (`ensureScene`, `sceneArea`), `camera.js` (`updateCam`, zoom), `paint.js` (rope pins, `frame`, `paint`,
+  `paintView`), `overlays.js` (title cards, captions), `moves.js` (camp, `climbRig`, `fallRig`), `director.js`
+  (`DIR`, `runEvent`, `runSummit`, `drawTopo`).
+
+**js/audio/**: `sfx.js` (`sfx(kind)`, `buzz`, `sndUnlock`), `music.js` (`MUSIC`). **js/main.js**: boot.
+**js/test/testdb.js**: the in-memory database for `?test`.
+
+**css/** in load order, each layer building on the ones before (later rules win): `base`, `climb`, `map`,
+`menu-phone`, `title`, `touch`, `tv`, `maps`, `screens`, `postcard`, `postcard-phone`, `altimeter`, `motion`,
+`bigscreen`, `additions`. A rule goes in the file of its screen; mind that a later file may override it.
+
+**Languages**: shared data stays English and is translated when shown (the log: `logLine`/`logText`; radio calls:
+`CALLS`/`talkText`; camp names in results). Names (maps, mountains, climbers) stay English with `lang="en"`.

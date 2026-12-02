@@ -1,5 +1,5 @@
 "use strict";
-/* The questions in Turkish, by id (see js/i18n.js quizText): the options in the same order as in js/quiz.js, the
+/* The questions in Turkish, by id (see js/i18n.js quizText): the options in the same order as in js/data/quiz.js, the
    right one first. Built by tools/i18n/quiz-build.py from translation batches; edit here or in a batch. */
 I18NQ.tr=
 {"everest":{"q": "Dünyanın en yüksek dağı hangisidir?", "o": ["Everest Dağı", "K2", "Kilimanjaro", "Mont Blanc"], "hint": "Nepal ile Çin sınırında yer alır.", "x": "Everest deniz seviyesinden 8.849 m yüksektir."},

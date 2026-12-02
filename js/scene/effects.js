@@ -1,0 +1,22 @@
+/* ---------- particles and pop-up words ---------- */
+function emit(p){if(FX.parts.length<300&&!RM.matches)FX.parts.push(p);}
+function puff(x,y){for(let i=0;i<4;i++)emit({k:"chalk",x:x+(Math.random()-.5)*3,y:y+(Math.random()-.5)*2,vx:(Math.random()-.5)*8,vy:-2-Math.random()*4,g:-1,l:.7,m:.7});}
+function pebbles(r){for(let i=0;i<6;i++)emit({k:"peb",x:r.N.x+(Math.random()-.5)*10,y:r.N.y-10,vx:(Math.random()-.5)*16,vy:-10-Math.random()*16,g:350,l:1.8,m:1.8});}
+function pop(r,text){if(RM.matches)return;FX.pops.push({x:r.N.x,y:r.N.y-58,text,t:0});sfx("pop");}
+// a pop-up word: the signs' 5-pixel font at twice its size, gold with a dark keyline (a lone "z" stays small)
+function wordSprite(text){const key="w|"+text;let s=FX.text.get(key);if(s)return s;
+  // (room above and below the letters for Turkish marks: the dots of İ Ö Ü, the breve of Ğ, the cedilla of Ç Ş)
+  const k=text.length>1?2:1,w=PF.width(text),mk2=/[ÇŞĞÖÜİçşğöüi]/.test(upper(text))?3:0,H=7+mk2,[a,ag]=mk(w+2,H),y0=1+(mk2?2:0);
+  for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])PF.draw(ag,text,1+dx,y0+dy,INK);PF.draw(ag,text,1,y0,C.gold);
+  const [c,g]=mk((w+2)*k,H*k);g.drawImage(a,0,0,(w+2)*k,H*k);if(k>1){g.globalCompositeOperation="source-atop";g.fillStyle="rgba(255,255,255,.35)";g.fillRect(0,0,c.width,5+(mk2?4:0));}
+  FX.text.set(key,c);return c;}
+function stepParts(dt){FX.parts=FX.parts.filter(p=>{p.l-=dt;p.vy+=p.g*dt;if(p.k==="conf"){p.vy=Math.min(p.vy,62);p.x+=Math.sin(FX.time*3+p.ph)*10*dt;}p.x+=p.vx*dt;p.y+=p.vy*dt;return p.l>0;});
+  FX.pops=FX.pops.filter(p=>(p.t+=dt)<1.1);}
+function drawParts(g,ox,oy,t){for(const p of FX.parts){const a=p.l/p.m,x=R0(p.x)+ox,y=R0(p.y)+oy;
+  if(p.k==="chalk")rect(g,x,y,a>.5?2:1,a>.5?2:1,"#f4f1e8");
+  // (confetti flutters: each scrap turns edge-on and back as it falls)
+  else if(p.k==="conf"){const f=Math.floor(t*9+p.ph)%4;rect(g,x,y,f===1?1:2,f===3?1:2,p.c);}
+  else rect(g,x,y,2,2,"#6e6a62");}
+  for(const p of FX.pops){const k=p.t/1.1,s=wordSprite(p.text);if(k>.85&&Math.floor(t*16)%2)continue;
+    g.drawImage(s,Math.max(4,Math.min(R0(p.x)+ox-(s.width>>1),FX.vw-s.width-4)),R0(p.y-k*14)+oy-(k<.12?R0((.12-k)*30):0));}}
+

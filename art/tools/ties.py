@@ -5,7 +5,7 @@ sits). Every frame is then matched to the marked frames by its torso: the block 
 tie point is slid over the frame until it fits best, and the tie point moves with it. A frame is tried against its
 own clip's mark and the marks of the poses it passes through (a sit starts standing, a pull-up starts from the
 climb's grip), and the best fit wins.
-Prints one JSON object, {who: {clip: [[x, y], ...]}}, for js/scene.js (TIE_GEO); with a file name, also draws a sheet
+Prints one JSON object, {who: {clip: [[x, y], ...]}}, for js/scene/climber-art.js (TIE_GEO); with a file name, also draws a sheet
 with every point marked, to check by eye.
 Run from the repository root: python3 art/tools/ties.py [sheet.png]
 """

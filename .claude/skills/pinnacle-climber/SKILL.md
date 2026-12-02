@@ -50,8 +50,8 @@ A whole climber: about 80-90 generations once the reference is approved.
    clean-shaven..."). Check it beside the reference; it feeds the climber select, portraits and the avatar.
 5. **Into the game**: copy `<out>/<clip>-<i>.png` to `assets/climbers/<id>/<clip>/<i>.png`, south.png likewise;
    avatar = `south.png` cropped `(38,7,58,27)` to `assets/avatars/<id>.png`.
-6. **Register** (new climbers only): `CHARS` in `js/climber.js` gets `{id,name,base,desc:tt("...")}` (the base's
-   CLIMB_GEO/MANTLE_SK/TIE_GEO are copied from it in scene.js); add the id to `AVATARS`; put the description's
+6. **Register** (new climbers only): `CHARS` in `js/ui/climber-select.js` gets `{id,name,base,desc:tt("...")}` (the base's
+   CLIMB_GEO/MANTLE_SK/TIE_GEO are copied from it in js/scene/climber-art.js); add the id to `AVATARS`; put the description's
    Turkish in `js/lang/tr.js` (names stay English). Raise `window.AV` and the boot image's `?art=` in index.html.
 7. **Play-test**: `CHARS=<id>,redcat PORT=8131 node tools/qa/play.js 3 phone 0 14` (and once with the base pair on
    the same seed for comparison). Same flags as the base = fine; see the pinnacle-qa skill for the harmless ones.

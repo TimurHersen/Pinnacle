@@ -1,0 +1,17 @@
+/* ---------- the title screen (js/title.js): the dusk painting, a pixel-art logo and a pixel-art menu ----------
+   --u is the size of one of the painting's pixels on screen, so every frame and label lines up with it */
+#menubg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;image-rendering:pixelated;display:none}
+body.home #menubg{display:block}
+/* the animation layers over the painting (TFX in js/title.js): light is screen-blended so it only ever brightens */
+.tfx{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;display:none}
+body.home .tfx{display:block}
+.tfx.light{mix-blend-mode:screen}
+body.home #topo{visibility:hidden} /* (the game's own scene; the painting and its animation layers stay) */
+#home{position:fixed;inset:0;z-index:3;pointer-events:none;--u:3px}
+#home[hidden]{display:none}
+#home canvas.pix{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#main[hidden]{display:none}
+#main.lobby .back{justify-self:start}
+@media (min-width:900px) and (min-height:521px){#main.lobby{left:calc(50% - 120px);width:min(460px,calc(100% - 2*var(--edge)));bottom:auto;max-height:calc(100% - 100px)}}
+/* (upright phones: centred under the logo, and on shorter screens lifted so it ends above the climbers by the fire,
+

@@ -1,0 +1,137 @@
+/* ---------- the progression maps ---------- */
+/* pins: locked ones dimmed and not pressable; climbed ones with a gold plate; the next step pulsing */
+.wpin.lk{cursor:default;filter:grayscale(1) brightness(.75)}.wpin.lk .wplate{opacity:.85}.wpin.lk .wflag{animation:none;--fc:#5a6070}
+.wpin.dn .wplate{border-color:var(--gold)}
+.wpin.nx .wplate{animation:nxglow 1.2s steps(2) infinite}
+@keyframes nxglow{50%{border-color:var(--gold);box-shadow:var(--frame),0 0 0 3px rgba(242,178,51,.35)}}
+@media (prefers-reduced-motion:reduce){.wpin.nx .wplate{animation:none;border-color:var(--gold)}}
+/* the cards: a climbed one quieter, the next step highlighted */
+.mcard.done{opacity:.85}.mcard.next{border-color:var(--gold)}
+.mcard .mrec{font-size:13px}
+/* the collection along the bottom of the map panel: each map a small picture of itself */
+.mapstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}
+.mthumb{position:relative;display:grid;gap:4px;padding:4px;background:var(--navy);border:2px solid var(--line);color:var(--cream);cursor:pointer;font:600 12px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase}
+.mthumb i{display:block;height:44px;background-size:cover;background-position:center;image-rendering:pixelated}
+.mthumb.on{border-color:var(--gold);color:var(--gold)}
+.mthumb.lk{cursor:default;color:var(--dim)}.mthumb.lk i{filter:grayscale(1) brightness(.35)}
+.mthumb em{position:absolute;top:6px;right:6px;width:18px;height:18px;padding:2px;background:var(--panel);border:2px solid var(--gold)}
+.mthumb em .px{width:100%;height:100%}
+@media (hover:hover){.mthumb:hover:not(:disabled){border-color:var(--cream)}}
+.world{touch-action:none;cursor:grab}.world:active{cursor:grabbing}.wmap>img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+/* on a wide screen the map panel lists the open mountains in two columns, and only the panel scrolls */
+@media (min-width:900px) and (min-height:521px){#main.game2 .routes.mts{grid-template-columns:1fr 1fr}#main.game2 .mcard{padding:8px 10px}}
+/* (a tip never blocks what's under it: only its own two buttons take a tap) */
+.coach:not(.inline){pointer-events:none}.coach .cact button{pointer-events:auto}
+
+/* the living map: its canvas over the painting (crisp pixels), the pins over that; the trail's progress pips */
+.wfx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.wpins{position:absolute;inset:0;pointer-events:none}.wpins .wpin{pointer-events:auto}.wpin.lk{pointer-events:none}
+.tpips{display:flex;gap:5px;align-items:center}.tpips i{width:10px;height:10px;border:2px solid var(--line);background:var(--navy)}
+.tpips i.fork{transform:rotate(45deg);width:9px;height:9px}.tpips i.on{background:var(--gold);border-color:var(--goldL,#ffd27a)}
+.routes.mts.fork .mcard.next{border-color:var(--gold)}
+
+/* ---------- the full-screen map: no panel, the map's plate along the bottom, a lock over maps ahead, the confirm card ---------- */
+body.mapfull #main{display:none}body.mapfull .coach.inline{display:none}
+.wmap{will-change:transform}.wghost{pointer-events:none;z-index:0}
+.wmap.locked img,.wmap.locked .wfx{filter:grayscale(.55) brightness(.55)}
+.wnav{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;align-items:stretch;gap:8px}
+.wnarrow{width:46px;font:400 20px/1 var(--head);color:var(--gold);background:var(--panel);border:2px solid var(--cream);box-shadow:var(--frame);cursor:pointer}
+.wnarrow:disabled{color:var(--dim);border-color:var(--line);cursor:default}
+.wnplate{display:grid;justify-items:center;gap:4px;padding:8px 16px;background:var(--panel);border:2px solid var(--cream);box-shadow:var(--frame);min-width:200px}
+.wnplate b{font:400 20px/1 var(--head);color:var(--gold);text-transform:uppercase;letter-spacing:.03em}
+.wnplate small{font:600 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wndots{display:flex;gap:4px}.wndots i{width:7px;height:7px;background:var(--line)}.wndots i.op{background:var(--cream)}.wndots i.dn{background:var(--gold)}.wndots i.on{outline:2px solid var(--gold);outline-offset:1px}
+.wlock{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}.wlock[hidden]{display:none}
+.wlock.tv{place-items:start center;padding-top:80px}
+.wlplate{display:grid;justify-items:center;gap:6px;padding:14px 20px;background:var(--panel);border:2px solid var(--cream);box-shadow:var(--frame);text-align:center}
+.wlplate .px{width:22px;height:22px;filter:grayscale(1)}.wlplate b{font:400 24px/1 var(--head);color:var(--cream);text-transform:uppercase}.wlplate span{font:600 15px/1.3 var(--body);color:var(--muted)}
+.wlplate.tvnote .px{display:none}.wlplate.tvnote b{color:var(--gold)}
+.wpop{position:absolute;z-index:5;display:grid;gap:8px;padding:12px 14px;background:var(--panel);border:2px solid var(--gold);box-shadow:var(--frame);animation:coach-in .2s steps(3) both;cursor:default}
+.wpop[hidden]{display:none}.wphead{display:flex;justify-content:space-between;align-items:center;gap:8px}.wphead b{font:400 22px/1 var(--head);color:var(--gold);text-transform:uppercase}
+.wpop .wpx{padding:4px}.wpop .wpx .px{width:12px;height:12px}
+.wpop small{font:600 13px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:4px}.wpop small .px{width:12px;height:12px}
+.wpop p{margin:0;font:500 15px/1.35 var(--body);color:var(--ink)}
+.wpfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wpfacts span{display:grid;gap:2px;padding:6px;background:var(--navy);border:2px solid var(--line);font:600 12px/1.1 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wpfacts b{font:400 16px/1 var(--head);color:var(--cream)}.wpfacts i{font-style:normal}
+.wpop .btn{width:100%}.wpop .note{margin:0}
+@media (max-width:899px),(max-height:520px){.wnplate{min-width:0;padding:6px 10px}.wnplate b{font-size:17px}.wnarrow{width:40px}}
+.wnplate b{white-space:nowrap}.wnplate small{white-space:nowrap}
+@media (max-width:420px){.wnplate b{font-size:16px}.wnplate small{font-size:11px;letter-spacing:.03em}.wnav{gap:6px}.wnarrow{width:36px}}
+body.tv .wpin{pointer-events:none}
+.wpeek{position:absolute;image-rendering:pixelated;pointer-events:none;will-change:transform}.wpeek.locked{filter:grayscale(.55) brightness(.55)}
+
+/* the map plate keeps one size on every map; a progress bar for the stops and the stars won there */
+.wnplate{box-sizing:border-box;width:250px;min-width:0;justify-items:stretch;text-align:center}
+.wnplate b.long{font-size:16px}
+.wprog{display:block;height:10px;background:var(--navy);border:2px solid var(--line)}.wprog i{display:block;height:100%;background:var(--gold);box-shadow:inset 0 -2px 0 var(--goldD)}
+.wpline{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.wpline span{display:flex;align-items:center;gap:4px}.wpline .px{width:12px;height:12px}
+.wndots{justify-self:center}
+.srow{display:flex;gap:1px;justify-content:center}.srow .px{width:10px;height:10px}
+.wprate{display:flex;align-items:center;gap:8px;font:600 13px/1 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.wprate .srow .px{width:16px;height:16px}
+@media (max-width:899px),(max-height:520px){.wnplate{width:220px}.wnplate b{font-size:16px}.wnplate b.long{font-size:14px}}
+.wnplate b{display:block;height:20px;line-height:20px}
+
+/* the account card */
+.acct{display:grid;gap:10px}.acct input{width:100%}.acct .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn.google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#fff}
+.gmark{display:grid;place-items:center;width:22px;height:22px;font:400 16px/1 var(--head);color:#fff;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font:600 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em}.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line)}
+.acct .linkbtn{justify-self:start;font-size:13px;padding:4px 8px}
+
+/* the three goals of an ascent, a star each */
+.goals{display:grid;gap:4px}.goals span{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--body);color:var(--dim)}
+.goals span.on{color:var(--cream)}.goals .px{width:16px;height:16px}
+
+/* a wall event on this pitch: storm, loose rock or a calm spell */
+.wev{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:8px;margin:6px 0;font:600 14px/1.25 var(--body);background:rgba(120,140,170,.18);border:1px solid rgba(160,180,210,.35)}
+.wev b{font-family:var(--head);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.wev.loose{background:rgba(190,120,60,.18);border-color:rgba(220,150,80,.4)}.wev.calm{background:rgba(90,170,120,.18);border-color:rgba(110,200,140,.4)}
+
+/* on the map: the daily climb and the kit, top left */
+.wtools{position:absolute;left:12px;top:calc(76px + env(safe-area-inset-top));display:flex;gap:8px;z-index:6} /* (just under the top bar, never behind it) */
+.wtools:empty{display:none}
+.wtool{position:relative;display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:10px;border:2px solid #0b0f14;background:rgba(14,20,28,.88);color:var(--cream);font:400 16px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 0 #000}
+.wtool .px{width:18px;height:18px}.wtool.on{background:#2a3a4c}
+.wtool .dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--gold,#f2b233)}
+@media (max-width:420px){.wtool span{display:none}.wtool{padding:0 11px}}
+.wpop.tool{max-height:calc(100% - 140px);overflow:auto}
+.wpop .clabel{margin-top:10px}
+/* leaderboards */
+.lbbox{min-height:40px}
+.lbl{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:3px}
+.lbl li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:baseline;font:600 14px/1.25 var(--body);padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.04)}
+.lbl li i{font-style:normal;color:var(--muted)}.lbl li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lbl li span{font-variant-numeric:tabular-nums;color:var(--cream)}.lbl li.me{background:rgba(242,178,51,.16)}
+.ptabs{display:flex;gap:4px;margin:8px 0 6px}
+.ptabs button{flex:1;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--dim);font:400 14px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.ptabs button.on{background:rgba(242,178,51,.18);border-color:rgba(242,178,51,.5);color:var(--cream)}
+/* the kit */
+.kitrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.kitsw{position:relative;width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.kitsw i{width:24px;height:24px;border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.kitsw.on{border-color:var(--gold,#f2b233)}.kitsw:disabled{opacity:.45}.kitsw:disabled i{filter:grayscale(.6)}
+.kitsw .px{position:absolute;width:14px;height:14px;right:-4px;bottom:-4px}
+.kitcharm{display:flex;gap:10px;align-items:center;font:600 14px/1.3 var(--body)}
+.kitcharm input{width:22px;height:22px;accent-color:#f2b233}
+/* the climber profile */
+.pmaps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
+.pmaps span{display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);color:var(--muted);font:600 14px/1.2 var(--body)}
+.pmaps span.on{color:var(--cream);background:rgba(242,178,51,.14)}.pmaps span:not(.on) .px{opacity:.35}.pmaps .px{width:16px;height:16px}
+.sgrid.p4{grid-template-columns:1fr 1fr}
+
+.wtface{width:26px;height:26px;image-rendering:pixelated;border-radius:4px}
+
+/* the account button in the corner of the title screen, with a speech bubble for guests */
+.acctwrap{position:relative;display:none}
+body.home .acctwrap{display:block}.acctwrap.off .acctbub{display:none}
+#acctBtn{position:relative;overflow:visible}
+.acctbub{position:absolute;top:50%;right:calc(100% + 12px);white-space:nowrap;padding:6px 9px;border-radius:7px;background:var(--cream,#f4ead2);color:#1a1208;
+  font:400 10px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 0 #000,0 0 0 2px #0b0f14;transform:translateY(-50%);transform-origin:100% 50%;
+  animation:bubpulse 1.6s ease-in-out infinite;pointer-events:none;z-index:30}
+.acctbub::before{content:"";position:absolute;top:50%;right:-7px;margin-top:-7px;border:7px solid transparent;border-right:0;border-left-color:var(--cream,#f4ead2)}
+.acctwrap.signed .acctbub,body:not(.home) .acctbub{display:none}
+body.home:has(#main:not([hidden])) .acctbub{display:none}
+@keyframes bubpulse{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.acctbub{animation:none}}
+

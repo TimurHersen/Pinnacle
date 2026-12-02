@@ -39,6 +39,17 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-02 — refactor step 1: one job per file, in folders (nothing else changed)
+- Save point: commit 279f17b (the last `main` before the refactor; the proxy refuses tag pushes, so no tag).
+- `game.js`, `scene.js`, `climber.js`, `title.js`, `quiz.js` and `style.css` were cut at their section seams into
+  60 scripts in `js/core`, `js/data`, `js/rules`, `js/net`, `js/ui`, `js/scene`, `js/audio` (+ `js/test`, `js/lang`)
+  and 15 stylesheets in `css/`, loaded in the same order (lists in `index.html`). Pure move: the pieces joined back
+  equal the old files byte for byte; no cut inside a statement or a CSS block; no file uses at load time a name a
+  later file declares. Tests, translation check, screen sweep (only animated pixels differ), phone and desktop
+  playthroughs and the test page: same as before.
+- Code map rewritten (`pinnacle-codebase` skill), README, release skill, tools and test sandbox pointed at the new
+  paths. Next: reformat to one statement per line (verified same program), then ES modules, then the rules file.
+
 ### 2026-11-30 — skill: making a climber (pinnacle-climber)
 - New project skill `.claude/skills/pinnacle-climber`: a new or fixed climber is drawn from one approved reference
   picture along a base climber's skeletons; costs, steps, pitfalls (no rope in the description, 4 frames inline then

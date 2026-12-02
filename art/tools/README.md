@@ -17,4 +17,4 @@ in art/reference/onyx-description.json with edit_image (runall2.py).
   stop, the fork junctions and the waypoints of every leg, per map and shape), as smooth curves. Edit routes.json and
   rerun; pass a folder to get a preview of every route drawn on its painting. (trails.py, the old automatic tracer,
   is superseded: its routes cut through forests and up cliffs.)
-- ties.py: measures where the rope ties in on every climber frame (TIE_GEO in js/scene.js).
+- ties.py: measures where the rope ties in on every climber frame (TIE_GEO in js/scene/climber-art.js).

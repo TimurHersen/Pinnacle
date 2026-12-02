@@ -1,0 +1,59 @@
+/* ---------- the climb on a phone: one small postcard at the bottom, the game above it ---------- */
+@media (max-width:899px),(max-height:520px){
+  #main{background:transparent!important;border:0!important;box-shadow:none!important}
+  #main.lobby{background:transparent!important}
+  #main.game2{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:0!important;display:grid;grid-template-columns:1fr;max-height:62vh}
+  #main.game2>.panel{padding:14px 14px 12px!important;box-shadow:inset 0 0 0 5px var(--pc),inset 0 0 0 7px var(--pcInk),0 5px 0 rgba(30,36,90,.3)!important;transform:rotate(.5deg)}
+  #main.game2>.radio2.open{display:grid;margin-top:8px}
+  #main.lobby{padding:14px!important}#main.lobby>.card{margin-bottom:6px}
+  .qpanel::before,.qpanel::after{display:none}
+  .qmain{gap:7px!important}
+  .qhead{font-size:13px!important}
+  .qtext{font-size:20px!important;line-height:1.15!important}
+  .qopts{gap:6px!important}.qopt{padding:7px 9px!important;font-size:17px!important;min-height:0}
+  .qfoot{gap:6px!important}.qgear{gap:5px!important}.gbtn{padding:5px 7px!important;font-size:13px!important}.gbtn span{display:none}
+  .qfoot .btn{padding:9px 12px!important;font-size:16px!important}
+  .qfoot .note{font-size:13px}
+  .qart{display:none!important}.qwrap{grid-template-columns:1fr!important}
+  body.qmin.ph-reveal #panel .qopts{display:none!important}
+}
+/* (postcard fixes: sizes, the tags along the top, overflowing cards) */
+.btn{font-size:16px!important;letter-spacing:.14em!important;padding:11px 14px!important;white-space:normal;max-width:100%}
+#homeBtn,.back,#backBtn,.linkbtn.back,button.back{background:var(--pc)!important;color:var(--pcInk)!important;text-decoration:none!important;box-shadow:inset 0 0 0 2px var(--pcInk),0 4px 0 rgba(30,36,90,.3)!important;padding:8px 12px!important}
+#homeBtn{font:400 15px/1 var(--head)!important;letter-spacing:.14em!important}
+.ibtn svg{color:var(--pcInk)}
+.routes{display:grid!important;grid-template-columns:1fr 1fr!important}.routes.bonus{grid-template-columns:repeat(3,1fr)!important}
+.route{min-width:0;overflow:hidden;word-break:break-word}
+.qpanel::before,.qpanel::after,#main.lobby>.card:first-of-type::before,#main.lobby>.card:first-of-type::after{display:none}
+.wpop{max-width:calc(100vw - 24px);box-sizing:border-box}.wpfacts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ptabs button{background:transparent!important;color:var(--pcInk)!important;border:2px solid var(--pcInk)!important;border-radius:0!important}.ptabs button.on{background:var(--pcInk)!important;color:var(--pc)!important}
+.ibtn.pf-x,.wpx,#menuX{box-shadow:inset 0 0 0 2px var(--pcInk)!important;background:var(--pc)!important}.ibtn.pf-x svg,.wpx svg,.pf-x .px,.wpx .px,#menuX svg,#menuX .px{filter:brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(2000%) hue-rotate(220deg)}
+.px{image-rendering:pixelated}
+.hud .hearts span,.hud .hearts b{color:var(--pcInk)}
+.cs-arrow{color:var(--pcInk)!important}
+.gs-eyebrow{color:var(--pc)!important;text-shadow:0 2px 0 var(--pcInk)!important}.pf-wrap .gs-eyebrow{color:var(--pcRed)!important;text-shadow:none!important}
+.wpfacts span,.wpfacts b{color:var(--pcInk)}
+/* ("Pinnacle Head" draws 1.8x its size: buttons set in it are sized for that) */
+.btn{font-size:11px!important;letter-spacing:.16em!important;padding:12px 14px!important}
+.btn.google{font-size:15px!important}
+#homeBtn{font-size:10px!important}
+h3,.clabel{font-size:11px!important}
+.qhead{font-size:9px!important}
+@media (max-width:899px),(max-height:520px){.qhead{font-size:9px!important}.qfoot .btn{font-size:10px!important;padding:10px 12px!important}}
+.wpop .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtool{background:var(--pc)!important;box-shadow:inset 0 0 0 2px var(--pcInk),0 4px 0 rgba(30,36,90,.3)!important;border:0!important}
+.wtool .px{filter:none}
+/* (the question card on a phone: smaller still, the gear and the lock-in on one row) */
+@media (max-width:899px),(max-height:520px){
+  #main.game2>.panel{padding:11px 12px 10px!important}
+  .qtext{font-size:18px!important}
+  .qopt{padding:6px 8px!important;font-size:16px!important}
+  .qopt b{font-size:14px!important}
+  .qfoot{display:grid!important;grid-template-columns:auto 1fr;align-items:center}
+  .qfoot .note,.qfoot .wait{grid-column:1/-1;margin:0}
+  .gbtn{padding:4px 6px!important}
+  .timer{height:4px!important;margin-top:2px}
+}
+.wpop .btn{line-height:1.3!important;padding:12px 10px!important}
+@media (min-width:900px) and (min-height:521px){.qopts{grid-template-columns:1fr 1fr!important}.qopt{font-size:16px!important}}
+

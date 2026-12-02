@@ -1,0 +1,44 @@
+"use strict";
+/* ---------- the kit: rope colours, summit flags, the lucky charm ---------- */
+const ROPES=[{id:"orange",name:tt("Orange"),maps:0,c:{l:"#ffc27a",m:"#e8792b",s:"#b3521a"}},{id:"blue",name:tt("Glacier blue"),maps:1,c:{l:"#a8d4ff",m:"#3c86e0",s:"#1f4f96"}},
+  {id:"green",name:tt("Moss green"),maps:2,c:{l:"#bdf08e",m:"#4caf3c",s:"#2a6e22"}},{id:"violet",name:tt("Violet"),maps:4,c:{l:"#e2b6ff",m:"#9a4ee0",s:"#5c2496"}},
+  {id:"gold",name:tt("Gold"),maps:6,c:{l:"#fff0a0",m:"#f2c233",s:"#a87a10"}}];
+const FLAGS=[{id:"red",name:tt("Red"),stars:0,c:"#d23c2a"},{id:"blue",name:tt("Blue"),stars:12,c:"#3c78d8"},{id:"green",name:tt("Green"),stars:30,c:"#3caa5a"},{id:"gold",name:tt("Gold"),stars:60,c:"#f2b233"}];
+function starsGot(t){const team=Object.keys(t.stats?.peaks||{}).reduce((a,k)=>a+starsOf(t,k),0);return Math.max(team,profStars(profile()));}
+const ropeOf=t=>ROPES.find(x=>x.id===t?.look?.rope)||ROPES[0],flagOf=t=>FLAGS.find(x=>x.id===t?.look?.flag)||FLAGS[0];
+async function setLook(part,val){if(TV()||!S.code)return;sfx("pop");try{await fb.patch(`teams/${S.code}/look`,{[part]:val});}catch(e){toast(tt("Couldn't save that."));}}
+
+/* ---------- on the map: the daily climb and the kit, two buttons at the top, each opening a card ---------- */
+function toolsHtml(t){if(TV())return "";const day=dayOf(),done=(t.stats?.daily||{})[day];
+  return `<button class="wtool ${S.mapPop==="@daily"?"on":""}" data-k="@daily">${ICON.flag}<span>${tt("Daily climb")}</span>${done?"":`<i class="dot"></i>`}</button>
+    <button class="wtool ${S.mapPop==="@kit"?"on":""}" data-k="@kit">${ICON.hook}<span>${tt("Kit")}</span></button>
+    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait==="function"?portrait(lookOf(t,S.uid)):""}" alt=""><span>${tt("Climber")}</span></button>`;}
+function wireTools(el){el.querySelectorAll(".wtool").forEach(b=>b.onclick=e=>{e.stopPropagation();sfx("pop");
+  if(b.dataset.k==="@char"){S.charOpen=true;CS.view=null;S.mapPop=null;charScreen(S.team,true);return;}S.mapPop=S.mapPop===b.dataset.k?null:b.dataset.k;S.worldKey=null;renderWorld(S.team);});}
+function toolPopHtml(t,k){
+  if(k==="@daily"){const day=dayOf(),m=MOUNTAINS[dailyMtn(day)],done=(t.stats?.daily||{})[day],ids=memberIds(t),v=t.round.votes||{},pid=partnerId(t);
+    const lead=ids.length<2||leaderOf(t)===S.uid||leaderOf(t)===SIM||(pid&&v[pid]?.mtn==="@daily"),mine=v[S.uid]?.mtn==="@daily";
+    const e=Object.assign(newExp(1),{m:dailyMtn(day),daily:day,choice:DAILY.route.slice()});
+    return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+      <small>${new Date(day+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} · ${esc(m.name)}</small>
+      <p>${tt("One short route, the same for every team today: {n} pitches, the same questions in the same order. The fastest to the top leads.",{n:total(e)})}</p>
+      ${done?`<div class="result good">${ICON.flag}<div><b>${tt("Climbed today in {t}",{t:fmtDur(done.ms)})}</b><span>${tt("{r}/{q} right. A new route tomorrow.",{r:done.right,q:done.q})}</span></div></div>`
+        :lead?`<button class="btn rope" id="dailyGo">${tt("Set off on the daily climb")}</button>`:mine?`<p class="note">${tt("Waiting for {name} to choose it too.",{name:esc(nameOf(pid))})}</p>`:`<button class="btn rope" id="dailyPick">${tt("Choose the daily climb")}</button>`}
+      <div class="clabel">${tt("Today's fastest")}</div><div class="lbbox" id="lbDaily"></div>`;}
+  if(k==="@kit"){const maps=mapsGot(t),stars=starsGot(t),rp=ropeOf(t),fl=flagOf(t);
+    const sw=(list,cur,part,need,col)=>list.map(x=>{const ok=need(x)===true;return `<button class="kitsw ${x.id===cur.id?"on":""}" data-part="${part}" data-id="${x.id}" ${ok?"":"disabled"} title="${esc(x.name)}${ok?"":" · "+need(x)}" aria-label="${esc(x.name)}${ok?"":", "+need(x)}"><i style="background:${col(x)}"></i>${ok?"":ICON.lock||""}</button>`;}).join("");
+    return `<div class="wphead"><b>${tt("Kit")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+      <small>${maps} of ${MAPS.length} maps · ${stars} stars</small>
+      <div class="clabel">${tt("Rope")} · ${esc(rp.name)}</div><div class="kitrow">${sw(ROPES,rp,"rope",x=>maps>=x.maps||tn(x.maps,"collect {n} map","collect {n} maps"),x=>x.c.m)}</div>
+      <div class="clabel">${tt("Summit flag")} · ${esc(fl.name)}</div><div class="kitrow">${sw(FLAGS,fl,"flag",x=>stars>=x.stars||tt("win {n} stars",{n:x.stars}),x=>x.c)}</div>
+      <div class="clabel">${tt("Lucky charm")}</div>
+      ${charmOK(t)?`<label class="kitcharm"><input type="checkbox" id="charmTgl" ${t.look?.charm?"checked":""}><span>${tt("Carry it: once a climb, a fall is forgiven.")}</span></label>`
+        :`<p class="note">${tt("Collect {n} maps to win it: once a climb, it forgives a fall.",{n:CHARM_MAPS})}</p>`}`;}
+  return "";}
+function wireToolPop(el,k){
+  el.querySelector("#dailyGo")?.addEventListener("click",()=>{S.mapPop=null;chooseDaily();});
+  el.querySelector("#dailyPick")?.addEventListener("click",()=>{sfx("pop");campVote("mtn","@daily");});
+  if(k==="@daily")lbFill(el.querySelector("#lbDaily"),`lbd/${dayOf()}`,tt("No one has climbed it yet today. Be the first."));
+  el.querySelectorAll(".kitsw").forEach(b=>b.onclick=()=>setLook(b.dataset.part,b.dataset.id));
+  el.querySelector("#charmTgl")?.addEventListener("change",e=>setLook("charm",e.target.checked));}
+
