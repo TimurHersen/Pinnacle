@@ -32,7 +32,7 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=144";
+window.V="code=145";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
 window.AV="art=33";
@@ -49,7 +49,7 @@ window.AV="art=33";
   const C=CanvasRenderingContext2D.prototype,d=C.drawImage;
   C.drawImage=function(im){if(im instanceof HTMLImageElement&&im.complete&&!im.naturalWidth)return;return d.apply(this,arguments);};})();
 // the stylesheets, in order (later ones build on earlier ones): see css/ and CLAUDE.md
-for(const c of ["base","climb","map","menu-phone","title","touch","tv","maps","screens","postcard","postcard-phone","altimeter","motion","bigscreen","additions"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
+for(const c of ["base","panels","reveal-camp","overlays","phone","climb","camp-radio","map","menu-phone","title","touch","tv","maps","map-full","map-cards","select","profile","title-look","sheets","postcard","postcard-map","postcard-phone","altimeter","motion","motion-quiz","bigscreen","additions"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
 </script>
 <style>
 /* the loading screen: up before anything else is in (so its few styles live here), gone once the first picture
@@ -101,7 +101,7 @@ for(const s of ["core/i18n","lang/tr",...(TRQ?["lang/tr-quiz"]:[]),...(/[?&]test
   "core/base","rules/route","rules/questions","rules/judge","rules/actions","ui/settings","ui/lobby","net/session","ui/icons","ui/menu","ui/join-notice","ui/render","ui/panels","ui/map-panel","ui/map-fx","ui/map-fit","ui/camp-summit","ui/radio","ui/report","ui/panel-wiring","ui/tips","core/tick",
   "rules/profile","rules/points","rules/badges","net/leaderboards","ui/kit","ui/profile-summary","ui/climber-select","ui/profile-panel",
   "audio/sfx","audio/music","ui/title","ui/title-fx",
-  "scene/state","scene/pixels","scene/backdrop","scene/cliff","scene/route","scene/climber-art","scene/climber-pose","scene/rig","scene/rope","scene/effects","scene/camp-art","scene/loop","scene/camera","scene/paint","scene/overlays","scene/moves","scene/director",
+  "scene/state","scene/pixels","scene/backdrop","scene/art","scene/cliff","scene/route","scene/climber-art","scene/climber-pose","scene/rig","scene/rope","scene/effects","scene/camp-art","scene/loop","scene/camera","scene/paint","scene/overlays","scene/moves","scene/director",
   "main"])document.write('<script src="js/'+s+'.js?'+V+'"><\/script>');
 </script>
 </body>

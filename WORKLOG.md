@@ -39,6 +39,15 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor: big files cut at their seams (nothing else changed)
+- css: base, screens, maps, climb, motion and postcard cut into 18 files at their section comments (none over 400
+  lines); the list in `index.html` holds them in the same order, and joined in that order they equal the old css byte
+  for byte. js/scene/backdrop.js: its second half (the PixelLab art, `ART`, `loadArt`) is now js/scene/art.js.
+- Still over ~400 lines because each is one wrapper (an IIFE or a class) that can't be cut as a pure move: music.js,
+  rig.js, title-fx.js, map-fx.js. They are split in step 3 (ES modules). tv.css, additions.css, paint.js, moves.js,
+  climber-art.js, title.js and map-panel.js are 410–460 and stay as they are.
+- Checked: load order, rules tests, phone playthrough (same rounds and flags as the save point), screen sweep. code=145.
+
 ### 2026-12-02 — refactor step 2: formatted by Prettier, one statement per line (nothing else changed)
 - `.prettierrc.json` (120 columns) and `.prettierignore` (js/data/quiz.js and js/lang/ stay as they are). Every js and
   css file formatted: 6,240 lines averaging 96 characters (longest 1,791) became 22,680 averaging 32 (longest 472).

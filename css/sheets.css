@@ -1,0 +1,145 @@
+/* ============ the climber select and the profile, in the title's look: its painting behind (veiled in dusk
+   blue), indigo cards with periwinkle edges, cream lettering outlined in navy, gold for what's chosen ============ */
+.gscreen {
+  background:
+    linear-gradient(rgba(36, 44, 110, 0.55), rgba(26, 31, 74, 0.82)),
+    url("../assets/title-wide.png") 50% 60% / cover no-repeat,
+    #4a64c4;
+  image-rendering: pixelated;
+}
+@media (orientation: portrait) {
+  .gscreen {
+    background:
+      linear-gradient(rgba(36, 44, 110, 0.55), rgba(26, 31, 74, 0.82)),
+      url("../assets/title-tall.png") 50% 40% / cover no-repeat,
+      #4a64c4;
+  }
+}
+.gscreen::after {
+  display: none;
+}
+.gs-sky i {
+  background: #fff;
+}
+.gs-eyebrow,
+.gs-label {
+  color: var(--muted);
+  text-shadow: 0 2px 0 rgba(20, 22, 60, 0.5);
+}
+.cs-arrow {
+  border: 2px solid var(--navy);
+  background: var(--panel2);
+  color: var(--cream);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--navy);
+}
+.cs-name,
+.pf-name {
+  color: var(--gold);
+  text-shadow:
+    2px 0 0 var(--navy),
+    -2px 0 0 var(--navy),
+    0 2px 0 var(--navy),
+    0 -2px 0 var(--navy),
+    0 5px 0 rgba(20, 22, 60, 0.5);
+}
+.cs-ped {
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.5), rgba(200, 210, 255, 0.18) 45%, transparent 72%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+}
+.cs-glow {
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.35) 0%, rgba(190, 200, 255, 0.12) 42%, transparent 70%);
+}
+.cs-tile,
+.pf-tile {
+  background: var(--panel) !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: 0 3px 0 rgba(20, 22, 60, 0.45) !important;
+  clip-path: none;
+}
+.cs-tile.on {
+  border-color: var(--gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 107, 0.35),
+    0 3px 0 rgba(20, 22, 60, 0.45) !important;
+}
+.cs-face {
+  background-color: var(--panel3);
+}
+.cs-tile em {
+  background: var(--panel3);
+  color: var(--cream);
+}
+.cs-sub .me,
+.cs-tile em.me {
+  background: var(--gold);
+  color: var(--navy);
+}
+.pf-wrap {
+  background: rgba(38, 45, 110, 0.92);
+  border: 2px solid var(--navy);
+  box-shadow:
+    inset 0 0 0 2px var(--line),
+    0 10px 30px rgba(20, 22, 60, 0.5);
+}
+.pf-av {
+  background: linear-gradient(#6c86e0, #3a4390);
+  border-color: var(--gold);
+}
+.pf-meta {
+  color: var(--muted);
+}
+.pf-tile span,
+.pf-tile b small {
+  color: var(--dim);
+}
+.pf-dot,
+.acctdot {
+  box-shadow: 0 0 0 3px var(--navy);
+}
+.acctwrap.signed #acctBtn {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+/* buttons: periwinkle-edged indigo, gold for the main one, lettered in navy on gold */
+.btn {
+  background: var(--panel2);
+  border-color: var(--line);
+  text-shadow: 0 2px 0 rgba(20, 22, 60, 0.5);
+}
+.btn.rope {
+  color: var(--navy);
+  text-shadow: none;
+}
+.btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    border-color: var(--gold);
+  }
+}
+.qgrab {
+  background: var(--panel2) !important;
+  border-color: var(--line) !important;
+}
+.btn:disabled,
+.btn[disabled] {
+  background: var(--panel3) !important;
+  color: var(--dim) !important;
+  border-color: var(--line) !important;
+  opacity: 0.85 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: var(--frame) !important;
+}
+.wtool {
+  background: var(--panel2) !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: var(--frame) !important;
+  color: var(--cream);
+}
+.wtool.on {
+  background: var(--panel3) !important;
+  border-color: var(--gold) !important;
+}

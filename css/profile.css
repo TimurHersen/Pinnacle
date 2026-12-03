@@ -1,0 +1,220 @@
+/* the profile */
+.pf-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  display: grid;
+  gap: 12px;
+  transform: translateY(14px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+  background: rgba(10, 18, 28, 0.72);
+  border: 2px solid #0b0f14;
+  box-shadow:
+    0 0 0 2px rgba(242, 178, 51, 0.3),
+    0 12px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+.pf-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.pf-wrap .gs-eyebrow {
+  text-align: left;
+}
+.pf-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.pf-av {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: linear-gradient(#24405e, #132233);
+  border: 2px solid #f2b233;
+  box-shadow: 0 0 18px rgba(242, 178, 51, 0.35);
+  overflow: hidden;
+}
+.pf-av img {
+  position: relative;
+  width: 192px;
+  height: 192px;
+  image-rendering: pixelated;
+  margin: -14px 0 0 -48px;
+}
+.pf-av .cs-glow {
+  width: 140%;
+}
+.pf-dot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #46d07a;
+  box-shadow: 0 0 0 3px #0e141c;
+}
+.pf-name {
+  font: 400 clamp(28px, 8vw, 40px)/1 var(--head);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffd36b;
+  text-shadow: 0 2px 0 #6b3d08;
+  word-break: break-word;
+}
+.pf-meta {
+  font: 600 14px/1.35 var(--body);
+  color: #a9bccf;
+  margin-top: 4px;
+  word-break: break-word;
+}
+.pf-meta b {
+  color: var(--cream, #f4ead2);
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pf-tile {
+  display: grid;
+  gap: 4px;
+  padding: 10px 10px 9px;
+  border-radius: 10px;
+  background: linear-gradient(#1b2a3b, #111b27);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pf-tile b {
+  font: 400 26px/1 var(--head);
+  letter-spacing: 0.03em;
+  color: var(--cream, #f4ead2);
+}
+.pf-tile b small {
+  font-size: 15px;
+  color: #8aa0b8;
+}
+.pf-tile span {
+  font: 600 12px/1.1 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+}
+.pf-tile.gold b {
+  color: #ffd36b;
+}
+.pf-tile.good b {
+  color: #7ee2a0;
+}
+.pf-acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pf-acts .btn {
+  flex: 1;
+  min-width: 140px;
+}
+.pf-foot {
+  margin: 0;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .pf-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* the corner account button: signed in, it shows your climber's face and a green dot */
+.acctface {
+  position: absolute;
+  inset: 3px;
+  border-radius: 5px;
+  background-repeat: no-repeat;
+  background-size: 192px 192px;
+  background-position: -79px -24px;
+  image-rendering: pixelated;
+  display: none;
+}
+.acctdot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #46d07a;
+  box-shadow: 0 0 0 2px #0e141c;
+  display: none;
+}
+.acctwrap.signed .acctface,
+.acctwrap.signed .acctdot {
+  display: block;
+}
+.acctwrap.signed #acctBtn svg {
+  visibility: hidden;
+}
+.acctwrap.signed #acctBtn {
+  box-shadow: 0 0 0 2px #f2b233;
+}
+
+/* the fold for the cards after a question (phones only): how it went and the way on, the rest folded away */
+.qgrab {
+  display: none;
+}
+@media (max-width: 600px) {
+  body.ph-reveal .qgrab,
+  body.ph-summit .qgrab {
+    display: flex;
+    align-self: flex-end;
+    justify-self: end;
+    width: auto;
+    flex: none;
+    height: 26px;
+    margin: -4px 0 -8px;
+    padding: 0 12px;
+    align-items: center;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(20, 32, 46, 0.9);
+    color: var(--cream);
+    font: 400 13px/1 var(--head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .qgrab span::after {
+    content: " ▾";
+  }
+  body.qmin .qgrab span::after {
+    content: " ▴";
+  }
+  body.qmin.ph-reveal #panel .qtext,
+  body.qmin.ph-reveal #panel .qopts,
+  body.qmin.ph-reveal #panel .fact,
+  body.qmin.ph-reveal #panel p.note:not(:has(#nextIn)),
+  body.qmin.ph-reveal #panel .result ~ .result,
+  body.qmin.ph-reveal #panel .qhead,
+  body.qmin.ph-summit #panel .sgrid,
+  body.qmin.ph-summit #panel .goals,
+  body.qmin.ph-summit #panel .qsub,
+  body.qmin.ph-summit #panel .note,
+  body.qmin.ph-summit #panel .lbbox {
+    display: none !important;
+  }
+}
+/* on a phone held upright the map's top edge is full of peaks and signs: its buttons sit above the name board instead */
+@media (max-width: 600px) and (orientation: portrait) {
+  .wtools {
+    top: auto;
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+  }
+}
+
+body.pad .qgrab {
+  display: none !important;
+}
+

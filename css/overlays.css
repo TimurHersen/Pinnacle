@@ -1,0 +1,155 @@
+/* scene overlays: pixel title cards, captions and confetti */
+.fx {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+}
+/* (title cards sit in the top of the open scene, clear of the climbers) */
+.tcard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5%;
+  gap: 14px;
+  animation: tc-out 0.3s var(--ease-in, ease-in) 2.2s forwards;
+}
+.tcard b {
+  font: 400 min(6cqw, 40px)/1 var(--head);
+  color: var(--gold);
+  text-shadow:
+    0 4px 0 var(--goldD),
+    4px 8px 0 var(--navy);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.tcard.bad b {
+  color: #ff8a6a;
+  text-shadow:
+    0 4px 0 var(--redD),
+    4px 8px 0 var(--navy);
+}
+.tcard.good b {
+  color: #9be36d;
+  text-shadow:
+    0 4px 0 #2f6a2a,
+    4px 8px 0 var(--navy);
+}
+.tcard b span {
+  display: inline-block;
+  animation: tc-letter 0.42s var(--ease-pop, ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.tcard small {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  animation: tc-sub 0.32s 0.3s var(--ease-out, ease-out) both;
+}
+@keyframes tc-letter {
+  from {
+    transform: translateY(-0.7em);
+    opacity: 0;
+  }
+}
+@keyframes tc-sub {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+@keyframes tc-out {
+  to {
+    opacity: 0;
+  }
+}
+.cap {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  white-space: nowrap;
+  animation: cap 2.8s linear forwards;
+}
+@keyframes cap {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  7%,
+  88% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}
+.conf {
+  position: absolute;
+  left: var(--x);
+  top: -4%;
+  width: 8px;
+  height: 8px;
+  background: var(--c);
+  animation: conf var(--dur) steps(14) var(--d) both;
+}
+@keyframes conf {
+  from {
+    top: -4%;
+    transform: none;
+  }
+  to {
+    top: 104%;
+    transform: translateX(var(--dr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard b span,
+  .tcard small,
+  .cap,
+  .result,
+  .count,
+  .pit.now,
+  .qpanel.enter .qmain > *,
+  .msheet {
+    animation: none;
+  }
+  .timer i {
+    transition: none;
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 14px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 20;
+}
+

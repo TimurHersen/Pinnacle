@@ -38,7 +38,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - Profile and kit: `profile-panel.js`, `profile-summary.js`, `climber-select.js` (`charScreen`, `CHARS`), `kit.js`.
 
 **js/scene/** the climb on a canvas
-- `state.js` (`FX`, constants), `pixels.js` (palette `C`, `rect`, `pline`, sprites), `backdrop.js` (valley, `ART`),
+- `state.js` (`FX`, constants), `pixels.js` (palette `C`, `rect`, `pline`, sprites), `backdrop.js` (painted valley),
+  `art.js` (`ART`, `THEMES`, `loadArt`: the PixelLab art and map themes),
   `cliff.js` (rock chunks), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
 - Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
   `pixelSprite`), `rig.js` (`class Rig`: moves, physics, frames, draw).
@@ -50,9 +51,13 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 **js/audio/**: `sfx.js` (`sfx(kind)`, `buzz`, `sndUnlock`), `music.js` (`MUSIC`). **js/main.js**: boot.
 **js/test/testdb.js**: the in-memory database for `?test`.
 
-**css/** in load order, each layer building on the ones before (later rules win): `base`, `climb`, `map`,
-`menu-phone`, `title`, `touch`, `tv`, `maps`, `screens`, `postcard`, `postcard-phone`, `altimeter`, `motion`,
-`bigscreen`, `additions`. A rule goes in the file of its screen; mind that a later file may override it.
+**css/** in load order, each layer building on the ones before (later rules win): `base` (fonts, kit, frame, top
+bar), `panels` (play column, HUD, panels, buttons, timer), `reveal-camp` (reveal, camp, lobby, route map), `overlays`,
+`phone` (narrow layout), `climb`, `camp-radio`, `map`, `menu-phone`, `title`, `touch`, `tv`, `maps`, `map-full`
+(full-screen map, plate), `map-cards` (account, goals, events, leaderboards, kit, profile cards), `select` (climber
+select), `profile`, `title-look`, `sheets`, `postcard`, `postcard-map`, `postcard-phone`, `altimeter`, `motion`,
+`motion-quiz` (question, toasts, reduced motion), `bigscreen`, `additions`. A rule goes in the file of its screen;
+mind that a later file may override it. The list in `index.html` is the order.
 
 **Languages**: shared data stays English and is translated when shown (the log: `logLine`/`logText`; radio calls:
 `CALLS`/`talkText`; camp names in results). Names (maps, mountains, climbers) stay English with `lang="en"`.
