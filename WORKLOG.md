@@ -39,6 +39,12 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor: title-fx.js in three files (nothing else changed)
+- `TFX` unwrapped and cut by who writes what: `title-survey.js` (reads the painting once, and owns what it found),
+  `title-sky.js` (helpers), `title-fx.js` (the running state, `draw`, the loop). The one `let` holding both kinds of
+  state was split in two. Proven the same: with seeded randomness and a fake clock, the title's canvases after 1 and
+  240 frames hash identically before and after. code=148.
+
 ### 2026-12-03 — refactor: music.js in six files (nothing else changed)
 - The soundtrack was one 1,600-line wrapper. Unwrapped (a module keeps its names private anyway) and cut: `music.js`
   (`MUSIC` and the player, with the notation notes), `synth.js`, `instruments.js`, `songs.js`, `songs-maps.js`,

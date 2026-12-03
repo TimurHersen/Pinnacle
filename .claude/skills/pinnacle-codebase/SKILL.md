@@ -30,7 +30,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 **js/net/**: `session.js` (presence, `openTeam`, `openScreen`, answers), `account.js` (sign-in), `leaderboards.js`.
 
 **js/ui/** what the player sees
-- `title.js` (title menu `showHome`, `PF` 5-pixel font, logo) and `title-fx.js` (`TFX`: the painting's motion).
+- `title.js` (title menu `showHome`, `PF` 5-pixel font, logo). The painting's motion: `title-fx.js` (`TFX`, `draw`,
+  the loop), `title-survey.js` (reads the painting once: flag, summit, clouds, climbers), `title-sky.js` (light by
+  the hour, new flakes, streaks and wisps).
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
