@@ -32,7 +32,7 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=146";
+window.V="code=147";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
 window.AV="art=33";
@@ -103,7 +103,7 @@ const MODS=["core/i18n","lang/tr",
   "data/content","data/quiz","rules/quiz-gen","ui/qr","net/account",
   "core/store","core/base","rules/route","rules/questions","rules/judge","rules/actions","ui/settings","ui/lobby","net/session","ui/icons","ui/portraits","ui/menu","ui/join-notice","ui/render","ui/panels","ui/map-panel","ui/map-fx","ui/map-fit","ui/camp-summit","ui/radio","ui/report","ui/panel-wiring","ui/tips","core/tick",
   "rules/profile","rules/points","rules/badges","net/leaderboards","ui/kit","ui/profile-summary","ui/climber-select","ui/profile-panel",
-  "audio/sfx","audio/music","ui/title","ui/title-fx",
+  "audio/sfx","audio/instruments","audio/songs","audio/songs-maps","audio/songs-summit-camp","audio/synth","audio/music","ui/title","ui/title-fx",
   "scene/state","scene/pixels","scene/backdrop","scene/art","scene/cliff","scene/route","scene/climber-art","scene/climber-pose","scene/rig","scene/rope","scene/effects","scene/camp-art","scene/loop","scene/camera","scene/paint","scene/overlays","scene/moves","scene/director",
   "main"];
 document.write('<script type="importmap">'+JSON.stringify({imports:Object.fromEntries(MODS.map(m=>["./js/"+m+".js","./js/"+m+".js?"+V]))})+'<\/script>');

@@ -51,7 +51,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   `paintView`), `overlays.js` (title cards, captions), `moves.js` (camp, `climbRig`, `fallRig`), `director.js`
   (`DIR`, `runEvent`, `runSummit`, `drawTopo`).
 
-**js/audio/**: `sfx.js` (`sfx(kind)`, `buzz`, `sndUnlock`), `music.js` (`MUSIC`). **js/main.js**: boot.
+**js/audio/**: `sfx.js` (`sfx(kind)`, `buzz`, `sndUnlock`, `SND`). The soundtrack: `music.js` (`MUSIC`, the player,
+and the notation explained at its top), `synth.js` (song chain, voices, notes, drums), `instruments.js` (`PR`, `ARP`,
+`BASS`, `DR`, `MOTIF`), `songs.js` (`SONGS`: title, climb), `songs-maps.js`, `songs-summit-camp.js` (`MAPSONG`). **js/main.js**: boot.
 **js/test/testdb.js**: the in-memory database for `?test`.
 
 **css/** in load order, each layer building on the ones before (later rules win): `base` (fonts, kit, frame, top

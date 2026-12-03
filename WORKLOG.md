@@ -39,6 +39,13 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor: music.js in six files (nothing else changed)
+- The soundtrack was one 1,600-line wrapper. Unwrapped (a module keeps its names private anyway) and cut: `music.js`
+  (`MUSIC` and the player, with the notation notes), `synth.js`, `instruments.js`, `songs.js`, `songs-maps.js`,
+  `songs-summit-camp.js`; none over 400 lines. Its songs table `S` is now `SONGS` (it read like the game's state).
+- Proven the same: with a fixed random seed, every audio call (notes, gains, filters) recorded for six pieces matches
+  the old code event for event, except the two values the hand-over reads live from the outgoing piece. code=147.
+
 ### 2026-12-03 — refactor step 3: ES modules (nothing else changed)
 - Every js file is a module: its first lines import, by name, what it uses from other files (1,074 names in all),
   and it exports what others use. `index.html` keeps the order in `MODS`, builds an import map from it (each file at
