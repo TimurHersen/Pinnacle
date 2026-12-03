@@ -39,6 +39,14 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor: rig.js in three files (nothing else changed)
+- `class Rig` keeps its constructor and moves in rig.js; `update` (physics) is now js/scene/rig-update.js and
+  `artFrame`/`blit`/`draw` js/scene/rig-draw.js, as functions using `this`, put on `Rig.prototype` exactly as class
+  methods are (non-enumerable, writable). Method text moved unchanged; rig.js's unused imports dropped.
+- Checked: module order, rules tests, phone and desktop playthroughs (same rounds; flags as before, including the
+  phone's intermittent "woman off screen"), summit capture. code=150. No js file is over ~450 lines now except
+  data (quiz.js, the Turkish files) and title.js/map-panel.js/paint.js/climber-art.js (410–460).
+
 ### 2026-12-03 — refactor: map-fx.js in two files (nothing else changed)
 - `MAPFX` unwrapped and cut: `map-trails.js` (trails and figures loaded once, the trail graph, routes, the painting
   read for clouds) and `map-fx.js` (the running state, `set`, the loop, `draw`). Seeded frame-by-frame, the map's
