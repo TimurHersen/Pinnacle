@@ -1,4 +1,15 @@
-"use strict";
+import { LANG, tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { ACCT, acctNamed, acctSignOut } from "../net/account.js";
+import { LS } from "../core/store.js";
+import { $, S, esc } from "../core/base.js";
+import { fmtDur, popc } from "../rules/route.js";
+import { goLobby } from "../net/session.js";
+import { ICON } from "./icons.js";
+import { AVATARS, avatarOf, avatarSrc, profNumbers, profile, progressHtml, setAvatar } from "../rules/profile.js";
+import { badgesHtml } from "../rules/badges.js";
+import { CHARS, CS, charScreen, gsClose, gsOpen, openCharTitle, shownChar } from "./climber-select.js";
+import { sfx } from "../audio/sfx.js";
 /* ---------- the profile panel: the account and the climber's numbers ----------
    Opened from the account button in the corner (and Profile in the menu). Same stage as the climber select: the
    climber they last chose as the avatar, their name and account, and tiles of numbers. A climb played is one whose
@@ -11,13 +22,13 @@ const clockOf = ms => {
     x = String(t % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`;
 };
-function myChar() {
+export function myChar() {
   const t = S.team;
   if (t && t.members[S.uid]) return shownChar(t, S.uid);
   const c = LS.get("char", null);
   return CHARS.some(x => x.id === c && !x.soon) ? c : "lumberjack";
 }
-function openProfile() {
+export function openProfile() {
   let el = $("#profPanel");
   // (already open: it stays as it is; one still fading out is replaced by a fresh one)
   if (el && !el.dataset.closing) {

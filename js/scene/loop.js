@@ -1,5 +1,18 @@
+import { LS } from "../core/store.js";
+import { $ } from "../core/base.js";
+import { tapNext } from "../ui/tips.js";
+import { SND, sfx, sndStart, sndVolumes } from "../audio/sfx.js";
+import { FX, RM } from "./state.js";
+import { makeLayers } from "./backdrop.js";
+import { holdXY, restSpot } from "./route.js";
+import { LOOK } from "./climber-art.js";
+import { Rig } from "./rig.js";
+import { Rope } from "./rope.js";
+import { campSpots } from "./camp-art.js";
+import { frame, prefetch } from "./paint.js";
+import { dirReset } from "./director.js";
 /* ---------- setup, loop and frame ---------- */
-function ensureScene() {
+export function ensureScene() {
   const cv = $("#topo");
   if (!cv) return false;
   if (FX.cv === cv) return true;
@@ -126,7 +139,7 @@ function ensureScene() {
   }
   return true;
 }
-function stepAmbient(dt) {
+export function stepAmbient(dt) {
   FX.nextBird -= dt;
   if (FX.nextBird < 0 && !RM.matches) {
     FX.nextBird = 14 + Math.random() * 16;
@@ -155,7 +168,7 @@ function stepAmbient(dt) {
 }
 // the part of the window the cards and bar leave open, in CSS px: the camera frames the climb inside it
 // (below the HUD when it shows, so the portraits and the altitude box never sit over the leader)
-function sceneArea() {
+export function sceneArea() {
   const W = FX.W,
     H = FX.H,
     wide = W >= 900,
@@ -202,7 +215,7 @@ function sceneArea() {
   return a;
 }
 // a critically damped spring: eases into a move and settles without overshoot (implicit, so stable at any dt)
-function damp(x, v, to, w, dt) {
+export function damp(x, v, to, w, dt) {
   const f = 1 + 2 * dt * w,
     hw = dt * w * w,
     d = 1 / (f + dt * hw);

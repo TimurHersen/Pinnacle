@@ -1,3 +1,7 @@
+import { LS } from "../core/store.js";
+import { asset } from "../core/base.js";
+import { myChar } from "./profile-panel.js";
+import { RM } from "../scene/state.js";
 /* ---------- the painting comes alive: one transparent canvas at the painting's own pixels, laid exactly over it
    (as object-fit:cover places it), so everything drawn is in the same big pixels. The summit flag flutters, snow
    blows off the peak in the wind, the sea of clouds slowly drifts (soft puffs that move only where the painting has
@@ -6,7 +10,7 @@
    and gliding now and then. Light snow drifts down across the whole scene on the summit's wind, near flakes quicker
    than far ones; thin high clouds slide across the sky behind the peak; the pines' tops sway a pixel in the gusts;
    and the climber on the cliff breathes out little clouds in the cold. With reduced motion nothing runs. ---------- */
-const TFX = (() => {
+export const TFX = (() => {
   let cv = null,
     g = null,
     img = null,

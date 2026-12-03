@@ -1,5 +1,6 @@
+import { LS } from "../core/store.js";
 // the volumes: effects and music each 0–1 (settings), both silent while sound is off
-function sndVolumes() {
+export function sndVolumes() {
   const fx = LS.get("sfxVol", 1),
     mu = LS.get("musicVol", 1),
     on = SND.on;
@@ -7,8 +8,8 @@ function sndVolumes() {
   if (SND.musicOut) SND.musicOut.gain.value = on ? mu : 0;
 }
 /* ---------- sound: synthesised on the fly (no files), started by the first tap ---------- */
-const SND = { ctx: null, out: null, noise: null, on: LS.get("sound", true), last: {} };
-function sndStart() {
+export const SND = { ctx: null, out: null, noise: null, on: LS.get("sound", true), last: {} };
+export function sndStart() {
   if (SND.ctx || !SND.on) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
@@ -52,7 +53,7 @@ function sndStart() {
 }
 // the wind grows with height: louder, higher and gustier toward the summit (u: 0 at the meadow, 1 at the top); at
 // a camp it drops to a light breeze
-function windAt(u, camp) {
+export function windAt(u, camp) {
   const w = SND.wind,
     c = SND.ctx;
   if (!w || !c) return;
@@ -110,7 +111,7 @@ addEventListener(
   },
   { passive: true }
 );
-function sfx(kind) {
+export function sfx(kind) {
   const c = SND.ctx;
   if (!c || !SND.on || c.state !== "running") return;
   const now = c.currentTime;
@@ -268,7 +269,7 @@ const BUZZ = {
   pick: [6],
   arrive: [25, 40, 25, 40, 60]
 };
-function buzz(kind) {
+export function buzz(kind) {
   if (!SND.on || !navigator.vibrate || document.body.classList.contains("tv")) return;
   if (!matchMedia("(pointer:coarse)").matches) return;
   try {

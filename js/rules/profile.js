@@ -1,4 +1,12 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { MAPS } from "../data/content.js";
+import { ACCT, acctNamed, acctRender } from "../net/account.js";
+import { LS } from "../core/store.js";
+import { asset, esc, fb } from "../core/base.js";
+import { popc } from "./route.js";
+import { ICON } from "../ui/icons.js";
+import { profPoints, profStreak, rankOf } from "./points.js";
+import { myChar } from "../ui/profile-panel.js";
 /* ============================== THE CLIMBER: PROFILE, LEADERBOARDS, DAILY CLIMB, KIT ==============================
    The profile is the climber's own, across every rope team they climb with: summits, stars won on each mountain,
    maps collected, best times and daily climbs. It's kept on the device, and on the account when signed in (merged,
@@ -11,7 +19,7 @@
    forgives one fall a climb. The team's choice is kept on the team (t.look), so both climbers see the same rope. */
 
 /* ---------- profile ---------- */
-function profile() {
+export function profile() {
   const p = LS.get("profile", null) || {};
   for (const k of ["peaks", "maps", "seen", "daily", "started", "runs", "pts", "days", "ach"])
     p[k] = p[k] && typeof p[k] === "object" ? p[k] : {};
@@ -45,25 +53,25 @@ function profMerge(a, b) {
   }
   return o;
 }
-function profSave(p) {
+export function profSave(p) {
   LS.set("profile", p);
   if (typeof acctNamed === "function" && acctNamed()) fb.put("users/" + ACCT.user.uid + "/profile", p).catch(() => {});
 }
 // the player's avatar: a face for the account icon and the profile, any climber's or Ash the cat's (until one is
 // picked, the face of the climber they play)
-const AVATARS = [
+export const AVATARS = [
   { id: "lumberjack", name: "Birch" },
   { id: "woman", name: "Juniper" },
   { id: "modcut", name: "Onyx" },
   { id: "redcat", name: "Ember" },
   { id: "ash", name: "Ash" }
 ];
-function avatarOf() {
+export function avatarOf() {
   const a = profile().avatar;
   return AVATARS.some(x => x.id === a) ? a : myChar();
 }
-const avatarSrc = id => asset(`assets/avatars/${id}.png`);
-function setAvatar(id) {
+export const avatarSrc = id => asset(`assets/avatars/${id}.png`);
+export function setAvatar(id) {
   if (!AVATARS.some(x => x.id === id)) return;
   const p = profile();
   p.avatar = id;
@@ -71,7 +79,7 @@ function setAvatar(id) {
   if (typeof acctRender === "function") acctRender();
 }
 // (signing in: the account's profile and this device's become one)
-async function profSync(uid) {
+export async function profSync(uid) {
   try {
     const r = await fb.get("users/" + uid + "/profile");
     const p = profMerge(profile(), r);
@@ -79,8 +87,8 @@ async function profSync(uid) {
     await fb.put("users/" + uid + "/profile", p);
   } catch (e) {}
 }
-const profSummits = p => Object.keys(p.seen).length;
-function profNumbers(p) {
+export const profSummits = p => Object.keys(p.seen).length;
+export function profNumbers(p) {
   const runs = Object.values(p.runs),
     sum = k => runs.reduce((a, r) => a + (r[k] || 0), 0),
     summits = profSummits(p);
@@ -103,10 +111,10 @@ function profNumbers(p) {
     falls: sum("falls")
   };
 }
-const profStars = p => Object.values(p.peaks).reduce((a, v) => a + popc(v.g || 0), 0);
+export const profStars = p => Object.values(p.peaks).reduce((a, v) => a + popc(v.g || 0), 0);
 
 // the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
-function progressHtml(p) {
+export function progressHtml(p) {
   const pts = profPoints(p),
     R = rankOf(pts),
     sk = profStreak(p),

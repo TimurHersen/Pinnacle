@@ -1,12 +1,15 @@
+import { asset } from "../core/base.js";
+import { FX, TOPY } from "./state.js";
+import { R0, clamp, lerp, mk, rect } from "./pixels.js";
 
 /* ---------- generated art (PixelLab): the valley backdrop, a near treeline and two granite textures ----------
    Each loads in the background; until it has, the painted version above (and the painted rock below) stands in. */
-const ART = { themeTok: 0 },
+export const ART = { themeTok: 0 },
   CLOUD_N = 3,
   TENT_UP = 9;
 /* maps with their own art: the folder of their backdrop, rock, ledge and ground, and whether their heights carry snow */
-const THEMES = { canyon: { dir: "assets/themes/canyon/", snow: false } };
-let loadTheme = () => {};
+export const THEMES = { canyon: { dir: "assets/themes/canyon/", snow: false } };
+export let loadTheme = () => {};
 (function loadArt() {
   const pixels = im => {
       const [, g] = mk(im.width, im.height);
@@ -291,7 +294,7 @@ function valleyY(h, climb) {
 }
 // the backdrop sinks slowly as the team climbs, with its own sky colour above it and mirrored copies either side
 // when the view is wider than the picture; the lake sits in the open air left of the cliff
-function drawValley(g, w, h, climb) {
+export function drawValley(g, w, h, climb) {
   const V = ART.valley,
     y = valleyY(h, climb),
     x0 = R0(FX.ox - V.width * 0.6);

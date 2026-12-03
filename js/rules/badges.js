@@ -1,4 +1,13 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { MAPS } from "../data/content.js";
+import { S, esc, toast } from "../core/base.js";
+import { MT, popc } from "./route.js";
+import { TV } from "../ui/lobby.js";
+import { ICON } from "../ui/icons.js";
+import { profSave, profSummits, profile } from "./profile.js";
+import { RANKS, pointsSeen, profPoints } from "./points.js";
+import { lbSubmit } from "../net/leaderboards.js";
+import { sfx } from "../audio/sfx.js";
 /* ---------- badges ----------
    Earned from what the profile holds, so nothing new has to be counted; once earned a badge is kept in p.ach
    ({id: when}) even if what earned it is later pruned (the days of a streak). A profile's first check files the
@@ -162,7 +171,7 @@ function badgesOf(p) {
   );
 }
 // new badges into the profile (and announced, after a moment so they don't talk over the result)
-function badgesSeen(p) {
+export function badgesSeen(p) {
   const was = !!p.ach._,
     got = badgesOf(p).filter(B => !p.ach[B.id]);
   if (!got.length && was) return;
@@ -178,7 +187,7 @@ function badgesSeen(p) {
     sfx("fanfare");
   }, 4400);
 }
-function badgesHtml(p) {
+export function badgesHtml(p) {
   const have = new Set(badgesOf(p).map(B => B.id));
   return `<div class="gs-label">${tt("Badges")} <small>${have.size}/${BADGES.length}</small></div><ul class="pf-badges">${BADGES.map(
     B => {
@@ -189,7 +198,7 @@ function badgesHtml(p) {
 }
 
 // a summit, seen by one of its climbers: into the profile, once, and onto the leaderboards
-function climberSeen(t) {
+export function climberSeen(t) {
   const r = t.round,
     e = t.exp;
   if (TV() || !t.members[S.uid] || !e || !e.m) return;

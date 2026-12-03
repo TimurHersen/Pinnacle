@@ -1,34 +1,37 @@
+import { CHK, FX, HS, IDX_C1, IDX_C2, TOPY } from "./state.js";
+import { C, R0, clamp, fbm, hash, mk, smooth } from "./pixels.js";
+import { ART } from "./art.js";
 /* ---------- the cliff: granite blocks, moss low down, snow high up, painted once per chunk ---------- */
 // how high up the wall a point is, 0 to 1 (moved by the mountain's snow line: snow lower on the harder mountains)
-const uOf = y => clamp(y / TOPY + (FX.snow || 0), 0, 1);
+export const uOf = y => clamp(y / TOPY + (FX.snow || 0), 0, 1);
 /* The mountain steps back at each camp. Each stage of the route is a near-vertical face (the climbing frames are
    drawn for a vertical wall, with fingertips and toes on one line), and each camp's ledge sits on top of the face
    below it, its outer tip flush with that face, with the next stage's face rising from its back. So the faces stand
    at FACE[stage]: base camp's under Camp I, Camp I's under Camp II, Camp II's up to the summit, each LEDGE_D further
    in, and each camp is drawn CAMP_DX in from where the ledge art was made to sit. */
-const LEDGE_TIP = -188,
+export const LEDGE_TIP = -188,
   LEDGE_D = 188,
   FACE = [0, LEDGE_D, 2 * LEDGE_D];
-const campDX = ix => (ix === IDX_C1 ? FACE[0] - LEDGE_TIP : ix === IDX_C2 ? FACE[1] - LEDGE_TIP : 0);
-const stageAt = y => (y >= -IDX_C1 * HS ? 0 : y >= -IDX_C2 * HS ? 1 : 2);
+export const campDX = ix => (ix === IDX_C1 ? FACE[0] - LEDGE_TIP : ix === IDX_C2 ? FACE[1] - LEDGE_TIP : 0);
+export const stageAt = y => (y >= -IDX_C1 * HS ? 0 : y >= -IDX_C2 * HS ? 1 : 2);
 // the face's own wander: slow and small (its slope stays under about a tenth, so a climber's hands and boots both
 // reach it), fading to nothing round each camp so the ledges sit square on the faces; over the last stretch it
 // leans a little right, so the route runs up into the summit ridge
 const nearCamp = y => Math.min(Math.abs(y + IDX_C1 * HS), Math.abs(y + IDX_C2 * HS));
-const edgeL = y =>
+export const edgeL = y =>
   R0(
     ((fbm(y * 0.004 + 3) - 0.5) * 10 + (fbm(y * 0.0015 + 9) - 0.5) * 22) * clamp((nearCamp(y) - 20) / 90, 0, 1) +
       smooth(clamp((y - TOPY - 600) / -600, 0, 1)) * 30
   );
-function rockEdge(y) {
+export function rockEdge(y) {
   return edgeL(y) + FACE[stageAt(y)];
 }
 // the summit: a snowy peak whose tip stands above the route's top
-const SX = 64 + FACE[2],
+export const SX = 64 + FACE[2],
   peakTop = x => TOPY - 26 + Math.abs(x - SX) * 0.42 + (hash(x >> 2, 77) < 0.5 ? 0 : 1);
 // granite as irregular slabs: a jittered Voronoi grid (cells a little wider than tall), each cell lit along its
 // upper-left rim and shaded along its lower-right one, with dark cracks between cells; moss or snow on the tops
-function rockAt(wx, wy) {
+export function rockAt(wx, wy) {
   const u = uOf(wy),
     cold = u > 0.6 && !FX.noSnow,
     snowy = u > 0.74 && !FX.noSnow,
@@ -84,7 +87,7 @@ function rockAt(wx, wy) {
 // the mountain (with a little luck, so the zones meet slab by slab and not along a line), and shows a patch of that
 // rock's texture, offset and maybe flipped by the slab's own hash. A soft dark crack runs between slabs. The colours
 // are pulled a little toward the rock's average and dimmed, so the wall sits back behind the climbers and the rope.
-const RC_W = 96,
+export const RC_W = 96,
   RC_H = 78,
   ZONE_MID = 0.36,
   ZONE_HIGH = 0.7;
@@ -143,7 +146,7 @@ function rockCell(wx, wy) {
     ((T.d[i + 2] * 0.74 + m[2] * 0.26) * 0.92 * k * sh - wm) | 0
   ];
 }
-const CHK_X0 = 216,
+export const CHK_X0 = 216,
   chunkX0 = ci => FACE[stageAt(-ci * CHK - 1)];
 // (painting a chunk takes ~70 ms, far more than a frame: it is done as a generator, a few rows at a time, by the
 // prefetcher between frames; only a chunk needed on screen before it's ready is finished on the spot)
@@ -154,7 +157,7 @@ function paintChunk(ci) {
   while (!r.done);
   return r.value;
 }
-function* paintChunkGen(ci) {
+export function* paintChunkGen(ci) {
   // (each chunk starts CHK_X0 left of the route's usual line, far enough out for the pillars under the camps)
   const yTop = -(ci + 1) * CHK,
     x0 = chunkX0(ci),
@@ -348,7 +351,7 @@ function* wallFeatures(g, ci, yTop, x0, w) {
     }
   }
 }
-function chunk(ci) {
+export function chunk(ci) {
   let c = FX.chunks.get(ci);
   if (c) {
     FX.chunks.delete(ci);
@@ -368,7 +371,7 @@ function chunk(ci) {
   if (FX.chunks.size > 24) FX.chunks.delete(FX.chunks.keys().next().value);
   return c;
 }
-const chunkRange = (vy0, vy1) => [
+export const chunkRange = (vy0, vy1) => [
   Math.max(0, Math.floor(-vy1 / CHK)),
   Math.min(Math.ceil(-(TOPY - 40) / CHK), Math.floor(-vy0 / CHK))
 ];

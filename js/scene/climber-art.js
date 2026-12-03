@@ -1,3 +1,9 @@
+import { S, asset } from "../core/base.js";
+import { PORT } from "../ui/portraits.js";
+import { CHARS } from "../ui/climber-select.js";
+import { clamp, mk } from "./pixels.js";
+import { ART } from "./art.js";
+import { FACE, edgeL, stageAt } from "./cliff.js";
 /* ---------- climbers: side-view explorer sprites ----------
    Human proportions (head about a sixth of the body), seen side-on facing the wall, after the concept sheet.
    Every pose is rasterised once per climber into a grid of hard pixels and cached: each body part is a tapered
@@ -5,11 +11,11 @@
    layer (far limbs, pack, body, near limbs, head) so overlapping parts stay readable. Pose spots are in art
    pixels relative to the hips, facing right: hn/hf = near/far hand, fn/ff = near/far foot (ankle), lean tips the
    torso toward the wall in degrees, dy drops the body; feet stay planted unless the frame is airborne. */
-const OUTLINE = "#1c120e";
-const SKIN = { l: "#ffd9b4", m: "#f0b48a", d: "#c47c56" };
+export const OUTLINE = "#1c120e";
+export const SKIN = { l: "#ffd9b4", m: "#f0b48a", d: "#c47c56" };
 // player 1: a bearded lumberjack (red beanie, red-and-black plaid, jeans, brown boots, green pack);
 // player 2: yellow bobble beanie, orange jacket, long auburn hair, navy trousers, a tan pack
-const LOOK = {
+export const LOOK = {
   me: {
     name: "me",
     top: { l: "#ea4a3c", m: "#c4262a", d: "#7e1418", plaid: 1 },
@@ -48,9 +54,9 @@ const LOOK = {
    Until every frame has loaded, the painted sprites below stand in. */
 // (fall: tipping back off the wall and flailing, its third frame doubles as hanging back in the harness on the rope;
 // belay: braced, paying out rope at the waist; yank: dragged a stumbling step forward by a sudden pull on the rope)
-const CLIMBER_ART = { me: "lumberjack", mate: "woman" },
+export const CLIMBER_ART = { me: "lumberjack", mate: "woman" },
   CLIP_N = { climb: 12, idle: 4, cheer: 8, walk: 6, work: 6, fall: 6, belay: 6, yank: 6 };
-const ART_POSE = {
+export const ART_POSE = {
   hang: ["climb", 0],
   chalk: ["climb", 0],
   shake1: ["climb", 0],
@@ -69,7 +75,7 @@ const ART_POSE = {
   yank4: ["yank", 4],
   yank5: ["yank", 5]
 };
-const HANG_ART = ["fall", 2]; // hanging back in the harness
+export const HANG_ART = ["fall", 2]; // hanging back in the harness
 const TIE = [70, 58]; // the front of the belt in the climbing frames (where the rope ties in)
 // where the rope ties in on every frame of every clip, [x,y] pairs in clip order (the clips' extra frames after their
 // own, as loadClimber appends them), measured from the art by art/tools/ties.py; the knot moves with the body
@@ -119,7 +125,7 @@ const TIE_GEO = {
     mantle: [71, 63, 70, 54, 69, 53, 74, 48, 80, 48, 83, 50, 79, 51, 77, 52, 76, 52]
   }
 };
-const tieOf = (who, k, i) => {
+export const tieOf = (who, k, i) => {
   const a = TIE_GEO[who] && TIE_GEO[who][k];
   return a && a.length > i * 2 + 1 ? [a[i * 2], a[i * 2 + 1]] : TIE;
 };
@@ -133,15 +139,15 @@ const tieOf = (who, k, i) => {
    Each frame is set across by its own wall line (CLIMB_GEO.wall: where its knees and boots meet the rock, measured
    from the art), so the body sits on the face; the holds are drawn where the hands close and the boots stand (grip:
    the reaching hand's top row on the frame it takes hold; sole: the standing boot's sole on a still frame). */
-const CYC_H = 12,
+export const CYC_H = 12,
   CYC_PELV = 58,
   CYC_RISE = [0, 0, 0, 0, 6, 12],
   CLIMB_BOOT = 96;
-const CLIMB_GEO = {
+export const CLIMB_GEO = {
   lumberjack: { wall: [84, 85, 85, 85, 84, 84, 83, 83, 84, 86, 85, 84], grip: [19, 17], sole: 102 },
   woman: { wall: [83, 83, 83, 83, 83, 84, 84, 84, 83, 84, 84, 83], grip: [21, 19], sole: 100 }
 };
-function climbPhase(y, still) {
+export function climbPhase(y, still) {
   const D = -y,
     h = Math.floor(D / CYC_H),
     odd = k => ((k % 2) + 2) % 2;
@@ -162,21 +168,21 @@ function climbPhase(y, still) {
 // (the boots meet the face of the stage the climber is on: just above a camp the boots are still below the ledge's
 // level, and the stage there is the one below, whose face lies a whole step further out; taking it put the climber
 // in mid-air for their first moves off a camp, then snapped them onto the wall)
-function climbAt(L, y, still) {
+export function climbAt(L, y, still) {
   const g = CLIMB_GEO[L.art?.who || CLIMBER_ART[L.name]],
     P = climbPhase(y, still),
     top = -P.rise - CYC_PELV,
     b = top + CLIMB_BOOT;
   return { f: P.f, x: edgeL(b) + FACE[stageAt(Math.min(b, y))] + 1 - g.wall[P.f], y: top };
 }
-const REST_N = 9,
+export const REST_N = 9,
   REST_MS = 1700; // the resting and dangling clips: nine frames each, the rest played once through
-const TUMBLE_N = 8; // a long fall: flailing on a loop, after the dangle's frames in the fall clip
-const SIT_N = 9,
+export const TUMBLE_N = 8; // a long fall: flailing on a loop, after the dangle's frames in the fall clip
+export const SIT_N = 9,
   SIT_DOWN = 0.9,
   SIT_UP = 0.55,
   SIT_AFTER = 1.4; // sitting down to wait on a ledge (after the standing clips)
-const SLUMP_N = 9,
+export const SLUMP_N = 9,
   SLUMP_MS = 1500; // wrong again from the same stance: a slump and a shake of the head
 // the pull-up onto a ledge: nine frames on a tall canvas, the first the hanging climb frame, the last standing up
 // on top. `hang` is where the climb clip's frame sits in that canvas and `stand` where the idle clip's does.
@@ -186,7 +192,7 @@ const SLUMP_N = 9,
    near its box), so the game lifts the sprite: each frame's boots are where the planned rise has them (MANTLE_P,
    0 hanging to 1 on the surface) and it comes in over the ledge as planned (MANTLE_F, toward a stand just in from the
    tip). MANTLE_SK: where its first frame sits from the still climb frame, and each frame's sole row and boots' middle. */
-const MANTLE_N = 9,
+export const MANTLE_N = 9,
   MANTLE_P = [0, 0.2, 0.4, 0.57, 0.73, 0.9, 1, 1, 1],
   MANTLE_F = [0, 0, 0.15, 0.42, 0.72, 0.95, 1, 1, 1],
   MANTLE_IN = 20;
@@ -194,7 +200,7 @@ const MANTLE_N = 9,
 // over the lip slow with the effort, then the knee comes up and they stand quickly)
 const MANTLE_W = [1.7, 1.15, 1.3, 1.5, 1.25, 0.85, 0.75, 0.8, 0.9],
   MANTLE_CW = MANTLE_W.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]);
-function mantleK(k0) {
+export function mantleK(k0) {
   const t = k0 * MANTLE_CW[MANTLE_N];
   let i = 0;
   while (i < MANTLE_N - 1 && MANTLE_CW[i + 1] <= t) i++;
@@ -214,15 +220,15 @@ const MANTLE_SK = {
     foot: [76, 78, 76, 72, 76, 79, 78, 76, 76]
   }
 };
-const GEST_FAST = 3,
+export const GEST_FAST = 3,
   STAND_N = 9,
   STAND_MS = 2000,
   LAND_N = 5,
   LAND_MS = 900; // standing: a look up the wall, a drink; and up from a hard landing
 // the box round a frame's opaque pixels, measured once
 // (a picture not in yet, or that failed, gets a stand-in box and is measured again once it's there)
-const loaded = im => !(im instanceof HTMLImageElement) || (im.complete && im.naturalWidth > 0);
-function boxOf(im) {
+export const loaded = im => !(im instanceof HTMLImageElement) || (im.complete && im.naturalWidth > 0);
+export function boxOf(im) {
   if (im.bb) return im.bb;
   if (!loaded(im) || !im.width) return { x0: 30, y0: 8, x1: 66, y1: 95 };
   const [, g] = mk(im.width, im.height);
@@ -244,7 +250,7 @@ function boxOf(im) {
 }
 // the figure in a frame, measured once: the centre of its pixels (cx, cy), and its boots: the middle of the opaque
 // pixels in its lowest rows (fx) and its sole (fy)
-function figOf(im) {
+export function figOf(im) {
   if (im.fig) return im.fig;
   if (!loaded(im) || !im.width) return { cx: 48, cy: 52, fx: 48, fy: 96 };
   const b = boxOf(im),
@@ -272,13 +278,13 @@ function figOf(im) {
     : { cx: im.width / 2, cy: im.height / 2, fx: im.width / 2, fy: im.height });
 }
 // (the placements that stand a figure on its boots, so a change between them keeps the boots still)
-const footKind = k => k.startsWith("feet:") && !k.startsWith("feet:fall") && !k.startsWith("feet:work");
-const BLEND_S = 0.24;
+export const footKind = k => k.startsWith("feet:") && !k.startsWith("feet:fall") && !k.startsWith("feet:work");
+export const BLEND_S = 0.24;
 // where a standing clip is placed across: its first frame's boots, set where the idle clip's are, so every standing
 // clip (breathing, walking, belaying, cheering, stumbling) has the boots on the same spot and switching between them
 // never slides the figure; the idle clip itself stays where its middle always put it. (Kneeling to work, and a fall,
 // have no boots to stand on: those keep their middle.)
-function clipX(A, k) {
+export function clipX(A, k) {
   const C = A.clipX || (A.clipX = {});
   if (C[k] != null) return C[k];
   const f = A.clips[k][0],
@@ -421,7 +427,7 @@ for (const c of CHARS)
     TIE_GEO[c.id] = TIE_GEO[c.base];
   }
 // (player one's climber and player two's)
-function setChars(a, b) {
+export function setChars(a, b) {
   for (const [k, who] of [
     ["me", a],
     ["mate", b]
@@ -432,7 +438,7 @@ function setChars(a, b) {
   }
 }
 // all of the climb's pictures are in (until then the scene draws simple stand-ins; the loading screen waits for this)
-const artReady = () =>
+export const artReady = () =>
   !!(
     ART.valley &&
     ART.rockLo &&
@@ -444,7 +450,7 @@ const artReady = () =>
     LOOK.me.art.ready &&
     LOOK.mate.art.ready
   );
-function ik(rx, ry, tx, ty, a, b, bend) {
+export function ik(rx, ry, tx, ty, a, b, bend) {
   let dx = tx - rx,
     dy = ty - ry,
     d = Math.hypot(dx, dy) || 1e-4;

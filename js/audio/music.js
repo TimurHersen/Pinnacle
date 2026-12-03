@@ -1,3 +1,5 @@
+import { LS } from "../core/store.js";
+import { SND } from "./sfx.js";
 /* ---------- the soundtrack: synth music composed for Pinnacle, played live through the sound engine (audio.js) ----------
    One theme runs through all of it: the ascent motif, a rise of a third and a step (5–7–8) leaping on to the tenth and
    falling back, taken from the opening of the original climbing tune. The title states it; "The Climb" builds the game
@@ -18,7 +20,7 @@
    opens). Notes are scale degrees (1 is the key's root, 8 its octave; # or b to alter), eight eighths a bar, "." to
    hold, "-" to rest, "5_6" for two sixteenths. Everything goes through one song chain: a sidechain duck under the
    kick, an echo, a hall reverb and a sweepable low-pass, kept well under the sound effects. */
-const MUSIC = (() => {
+export const MUSIC = (() => {
   const hz = m => 440 * Math.pow(2, (m - 69) / 12),
     R = (a, b) => a + Math.random() * (b - a);
   const SC = { min: [0, 2, 3, 5, 7, 8, 10], maj: [0, 2, 4, 5, 7, 9, 11], phd: [0, 1, 4, 5, 7, 8, 10] };

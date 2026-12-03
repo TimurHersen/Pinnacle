@@ -1,3 +1,30 @@
+import { MAX_GAP, total } from "../rules/route.js";
+import { sfx, windAt } from "../audio/sfx.js";
+import { PF } from "../ui/title.js";
+import { CHK, FX, HS, IDX_C1, IDX_C2, IDX_TOP, INK, RM, TOPY } from "./state.js";
+import { C, R0, clamp, dot, hash, pdisc, rect, smooth, sprites } from "./pixels.js";
+import { drawCloud, drawSky } from "./backdrop.js";
+import { ART, TENT_UP, drawValley } from "./art.js";
+import { CHK_X0, LEDGE_TIP, campDX, chunk, chunkRange, paintChunkGen, rockEdge, uOf } from "./cliff.js";
+import { holdXY, idxOf } from "./route.js";
+import { ropeTones } from "./rope.js";
+import { drawParts, stepParts } from "./effects.js";
+import {
+  baseLayer,
+  campSpots,
+  drawCamp,
+  drawHook,
+  drawPoofs,
+  drawSummit,
+  drawTentRise,
+  holds,
+  hookXY,
+  pennant,
+  prop
+} from "./camp-art.js";
+import { stepAmbient } from "./loop.js";
+import { HEAD, updateCam } from "./camera.js";
+import { DIR } from "./director.js";
 // the rope's path for this frame. The climbers are placed first (drawn with nothing painted), so the rope starts from
 // the harness exactly where this frame puts it, never a frame behind. It runs from the second's harness up through
 // the hooks clipped between the two (and one just above a leader who has dropped onto it) to the leader's harness:
@@ -102,7 +129,7 @@ function ropeStep(dt) {
     loose: A.me.mode === "fall" && !(A.me.fall && A.me.fall.caught)
   });
 }
-function frame(now) {
+export function frame(now) {
   const cv = FX.cv;
   if (!cv || !cv.isConnected) {
     FX.raf = 0;
@@ -159,7 +186,7 @@ function frame(now) {
 // paint rock chunks near the camera when the browser is idle, so climbing never stalls on them
 // the prefetcher: between frames, a few milliseconds at a time, it paints the chunks two screens around the view,
 // nearest first, so the climb almost never meets a chunk that isn't ready
-function prefetch() {
+export function prefetch() {
   const idle = window.requestIdleCallback;
   const step = dl => {
     const c = FX.cam,
@@ -294,7 +321,7 @@ function paintOffTag() {
 // one view of the scene: camera c, the wall's across offset ox, w by h canvas pixels from the view's left edge
 // (pane: one half of the split view, which shows only its own climber's end of the rope, fading out toward the
 // divider; the divider carries the rope between them)
-function paintView(t, c, ox0, w, h, pane) {
+export function paintView(t, c, ox0, w, h, pane) {
   const g = FX.g;
   // (a shake is a jolt along the blow, mostly up and down, dying away: the same in both halves of a split view, and
   // none at all for anyone who asks for less motion)

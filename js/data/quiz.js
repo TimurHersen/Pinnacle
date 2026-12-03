@@ -4,8 +4,8 @@
    difficulty tier (1 at the foot of the wall up to 4 on the summit push; each route sets the tier of its pitches,
    see FORKS), a hint that both climbers see when the team spends a hint, and a line (x) shown with the
    answer afterwards. Mossback draws a tier easier and Frostfang a tier harder, so tiers 1 and 4 need the most. */
-const QUIZ_THEME = "Nature & geography";
-const QUIZ = [
+export const QUIZ_THEME = "Nature & geography";
+export const QUIZ = [
  // tier 1: warm-up pitches
  {id:"everest",tier:1,cat:"Mountains",q:"What is the highest mountain on Earth?",o:["Mount Everest","K2","Kilimanjaro","Mont Blanc"],hint:"It sits on the border of Nepal and China.",x:"Everest stands 8 849 m above sea level."},
  {id:"lion",tier:1,cat:"Animals",q:"Which animal is called the 'king of the jungle'?",o:["Lion","Tiger","Gorilla","Elephant"],hint:"Despite the name, it lives on the savanna.",x:"Lions live on grassland and savanna. The big cat of the jungle is really the tiger."},

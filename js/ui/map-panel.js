@@ -1,6 +1,35 @@
+import { tn, tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { $, S, asset, esc, fmt, memberIds, nameOf, partnerId } from "../core/base.js";
+import {
+  GOALS,
+  climbed,
+  currentMap,
+  fmtDur,
+  goalsWon,
+  isOpen,
+  mapDone,
+  mapOpen,
+  nextOn,
+  starsOf
+} from "../rules/route.js";
+import { dailyMtn, dayOf } from "../rules/questions.js";
+import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
+import { PAD, TV } from "./lobby.js";
+import { ICON, starRow } from "./icons.js";
+import { SIM } from "./menu.js";
+import { leaderOf, ptag, renderPanel, tierMarks } from "./render.js";
+import { frameQ } from "./panels.js";
+import { MAPFX } from "./map-fx.js";
+import { fitWorld, mapShape } from "./map-fit.js";
+import { lbFill, weekOf } from "../net/leaderboards.js";
+import { toolPopHtml, toolsHtml, wireToolPop, wireTools } from "./kit.js";
+import { sfx } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
+import { RM } from "../scene/state.js";
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
 // glowing), the picked one's details, the way to set off, and along the bottom the maps: collected, current, locked
-const viewMap = t => {
+export const viewMap = t => {
   const c = currentMap(t);
   if (S.mapView == null || S.mapCur !== c) {
     S.mapView = c;
@@ -9,7 +38,7 @@ const viewMap = t => {
   return (S.mapView = Math.max(0, Math.min(MAPS.length - 1, S.mapView)));
 };
 // look at another map: dir -1 or +1 (the painting slides that way)
-function lookMap(dir) {
+export function lookMap(dir) {
   if (!S.team) return;
   const v = viewMap(S.team) + dir;
   if (v < 0 || v >= MAPS.length) return;
@@ -26,7 +55,7 @@ function lookMap(dir) {
 }
 // the map's panel: on screens that show the map, nothing (you choose on the map itself); on a phone that's the big
 // screen's controller, the next stop(s) as cards, and the way to set off
-function mapView(t) {
+export function mapView(t) {
   if (!PAD()) return "";
   const r = t.round,
     votes = r.votes || {},
@@ -66,7 +95,7 @@ function mayGo(t, k) {
    flag once climbed) and the team's camp at the foot of the trails */
 // every map painting, loaded and decoded once (on the first visit to the map), so switching maps never waits on one
 const MAPIMG = {};
-function mapImg(src) {
+export function mapImg(src) {
   let im = MAPIMG[src];
   if (!im) {
     im = MAPIMG[src] = new Image();
@@ -79,7 +108,7 @@ function mapImg(src) {
 function preloadMaps() {
   for (const M of MAPS) for (const sh of ["wide", "tall"]) mapImg(M.art[sh].src);
 }
-function renderWorld(t) {
+export function renderWorld(t) {
   const el = $("#world");
   if (!el) return;
   const r = t && t.round,
@@ -372,7 +401,7 @@ function renderPop(t, mi, shape) {
   placePop();
 }
 // the card eases out (a short fade and drop) before the map forgets it; a tap meanwhile just finishes it
-function popAway() {
+export function popAway() {
   const el = $("#world .wpop");
   if (!el || el.hidden || RM.matches) {
     S.mapPop = null;
@@ -390,7 +419,7 @@ function popAway() {
   }, 140);
 }
 // (next to its banner: below it if there's room, else above; kept on the screen)
-function placePop() {
+export function placePop() {
   const el = $("#world .wpop"),
     tool = (S.mapPop || "")[0] === "@",
     b = S.mapPop && $(tool ? `#world .wtool[data-k="${S.mapPop}"]` : `#world .wpin[data-mtn="${S.mapPop}"]`);

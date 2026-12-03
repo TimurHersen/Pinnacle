@@ -1,9 +1,39 @@
+import { tt } from "../core/i18n.js";
+import { ALT, MAPS } from "../data/content.js";
+import { S, SUSPENSE_MS, fmt, memberIds } from "../core/base.js";
+import { MAX_GAP, MT, capOf, mAlt, posOf, stageOf, total } from "../rules/route.js";
+import { revealNow } from "../ui/tips.js";
+import { flagOf, ropeOf } from "../ui/kit.js";
+import { charOf } from "../ui/climber-select.js";
+import { sfx } from "../audio/sfx.js";
+import { DEMO, FX, HS, IDX_C1, IDX_C2, IDX_TOP, RM, WK } from "./state.js";
+import { wait } from "./pixels.js";
+import { TENT_UP, THEMES, loadTheme } from "./art.js";
+import { applyLead, idxOf, leadOf, mateIdx, rigOfId, rigTargets, setOwn } from "./route.js";
+import { REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
+import { ROPE } from "./rope.js";
+import { pebbles, pop, puff } from "./effects.js";
+import { ensureScene } from "./loop.js";
+import { caption, confetti, title } from "./overlays.js";
+import {
+  HOLD_MS,
+  arrive,
+  campOf,
+  climbRig,
+  fallRig,
+  hookIdxAt,
+  leaveCamp,
+  makeCamp,
+  place,
+  placeTeam,
+  stepMsFor
+} from "./moves.js";
 /* THE DIRECTOR. The climbers' moves come as sequences (a result played out, a climb to new places, the summit,
    breaking camp). Each one starts from where the last one left the climbers, so they run strictly one after another:
    a new one waits in the queue until the one before has finished, and while any wait the whole scene plays faster
    (catch-up) so it never falls far behind the game. Only a real cut (opening a team, a new mountain: snap, the
    lobby's demo) cancels what is under way, through the channel id; no sequence is ever cut off in the middle. */
-const DIR = { q: [], busy: false, gen: 0 };
+export const DIR = { q: [], busy: false, gen: 0 };
 function enqueue(fn) {
   DIR.q.push(fn);
   if (!DIR.busy) pump();
@@ -24,7 +54,7 @@ async function pump() {
 }
 // (a cut: whatever is queued is dropped, what is under way is cancelled, and a fresh queue starts; a sequence whose
 // tweens were thrown away with the old canvas can never hold the new queue up)
-function dirReset() {
+export function dirReset() {
   DIR.q.length = 0;
   DIR.gen++;
   DIR.busy = false;
@@ -200,7 +230,7 @@ function snap(exp, t) {
   FX.cam = null;
 }
 
-function drawTopo(t) {
+export function drawTopo(t) {
   if (!ensureScene()) return;
   if (!t) {
     FX.focus = "me";

@@ -1,3 +1,10 @@
+import { ALT } from "../data/content.js";
+import { S, memberIds } from "../core/base.js";
+import { geoAlt, posOf } from "../rules/route.js";
+import { lookOf } from "../ui/render.js";
+import { FX, HS, IDX_C1, IDX_C2, IDX_TOP, WK, WY } from "./state.js";
+import { R0, hash } from "./pixels.js";
+import { SX, campDX, peakTop, rockEdge } from "./cliff.js";
 /* ---------- route geometry: lanes, holds, bolts and where climbers rest ----------
    The route runs up the cliff's left edge, seen side-on: holds sit on the edge, so a climber hangs in the open
    air beside the rock. Option B of each fork takes a crack a few pixels in from the edge. */
@@ -8,14 +15,14 @@ function laneX(ch, y) {
 }
 const LIP = 16; // (the last hold before a camp ledge is on its lip, this far below the ledge's top: where the pull-up
 // frames have the hands, so the climber comes up onto the ledge's surface and not above it)
-const holdXY = (ch, i) => {
+export const holdXY = (ch, i) => {
   const y = i === IDX_C1 - 1 || i === IDX_C2 - 1 ? -(i + 1) * HS + LIP : R0(-i * HS + (hash(i, 5) - 0.5) * 3);
   return [R0(laneX(ch, y) + 10 + hash(i, 3) * 2), y];
 };
 // bolts go into the rock just in from the holds
-const boltXY = (ch, i) => [R0(laneX(ch, -i * HS) + 15), -i * HS + 6];
-const idxOf = (exp, p) => Math.round(-WY(geoAlt(exp, p)) / HS);
-function restSpot(i, m) {
+export const boltXY = (ch, i) => [R0(laneX(ch, -i * HS) + 15), -i * HS + 6];
+export const idxOf = (exp, p) => Math.round(-WY(geoAlt(exp, p)) / HS);
+export function restSpot(i, m) {
   if (i <= 0) return { x: m ? -76 : -26, y: 0 };
   if (i === IDX_C1 || i === IDX_C2) return { x: (m ? -76 : -26) + campDX(i), y: -i * HS }; // (the edge spot stays clear of the rock face at x -9)
   // (the top: the leader, first up, walks on to the far spot and the second stops by the edge, so nobody passes
@@ -31,8 +38,8 @@ function restSpot(i, m) {
 // it. Otherwise the stance is just below the team's last anchor (so a fall onto it never comes down through them) and
 // eight holds below the leader, or the meadow or camp ledge with no anchor above it (a climber hanging lower than LOW
 // holds up would have their boots in the ground)
-const LOW = 5;
-function mateIdx(li, cur) {
+export const LOW = 5;
+export function mateIdx(li, cur) {
   if (li <= 0 || li === IDX_C1 || li === IDX_C2 || li >= IDX_TOP) return li;
   const base = li > IDX_C2 ? IDX_C2 : li > IDX_C1 ? IDX_C1 : 0;
   if (cur != null && cur <= li - LOW && (cur <= base || cur >= base + LOW + 1)) return cur;
@@ -45,12 +52,12 @@ function mateIdx(li, cur) {
 // which the camera keeps in view.
 const isLedge = i => i <= 0 || i === IDX_C1 || i === IDX_C2 || i >= IDX_TOP,
   ledgeBelow = i => (i > IDX_C2 ? IDX_C2 : i > IDX_C1 ? IDX_C1 : 0);
-function rigOfId(t, id) {
+export function rigOfId(t, id) {
   const L = lookOf(t, id);
   return FX.rigs.find(x => x.L === L);
 }
 // who is who (this player's climber, and the pair for the split view: P1 on the left): straight from the game state
-function setOwn(t) {
+export function setOwn(t) {
   if (!FX.rigs) return;
   const ids = memberIds(t);
   FX.own = rigOfId(t, S.uid) || null;
@@ -59,7 +66,7 @@ function setOwn(t) {
 // who leads (the one higher up): A.me is the leader's slot, A.mate the second's. The swap is part of the story the
 // scene plays, so it happens in the director's queue, at the moment the climb that changed it is shown, never while
 // an earlier sequence is still placing them by their old roles
-function leadOf(t) {
+export function leadOf(t) {
   const ids = memberIds(t);
   if (ids.length < 2) return rigOfId(t, ids[0]);
   const pa = posOf(t.exp, ids[0]),
@@ -71,7 +78,7 @@ function setLead(t) {
   setOwn(t);
   applyLead(leadOf(t));
 }
-function applyLead(lead) {
+export function applyLead(lead) {
   if (!lead || lead === FX.A.me) return;
   FX.A = { me: lead, mate: FX.A.me };
   // standing together on the meadow or a ledge, they trade places: the one now ahead steps up to the wall while the
@@ -84,7 +91,7 @@ function applyLead(lead) {
 // the hold each climber belongs at: their own pitch's; on the same pitch of the wall, the second hangs a body length
 // (five holds) below the first (never so low their boots would be in a ledge). Alone on the rope, the partner drawn with them
 // follows as a belayer would
-function rigTargets(t) {
+export function rigTargets(t) {
   const exp = t.exp,
     ids = memberIds(t),
     T = new Map(),

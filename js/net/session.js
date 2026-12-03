@@ -1,10 +1,23 @@
+import { tt } from "../core/i18n.js";
+import { $, S, acctWait, esc, fb, memberIds, now, setSkew, toast } from "../core/base.js";
+import { fixTeam } from "../rules/route.js";
+import { climbOn } from "../rules/actions.js";
+import { qrHtml, renderLobby, setMode } from "../ui/lobby.js";
+import { SIM, closeMenu, simOf } from "../ui/menu.js";
+import { joinSeen } from "../ui/join-notice.js";
+import { render, renderBar } from "../ui/render.js";
+import { renderWorld } from "../ui/map-panel.js";
+import { charScreen } from "../ui/climber-select.js";
+import { MUSIC } from "../audio/music.js";
+import { hideHome } from "../ui/title.js";
+import { drawTopo } from "../scene/director.js";
 /* ============================== GAME SESSION ============================== */
 // leaving a rope team (or closing the page) takes this climber off its online list straight away
 const leavePresence = keepalive => {
   if (S.code && S.uid) fb.del(`presence/${S.code}/${S.uid}`, keepalive);
 };
 addEventListener("pagehide", () => leavePresence(true));
-function closeTeam() {
+export function closeTeam() {
   leavePresence(false);
   setMode(null);
   WAKE.off();
@@ -29,7 +42,7 @@ function closeTeam() {
   if (rb) rb.hidden = true;
   if (bb) bb.hidden = true;
 }
-function goLobby() {
+export function goLobby() {
   document.body.classList.remove("atmap", "mapfull");
   closeTeam();
   if (typeof charScreen === "function") charScreen(null, false);
@@ -62,7 +75,7 @@ function beat() {
           const mid = (t0 + Date.now()) / 2;
           if (Date.now() - t0 > 3000) return; // (too slow a round trip to trust)
           if (typeof v === "number") {
-            SKEW = v - mid;
+            setSkew(v - mid);
             return;
           }
           // (should the reply not carry the stamp, it arrives on the presence stream a moment later)
@@ -70,7 +83,7 @@ function beat() {
             const own = S.pres && S.pres[S.uid];
             if (typeof own === "number" && own !== S.ownPres) {
               S.ownPres = own;
-              SKEW = own - mid;
+              setSkew(own - mid);
             }
           }, 600);
         });
@@ -103,7 +116,7 @@ const WAKE = {
 document.addEventListener("visibilitychange", () => {
   if (S.code) WAKE.on();
 });
-function updateOnline() {
+export function updateOnline() {
   const n = now();
   S.online = new Set(
     Object.entries(S.pres || {})
@@ -113,7 +126,7 @@ function updateOnline() {
   if (simOf(S.team)) S.online.add(SIM);
   if (S.team) renderBar();
 }
-function openTeam(code) {
+export function openTeam(code) {
   const pad = S.wantPad === code;
   closeTeam();
   setMode(pad ? "pad" : null);
@@ -156,7 +169,7 @@ function openTeam(code) {
 }
 // the big screen: watches a team without being on its rope. Until a first phone has scanned the code there is no
 // team yet, and the screen shows the QR code large
-function openScreen(code) {
+export function openScreen(code) {
   closeTeam();
   setMode("tv");
   S.code = code;

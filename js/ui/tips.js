@@ -1,3 +1,13 @@
+import { tt } from "../core/i18n.js";
+import { LS } from "../core/store.js";
+import { $, S, esc, now, partnerId, toast } from "../core/base.js";
+import { MAX_GAP, mapOpen, posOf } from "../rules/route.js";
+import { advance } from "../rules/actions.js";
+import { PAD, TV } from "./lobby.js";
+import { render } from "./render.js";
+import { viewMap } from "./map-panel.js";
+import { sfx } from "../audio/sfx.js";
+import { DIR } from "../scene/director.js";
 /* ============================== FIRST CLIMB TIPS ==============================
    The first time each thing matters, a short tip points at it: the map, the answers and Lock in, the hook, the
    result, the rope, the radio, a camp, a hook clipped. Each shows once on this device (and never on the big screen);
@@ -65,7 +75,7 @@ const TIPS = [
 ];
 S.tipsSeen = new Set(LS.get("tips", []));
 S.tipsOff = LS.get("tipsOff", false);
-function coach(t) {
+export function coach(t) {
   const el = $("#coach");
   if (TV() || S.tipsOff || !t) {
     if (el) el.hidden = true;
@@ -169,7 +179,7 @@ addEventListener("resize", () => {
   if (S.tip) placeTip(S.tip);
 });
 // (from the menu: show the tips again)
-function resetTips() {
+export function resetTips() {
   S.tipsSeen = new Set();
   S.tipsOff = false;
   LS.set("tips", []);
@@ -181,7 +191,7 @@ function resetTips() {
 }
 
 // the result's beat is over: the panel shows how it went, at the moment the scene starts to play it
-function revealNow(id) {
+export function revealNow(id) {
   if (S.sus === id) {
     S.sus = null;
     S.susDone = id;
@@ -189,7 +199,7 @@ function revealNow(id) {
   }
 }
 // a tap on the climb once it has played out goes on to the next question, without waiting for the count
-function tapNext() {
+export function tapNext() {
   const t = S.team;
   if (!t || TV() || !t.members[S.uid]) return;
   const r = t.round;

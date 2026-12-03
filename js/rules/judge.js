@@ -1,3 +1,21 @@
+import { ALT, MOUNTAINS } from "../data/content.js";
+import { clone, fmt, memberIds, now } from "../core/base.js";
+import {
+  MAX_GAP,
+  MT,
+  ascentScore,
+  ascentStars,
+  capOf,
+  fallTo,
+  goalsOf,
+  lens,
+  mAlt,
+  popc,
+  posOf,
+  total
+} from "./route.js";
+import { quizById } from "./questions.js";
+import { logLine } from "../ui/settings.js";
 /* ============================== JUDGING ==============================
    Both climbers lock an answer in secret, and the two are shown together. Each climbs on their own answer: right,
    and they go up a pitch; wrong (or no answer), and they fall, as far as the highest hook below them (a hook stays
@@ -6,7 +24,7 @@
    The rope ties the two together: they can be MAX_GAP pitches apart and no more. A climber who would go further
    ahead than that is held back by the rope (a rope jerk: they stay where they are until their partner catches up),
    and one who falls is caught by it MAX_GAP pitches below their partner. */
-function judge(t, ans) {
+export function judge(t, ans) {
   const r = t.round,
     right = r.order.indexOf(0),
     picks = {};
@@ -16,7 +34,7 @@ function judge(t, ans) {
   }
   return { right, picks };
 }
-function applyOutcome(t, o) {
+export function applyOutcome(t, o) {
   const exp = clone(t.exp),
     r = t.round,
     ids = memberIds(t),

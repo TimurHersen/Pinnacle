@@ -1,3 +1,13 @@
+import { tt } from "../core/i18n.js";
+import { sfx } from "../audio/sfx.js";
+import { PF } from "../ui/title.js";
+import { FX, HS, IDX_C1, IDX_C2, INK, RM, TOPY } from "./state.js";
+import { C, R0, clamp, dot, hash, mk, pdisc, pineSprite, rect, sprites } from "./pixels.js";
+import { ART, TENT_UP } from "./art.js";
+import { SX, ZONE_HIGH, campDX, peakTop, rockAt, rockEdge, uOf } from "./cliff.js";
+import { boltXY } from "./route.js";
+import { CLIMB_GEO, CYC_H, CYC_PELV, boxOf } from "./climber-art.js";
+import { tone } from "./climber-pose.js";
 /* ---------- camps, base camp and the summit ---------- */
 // a wooden signpost: a small hand-cut board (notched corners, a lit top edge, grain, a nail at each end) lettered
 // in the title screen's 5-pixel font, on a square post that pokes up behind it. `post` is how far the board's right
@@ -49,7 +59,7 @@ function drawSign(g, S, x, y) {
   g.drawImage(S.c, x - S.fx, y - S.h + 1);
 }
 // a pennant on the breeze: w by h pixels, four frames of a wave running along it, lit where it lifts
-function pennant(w, h, col, key) {
+export function pennant(w, h, col, key) {
   const K = "pen" + key;
   if (FX[K]) return FX[K];
   const hi = tone(col, 0.3),
@@ -78,7 +88,7 @@ function drawTent(g, x, y) {
 // a camp shelf jutting from the cliff: the generated ledge (grassy for Camp I, snowy for Camp II) with its walkable
 // top at the camp's height and its right end over the rock, or until it loads a painted slab; a sign and, once pitched, a tent
 // the ledge as drawn: the image up to where its cliff slab starts, its back end at x=30 over the wall
-const ledgeW = () => (ART.ledge ? ART.ledgeW || ART.ledge.width : 0),
+export const ledgeW = () => (ART.ledge ? ART.ledgeW || ART.ledge.width : 0),
   ledgeL = () => 30 - ledgeW();
 function campLayer(k, cy) {
   if (FX.camps[k]) return FX.camps[k];
@@ -118,7 +128,7 @@ function campLayer(k, cy) {
 // where things go on a camp ledge, from the ledge's walkable span: the tent at the outer end, where each climber
 // kneels to work (one at each of its corners) and the tent's door
 // (where things go on a camp's ledge: ix the camp, so its spots are in world x; 0 for the ledge's own x)
-function campSpots(ix) {
+export function campSpots(ix) {
   const L = ART.ledge,
     T = ART.tent,
     dx = ix ? campDX(ix) : 0;
@@ -131,7 +141,7 @@ function campSpots(ix) {
   return { tentX: tentL - tb.x0, tentR, meWork: tentL + 18, mateWork: tentR - 18, door: tentL + (tw >> 1) };
 }
 // the tent at stage n of going up: 0 nothing, 1 the canvas and poles in a heap, and so on up to TENT_UP, pitched
-function drawTentRise(g, x, y, n) {
+export function drawTentRise(g, x, y, n) {
   if (n <= 0) return;
   const T = ART.tent;
   if (n >= TENT_UP || !T || !ART.tentUp) {
@@ -142,11 +152,11 @@ function drawTentRise(g, x, y, n) {
 }
 // dust poofs: the generated cloud bursting and fading over about half a second, its foot at (x,y); until it loads,
 // three cream puffs shrinking away
-function poof(x, y, big) {
+export function poof(x, y, big) {
   FX.poofs.push({ x, y, t0: FX.time, big });
   sfx("pop");
 }
-function drawPoofs(g, ox, oy) {
+export function drawPoofs(g, ox, oy) {
   FX.poofs = FX.poofs.filter(p => FX.time - p.t0 < 0.5);
   for (const p of FX.poofs) {
     const k = (FX.time - p.t0) / 0.5,
@@ -165,7 +175,7 @@ function drawPoofs(g, ox, oy) {
         pdisc(g, R0(p.x + dx * (1 + k)) + ox, R0(p.y - 6 - k * 6) + oy, Math.max(1, R0(r * (1 - k))), C.cloud);
   }
 }
-function drawCamp(g, k, cy, t, ox, oy) {
+export function drawCamp(g, k, cy, t, ox, oy) {
   const L = campLayer(k, cy),
     ix = k === "c1" ? IDX_C1 : IDX_C2;
   ox += campDX(ix);
@@ -182,7 +192,7 @@ function drawCamp(g, k, cy, t, ox, oy) {
   }
 }
 // a camp prop standing on the ground at y, its left edge at x
-function prop(g, n, x, y) {
+export function prop(g, n, x, y) {
   const im = ART.props && ART.props[n];
   if (im) g.drawImage(im, R0(x), R0(y) - im.height);
 }
@@ -204,7 +214,7 @@ function tree(g, i, x, y, flip) {
   } else g.drawImage(T, dx, dy);
 }
 // (kept for the last two views asked for: a split view paints the meadow from two places at once)
-function baseLayer(ox = FX.ox, w = FX.vw) {
+export function baseLayer(ox = FX.ox, w = FX.vw) {
   const hit = [FX.base, FX.base2].find(B => B && B.ox === ox && B.w === w);
   if (hit) return hit;
   FX.base2 = FX.base;
@@ -274,7 +284,7 @@ function baseLayer(ox = FX.ox, w = FX.vw) {
   return (FX.base = { c, x0, y0, ox, w });
 }
 // a tall flag on the tip (a red pennant on a pole, in a little cairn), and a signpost down the left ridge
-function drawSummit(g, t, ox, oy) {
+export function drawSummit(g, t, ox, oy) {
   const fx = SX - 18,
     fy = R0(peakTop(fx)) + 1,
     fc = FX.flagC || C.red,
@@ -300,13 +310,13 @@ function drawSummit(g, t, ox, oy) {
 // the two climbers a quickdraw (a carabiner on the bolt, a short red sling, and the carabiner the rope runs through)
 const QD = [0, 9]; // where the rope runs, from the bolt
 // a clipped hook: on the bolt-in-from-the-hold of its index, the rope running through its carabiner
-const hookXY = (ch, i) => {
+export const hookXY = (ch, i) => {
   const b = boltXY(ch, i);
   return [b[0] + QD[0], b[1] + QD[1]];
 };
 // the hooks the team has clipped into the wall (FX.hooks: the hold each one is at), where the rope is attached
 // (and the quickdraw a fall with no hook hangs from, while they hang on it)
-function drawHook(g, ox, oy) {
+export function drawHook(g, ox, oy) {
   if (!FX.exp) return;
   for (const i of FX.hooks || []) drawHook1(g, ox, oy, i);
   if (FX.runner && !FX.runner.hook) drawHook1(g, ox, oy, FX.runner.i);
@@ -334,7 +344,7 @@ function drawHook1(g, ox, oy, i) {
 // The climb is the same for both climbers, so they are where each of them grips (see climbAt). Only the near hand's
 // and boot's are drawn (each every other hold: the far ones are behind the body), so the edge reads as rough rock,
 // not a ladder. None just under a camp's lip, which is the ledge's own rock.
-function holds(g, ox, oy, vy0, vy1) {
+export function holds(g, ox, oy, vy0, vy1) {
   if (!FX.exp || FX.mode !== "game" || !FX.A) return;
   const G = CLIMB_GEO.lumberjack,
     top = Math.min(FX.A.me.N.y, FX.A.mate.N.y);

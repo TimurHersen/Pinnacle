@@ -1,3 +1,7 @@
+import { tt } from "../core/i18n.js";
+import { ALT, FORKS, MAPS, MOUNTAINS, OLD_MOUNTAIN, SEG0_TIERS } from "../data/content.js";
+import { clone } from "../core/base.js";
+import { DAILY } from "./questions.js";
 /* ============================== ROUTE MATH ============================== */
 /* each stage's pitches (their question tiers) on this mountain: the route's own, shortened on the first maps, so a
    new team reaches a summit quickly (len: the share kept; the pitches kept are spread out and include the last) */
@@ -6,24 +10,24 @@ function trimTiers(T, len) {
   const n = Math.max(2, Math.round(T.length * len));
   return Array.from({ length: n }, (_, i) => T[Math.round((i * (T.length - 1)) / (n - 1))]);
 }
-function stageTiers(exp, s, choice) {
+export function stageTiers(exp, s, choice) {
   const len = exp.daily ? DAILY.len : MT(exp).len,
     c = choice ?? (s ? exp.choice[s - 1] : null);
   if (s === 0) return trimTiers(SEG0_TIERS, len);
   return c ? trimTiers(FORKS[s - 1][c].tiers, len) : null;
 }
-function lens(exp) {
+export function lens(exp) {
   return [
     stageTiers(exp, 0).length,
     exp.choice[0] ? stageTiers(exp, 1).length : null,
     exp.choice[1] ? stageTiers(exp, 2).length : null
   ];
 }
-function total(exp) {
+export function total(exp) {
   const L = lens(exp);
   return L[0] + (L[1] || 0) + (L[2] || 0);
 }
-function campStops(exp) {
+export function campStops(exp) {
   const L = lens(exp);
   const s = [L[0]];
   if (L[1]) s.push(L[0] + L[1]);
@@ -31,66 +35,64 @@ function campStops(exp) {
   return s;
 }
 // the mountain an expedition is on (Kebne Wall until one is picked)
-const MT = e => MOUNTAINS[e && e.m] || MOUNTAINS.moss;
+export const MT = e => MOUNTAINS[e && e.m] || MOUNTAINS.moss;
 /* the maps' progress. The team travels each map's trail: it stands at the last mountain it climbed there (trail, or
    for teams from before it was kept, the furthest one climbed), and the next step's mountains are where it can go:
    one, or a fork of two. A map is done once its summit is climbed; then the next map opens, and every mountain on a
    done map can be climbed again. */
-const climbed = (t, id) => !!(t.stats?.peaks || {})[id];
+export const climbed = (t, id) => !!(t.stats?.peaks || {})[id];
 // a mountain's star rating: the best ascent of it (0 if never climbed), and a row of three stars to show it
 // (the goals a mountain's ascents have met between them: each one, once won, stays won)
-const starsOf = (t, id) => {
+export const starsOf = (t, id) => {
   const r = (t.stats?.peaks || {})[id];
   return !r ? 0 : r.g != null ? popc(r.g) : ascentStars({ pts: r.pts || 0 });
 };
-const goalsWon = (t, id) => {
+export const goalsWon = (t, id) => {
   const r = (t.stats?.peaks || {})[id];
   return !r ? 0 : r.g != null ? r.g : [0, 1, 3, 7][ascentStars({ pts: r.pts || 0 })];
 };
-const starRow = n =>
-  `<span class="srow" role="img" aria-label="${tt("{n} of 3 stars", { n })}">${[0, 1, 2].map(i => (i < n ? ICON.star : ICON.starOff)).join("")}</span>`;
-const mapDone = (t, mi) => MAPS[mi].steps[MAPS[mi].steps.length - 1].some(id => climbed(t, id));
+export const mapDone = (t, mi) => MAPS[mi].steps[MAPS[mi].steps.length - 1].some(id => climbed(t, id));
 // (a map opens once the one before is done; one a team was already on before the maps changed stays open)
-const mapOpen = (t, mi) => mi === 0 || mapDone(t, mi - 1) || MAPS[mi].steps.flat().some(k => climbed(t, k));
-function posOn(t, mi) {
+export const mapOpen = (t, mi) => mi === 0 || mapDone(t, mi - 1) || MAPS[mi].steps.flat().some(k => climbed(t, k));
+export function posOn(t, mi) {
   const tr = (t.stats?.trail || {})["m" + mi];
   if (MOUNTAINS[tr] && MOUNTAINS[tr].map === mi && climbed(t, tr)) return tr;
   let best = null;
   for (const step of MAPS[mi].steps) for (const k of step) if (climbed(t, k)) best = k;
   return best;
 }
-function nextOn(t, mi) {
+export function nextOn(t, mi) {
   const p = posOn(t, mi);
   return p ? MAPS[mi].steps[MOUNTAINS[p].step + 1] || [] : MAPS[mi].steps[0];
 }
-function isOpen(t, id) {
+export function isOpen(t, id) {
   const m = MOUNTAINS[id];
   if (!m || !mapOpen(t, m.map)) return false;
   if (mapDone(t, m.map)) return true;
   return nextOn(t, m.map).includes(id);
 }
 // the map the team is on now: the furthest one open
-const currentMap = t => {
+export const currentMap = t => {
   let mi = 0;
   while (mi < MAPS.length - 1 && mapOpen(t, mi + 1)) mi++;
   return mi;
 };
 // a height on the drawn wall, as that mountain's own height in metres (the wall is drawn the same for all three)
-const mAlt = (e, a) => {
+export const mAlt = (e, a) => {
   const m = MT(e).alt;
   return Math.round((m.base + ((a - ALT.base) * (m.top - m.base)) / (ALT.top - ALT.base)) / 10) * 10;
 };
-function altOf(exp, p) {
+export function altOf(exp, p) {
   return mAlt(exp, geoAlt(exp, p));
 }
-function geoAlt(exp, p) {
+export function geoAlt(exp, p) {
   const L = lens(exp);
   if (p <= L[0]) return ALT.base + ((ALT.c1 - ALT.base) * p) / L[0];
   if (L[1] && p <= L[0] + L[1]) return ALT.c1 + ((ALT.c2 - ALT.c1) * (p - L[0])) / L[1];
   if (L[2]) return ALT.c2 + ((ALT.top - ALT.c2) * (p - L[0] - L[1])) / L[2];
   return ALT.c2;
 }
-function needsChoice(exp) {
+export function needsChoice(exp) {
   const L = lens(exp);
   if (exp.pitch === L[0] && !exp.choice[0]) return 0;
   if (L[1] && exp.pitch === L[0] + L[1] && !exp.choice[1]) return 1;
@@ -98,7 +100,7 @@ function needsChoice(exp) {
 }
 // where a pitch sits: its stage (0 up to Camp I, 1 up to Camp II, 2 up to the summit), its place in it and the
 // stage's length
-function stageOf(exp, p) {
+export function stageOf(exp, p) {
   const L = lens(exp);
   if (p < L[0] || !L[1]) return { s: 0, i: p, n: L[0] };
   if (p < L[0] + L[1] || !L[2]) return { s: 1, i: p - L[0], n: L[1] };
@@ -114,14 +116,15 @@ function nextStop(exp) {
 /* Each climber has their own place on the route. exp.pitch is the pitch both have reached (the lower climber's);
    exp.up says how many pitches above it each one is. The rope lets them get MAX_GAP pitches apart and no more, and
    nobody climbs past a camp (or the top) until both are there. */
-const MAX_GAP = 2; // (was 3 until 2026-11-29: the owner wants the two kept closer together)
-const capOf = exp => (needsChoice(exp) >= 0 ? exp.pitch : Math.max(exp.pitch, nextStop(exp)));
-const posOf = (exp, id) => Math.min(exp.pitch + Math.min(MAX_GAP, Math.max(0, (exp.up || {})[id] | 0)), capOf(exp));
+export const MAX_GAP = 2; // (was 3 until 2026-11-29: the owner wants the two kept closer together)
+export const capOf = exp => (needsChoice(exp) >= 0 ? exp.pitch : Math.max(exp.pitch, nextStop(exp)));
+export const posOf = (exp, id) =>
+  Math.min(exp.pitch + Math.min(MAX_GAP, Math.max(0, (exp.up || {})[id] | 0)), capOf(exp));
 // an expedition: the pitch reached, the last camp (anchor: no fall goes below it), the hooks clipped into the wall
 // (hooks: the pitch each one is at) and the team's gear (rope = hooks left to clip)
 // where a fall from pitch `from` stops: the highest hook at or below it, or the last camp (base camp at the start)
-const fallTo = (exp, from) => Math.max(exp.anchor || 0, ...(exp.hooks || []).filter(h => h <= from));
-function newExp(n, prev) {
+export const fallTo = (exp, from) => Math.max(exp.anchor || 0, ...(exp.hooks || []).filter(h => h <= from));
+export function newExp(n, prev) {
   return {
     v: 2,
     n,
@@ -138,27 +141,27 @@ function newExp(n, prev) {
   };
 }
 // an ascent's score out of 100: the share of questions answered right, less a little for every fall and rope jerk
-const ascentScore = run =>
+export const ascentScore = run =>
   Math.max(
     0,
     Math.round((100 * (run.right || 0)) / Math.max(1, run.q || 0)) - 5 * (run.falls || 0) - 2 * (run.jerks || 0)
   );
 /* an ascent's three goals, a star each: reach the top (1), no falls (2), no hooks used (4); an ascent from before the
    goals is rated by its score */
-const GOALS = [
+export const GOALS = [
   { b: 1, name: tt("Reach the top") },
   { b: 2, name: tt("No falls") },
   { b: 4, name: tt("No hooks used") }
 ];
-const goalsOf = run => 1 | (run.falls > 0 ? 0 : 2) | (run.hu > 0 ? 0 : 4);
-const popc = g => (g & 1) + ((g >> 1) & 1) + ((g >> 2) & 1);
-const ascentStars = run => {
+export const goalsOf = run => 1 | (run.falls > 0 ? 0 : 2) | (run.hu > 0 ? 0 : 4);
+export const popc = g => (g & 1) + ((g >> 1) & 1) + ((g >> 2) & 1);
+export const ascentStars = run => {
   if (run.g != null) return popc(run.g);
   if (run.hu != null) return popc(goalsOf(run));
   const p = run.pts ?? ascentScore(run);
   return p >= 85 ? 3 : p >= 60 ? 2 : 1;
 };
-const fmtDur = ms => {
+export const fmtDur = ms => {
   const s = Math.round(ms / 1000),
     H = tt("h"),
     M = tt("min"),
@@ -169,3 +172,45 @@ const fmtDur = ms => {
       ? `${Math.floor(s / 60)} ${M} ${s % 60} ${X}`
       : `${s} ${X}`;
 };
+/* Firebase drops empty arrays/objects and nulls; restore the shape the game expects */
+export function fixTeam(t) {
+  if (!t || typeof t !== "object") return null;
+  t = clone(t);
+  t.members = t.members || {};
+  t.log = Object.values(t.log || {});
+  t.stats = t.stats || {};
+  // a team saved under the old pitch types starts this quiz climb fresh at base camp
+  if (!t.exp || t.exp.v !== 2) {
+    t.exp = newExp((t.exp?.n || 0) + 1);
+    t.round = { id: (t.round?.id || 0) + 1, phase: "ready" };
+  }
+  const e = t.exp;
+  const c = e.choice || {};
+  e.choice = [0, 1].map(i => (FORKS[i]?.[c[i]]?.tiers ? c[i] : c[i] === "B" ? "A" : null)); // (only real routes; the old second route is the one route now)
+  e.used = Object.values(e.used || {});
+  e.up = e.up && typeof e.up === "object" ? e.up : {};
+  for (const k of ["pitch", "anchor", "rope", "chalk", "scout", "anchors"]) e[k] = e[k] || 0;
+  e.hooks = Object.values(e.hooks || {})
+    .filter(n => typeof n === "number")
+    .sort((a, b) => a - b);
+  t.round = t.round || { id: 0, phase: "ready" };
+  t.round.id = t.round.id || 0;
+  t.round.votes = t.round.votes || {};
+  // a team that finished the stage-one prototype picks its route at Camp I; a camp vote is {route, bonus}
+  if (t.round.phase === "stage") t.round = { id: t.round.id + 1, phase: "camp", stage: 0, votes: {} };
+  // (an expedition starts on the map; one saved before there was a map climbs the first mountain on the second step)
+  if (t.round.phase === "ready") t.round = { id: t.round.id, phase: "map", votes: t.round.votes };
+  if (OLD_MOUNTAIN[e.m]) e.m = OLD_MOUNTAIN[e.m];
+  if (!MOUNTAINS[e.m]) e.m = t.round.phase === "map" ? null : "fernhill";
+  // (a team's record from before the maps keeps its climbs, under the mountains' names now)
+  if (t.stats.peaks)
+    for (const [k, v] of Object.entries(t.stats.peaks))
+      if (OLD_MOUNTAIN[k] && !t.stats.peaks[OLD_MOUNTAIN[k]]) {
+        t.stats.peaks[OLD_MOUNTAIN[k]] = v;
+        delete t.stats.peaks[k];
+      }
+  if (t.stats.best && OLD_MOUNTAIN[t.stats.best.m]) t.stats.best.m = OLD_MOUNTAIN[t.stats.best.m];
+  for (const [k, v] of Object.entries(t.round.votes)) if (!v || typeof v !== "object") delete t.round.votes[k];
+  for (const k of ["order", "cut"]) if (t.round[k]) t.round[k] = Object.values(t.round[k]);
+  return t;
+}

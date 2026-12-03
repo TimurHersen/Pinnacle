@@ -1,3 +1,8 @@
+import { MAPS } from "../data/content.js";
+import { $, S } from "../core/base.js";
+import { currentMap, mapDone, mapOpen, nextOn } from "../rules/route.js";
+import { lookMap, mapImg, placePop, popAway, renderWorld } from "./map-panel.js";
+import { MAPFX } from "./map-fx.js";
 // where the map goes: the whole window, or (a phone on its side, where the question box is a column down the left)
 // the part beside the box; `vis` is how much of its height the question box leaves uncovered
 function mapRect() {
@@ -13,14 +18,14 @@ function mapRect() {
     ? { x: m.right, y: 0, w: W - m.right, h: H, vis: H }
     : { x: 0, y: 0, w: W, h: H, vis: m.height > 0 ? Math.max(120, m.top) : H };
 }
-function mapShape() {
+export function mapShape() {
   const R = mapRect();
   return (R.cw || R.w) / R.h < 1 ? "tall" : "wide";
 }
 // the painting covers its space, at a whole number of device pixels per painted pixel where that still keeps all
 // three mountains in view; it is slid so the mountains sit clear of the top bar and, if it can, the camp stays
 // above the question box
-function fitWorld() {
+export function fitWorld() {
   const el = $("#world"),
     map = el && S.liveMap && S.liveMap.isConnected ? S.liveMap : null;
   if (!map || el.hidden) return;

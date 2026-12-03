@@ -1,3 +1,10 @@
+import { tt } from "../core/i18n.js";
+import { $, S, esc, fb, memberIds, partnerId, toast } from "../core/base.js";
+import { TV, qrHtml } from "./lobby.js";
+import { ICON } from "./icons.js";
+import { SIM } from "./menu.js";
+import { ptag, renderBar } from "./render.js";
+import { sfx } from "../audio/sfx.js";
 /* the rope radio: messages and quick calls between the two, kept beside the round's answers (answers/<team>/<round>/_talk) */
 const talkOf = () =>
   Object.values(S.answers._talk || {})
@@ -20,7 +27,7 @@ function renderTvJoin(t) {
     ${full ? "" : `<div class="tvqr small">${qrHtml(t.code)}</div>`}
     <div class="tvwho">${ids.map(i => `<span class="climber"><i class="dot ${S.online.has(i) ? "on" : ""}"></i>${ptag(t, i)} · ${esc(S.names[i] || tt("Climber"))}</span>`).join("")}${full ? "" : `<span class="climber"><i class="dot"></i>${tt("Waiting for a second climber")}</span>`}</div>`;
 }
-function renderRadio(t) {
+export function renderRadio(t) {
   if (TV()) {
     renderTvJoin(t);
     return;
@@ -64,7 +71,7 @@ function renderRadio(t) {
 }
 // on a phone the radio is tucked away behind its button in the bar: opening it shows it under the question, and a
 // message that comes in while it's shut pops up as a bubble over the climb and leaves a dot on the button
-function toggleRadio(open) {
+export function toggleRadio(open) {
   const el = $("#radio");
   if (!el) return;
   S.radioOpen = open ?? !S.radioOpen;
@@ -101,7 +108,7 @@ async function sendTalk(text) {
     toast(tt("Couldn't send that over the radio."));
   }
 }
-function updateRadio(t) {
+export function updateRadio(t) {
   if (TV()) {
     renderTvJoin(t);
     return;

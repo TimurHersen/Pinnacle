@@ -1,5 +1,7 @@
+import { clamp, lerp, mk } from "./pixels.js";
+import { OUTLINE, SKIN, ik } from "./climber-art.js";
 // sprite box and the hips' place in it; HANG is where the near hand sits (from the hips) when hanging on a hold
-const SPR = { W: 76, H: 100, hx: 34, hy: 58 },
+export const SPR = { W: 76, H: 100, hx: 34, hy: 58 },
   HANG = [21, -46],
   LEG = 38;
 // a move up the wall over time 0..1: still while the hand reaches (the first 42%), then a smooth heave up
@@ -8,7 +10,7 @@ const REACH_PULL = k => {
   const t = (k - 0.42) / 0.58;
   return t * t * (3 - 2 * t);
 };
-const POSES = {
+export const POSES = {
   hang: { hn: [21, -46], hf: [19, -36], fn: [13, 22], ff: [10, 11], lean: 14 },
   reachL: { hn: [22, -52], hf: [19, -30], fn: [13, 26], ff: [13, 8], lean: 12, eff: 1 },
   reachR: { hn: [19, -30], hf: [22, -51], fn: [13, 8], ff: [13, 26], lean: 12, eff: 1 },
@@ -28,11 +30,11 @@ const POSES = {
   fall1: { hn: [-13, -38], hf: [18, -34], fn: [-10, 22], ff: [13, 19], lean: -12, oh: 1 },
   fall2: { hn: [-5, -46], hf: [19, -24], fn: [8, 26], ff: [-13, 16], lean: -6, oh: 1 }
 };
-function hexRGB(h) {
+export function hexRGB(h) {
   const n = parseInt(h.slice(1, 7), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
-function tone(h, k) {
+export function tone(h, k) {
   const c = hexRGB(h),
     t = k < 0 ? [20, 12, 10] : [255, 250, 232],
     a = Math.abs(k);
@@ -48,7 +50,7 @@ function tone(h, k) {
   );
 }
 const farOf = p => ({ l: p.m, m: p.d, d: tone(p.d, -0.35), plaid: p.plaid });
-function pixelSprite(L, pose, o) {
+export function pixelSprite(L, pose, o) {
   const P = POSES[pose] || POSES.stand,
     { W, H } = SPR,
     out = new Array(W * H).fill(null);

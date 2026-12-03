@@ -1,3 +1,4 @@
+import { LANG, tt } from "../core/i18n.js";
 /* ============================== MADE-UP-ON-THE-SPOT QUESTIONS ==============================
    Three kinds of question built from real mountains' heights, so they never run out:
      higher  two peaks, which is higher? (two answers, so no chalk)
@@ -62,7 +63,7 @@ const GEN_GAP = { 1: [0.4, 9], 2: [0.18, 0.4], 3: [0.07, 0.18], 4: [0, 0.07] };
 const gapOf = (a, b) => Math.abs(PEAKS[a][1] - PEAKS[b][1]) / Math.max(PEAKS[a][1], PEAKS[b][1]);
 const GEN_KINDS = t =>
   t <= 1 ? ["higher", "higher", "order"] : t === 2 ? ["higher", "order", "near"] : ["higher", "order", "near", "near"];
-function genQuiz(tier) {
+export function genQuiz(tier) {
   const kind = GEN_KINDS(tier)[Math.floor(Math.random() * GEN_KINDS(tier).length)],
     n = PEAKS.length,
     [lo, hi] = GEN_GAP[tier] || GEN_GAP[2];
@@ -88,7 +89,7 @@ function genQuiz(tier) {
   }
   return genById("gen:higher:0.33", tier);
 }
-function genById(id, tier) {
+export function genById(id, tier) {
   const [, kind, arg] = id.split(":"),
     ix = arg.split(".").map(Number),
     P = ix.map(i => PEAKS[i]);

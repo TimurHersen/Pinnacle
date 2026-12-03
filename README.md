@@ -6,14 +6,15 @@ Play it at **https://timurhersen.github.io/Pinnacle/**
 
 ## How it works
 
-- Plain HTML, CSS and JavaScript with no build step: `index.html` loads the stylesheets in `css/` and the scripts in
-  `js/` in order (its lists are the load order). One job per file, in folders by kind:
+- Plain HTML, CSS and JavaScript with no build step: `index.html` loads the stylesheets in `css/` in order, and the
+  game's ES modules in `js/` (each file imports by name what it uses; the list there is the order they are started
+  in). One job per file, in folders by kind:
   - `js/data/`: the route and the maps (`content.js`: six painted regions in `assets/maps/`, six mountains each,
     along a trail of four stops) and the questions (`quiz.js`, each with a hint and a line shown with the answer).
     Each mountain's difficulty, time per question, hooks and heights follow from how far along the maps it is.
   - `js/rules/`: how a climb works: the route, picking and making questions, judging a round, the player's actions,
     the profile, points and badges.
-  - `js/core/`: state, storage, the database, languages (`i18n.js`) and the game's tick. `js/net/`: the team
+  - `js/core/`: state, storage (`store.js`), the database, languages (`i18n.js`) and the game's tick. `js/net/`: the team
     session, accounts and leaderboards.
   - `js/ui/`: the title screen, the lobby, the panels, the living map (`map-fx.js`), the menu, radio, tips and profile.
   - `js/scene/`: the pixel-art climb on a `<canvas>` (one canvas pixel per art pixel, scaled up by a whole number):

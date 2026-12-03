@@ -1,3 +1,4 @@
+import { ALT } from "../data/content.js";
 /* ============================== SCENE ==============================
    The climb as true pixel art. The canvas holds one pixel per art pixel and the browser scales it up by a whole
    number with hard edges, so every pixel on screen (sky, rock, sprites, text) is the same size. Nothing is
@@ -5,19 +6,19 @@
    World units are art pixels: x = 0 is the cliff's left edge, y = 0 the base-camp meadow, negative going up.
    The valley (sky, clouds, ranges, lake, forest) is screen-space parallax that sinks as the team climbs.
    Event animations play off round.result, so both partners see the same climb. */
-const WK = 0.8,
+export const WK = 0.8,
   HS = 16,
   CHK = 128;
-const WY = a => -(a - ALT.base) * WK,
+export const WY = a => -(a - ALT.base) * WK,
   TOPY = WY(ALT.top);
-const IDX_C1 = Math.round(-WY(ALT.c1) / HS),
+export const IDX_C1 = Math.round(-WY(ALT.c1) / HS),
   IDX_C2 = Math.round(-WY(ALT.c2) / HS),
   IDX_TOP = Math.round(-TOPY / HS);
-const RM = matchMedia("(prefers-reduced-motion: reduce)");
-const INK = "#141018",
+export const RM = matchMedia("(prefers-reduced-motion: reduce)");
+export const INK = "#141018",
   PXFONT = '"Pinnacle Pixel",monospace',
   PXSIZE = 16; // (Jersey 10 at its own pixel size: every pixel lands whole)
-const FX = {
+export const FX = {
   cv: null,
   g: null,
   W: 1,
@@ -58,4 +59,4 @@ const FX = {
   text: new Map(),
   poofs: []
 };
-const DEMO = { choice: ["A", "A"] };
+export const DEMO = { choice: ["A", "A"] };

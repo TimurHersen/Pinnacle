@@ -1,4 +1,4 @@
-"use strict";
+import { I18N } from "../core/i18n.js";
 /* Türkçe: the game's words in Turkish, by the English phrase (see js/core/i18n.js). A {slot} stands for a part that changes
    (a name, a number); keep each slot, it may move. Phrases avoid putting a Turkish suffix straight onto a slot (a name
    or a number takes different endings by its own vowels), so "Mola: {camp}" rather than "{camp}'da mola".

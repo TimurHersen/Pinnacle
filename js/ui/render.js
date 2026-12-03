@@ -1,3 +1,24 @@
+import { tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { LS } from "../core/store.js";
+import { $, S, SUSPENSE_MS, asset, esc, fmt, memberIds, nameOf, now, partnerId } from "../core/base.js";
+import { MAX_GAP, MT, altOf, currentMap, posOf, stageOf } from "../rules/route.js";
+import { PAD, TV } from "./lobby.js";
+import { ICON, pix } from "./icons.js";
+import { portrait } from "./portraits.js";
+import { invite } from "./menu.js";
+import { answerView, flipFirst, flipLast, readyView, revealView } from "./panels.js";
+import { mapView, renderWorld, viewMap } from "./map-panel.js";
+import { campView, summitView } from "./camp-summit.js";
+import { renderRadio } from "./radio.js";
+import { updateDynamic, wirePanel } from "./panel-wiring.js";
+import { coach, revealNow } from "./tips.js";
+import { climberSeen } from "../rules/badges.js";
+import { charCheck, charOf } from "./climber-select.js";
+import { buzz, sfx } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
+import { LOOK } from "../scene/climber-art.js";
+import { drawTopo } from "../scene/director.js";
 /* ============================== RENDER ==============================
    As in the concept sheet: the climb fills the screen, the HUD sits along the top (both climbers' portraits and
    roles, the team's hooks as hearts, the gear row, altitude and rope), and the question interface is a framed panel
@@ -28,7 +49,7 @@ ICON.scout = pix([
   "...kggk...",
   "....kk...."
 ]);
-function renderBar() {
+export function renderBar() {
   const t = S.team;
   if (!t) {
     $("#teambar").innerHTML = "";
@@ -49,7 +70,7 @@ function renderBar() {
   }
   $("#homeBtn").hidden = false;
 }
-function render() {
+export function render() {
   const t = S.team;
   if (!t) return;
   renderBar();
@@ -112,14 +133,14 @@ function render() {
   coach(t);
 }
 // who leads this pitch (or the next one, between pitches)
-function leaderOf(t) {
+export function leaderOf(t) {
   const r = t.round,
     ids = memberIds(t);
   return ["pre", "answer", "reveal"].includes(r.phase) ? r.leader : ids[(r.id + 1) % ids.length];
 }
 // player 1 (who made the team) climbs in red, player 2 in yellow
-const lookOf = (t, id) => (memberIds(t).indexOf(id) > 0 ? LOOK.mate : LOOK.me);
-const ptag = (t, id) => "P" + (memberIds(t).indexOf(id) + 1);
+export const lookOf = (t, id) => (memberIds(t).indexOf(id) > 0 ? LOOK.mate : LOOK.me);
+export const ptag = (t, id) => "P" + (memberIds(t).indexOf(id) + 1);
 function renderHud(t) {
   const e = t.exp,
     ids = memberIds(t),
@@ -156,16 +177,16 @@ function renderHud(t) {
   }
 }
 // seconds left on a question's clock: more than its length during the count before it starts, below zero once it's over
-function remaining(r) {
+export function remaining(r) {
   return (r.startedAt + r.dur * 1000 - now()) / 1000;
 }
-const clock = rem => {
+export const clock = rem => {
   const s = Math.max(0, Math.ceil(rem));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 // the question panel's picture: the mountain being climbed, cut from the map at its own pixel size (the camp while
 // the team is still choosing)
-function panelArt(t) {
+export function panelArt(t) {
   const m = t.exp.m && MOUNTAINS[t.exp.m],
     A = MAPS[m ? m.map : currentMap(t)].art.wide,
     [cx, cy] = m ? [A.pins[m.id][0], A.pins[m.id][1] + 26] : A.camp;
@@ -174,15 +195,15 @@ function panelArt(t) {
   return `<div class="qart"><i style="background-image:url('${asset(A.src)}');background-position:${-x}px ${-y}px"></i></div>`;
 }
 // difficulty as filled and empty triangles: k of n (questions and routes out of 4, mountains out of 3)
-const tierMarks = (k, n = 4) =>
+export const tierMarks = (k, n = 4) =>
   `<span class="tier" aria-label="difficulty ${k} of ${n}">${"▲".repeat(k)}<i>${"▲".repeat(n - k)}</i></span>`;
 // "Stage 2 · Pitch 3/5": where a pitch sits on the whole climb
-const pitchLabel = (e, p) => {
+export const pitchLabel = (e, p) => {
   const so = stageOf(e, p);
   return tt("Stage {s} · Pitch {i}/{n}", { s: so.s + 1, i: Math.min(so.i + 1, so.n), n: so.n });
 };
 
-function renderPanel(t) {
+export function renderPanel(t) {
   const r = t.round,
     e = t.exp,
     panel = $("#panel"),

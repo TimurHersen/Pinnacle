@@ -1,6 +1,9 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { ACCT } from "./account.js";
+import { FB, S, acctWait, esc, fb } from "../core/base.js";
+import { fmtDur } from "../rules/route.js";
 /* ---------- leaderboards ---------- */
-const weekOf = (ms = Date.now()) => "w" + Math.floor((ms / 864e5 + 3) / 7); // (weeks start on Monday, UTC)
+export const weekOf = (ms = Date.now()) => "w" + Math.floor((ms / 864e5 + 3) / 7); // (weeks start on Monday, UTC)
 async function lbPut(path, entry) {
   try {
     const old = await fb.get(path);
@@ -9,7 +12,7 @@ async function lbPut(path, entry) {
     delete LBC[path.split("/").slice(0, -1).join("/")];
   } catch (e) {}
 }
-function lbSubmit(t) {
+export function lbSubmit(t) {
   const e = t.exp,
     run = e.run,
     code = t.code || S.code;
@@ -51,7 +54,7 @@ function lbRows(rows, empty) {
   return `<ol class="lbl">${rows.map((x, i) => `<li class="${x.code === S.code ? "me" : ""}"><i>${i + 1}</i><b>${esc(x.name)}</b><span>${fmtDur(x.ms)}</span></li>`).join("")}</ol>`;
 }
 // fill a board in place: from what's known at once, then again when the fresh one arrives (if it's still on screen)
-function lbFill(el, path, empty) {
+export function lbFill(el, path, empty) {
   if (!el) return;
   const c = LBC[path];
   el.innerHTML = lbRows(c && c.rows, empty);

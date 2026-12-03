@@ -1,5 +1,23 @@
+import { LANG, tt, upper } from "../core/i18n.js";
+import { ALT, FORKS, MAPS } from "../data/content.js";
+import { S, esc, fmt, memberIds, nameOf, toast } from "../core/base.js";
+import { GOALS, MT, ascentStars, fmtDur, goalsOf, mAlt, needsChoice, stageTiers } from "../rules/route.js";
+import { BONUS } from "../rules/actions.js";
+import { TV } from "./lobby.js";
+import { ICON, stars } from "./icons.js";
+import { SIM } from "./menu.js";
+import { leaderOf } from "./render.js";
+import { frameQ } from "./panels.js";
+import { PF } from "./title.js";
+import { FX, TOPY } from "../scene/state.js";
+import { C, R0, hash } from "../scene/pixels.js";
+import { ART } from "../scene/art.js";
+import { SX } from "../scene/cliff.js";
+import { LOOK, boxOf } from "../scene/climber-art.js";
+import { pennant } from "../scene/camp-art.js";
+import { paintView } from "../scene/paint.js";
 // at camp: a row of cards, the extra gear; each climber's pick is shown under the cards
-function campView(t) {
+export function campView(t) {
   const r = t.round,
     s = r.stage ?? needsChoice(t.exp),
     F = FORKS[s],
@@ -28,7 +46,7 @@ function campView(t) {
 }
 // the end of the expedition: the summit, how the team climbed (a grade in stars, the numbers behind it), and a way
 // to tell someone
-function summitView(t) {
+export function summitView(t) {
   const e = t.exp,
     st = e.run || {},
     two = memberIds(t).length > 1;
@@ -192,7 +210,7 @@ function summitCard(t) {
   og.drawImage(c, 0, 0, W * 4, H * 4);
   return out;
 }
-async function shareSummit() {
+export async function shareSummit() {
   const t = S.team;
   if (!t) return;
   const st = t.exp.run || {},

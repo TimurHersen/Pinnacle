@@ -1,14 +1,20 @@
+import { tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { QUIZ } from "../data/quiz.js";
+import { genById } from "./quiz-gen.js";
+import { MT, stageTiers } from "./route.js";
+import { clamp } from "../scene/pixels.js";
 /* ============================== QUESTION PICK ============================== */
 // the pitch's question: from this mountain's pool at the pitch's difficulty (set by the route: easy at the foot of
 // the wall, hardest on the summit push), one the team hasn't had lately
-function tierAt(exp, p) {
+export function tierAt(exp, p) {
   const T = [...stageTiers(exp, 0), ...(stageTiers(exp, 1) || []), ...(stageTiers(exp, 2) || [])];
   return clamp((T[p] || 3) + MT(exp).tier, 1, 4);
 }
 /* a question of the pitch's tier, one the team hasn't had lately. Each map leans on its own theme (Greenvale on nature,
    Jade Peaks on animals…): about half the questions come from it, while there are fresh ones */
 const THEME_SHARE = 0.5;
-function pickQuiz(tier, used, theme) {
+export function pickQuiz(tier, used, theme) {
   const pool = QUIZ.filter(q => q.tier === tier);
   let fresh = pool.filter(q => !used.includes(q.id));
   if (!fresh.length) fresh = pool;
@@ -18,13 +24,14 @@ function pickQuiz(tier, used, theme) {
   }
   return fresh[Math.floor(Math.random() * fresh.length)];
 }
-const themeOf = exp => (exp.daily ? "" : (MAPS[MT(exp).map] || {}).theme || "");
-const quizById = id => (typeof id === "string" && id.startsWith("gen:") ? genById(id) : QUIZ.find(q => q.id === id));
+export const themeOf = exp => (exp.daily ? "" : (MAPS[MT(exp).map] || {}).theme || "");
+export const quizById = id =>
+  typeof id === "string" && id.startsWith("gen:") ? genById(id) : QUIZ.find(q => q.id === id);
 /* the daily climb: one short route a day, the same for every team: the same mountain, the same way up (no route to
    choose at the camps) and the same questions in the same order (the nth question of a tier is the same for all).
    The day is the UTC date, so it changes at the same moment everywhere. */
-const DAILY = { len: 0.4, route: ["A", "A"] };
-const dayOf = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
+export const DAILY = { len: 0.4, route: ["A", "A"] };
+export const dayOf = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
 function seedOf(str) {
   let h = 2166136261;
   for (const c of str) {
@@ -44,11 +51,11 @@ function seeded(seed) {
   };
 }
 // (a medium mountain from the second to the fourth map, so it's a fair test whoever climbs it)
-function dailyMtn(day) {
+export function dailyMtn(day) {
   const ks = Object.keys(MOUNTAINS).filter(k => MOUNTAINS[k].map >= 1 && MOUNTAINS[k].map <= 3);
   return ks[seedOf("m" + day) % ks.length];
 }
-function dailyQuiz(day, tier, k) {
+export function dailyQuiz(day, tier, k) {
   const pool = QUIZ.filter(q => q.tier === tier),
     R = seeded(seedOf(day + ":" + tier)),
     a = pool.slice();
@@ -63,21 +70,21 @@ function dailyQuiz(day, tier, k) {
      loose  loose rock: hooks clipped within two pitches below won't hold, so a fall goes further
      calm   a calm spell: the hint is shown for free
    Never on a climb's very first pitch, nor on a daily climb */
-const EVENTS = {
+export const EVENTS = {
   storm: { name: tt("Storm"), text: tt("A storm rolls in: less time on the clock."), cut: 0.6 },
   loose: { name: tt("Loose rock"), text: tt("Loose rock: hooks in the last two pitches won't hold a fall.") },
   calm: { name: tt("Calm spell"), text: tt("A calm spell: the hint is free.") }
 };
 const EVENT_SHARE = 0.15;
-function rollEvent(exp) {
+export function rollEvent(exp) {
   if (!exp.pitch || exp.daily || Math.random() >= EVENT_SHARE) return null;
   const k = Object.keys(EVENTS);
   return k[Math.floor(Math.random() * k.length)];
 }
 // about one pitch in five gets a question made from real peaks' heights (see genQuiz)
-const GEN_SHARE = 0.2;
+export const GEN_SHARE = 0.2;
 // the four options in a fresh order for a round: order[i] is the option shown in slot i (option 0 is the right one)
-function shuffled4(n = 4) {
+export function shuffled4(n = 4) {
   const a = [...Array(n).keys()];
   for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -85,4 +92,4 @@ function shuffled4(n = 4) {
   }
   return a;
 }
-const LETTERS = "ABCD";
+export const LETTERS = "ABCD";

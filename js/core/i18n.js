@@ -1,4 +1,3 @@
-"use strict";
 /* ============================== LANGUAGES ==============================
    The game is written in English; every phrase a player reads goes through tt() (not t: much of the game calls the
    rope team t). With another language chosen, tt() looks the English phrase up in that language's dictionary (js/lang/<code>.js, I18N[code]) and falls back to the
@@ -8,13 +7,13 @@
    partners can climb in different languages, since a question is chosen by id and the right answer by position.
    Map and mountain names stay as they are in every language (the owner's choice): they are names, like the game's.
    The language is this device's choice (Settings), first guessed from the phone's own language. */
-const LANGS = [
+export const LANGS = [
   { id: "en", name: "English" },
   { id: "tr", name: "Türkçe" }
 ];
-const I18N = {},
-  I18NQ = {};
-const LANG = (() => {
+export const I18N = {},
+  I18NQ = { tr: window.I18NQ_TR || {} }; // (js/lang/tr-quiz.js, loaded before the game only for Turkish)
+export const LANG = (() => {
   let v = null;
   try {
     v = JSON.parse(localStorage.getItem("pinnacle.lang"));
@@ -26,7 +25,7 @@ const LANG = (() => {
   return n.some(x => x.startsWith("tr")) ? "tr" : "en";
 })();
 if (typeof document !== "undefined" && document.documentElement) document.documentElement.lang = LANG;
-function tt(s, vars) {
+export function tt(s, vars) {
   const d = I18N[LANG];
   let o = (d && d[s]) || s;
   if (vars) o = o.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
@@ -34,11 +33,11 @@ function tt(s, vars) {
 }
 // a count with its noun: tn(n,"{n} pitch","{n} pitches") (Turkish nouns don't take a plural after a number, so its
 // dictionary gives the same phrase for both)
-const tn = (n, one, many, vars) => tt(n === 1 ? one : many, { n, ...(vars || {}) });
+export const tn = (n, one, many, vars) => tt(n === 1 ? one : many, { n, ...(vars || {}) });
 // capitals the language's own way (Turkish: i → İ, ı → I)
-const upper = s => String(s).toLocaleUpperCase(LANG === "tr" ? "tr-TR" : "en-GB");
+export const upper = s => String(s).toLocaleUpperCase(LANG === "tr" ? "tr-TR" : "en-GB");
 // a question in this phone's language, where it has been translated (the options in the same order as the English)
-function quizText(q) {
+export function quizText(q) {
   const x = q && (I18NQ[LANG] || {})[q.id];
   if (!x) return q;
   return {
@@ -49,7 +48,7 @@ function quizText(q) {
     x: x.x || q.x
   };
 }
-function setLang(id) {
+export function setLang(id) {
   if (!LANGS.some(l => l.id === id) || id === LANG) return;
   try {
     localStorage.setItem("pinnacle.lang", JSON.stringify(id));

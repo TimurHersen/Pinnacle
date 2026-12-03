@@ -1,8 +1,13 @@
+import { upper } from "../core/i18n.js";
+import { sfx } from "../audio/sfx.js";
+import { PF } from "../ui/title.js";
+import { FX, INK, RM } from "./state.js";
+import { C, R0, mk, rect } from "./pixels.js";
 /* ---------- particles and pop-up words ---------- */
 function emit(p) {
   if (FX.parts.length < 300 && !RM.matches) FX.parts.push(p);
 }
-function puff(x, y) {
+export function puff(x, y) {
   for (let i = 0; i < 4; i++)
     emit({
       k: "chalk",
@@ -15,7 +20,7 @@ function puff(x, y) {
       m: 0.7
     });
 }
-function pebbles(r) {
+export function pebbles(r) {
   for (let i = 0; i < 6; i++)
     emit({
       k: "peb",
@@ -28,7 +33,7 @@ function pebbles(r) {
       m: 1.8
     });
 }
-function pop(r, text) {
+export function pop(r, text) {
   if (RM.matches) return;
   FX.pops.push({ x: r.N.x, y: r.N.y - 58, text, t: 0 });
   sfx("pop");
@@ -63,7 +68,7 @@ function wordSprite(text) {
   FX.text.set(key, c);
   return c;
 }
-function stepParts(dt) {
+export function stepParts(dt) {
   FX.parts = FX.parts.filter(p => {
     p.l -= dt;
     p.vy += p.g * dt;
@@ -77,7 +82,7 @@ function stepParts(dt) {
   });
   FX.pops = FX.pops.filter(p => (p.t += dt) < 1.1);
 }
-function drawParts(g, ox, oy, t) {
+export function drawParts(g, ox, oy, t) {
   for (const p of FX.parts) {
     const a = p.l / p.m,
       x = R0(p.x) + ox,

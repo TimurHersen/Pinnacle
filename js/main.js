@@ -1,3 +1,17 @@
+import { tt } from "./core/i18n.js";
+import { LS } from "./core/store.js";
+import { $, S, fb, memberIds, toast } from "./core/base.js";
+import { fixTeam, lens, posOf, stageOf } from "./rules/route.js";
+import { startPitch } from "./rules/actions.js";
+import { renderLobby } from "./ui/lobby.js";
+import { goLobby, openScreen, openTeam } from "./net/session.js";
+import { openMenu } from "./ui/menu.js";
+import { toggleRadio } from "./ui/radio.js";
+import { tapNext } from "./ui/tips.js";
+import { charOf } from "./ui/climber-select.js";
+import { FX } from "./scene/state.js";
+import { artReady } from "./scene/climber-art.js";
+import { DIR } from "./scene/director.js";
 /* ============================== BOOT ============================== */
 // the page's own words (index.html), in this phone's language
 for (const [sel, attr, en] of [
@@ -119,3 +133,5 @@ $("#radioBtn").onclick = () => toggleRadio();
 // the service worker (sw.js): installed once the game has loaded, never in test mode
 if ("serviceWorker" in navigator && !window.TEST && location.protocol === "https:")
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+// what test.html and the QA scripts (tools/qa) reach into the game for, from outside its modules
+Object.assign(window, { S, FX, DIR, fb, posOf, memberIds, tapNext, openMenu, fixTeam, lens, stageOf, startPitch });

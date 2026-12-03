@@ -1,8 +1,8 @@
-"use strict";
+import { tt } from "../core/i18n.js";
 /* A small QR code maker (byte mode, versions 1 to 6, error correction M, or L when the text is too long for M),
    enough for a join link. QR.matrix(text) gives the modules as rows of 0/1 (no quiet zone), or null if the text is
    too long; QR.svg(text) draws them as an SVG with the quiet zone round it. */
-const QR = (() => {
+export const QR = (() => {
   // per version: total codewords; for M and L: error-correction words per block, and the data words of each block
   const V = [
     null,

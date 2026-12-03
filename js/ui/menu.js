@@ -1,6 +1,16 @@
+import { tt } from "../core/i18n.js";
+import { $, S, esc, fb, memberIds, now, toast } from "../core/base.js";
+import { fmtDur } from "../rules/route.js";
+import { guarded } from "../rules/actions.js";
+import { logLine, logText, settingsHtml, syncSettings } from "./settings.js";
+import { TV, inviteLink } from "./lobby.js";
+import { goLobby, updateOnline } from "../net/session.js";
+import { ICON, mapHtml, stars } from "./icons.js";
+import { askNotify } from "./join-notice.js";
+import { sfx } from "../audio/sfx.js";
 /* ============================== THE MENU ==============================
    Over the climb: the route map, the team's record and log, the settings, the invite and the way out. */
-function openMenu() {
+export function openMenu() {
   const t = S.team,
     el = $("#menu");
   if (!t || !el) return;
@@ -39,9 +49,9 @@ function openMenu() {
 /* A simulated partner, for trying the two-climber game alone: a member of the team (id SIM) that this player's
    game answers for, right as often as the chosen hit rate, and that votes the way this player does on the map and
    at camp. A real partner who joins takes its place on the rope. */
-const SIM = "sim",
+export const SIM = "sim",
   SIM_RATES = [25, 50, 75, 100];
-const simOf = t => (t && t.members && t.members[SIM] && t.members[SIM].sim != null ? t.members[SIM] : null);
+export const simOf = t => (t && t.members && t.members[SIM] && t.members[SIM].sim != null ? t.members[SIM] : null);
 function simHtml(t) {
   const sm = simOf(t),
     n = memberIds(t).length;
@@ -80,7 +90,7 @@ function setSim(rate) {
   });
 }
 // (run from the tick, by the one real climber: the stand-in's answer a few seconds into the question, and its votes)
-function simTick(t) {
+export function simTick(t) {
   const sm = simOf(t);
   if (!sm || !t.members[S.uid]) return;
   const r = t.round;
@@ -122,7 +132,7 @@ function simTick(t) {
     }
   }
 }
-function closeMenu() {
+export function closeMenu() {
   const el = $("#menu");
   if (el && !el.hidden) {
     el.hidden = true;
@@ -134,7 +144,7 @@ addEventListener("keydown", e => {
 });
 // the invite: on a phone it goes out through the share sheet (messages, mail…); elsewhere the link is copied. Sending
 // it is when the player leaves the game to wait, so that's when the game asks to tell them when their partner joins
-async function invite() {
+export async function invite() {
   const t = S.team;
   if (!t) return;
   const l = inviteLink(t.code);

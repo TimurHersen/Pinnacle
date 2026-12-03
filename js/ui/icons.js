@@ -1,3 +1,7 @@
+import { tt } from "../core/i18n.js";
+import { ALT, FORKS } from "../data/content.js";
+import { fmt } from "../core/base.js";
+import { ascentStars, campStops, lens, mAlt, stageTiers, total } from "../rules/route.js";
 /* ============================== PIXEL UI ART ==============================
    Small pixel icons drawn from character grids (one letter per pixel), a pixel vignette for each pitch type,
    and climber portraits cropped from the same sprites the scene uses. */
@@ -19,7 +23,7 @@ const PXPAL = {
   s: "#9fd0f0",
   S: "#3c78b4"
 };
-function pix(rows) {
+export function pix(rows) {
   const h = rows.length,
     w = rows[0].length;
   let r = "";
@@ -30,7 +34,7 @@ function pix(rows) {
   );
   return `<svg class="px" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 }
-const ICON = {
+export const ICON = {
   // a hook (a bold gold crook), and a spent one in grey
   // a hook: a carabiner, its gate in gold (and a spent one in grey)
   hook: pix([
@@ -174,29 +178,8 @@ const ICON = {
     ".ccccccc."
   ])
 };
-// a head-and-shoulders portrait cut from the climber's front view (or, until that loads, its painted standing sprite)
-const PORT = new Map();
-function portrait(L) {
-  if (PORT.has(L)) return PORT.get(L);
-  const art = L.art && L.art.ready,
-    c = document.createElement("canvas");
-  c.width = c.height = 24;
-  const g = c.getContext("2d");
-  g.fillStyle = "#4479c6";
-  g.fillRect(0, 0, 24, 24);
-  g.fillStyle = "#7cafe0";
-  g.fillRect(0, 16, 24, 8);
-  if (art) {
-    const im = L.art.front,
-      b = boxOf(im);
-    g.drawImage(im, ((b.x0 + b.x1) >> 1) - 12, b.y0 - 2, 24, 24, 0, 0, 24, 24);
-  } else g.drawImage(pixelSprite(L, "stand", {}), SPR.hx - 9, SPR.hy - 45, 24, 24, 0, 0, 24, 24);
-  const u = c.toDataURL();
-  if (art) PORT.set(L, u);
-  return u;
-}
 // the expedition as a map: base camp to summit through both camps, every pitch's state
-function mapHtml(t) {
+export function mapHtml(t) {
   const e = t.exp,
     L = lens(e),
     tot = total(e),
@@ -231,7 +214,9 @@ function mapHtml(t) {
     ${stop(ICON.tent, tt("Base camp"), mAlt(e, ALT.base), 0)}</div>
     <div class="mlegend"><span><span class="pit done"></span> ${tt("climbed")}</span><span><span class="pit now" style="animation:none"></span> ${tt("this pitch")}</span><span>${ICON.hook} ${tt("hook")}</span></div>`;
 }
-const stars = run => {
+export const stars = run => {
   const n = ascentStars(run);
   return `<span class="stars" role="img" aria-label="${tt("{n} of 3 stars", { n })}">${ICON.star.repeat(n)}${ICON.starOff.repeat(3 - n)}</span>`;
 };
+export const starRow = n =>
+  `<span class="srow" role="img" aria-label="${tt("{n} of 3 stars", { n })}">${[0, 1, 2].map(i => (i < n ? ICON.star : ICON.starOff)).join("")}</span>`;

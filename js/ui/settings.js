@@ -1,9 +1,15 @@
+import { LANG, LANGS, setLang, tt } from "../core/i18n.js";
+import { LS } from "../core/store.js";
+import { $, toast } from "../core/base.js";
+import { resetTips } from "./tips.js";
+import { SND, sfx, sndVolumes } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
 /* ============================== LOBBY ============================== */
 // the settings rows (title screen and the climb's menu): each button mirrors its switch and flips it on a click
 /* ---------- getting the app: Pinnacle installs from the browser (manifest + sw.js). Chrome, Edge and Android offer an
    install prompt, kept here until the player asks for it; Safari on iPhone and iPad has none, so the card shows its two
    steps instead. Once it's installed (or opened from the home screen) the menu item goes. ---------- */
-const APP = {
+export const APP = {
   evt: null,
   installed: () =>
     LS.get("installed", 0) === 1 ||
@@ -24,7 +30,7 @@ addEventListener("appinstalled", () => {
   toast(tt("Pinnacle is on your home screen."));
 });
 const SHARE_ICON = `<svg class="shareic" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1v10M4.5 4.5 8 1l3.5 3.5M5 7H2v10h12V7h-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
-function appHtml() {
+export function appHtml() {
   if (APP.installed())
     return `<p class="note">${tt("Pinnacle is installed. Open it from your home screen for the full-screen game.")}</p>`;
   const why = `<p class="note">${tt("Put Pinnacle on your home screen: it opens full screen like any other app, starts faster and copes with a weak connection. Nothing to download from a store.")}</p>`;
@@ -57,7 +63,7 @@ document.addEventListener("click", async e => {
   appSync();
 });
 
-function settingsHtml() {
+export function settingsHtml() {
   return `<div class="setrow"><label for="langSel">${tt("Language")}</label><select id="langSel" class="langsel">${LANGS.map(l => `<option value="${l.id}" ${l.id === LANG ? "selected" : ""}>${l.name}</option>`).join("")}</select></div>
   <div class="setrow">${tt("Tips")} <button class="btn ghost" data-set="tips">${tt("Show again")}</button></div>
   <div class="setrow">${tt("Sound")} <button class="btn ghost" data-set="snd"></button></div>
@@ -73,8 +79,8 @@ document.addEventListener("change", e => {
 });
 // a line of the expedition log: kept in English in the team, which both phones read, with the phrase and its parts,
 // so each phone can show it in its own language (older lines have only the English text)
-const logLine = (k, v) => ({ at: Date.now(), text: k.replace(/\{(\w+)\}/g, (m, x) => v[x]), k, v });
-const logText = l => {
+export const logLine = (k, v) => ({ at: Date.now(), text: k.replace(/\{(\w+)\}/g, (m, x) => v[x]), k, v });
+export const logText = l => {
   if (l.k === "@round" && l.parts)
     return tt(l.cat) + ": " + l.parts.map(([n, w]) => tt("{name} " + w, { name: n })).join(", ") + ".";
   if (!l.k) return l.text;
@@ -84,7 +90,7 @@ const logText = l => {
   if (v.label) v.label = tt(v.label);
   return tt(l.k, v);
 };
-function syncSettings() {
+export function syncSettings() {
   document.querySelectorAll("[data-set]").forEach(b => {
     const k = b.dataset.set;
     if (k === "tips") return;

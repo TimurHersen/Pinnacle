@@ -1,5 +1,29 @@
+import { tt } from "../core/i18n.js";
+import { FORKS, MAPS, MOUNTAINS } from "../data/content.js";
+import { genQuiz } from "./quiz-gen.js";
+import { LEAD_MS, S, fb, fmt, memberIds, now, toast } from "../core/base.js";
+import { MT, fixTeam, isOpen, mapDone, needsChoice, newExp, posOf, total } from "./route.js";
+import {
+  DAILY,
+  EVENTS,
+  GEN_SHARE,
+  dailyMtn,
+  dailyQuiz,
+  dayOf,
+  pickQuiz,
+  quizById,
+  rollEvent,
+  shuffled4,
+  themeOf,
+  tierAt
+} from "./questions.js";
+import { applyOutcome, judge } from "./judge.js";
+import { logLine } from "../ui/settings.js";
+import { TV } from "../ui/lobby.js";
+import { profile } from "./profile.js";
+import { sfx } from "../audio/sfx.js";
 /* ============================== ACTIONS ============================== */
-async function guarded(fn) {
+export async function guarded(fn) {
   if (S.acting) return;
   S.acting = true;
   try {
@@ -20,7 +44,7 @@ async function guarded(fn) {
 }
 // the next pitch: its question is drawn, and after a short count (so both are ready) its clock starts. At the top of
 // a stage the team makes camp and picks the route on; at the top of the last one they're on the summit.
-function startPitch(t) {
+export function startPitch(t) {
   const ids = memberIds(t),
     id = (t.round?.id || 0) + 1,
     exp = t.exp,
@@ -57,7 +81,7 @@ function startPitch(t) {
     }
   };
 }
-function advance(withAnchor) {
+export function advance(withAnchor) {
   const rid = S.team.round.id;
   guarded(t => {
     if (t.round.id !== rid) return null;
@@ -66,11 +90,11 @@ function advance(withAnchor) {
 }
 // a hook: either climber can clip one while the question is open, into the wall where they hang. It stays there for
 // the rest of the climb: a fall (theirs or their partner's) from there or above stops at it
-const canHook = (exp, id) => {
+export const canHook = (exp, id) => {
   const p = posOf(exp, id);
   return exp.rope > 0 && p > (exp.anchor || 0) && !(exp.hooks || []).includes(p);
 };
-function useHook() {
+export function useHook() {
   const rid = S.team.round.id;
   guarded(t => {
     const r = t.round;
@@ -83,7 +107,7 @@ function useHook() {
   });
 }
 // (a team saved while the game still asked about the hook before each question goes straight on to the question)
-function climbOn() {
+export function climbOn() {
   const rid = S.team.round.id;
   guarded(t => {
     if (t.round.id !== rid || t.round.phase !== "pre") return null;
@@ -100,7 +124,7 @@ function climbOn() {
   });
 }
 // chalk: two wrong options crumble away, for both climbers
-function useChalk() {
+export function useChalk() {
   const rid = S.team.round.id;
   guarded(t => {
     const r = t.round;
@@ -114,7 +138,7 @@ function useChalk() {
   });
 }
 // the route scout: a hint for the question, shown to both
-function useScout() {
+export function useScout() {
   const rid = S.team.round.id;
   guarded(t => {
     const r = t.round;
@@ -125,12 +149,12 @@ function useScout() {
 }
 // at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms);
 // then the next stage, on the one route up from that camp, starts straight away
-const BONUS = {
+export const BONUS = {
   hook: { name: tt("Extra hook"), en: "extra hook", desc: tt("One more hook for the next stage.") },
   chalk: { name: tt("Extra chalk"), en: "extra chalk", desc: tt("Wipe out two wrong answers once more.") },
   scout: { name: tt("Extra hint"), en: "extra hint", desc: tt("A second hint.") }
 };
-function campPick(k) {
+export function campPick(k) {
   const rid = S.team.round.id,
     route = "A";
   guarded(t => {
@@ -146,7 +170,7 @@ function campPick(k) {
   });
 }
 // a camp vote is the bonus gear
-async function campVote(part, val) {
+export async function campVote(part, val) {
   if (TV()) return;
   try {
     await fb.patch(`teams/${S.code}/round/votes/${S.uid}`, { [part]: val });
@@ -156,19 +180,19 @@ async function campVote(part, val) {
 }
 // on the map: each climber taps a mountain (their pick shows to both); the leader of the first pitch sets off, or
 // either of them once both picked the same one. Setting off fits the team out for it and starts the first pitch
-function pickMountain(id) {
+export function pickMountain(id) {
   if (!MOUNTAINS[id] || !S.team || !isOpen(S.team, id)) return;
   sfx("pop");
   campVote("mtn", id);
 }
-function mapPick(t) {
+export function mapPick(t) {
   const v = t.round.votes || {},
     ids = memberIds(t),
     mine = v[S.uid]?.mtn,
     all = ids.map(i => v[i]?.mtn);
   return mine || (all.length && all.every(x => x && x === all[0]) ? all[0] : null);
 }
-function chooseMountain(id) {
+export function chooseMountain(id) {
   const rid = S.team.round.id;
   guarded(t => {
     if (t.round.id !== rid || t.round.phase !== "map" || !MOUNTAINS[id] || !isOpen(t, id)) return null;
@@ -184,7 +208,7 @@ function chooseMountain(id) {
   });
 }
 // the daily climb, set off from the map like a mountain (once a day per team)
-function chooseDaily() {
+export function chooseDaily() {
   const rid = S.team.round.id,
     day = dayOf();
   guarded(t => {
@@ -198,15 +222,15 @@ function chooseDaily() {
   });
 }
 // (the lucky charm: once the team (or the climber) has collected three maps; it forgives one fall a climb)
-const CHARM_MAPS = 3;
-function charmOK(t) {
+export const CHARM_MAPS = 3;
+export function charmOK(t) {
   return mapsGot(t) >= CHARM_MAPS;
 }
-function mapsGot(t) {
+export function mapsGot(t) {
   const mine = typeof profile === "function" ? Object.keys(profile().maps).length : 0;
   return Math.max(mine, MAPS.filter((M, i) => mapDone(t, i)).length);
 }
-function newExpedition() {
+export function newExpedition() {
   const rid = S.team.round.id;
   guarded(t => {
     if (t.round.id !== rid) return null;
@@ -216,7 +240,7 @@ function newExpedition() {
     return { ...t, round: { id: rid + 1, phase: "map", votes: {} } };
   });
 }
-async function submit(payload) {
+export async function submit(payload) {
   const r = S.team.round;
   if (r.phase !== "answer") return;
   try {
@@ -225,7 +249,7 @@ async function submit(payload) {
     toast(tt("Couldn't send your answer. Check your connection."));
   }
 }
-async function tryResolve() {
+export async function tryResolve() {
   if (S.resolving || !S.team) return;
   const rid = S.team.round.id;
   S.resolving = true;

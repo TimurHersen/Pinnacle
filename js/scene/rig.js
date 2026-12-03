@@ -1,4 +1,44 @@
-class Rig {
+import { sfx } from "../audio/sfx.js";
+import { FX, RM } from "./state.js";
+import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
+import {
+  ART_POSE,
+  BLEND_S,
+  CLIP_N,
+  CYC_H,
+  GEST_FAST,
+  HANG_ART,
+  LAND_MS,
+  LAND_N,
+  MANTLE_F,
+  MANTLE_IN,
+  MANTLE_N,
+  MANTLE_P,
+  REST_MS,
+  REST_N,
+  SIT_AFTER,
+  SIT_DOWN,
+  SIT_N,
+  SIT_UP,
+  SLUMP_MS,
+  SLUMP_N,
+  STAND_MS,
+  STAND_N,
+  TUMBLE_N,
+  boxOf,
+  climbAt,
+  climbPhase,
+  clipX,
+  figOf,
+  footKind,
+  loaded,
+  mantleK,
+  tieOf
+} from "./climber-art.js";
+import { HANG, LEG, POSES, SPR, pixelSprite } from "./climber-pose.js";
+import { pebbles, puff } from "./effects.js";
+import { WALK, caught } from "./moves.js";
+export class Rig {
   constructor(L, hold, rest) {
     this.L = L;
     this.hold = hold;

@@ -1,3 +1,23 @@
+import { tt } from "../core/i18n.js";
+import { MAPS } from "../data/content.js";
+import { QR } from "./qr.js";
+import { acctRender, acctSaveTeams } from "../net/account.js";
+import { LS } from "../core/store.js";
+import { $, S, esc, fb } from "../core/base.js";
+import { MAX_GAP, fixTeam, newExp } from "../rules/route.js";
+import { APP, appHtml, settingsHtml, syncSettings } from "./settings.js";
+import { openScreen, openTeam } from "../net/session.js";
+import { SIM, simOf } from "./menu.js";
+import { avatarSrc, profile } from "../rules/profile.js";
+import { profWhere } from "../rules/points.js";
+import { profileHtml } from "./profile-summary.js";
+import { openCharTitle } from "./climber-select.js";
+import { openProfile } from "./profile-panel.js";
+import { sfx } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
+import { homeMenu, showHome } from "./title.js";
+import { FX, RM } from "../scene/state.js";
+import { drawTopo } from "../scene/director.js";
 function rememberTeam(code, name) {
   S.myTeams = [{ code, name }, ...S.myTeams.filter(x => x.code !== code)].slice(0, 12);
   LS.set("teams", S.myTeams);
@@ -18,23 +38,23 @@ function randCode() {
   for (let i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)];
   return s;
 }
-const inviteLink = code => location.origin + location.pathname + "#t-" + code;
+export const inviteLink = code => location.origin + location.pathname + "#t-" + code;
 /* Two ways to play. On your own device: the whole game on each climber's screen. On a big screen: one screen (a TV,
    a laptop) shows the climb and the questions and a QR code; each climber scans it and their phone becomes the
    controller, with only the question and the buttons on it. The big screen is not a climber: it only watches the
    team (S.mode "tv"); a phone that joined by the code is a climber like any other, laid out as a controller ("pad"). */
-const TV = () => S.mode === "tv",
+export const TV = () => S.mode === "tv",
   PAD = () => S.mode === "pad";
 const padLink = code => location.origin + location.pathname + "#pad-" + code;
-const setMode = m => {
+export const setMode = m => {
   S.mode = m || null;
   document.body.classList.toggle("tv", m === "tv");
   document.body.classList.toggle("pad", m === "pad");
   if (typeof FX !== "undefined" && FX.fit) requestAnimationFrame(() => FX.fit && FX.fit());
 }; // (the big screen lays the climb out differently)
-const qrHtml = code =>
+export const qrHtml = code =>
   typeof QR !== "undefined" ? QR.svg(padLink(code), { label: tt("QR code to join with your phone") }) : "";
-function renderLobby(invite) {
+export function renderLobby(invite) {
   if (typeof MUSIC !== "undefined") MUSIC.want(true, "home"); // the full theme on the home screen (js/audio/music.js)
   $("#teambar").innerHTML = "";
   $("#homeBtn").hidden = true;

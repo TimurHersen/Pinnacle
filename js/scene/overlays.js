@@ -1,5 +1,8 @@
+import { $, esc } from "../core/base.js";
+import { FX, RM } from "./state.js";
+import { C, R0 } from "./pixels.js";
 /* ---------- overlays: pixel title cards, captions and confetti ---------- */
-function title(text, sub, tone) {
+export function title(text, sub, tone) {
   const fx = $("#fx");
   if (!fx) return;
   fx.querySelectorAll(".tcard").forEach(x => x.remove());
@@ -9,7 +12,7 @@ function title(text, sub, tone) {
   fx.appendChild(el);
   setTimeout(() => el.remove(), 2700);
 }
-function caption(text) {
+export function caption(text) {
   const fx = $("#fx");
   if (!fx) return;
   fx.querySelectorAll(".cap").forEach(x => x.remove());
@@ -20,7 +23,7 @@ function caption(text) {
   setTimeout(() => el.remove(), 2900);
 }
 // confetti: scraps of colour let go across the top of the view, drawn on the scene's own pixel grid
-function confetti(n = 28) {
+export function confetti(n = 28) {
   const c = FX.cam;
   if (!c || RM.matches) return;
   const cols = [C.red, C.gold, "#2f8f8a", C.cream, "#9bd16a"],

@@ -1,10 +1,17 @@
+import { MAPS } from "../data/content.js";
+import { LS } from "../core/store.js";
+import { S, asset, memberIds } from "../core/base.js";
+import { climbed, mapDone, mapOpen, nextOn, posOn } from "../rules/route.js";
+import { fitWorld } from "./map-fit.js";
+import { charOf } from "./climber-select.js";
+import { RM } from "../scene/state.js";
 /* ---------- the living map: the trail, the team walking it, and the weather over the painting ----------
    One canvas over the painting, at the painting's own pixels. The trail runs from the camp from stop to stop; where it
    forks it parts at a junction and meets again at the next one. It's drawn as dots of packed earth: gold where the
    team has walked, cream and moving toward the next stop(s), faint further on. The team (two small climbers) stands
    where they last climbed; after a climb, back on the map, they walk the trail to it. Over it all, clouds drift by
    with their shadows on the ground, birds cross now and then, water sparkles (lava glows), and the camp's fire smokes. */
-const MAPFX = (() => {
+export const MAPFX = (() => {
   let cv = null,
     g = null,
     raf = 0,

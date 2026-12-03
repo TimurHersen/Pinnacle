@@ -1,4 +1,32 @@
-function wirePanel(t) {
+import { tt } from "../core/i18n.js";
+import { $, S, memberIds, nameOf, now, partnerId, say } from "../core/base.js";
+import { LETTERS, quizById } from "../rules/questions.js";
+import {
+  advance,
+  campPick,
+  campVote,
+  chooseDaily,
+  chooseMountain,
+  mapPick,
+  newExpedition,
+  pickMountain,
+  submit,
+  useChalk,
+  useHook,
+  useScout
+} from "../rules/actions.js";
+import { TV } from "./lobby.js";
+import { invite } from "./menu.js";
+import { clock, ptag, remaining, renderPanel } from "./render.js";
+import { renderWorld } from "./map-panel.js";
+import { shareSummit } from "./camp-summit.js";
+import { updateRadio } from "./radio.js";
+import { wireReport } from "./report.js";
+import { lbFill } from "../net/leaderboards.js";
+import { buzz, sfx } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
+import { RM } from "../scene/state.js";
+export function wirePanel(t) {
   const r = t.round,
     P = $("#panel");
   wireReport(P);
@@ -64,7 +92,7 @@ function wirePanel(t) {
     }
   });
 }
-function updateDynamic(t) {
+export function updateDynamic(t) {
   const r = t.round;
   updateRadio(t);
   if (r.phase !== "answer") {

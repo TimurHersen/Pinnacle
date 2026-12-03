@@ -1,18 +1,19 @@
+import { FX, INK, PXFONT, PXSIZE } from "./state.js";
 /* ---------- small maths ---------- */
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
   lerp = (a, b, t) => a + (b - a) * t;
-const smooth = k => k * k * (3 - 2 * k);
-function hash(x, y) {
+export const smooth = k => k * k * (3 - 2 * k);
+export function hash(x, y) {
   let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
-function noise1(x) {
+export function noise1(x) {
   const i = Math.floor(x);
   return lerp(hash(i, 7), hash(i + 1, 7), smooth(x - i));
 }
-const fbm = x => noise1(x) * 0.55 + noise1(x * 2.1 + 11) * 0.28 + noise1(x * 4.3 + 23) * 0.17;
-function rng(s) {
+export const fbm = x => noise1(x) * 0.55 + noise1(x * 2.1 + 11) * 0.28 + noise1(x * 4.3 + 23) * 0.17;
+export function rng(s) {
   return () => {
     s = (s + 0x6d2b79f5) | 0;
     let t = Math.imul(s ^ (s >>> 15), 1 | s);
@@ -20,13 +21,13 @@ function rng(s) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function play(ms, fn, ch = "main") {
+export function play(ms, fn, ch = "main") {
   return new Promise(res => FX.tw.push({ t0: performance.now(), ms, fn, res, ch, id: ch ? FX.ch[ch] : 0 }));
 }
-const wait = (ms, ch) => play(ms, () => {}, ch);
+export const wait = (ms, ch) => play(ms, () => {}, ch);
 
 /* ---------- palette: picked from the concept art ---------- */
-const C = {
+export const C = {
   sky: ["#2f5fae", "#3567b6", "#3b70be", "#4479c6", "#4f85cd", "#5c92d4", "#6ba0da", "#7cafe0", "#8ebee6", "#a2cdec"],
   cloud: "#f6f4ec",
   cloudS: "#d4e2f0",
@@ -86,12 +87,12 @@ const C = {
 };
 
 /* ---------- pixel drawing helpers (integer coordinates only) ---------- */
-const R0 = Math.round;
-function rect(g, x, y, w, h, c) {
+export const R0 = Math.round;
+export function rect(g, x, y, w, h, c) {
   g.fillStyle = c;
   g.fillRect(R0(x), R0(y), R0(w), R0(h));
 }
-function dot(g, x, y, c) {
+export function dot(g, x, y, c) {
   g.fillStyle = c;
   g.fillRect(R0(x), R0(y), 1, 1);
 }
@@ -122,14 +123,14 @@ function pline(g, x0, y0, x1, y1, c) {
   }
 }
 // a filled disc, row by row
-function pdisc(g, cx, cy, r, c) {
+export function pdisc(g, cx, cy, r, c) {
   g.fillStyle = c;
   for (let y = -r; y <= r; y++) {
     const hw = R0(Math.sqrt(Math.max(0, r * r - y * y)));
     g.fillRect(R0(cx) - hw, R0(cy) + y, hw * 2 + 1, 1);
   }
 }
-const mk = (w, h) => {
+export const mk = (w, h) => {
   const c = document.createElement("canvas");
   c.width = Math.max(1, w);
   c.height = Math.max(1, h);
@@ -194,7 +195,7 @@ if (document.fonts)
 
 /* ---------- small sprites ---------- */
 const SP = {};
-function sprites() {
+export function sprites() {
   if (SP.tent) return SP;
   const P = {
     k: INK,
@@ -241,7 +242,7 @@ function sprites() {
   return SP;
 }
 // a pine: stepped tiers, lit on the left, with a dark rim, on a short trunk
-function pineSprite(h, seed, pal) {
+export function pineSprite(h, seed, pal) {
   const w = Math.round(h * 0.56) | 1,
     [c, g] = mk(w, h),
     cx = w >> 1,

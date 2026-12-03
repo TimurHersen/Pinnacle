@@ -1,4 +1,19 @@
-"use strict";
+import { tn, tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { S, esc, fb, memberIds, nameOf, partnerId, toast } from "../core/base.js";
+import { fmtDur, newExp, starsOf, total } from "../rules/route.js";
+import { DAILY, dailyMtn, dayOf } from "../rules/questions.js";
+import { CHARM_MAPS, campVote, charmOK, chooseDaily, mapsGot } from "../rules/actions.js";
+import { TV } from "./lobby.js";
+import { ICON } from "./icons.js";
+import { portrait } from "./portraits.js";
+import { SIM } from "./menu.js";
+import { leaderOf, lookOf } from "./render.js";
+import { renderWorld } from "./map-panel.js";
+import { profStars, profile } from "../rules/profile.js";
+import { lbFill } from "../net/leaderboards.js";
+import { CS, charScreen } from "./climber-select.js";
+import { sfx } from "../audio/sfx.js";
 /* ---------- the kit: rope colours, summit flags, the lucky charm ---------- */
 const ROPES = [
   { id: "orange", name: tt("Orange"), maps: 0, c: { l: "#ffc27a", m: "#e8792b", s: "#b3521a" } },
@@ -17,7 +32,7 @@ function starsGot(t) {
   const team = Object.keys(t.stats?.peaks || {}).reduce((a, k) => a + starsOf(t, k), 0);
   return Math.max(team, profStars(profile()));
 }
-const ropeOf = t => ROPES.find(x => x.id === t?.look?.rope) || ROPES[0],
+export const ropeOf = t => ROPES.find(x => x.id === t?.look?.rope) || ROPES[0],
   flagOf = t => FLAGS.find(x => x.id === t?.look?.flag) || FLAGS[0];
 async function setLook(part, val) {
   if (TV() || !S.code) return;
@@ -30,7 +45,7 @@ async function setLook(part, val) {
 }
 
 /* ---------- on the map: the daily climb and the kit, two buttons at the top, each opening a card ---------- */
-function toolsHtml(t) {
+export function toolsHtml(t) {
   if (TV()) return "";
   const day = dayOf(),
     done = (t.stats?.daily || {})[day];
@@ -38,7 +53,7 @@ function toolsHtml(t) {
     <button class="wtool ${S.mapPop === "@kit" ? "on" : ""}" data-k="@kit">${ICON.hook}<span>${tt("Kit")}</span></button>
     <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait === "function" ? portrait(lookOf(t, S.uid)) : ""}" alt=""><span>${tt("Climber")}</span></button>`;
 }
-function wireTools(el) {
+export function wireTools(el) {
   el.querySelectorAll(".wtool").forEach(
     b =>
       (b.onclick = e => {
@@ -57,7 +72,7 @@ function wireTools(el) {
       })
   );
 }
-function toolPopHtml(t, k) {
+export function toolPopHtml(t, k) {
   if (k === "@daily") {
     const day = dayOf(),
       m = MOUNTAINS[dailyMtn(day)],
@@ -119,7 +134,7 @@ function toolPopHtml(t, k) {
   }
   return "";
 }
-function wireToolPop(el, k) {
+export function wireToolPop(el, k) {
   el.querySelector("#dailyGo")?.addEventListener("click", () => {
     S.mapPop = null;
     chooseDaily();

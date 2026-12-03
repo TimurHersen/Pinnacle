@@ -1,3 +1,7 @@
+import { FX, RM } from "./state.js";
+import { R0, clamp, dot, hash, rect } from "./pixels.js";
+import { hexRGB } from "./climber-pose.js";
+import { damp } from "./loop.js";
 /* ---------- rope: from the partner's harness through the clipped quickdraws to the leader's harness ----------
    A thin cord in the climbers' own tones: a one-pixel core with a one-pixel shade under it, no outline, so it sits in
    the picture the way the sprites do. Its slack tells the rule it stands for: level with each other it hangs in a
@@ -6,10 +10,10 @@
    settles without swinging), a fall caught on it pulls it straight for a moment, and a rope jerk straightens it with
    a twang. Spans keep their own slack by what they join (a harness, a hook, a ledge's lip), so a hook coming into
    the rope's path adds a span without disturbing the others. Standing together, it lies along the ground. */
-const ROPE = { l: "#ffc27a", m: "#e8792b", s: "#b3521a" };
+export const ROPE = { l: "#ffc27a", m: "#e8792b", s: "#b3521a" };
 // (the cord's three tones from the kit's colour: a little darker and greyer than the kit swatch, as a rope in the
 // painted light is, and its shade darker still, so it never matches a jacket)
-function ropeTones() {
+export function ropeTones() {
   const k = ROPE.m + ROPE.s + ROPE.l;
   if (FX.ropeK === k) return FX.ropeT;
   const mix = (a, b, t) => {
@@ -46,7 +50,7 @@ function ropeTones() {
     k: mix(ROPE.s, "#1c120e", 0.55)
   });
 }
-class Rope {
+export class Rope {
   constructor() {
     this.pins = [];
     this.spans = new Map();

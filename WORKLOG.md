@@ -39,6 +39,23 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor step 3: ES modules (nothing else changed)
+- Every js file is a module: its first lines import, by name, what it uses from other files (1,074 names in all),
+  and it exports what others use. `index.html` keeps the order in `MODS`, builds an import map from it (each file at
+  `?code=N`, so a new js file must go in that list) and one entry that imports them in order. Two stay plain scripts:
+  js/test/testdb.js (test.html shares it) and js/lang/tr-quiz.js (only for Turkish; now sets `window.I18NQ_TR`).
+- Moves so the low files stop importing upward (which would start the whole game before `S`/`LS` exist): `fixTeam`
+  base.js → rules/route.js, `starRow` route.js → ui/icons.js, the portraits → ui/portraits.js, `LS` → core/store.js.
+  `SKEW` is set through `setSkew`. test.html and tools/qa reach in through the hooks at the end of js/main.js.
+- test/load.js strips import/export and runs the files as before. tools/i18n/missing.js reads the module dictionary
+  and now also finds phrases Prettier wrapped (`tt(\n "…"`, `tn(n, "…", "…")`): 550 found, as before the refactor.
+- Checked: simulated module start order with every load-time use (through calls) already run; rules tests; desktop
+  and phone playthroughs (same rounds, same flags); screen sweep; summit on test.html; Turkish menu. code=146.
+- Open: on a phone the monitor sometimes flags the woman ~10px above the view for ~4s around round 3 (timing-
+  dependent: seen once under load before modules, once after, not on a rerun). Browsers without import maps (Safari
+  before 16.4) still run the game but fetch the js unversioned.
+- Next: split music.js, rig.js, title-fx.js and map-fx.js (one wrapper each), then the rules file and a guard script.
+
 ### 2026-12-03 — refactor: big files cut at their seams (nothing else changed)
 - css: base, screens, maps, climb, motion and postcard cut into 18 files at their section comments (none over 400
   lines); the list in `index.html` holds them in the same order, and joined in that order they equal the old css byte

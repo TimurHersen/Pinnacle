@@ -1,13 +1,25 @@
+import { LANG, quizText, tt } from "../core/i18n.js";
+import { QUIZ_THEME } from "../data/quiz.js";
+import { S, asset, esc, fmt, memberIds, nameOf, now, partnerId, say } from "../core/base.js";
+import { MAX_GAP, MT, altOf, capOf, lens, needsChoice, posOf, total } from "../rules/route.js";
+import { EVENTS, LETTERS, quizById } from "../rules/questions.js";
+import { canHook } from "../rules/actions.js";
+import { TV } from "./lobby.js";
+import { ICON } from "./icons.js";
+import { panelArt, pitchLabel, ptag, tierMarks } from "./render.js";
+import { reportHtml } from "./report.js";
+import { roundPts, summitPts } from "../rules/points.js";
+import { RM } from "../scene/state.js";
 /* FLIP: an element that stays from one render to the next (the question, each answer) is measured before and after,
    and eased from its old place to its new one, so nothing jumps when the cards around it change */
-function flipFirst(root) {
+export function flipFirst(root) {
   const m = {};
   root.querySelectorAll(".qtext,.qopt,.qhead").forEach((e, i) => {
     m[(e.dataset.i ?? "") + e.className.split(" ")[0] + i] = e.getBoundingClientRect().top;
   });
   return m;
 }
-function flipLast(root, m) {
+export function flipLast(root, m) {
   if (RM.matches) return;
   root.querySelectorAll(".qtext,.qopt,.qhead").forEach((e, i) => {
     const k = (e.dataset.i ?? "") + e.className.split(" ")[0] + i;
@@ -20,10 +32,10 @@ function flipLast(root, m) {
     });
   });
 }
-function frameQ(t, main) {
+export function frameQ(t, main) {
   return `<div class="qwrap">${panelArt(t)}<div class="qmain">${main}</div></div>`;
 }
-function readyView(t) {
+export function readyView(t) {
   const solo = memberIds(t).length < 2;
   const m = MT(t.exp);
   return frameQ(
@@ -80,7 +92,7 @@ const third = s =>
         .replace(/\bYou keep\b/g, "They keep")
         .replace(/\bYour partner\b/g, "Their partner")
         .replace(/\byou\b/g, "them");
-function answerView(t, mine) {
+export function answerView(t, mine) {
   if (TV()) return tvAnswerView(t);
   const r = t.round,
     q = quizText(quizById(r.qid)),
@@ -218,7 +230,7 @@ function ptsLine(t, o) {
   if (!g && !top) return "";
   return `<p class="ptsgain">${g ? tt("+{n} points", { n: g }) : ""}${g && top ? " · " : ""}${top ? tt("+{n} for the summit", { n: top }) : ""}</p>`;
 }
-function revealView(t) {
+export function revealView(t) {
   const r = t.round,
     o = r.result || {},
     q = quizText(quizById(r.qid)),

@@ -1,9 +1,16 @@
+import { FX, RM, TOPY } from "./state.js";
+import { R0, clamp } from "./pixels.js";
+import { FACE, campDX, stageAt } from "./cliff.js";
+import { LEG } from "./climber-pose.js";
+import { ledgeL } from "./camp-art.js";
+import { damp, sceneArea } from "./loop.js";
+import { DIR } from "./director.js";
 /* The camera frames both climbers together, centred on the pair. When they don't fit in the open part of the screen
    it zooms out, a crisp step at a time (see setZoom), and zooms back in once they've been comfortably close for a
    moment with nothing moving. If even the furthest step can't hold both (small, low-density phones on the tallest
    pitches), it keeps the player's own climber in view and a tag at the screen's edge points to the partner. Only the
    big screen, which follows nobody in particular, still splits in two (player one left, player two right). */
-const SPLIT_OUT = 0.6,
+export const SPLIT_OUT = 0.6,
   MARGIN_X = 34,
   HEAD = 58,
   FEET = 48,
@@ -60,7 +67,7 @@ function setZoom(s, pairX) {
   }
   return true;
 }
-function updateCam(dt) {
+export function updateCam(dt) {
   const me = FX.A.me,
     mt = FX.A.mate,
     now = performance.now(),

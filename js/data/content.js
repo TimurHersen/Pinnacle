@@ -1,15 +1,16 @@
+import { tt } from "../core/i18n.js";
 /* ============================== THE ROUTE ==============================
    The climb in three stages: base camp to Camp I, on to Camp II, then the summit. Every pitch is one question, and
    each pitch has a difficulty tier (see js/data/quiz.js). */
 // the first stage: five pitches from base camp to Camp I
-const SEG0_TIERS = [1, 1, 2, 2, 3];
+export const SEG0_TIERS = [1, 1, 2, 2, 3];
 // the way on from each camp: one route per stage, harder the higher it goes (at camp the team only rests and picks
 // an extra piece of gear; there is no choice of route)
-const FORKS = [
+export const FORKS = [
   { camp: "Camp I", next: "Camp II", A: { name: "Shoulder Ridge", tiers: [2, 2, 3, 3, 3, 4] } },
   { camp: "Camp II", next: "the summit", A: { name: "Summit Ridge", tiers: [3, 4, 3, 4, 4] } }
 ];
-const ALT = { base: 1800, c1: 2600, c2: 3400, top: 4100 };
+export const ALT = { base: 1800, c1: 2600, c2: 3400, top: 4100 };
 /* ============================== THE MOUNTAINS ==============================
    The mountains come on maps: six painted regions of six mountains each, played in order. On a map a trail leads
    from the team's camp through four steps: one mountain to start, then a choice of two, then another choice of two,
@@ -19,7 +20,7 @@ const ALT = { base: 1800, c1: 2600, c2: 3400, top: 4100 };
    the questions are drawn a tier easier or harder (tier), each comes with more or less time (secs), the team starts
    every stage with more or fewer hooks (hooks), and the snow line sits lower or higher on the wall (snow). Heights are
    only shown scaled to the mountain's own (alt). Difficulty rises along each map and from map to map. */
-const MAPS = [
+export const MAPS = [
   {
     id: "green",
     theme: "Nature",
@@ -355,7 +356,7 @@ for (const M of MAPS) {
 }
 // each mountain's numbers, from how far along the maps it is (d: 0 at the first mountain of the first map, 11 at the
 // last one of the last map, in even steps between)
-const MOUNTAINS = {};
+export const MOUNTAINS = {};
 MAPS.forEach((M, mi) =>
   M.steps.forEach((step, si) =>
     step.forEach(id => {
@@ -382,4 +383,4 @@ MAPS.forEach((M, mi) =>
 );
 const MOUNTAIN_ORDER = MAPS.flatMap(M => M.steps.flat());
 // (teams from before the maps: their mountains under the names they have now)
-const OLD_MOUNTAIN = { kebne: "fernhill", frost: "frostfang" };
+export const OLD_MOUNTAIN = { kebne: "fernhill", frost: "frostfang" };

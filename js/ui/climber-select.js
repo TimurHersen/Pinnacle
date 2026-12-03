@@ -1,10 +1,18 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { acctRender } from "../net/account.js";
+import { LS } from "../core/store.js";
+import { $, S, asset, esc, fb, memberIds, nameOf, partnerId, toast } from "../core/base.js";
+import { TV } from "./lobby.js";
+import { ptag } from "./render.js";
+import { sfx } from "../audio/sfx.js";
+import { homeAside } from "./title.js";
+import { RM } from "../scene/state.js";
 /* ---------- choosing your climber ----------
    Each climber picks who they climb as (members[id].char); two on a rope can't both be the same one. Until they
    choose, player one is the lumberjack and player two the explorer. The choice shows on the map (a button at the top)
    and opens by itself the first time a climber reaches the map without having chosen. */
 // (the two new ones are drawn over the first two's frames, in the same poses: js/scene/climber-art.js gives them those two's measurements)
-const CHARS = [
+export const CHARS = [
   { id: "lumberjack", name: "Birch", desc: tt("Red beanie, plaid shirt and a beard you could get lost in.") },
   { id: "woman", name: "Juniper", desc: tt("Bobble hat, orange jacket and a scarf against the wind.") },
   { id: "modcut", name: "Onyx", base: "lumberjack", desc: tt("A pitch-black mod cut and his navy track jacket.") },
@@ -16,7 +24,7 @@ const CHARS = [
   }
 ];
 const CHAR_DEFAULT = ["lumberjack", "woman"];
-function charOf(t, id) {
+export function charOf(t, id) {
   const ids = memberIds(t),
     i = Math.max(0, ids.indexOf(id)),
     m = t.members[id] || {},
@@ -45,7 +53,7 @@ function soloTeam() {
   };
 }
 const csTeam = () => S.team || soloTeam();
-function openCharTitle() {
+export function openCharTitle() {
   S.charOpen = true;
   CS.view = null;
   charScreen(soloTeam(), true);
@@ -79,7 +87,7 @@ async function pickChar(id) {
   CS.saving = false;
 }
 // (my climber as shown: the pick still on its way to the server, else the team's record)
-function shownChar(t, id) {
+export function shownChar(t, id) {
   const m = t.members[id];
   if (CS.want && id === S.uid) {
     if (m && m.char === CS.want && !CS.saving) CS.want = null;
@@ -89,7 +97,7 @@ function shownChar(t, id) {
 }
 /* the climber select: one climber at a time on a lit stage (breathing, in their own idle frames), arrows and a swipe
    to go through them, the roster below (faces), and the partner's pick marked and locked. A pick is saved at once. */
-const CS = { view: null, frame: 0, timer: 0, want: null, wantAt: 0, saving: false };
+export const CS = { view: null, frame: 0, timer: 0, want: null, wantAt: 0, saving: false };
 function charFace(id) {
   return asset(`assets/climbers/${id}/south.png`);
 }
@@ -99,7 +107,7 @@ function charFace(id) {
    (the times are the motion system's: --t-quick for the menu, --t-panel for the sheet) */
 const GS_AWAY = 140,
   GS_FADE = 240; // (leaving is quicker than arriving, as everywhere: see .gscreen:not(.in) in the css)
-function gsOpen(el) {
+export function gsOpen(el) {
   document.body.appendChild(el);
   const wait = typeof homeAside === "function" && homeAside(true) && !RM.matches;
   const go = () =>
@@ -109,7 +117,7 @@ function gsOpen(el) {
   if (wait) setTimeout(go, GS_AWAY);
   else go();
 }
-function gsClose(el, done) {
+export function gsClose(el, done) {
   if (el.dataset.closing) return;
   el.dataset.closing = "1";
   el.classList.remove("in");
@@ -125,7 +133,7 @@ function gsClose(el, done) {
   setTimeout(back, GS_FADE - 60);
   setTimeout(done, GS_FADE);
 }
-function charScreen(t, open) {
+export function charScreen(t, open) {
   let el = $("#charPick");
   // (closing always fades it out, whoever closes it; a sheet still fading out is replaced by a fresh one on reopening)
   if (!open || !t || TV()) {
@@ -273,7 +281,7 @@ function charScreen(t, open) {
   }
 }
 // (called on every render: open it the first time a climber without a choice reaches the map; keep it up to date)
-function charCheck(t) {
+export function charCheck(t) {
   const me = t.members[S.uid];
   if (!me || TV()) {
     charScreen(null, false);

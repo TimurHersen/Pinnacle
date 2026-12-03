@@ -1,3 +1,13 @@
+import { $, S, SUSPENSE_MS, memberIds, now } from "./base.js";
+import { advance, submit, tryResolve } from "../rules/actions.js";
+import { TV } from "../ui/lobby.js";
+import { updateOnline } from "../net/session.js";
+import { SIM, simTick } from "../ui/menu.js";
+import { remaining, renderPanel } from "../ui/render.js";
+import { updateDynamic } from "../ui/panel-wiring.js";
+import { coach } from "../ui/tips.js";
+import { idxOf } from "../scene/route.js";
+import { HOLD_MS } from "../scene/moves.js";
 /* ============================== TICK ============================== */
 // after an ordinary pitch the next question comes by itself, a few seconds after the result (the button counts down
 // and still works, and so does a tap on the climb once it has played out; a camp or the summit waits for a press,

@@ -82,9 +82,12 @@ input[type=text]{cursor:text;width:13em}
   <div class="seat" id="seat2"><header><span>P2 · Yellow</span><button data-reload="2">Reload</button></header><div class="box"><iframe id="f2" title="Player 2"></iframe></div></div>
 </div>
 <script src="js/test/testdb.js"></script>
-<script>const LS={get:(k,d)=>d,set(){}}; // the sound engine reads its settings from here</script>
-<script src="js/audio/sfx.js"></script>
-<script src="js/audio/music.js"></script>
+<script type="module">
+// the sound engine, for the theme button below (its settings: this device's own, js/core/store.js)
+import { SND, sndStart } from "./js/audio/sfx.js";
+import { MUSIC } from "./js/audio/music.js";
+Object.assign(window, { SND, sndStart, MUSIC });
+</script>
 <script>
 // the shared database both frames play on (js/test/testdb.js), starting with a fresh two-player team at base camp
 const db=window.TESTDB=new TestDB();

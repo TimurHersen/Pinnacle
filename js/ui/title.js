@@ -1,3 +1,12 @@
+import { LANG, tt } from "../core/i18n.js";
+import { asset, esc } from "../core/base.js";
+import { profile } from "../rules/profile.js";
+import { profPoints, rankOf } from "../rules/points.js";
+import { openProfile } from "./profile-panel.js";
+import { SND, sfx } from "../audio/sfx.js";
+import { MUSIC } from "../audio/music.js";
+import { TFX } from "./title-fx.js";
+import { RM } from "../scene/state.js";
 /* ============================== TITLE SCREEN ==============================
    The home screen: a peak over the clouds (assets/title-wide.png 320x180, title-tall.png 180x320) fills the screen; the title, the slogan
    and the menu are pixel art drawn at the painting's own pixel size, so the whole screen reads as one picture. The
@@ -7,7 +16,7 @@ const BG_W = 384,
   BG_H = 216;
 
 // a 5-pixel-high font: each glyph is five rows of "#" and "."
-const PF = (() => {
+export const PF = (() => {
   const g = {
     A: ".##.|#..#|####|#..#|#..#",
     B: "###.|#..#|###.|#..#|###.",
@@ -288,7 +297,7 @@ addEventListener("resize", () => titleScale());
 
 // the title screen; items are [{id,label}], and onPick(id) opens that part of the menu
 let HOME_N = 0;
-async function showHome(items, onPick) {
+export async function showHome(items, onPick) {
   const n = ++HOME_N;
   document.body.classList.add("home");
   let home = document.getElementById("home");
@@ -395,7 +404,7 @@ addEventListener("music:start", e => {
 // it comes in, and come back only once it has gone, so the two never show through each other; with a lobby panel
 // still open underneath, they stay away)
 // (returns whether the menu was on show, so the screen opening knows to wait for it to go)
-function homeAside(on) {
+export function homeAside(on) {
   if (!document.body.classList.contains("home")) return false;
   const m = document.getElementById("main"),
     h = document.getElementById("home");
@@ -421,13 +430,13 @@ function afterBoot(fn) {
     }
   }, 40);
 }
-function homeMenu(on) {
+export function homeMenu(on) {
   const h = document.getElementById("home");
   if (!h) return;
   h.classList.toggle("away", !on);
   if (on) h.querySelectorAll(".pbtn").forEach(x => x.removeAttribute("aria-current"));
 }
-function hideHome() {
+export function hideHome() {
   HOME_N++;
   TFX.stop();
   document.body.classList.remove("home");

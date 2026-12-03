@@ -1,6 +1,12 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { acctNamed } from "../net/account.js";
+import { esc } from "../core/base.js";
+import { fmtDur, popc } from "../rules/route.js";
+import { ICON } from "./icons.js";
+import { profStars, profSummits, profile } from "../rules/profile.js";
 /* ---------- the profile, on the title screen ---------- */
-function profileHtml() {
+export function profileHtml() {
   const p = profile(),
     n = profSummits(p),
     st = profStars(p),

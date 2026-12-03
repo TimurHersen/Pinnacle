@@ -1,7 +1,13 @@
+import { tt } from "../core/i18n.js";
+import { LS } from "../core/store.js";
+import { S, toast } from "../core/base.js";
+import { TV } from "./lobby.js";
+import { SIM } from "./menu.js";
+import { buzz, sfx } from "../audio/sfx.js";
 /* ---------- someone joins the rope team: everyone already on it hears about it at once (a word, a fanfare, a buzz).
    With the game in the background the tab's title blinks, and, where the player has allowed it, the phone shows a
    notification (only while the page is still open somewhere: there is no push server). ---------- */
-function joinSeen(was, t) {
+export function joinSeen(was, t) {
   if (!was || was.code !== t.code || window.TEST) return;
   const fresh = Object.keys(t.members).filter(id => !was.members[id] && id !== S.uid && id !== SIM);
   if (!fresh.length) return;
@@ -42,7 +48,7 @@ function titleBlink(text) {
   document.addEventListener("visibilitychange", back);
 }
 // (asked once, from a tap, and only where notifications exist; a "no" is never asked again)
-function askNotify() {
+export function askNotify() {
   if (!("Notification" in window) || Notification.permission !== "default" || LS.get("askedNotify", 0)) return;
   LS.set("askedNotify", 1);
   try {

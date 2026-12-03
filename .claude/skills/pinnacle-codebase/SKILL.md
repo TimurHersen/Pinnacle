@@ -5,20 +5,23 @@ description: A map of Pinnacle's code (which file holds each system and its key 
 
 # Where things are
 
-Plain HTML/CSS/JS, no build. One job per file; `index.html` loads them in order (the list there is the load
-order: a file may only use, while it loads, what earlier files declared). To find a name: `grep -rn "function name\|const name" js/`.
+Plain HTML/CSS/JS, no build. One job per file. The js files are ES modules: **the import lines at the top of a file
+say exactly what it uses and where that lives**, so read those instead of searching. `index.html`'s `MODS` list is the
+order they start in (a module's own imports run first); a file may only use, while it loads, what has already run.
+To find a name: `grep -rn "export .*\bname\b" js/`.
 
 **js/core/** the plumbing
 - `i18n.js` (loaded first): `LANG`, `tt(phrase,{slots})`, `tn`, `upper`, `quizText`, `setLang`.
-- `base.js`: state `S`, `$`, `esc`, `fmt`, `asset`, `say`, `toast`, `LS` (local storage), `fb` (database REST +
-  listen), `conn`, `fixTeam`.
+- `store.js`: `LS` (this device's settings in local storage). `base.js`: state `S`, `$`, `esc`, `fmt`, `asset`, `say`,
+  `toast`, `now`/`setSkew` (the database's clock), `fb` (database REST + listen), `conn`.
 - `tick.js`: the quarter-second tick, `nextAfterMs`, `autoNext`.
 
 **js/data/** what the game is made of: `content.js` (route `FORKS`/`ALT`, `MAPS`, `MOUNTAINS`), `quiz.js` (`QUIZ`:
 id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface), `tr-quiz.js` (questions).
 
 **js/rules/** how a climb works (tested by `node test/rules.test.js`)
-- `route.js`: stages, pitches, `MT`, maps open/done, `posOf`, `MAX_GAP`, `newExp`, `GOALS`, `ascentStars`, `fmtDur`.
+- `route.js`: stages, pitches, `MT`, maps open/done, `posOf`, `MAX_GAP`, `newExp`, `fixTeam` (a team record's shape),
+  `GOALS`, `ascentStars`, `fmtDur`.
 - `questions.js`: `pickQuiz`, `quizById`, daily climb, `EVENTS`. `quiz-gen.js`: `PEAKS`, `genQuiz`, `genById`.
 - `judge.js`: `judge`, `applyOutcome` (a round's result). `actions.js`: `guarded`, `startPitch`, `advance`, hooks,
   chalk, scout, camp votes, choosing mountains, `submit`, `tryResolve`.
@@ -33,7 +36,7 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
 - Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-fx.js` (`MAPFX`: trails, team, clouds), `map-fit.js`
   (`fitWorld`, `placePins`, drag).
-- `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, portraits, route map),
+- `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, `starRow`, route map), `portraits.js`,
   `radio.js`, `report.js`, `tips.js` (`TIPS`, `coach`), `join-notice.js`.
 - Profile and kit: `profile-panel.js`, `profile-summary.js`, `climber-select.js` (`charScreen`, `CHARS`), `kit.js`.
 

@@ -1,3 +1,5 @@
+import { C, R0, hash, mk, noise1, pdisc, pineSprite, rect, rng } from "./pixels.js";
+import { ART } from "./art.js";
 /* ---------- the valley: screen-space parallax layers, painted once per view size ---------- */
 function ridgeH(x, seed, f) {
   return (
@@ -53,7 +55,7 @@ function paintForest(g, w, base, pal, seed, minH, maxH, step) {
     g.drawImage(s, x - (s.width >> 1), base - h + 3);
   }
 }
-function makeLayers(w, h) {
+export function makeLayers(w, h) {
   const L = [],
     layer = (hgt, fn, par, y0) => {
       const [c, g] = mk(w, hgt);
@@ -105,7 +107,7 @@ function makeLayers(w, h) {
   );
   return L;
 }
-function drawSky(g, w, h, u) {
+export function drawSky(g, w, h, u) {
   const n = C.sky.length,
     shift = R0(u * 2.5);
   for (let i = 0; i < n; i++) {
@@ -119,7 +121,7 @@ function drawSky(g, w, h, u) {
   }
 }
 // fluffy pixel clouds: a stack of discs, lit on top, with a soft blue underside
-function drawCloud(g, x, y, s, seed) {
+export function drawCloud(g, x, y, s, seed) {
   if (ART.clouds) {
     const im = ART.clouds[seed % ART.clouds.length];
     g.drawImage(im, x - (im.width >> 1), y - (im.height >> 1));

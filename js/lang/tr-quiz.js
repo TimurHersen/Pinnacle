@@ -1,7 +1,8 @@
 "use strict";
-/* The questions in Turkish, by id (see js/core/i18n.js quizText): the options in the same order as in js/data/quiz.js, the
+/* (a plain script, not a module: index.html loads it only for Turkish, before the game, and js/core/i18n.js picks it
+   up from window.I18NQ_TR) The questions in Turkish, by id (see js/core/i18n.js quizText): the options in the same order as in js/data/quiz.js, the
    right one first. Built by tools/i18n/quiz-build.py from translation batches; edit here or in a batch. */
-I18NQ.tr=
+window.I18NQ_TR=
 {"everest":{"q": "Dünyanın en yüksek dağı hangisidir?", "o": ["Everest Dağı", "K2", "Kilimanjaro", "Mont Blanc"], "hint": "Nepal ile Çin sınırında yer alır.", "x": "Everest deniz seviyesinden 8.849 m yüksektir."},
 "lion":{"q": "Hangi hayvana 'ormanlar kralı' denir?", "o": ["Aslan", "Kaplan", "Goril", "Fil"], "hint": "Adına rağmen savanada yaşar.", "x": "Aslanlar otlak ve savanalarda yaşar. Ormanın büyük kedisi aslında kaplandır."},
 "hail":{"q": "Fırtınada düşen buz toplarına ne denir?", "o": ["Dolu", "Sulu kar", "Kar", "Kırağı"], "hint": "Yaz fırtınalarında arabaları göçertebilir.", "x": "Dolu taneleri, yükselen hava onları tekrar tekrar yukarı taşıdıkça fırtına bulutlarının içinde büyür."},

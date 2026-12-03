@@ -1,6 +1,8 @@
+import { LANG, tt } from "./i18n.js";
+import { ACCT, acctReady } from "../net/account.js";
 /* Shared storage: Pinnacle's own Firebase Realtime Database (access rules live in database.rules.json). */
-const FB = "https://pinnacle-5f36a-default-rtdb.europe-west1.firebasedatabase.app";
-const S = {
+export const FB = "https://pinnacle-5f36a-default-rtdb.europe-west1.firebasedatabase.app";
+export const S = {
   uid: null,
   myName: "",
   code: null,
@@ -21,30 +23,31 @@ const S = {
   panelKey: null,
   sample: null
 };
-const $ = s => document.querySelector(s);
+export const $ = s => document.querySelector(s);
 // the two players' clocks can be seconds apart, so shared times (when a question starts, who is online) are kept on
 // the database's clock: each heartbeat has the server write its own time, and what comes back shows how far this
 // device is off (see beat)
 let SKEW = 0;
-const now = () => Date.now() + SKEW;
+export const now = () => Date.now() + SKEW;
+export const setSkew = v => (SKEW = v); // (the heartbeat in js/net/session.js measures it)
 // a pitch opens with a short count before its clock starts, and its result waits a beat before it shows
-const LEAD_MS = 2200,
+export const LEAD_MS = 2200,
   SUSPENSE_MS = 1400;
-const esc = s =>
+export const esc = s =>
   String(s ?? "").replace(
     /[&<>"']/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
   );
-const clone = o => JSON.parse(JSON.stringify(o));
-const fmt = n =>
+export const clone = o => JSON.parse(JSON.stringify(o));
+export const fmt = n =>
   Math.round(n)
     .toLocaleString("en-US")
     .replace(/,/g, LANG === "tr" ? "." : " ");
 // an art file's address at the art's version (see index.html), so a changed picture is fetched fresh
-const asset = p => (window.AV ? `${p}?${window.AV}` : p);
+export const asset = p => (window.AV ? `${p}?${window.AV}` : p);
 // a line for screen readers (the live region #sr), said once per key so a re-render never repeats it
 // (html: the line is markup from the panels, read as plain text through DOMParser, which never runs anything in it)
-function say(text, key, html) {
+export function say(text, key, html) {
   if (key != null) {
     if (say._k === key) return;
     say._k = key;
@@ -57,7 +60,7 @@ function say(text, key, html) {
     el.textContent = text;
   }, 50);
 }
-function toast(msg) {
+export function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
   t.hidden = false;
@@ -65,39 +68,22 @@ function toast(msg) {
   toast._t = setTimeout(() => (t.hidden = true), 2600);
 }
 // in the order they joined, so whoever made the team is player 1
-const memberIds = t => {
+export const memberIds = t => {
   const m = t.members || {};
   return Object.keys(m).sort((a, b) => (m[a].joined || 0) - (m[b].joined || 0) || (a < b ? -1 : a > b ? 1 : 0));
 };
-function nameOf(id) {
+export function nameOf(id) {
   if (id === S.uid) return tt("You");
   return S.names[id] || tt("Partner");
 }
-function partnerId(t) {
+export function partnerId(t) {
   return memberIds(t).find(i => i !== S.uid);
 }
-// in test mode each test player keeps its own settings, apart from the real game's
-const LS_PRE = window.TEST ? `pinnacle.test.${TEST.as}.` : "pinnacle.";
-const LS = {
-  get(k, d) {
-    try {
-      const v = localStorage.getItem(LS_PRE + k);
-      return v == null ? d : JSON.parse(v);
-    } catch (e) {
-      return d;
-    }
-  },
-  set(k, v) {
-    try {
-      localStorage.setItem(LS_PRE + k, JSON.stringify(v));
-    } catch (e) {}
-  }
-};
 
 /* Firebase REST + streaming (EventSource) — no SDK needed */
 // (database calls wait for the first sign-in, if accounts are on, so they carry a token; js/net/account.js)
-const acctWait = () => (typeof acctReady === "function" ? acctReady() : Promise.resolve());
-const fb = {
+export const acctWait = () => (typeof acctReady === "function" ? acctReady() : Promise.resolve());
+export const fb = {
   url: p =>
     `${FB}/${p}.json` + (typeof ACCT !== "undefined" && ACCT.token ? `?auth=${encodeURIComponent(ACCT.token)}` : ""),
   async get(p) {
@@ -221,45 +207,3 @@ addEventListener("offline", () => conn(null, true));
 addEventListener("online", () => conn(null, true));
 // test mode (js/test/testdb.js): the same calls, answered by an in-memory database
 if (window.TESTFB) Object.assign(fb, window.TESTFB);
-/* Firebase drops empty arrays/objects and nulls; restore the shape the game expects */
-function fixTeam(t) {
-  if (!t || typeof t !== "object") return null;
-  t = clone(t);
-  t.members = t.members || {};
-  t.log = Object.values(t.log || {});
-  t.stats = t.stats || {};
-  // a team saved under the old pitch types starts this quiz climb fresh at base camp
-  if (!t.exp || t.exp.v !== 2) {
-    t.exp = newExp((t.exp?.n || 0) + 1);
-    t.round = { id: (t.round?.id || 0) + 1, phase: "ready" };
-  }
-  const e = t.exp;
-  const c = e.choice || {};
-  e.choice = [0, 1].map(i => (FORKS[i]?.[c[i]]?.tiers ? c[i] : c[i] === "B" ? "A" : null)); // (only real routes; the old second route is the one route now)
-  e.used = Object.values(e.used || {});
-  e.up = e.up && typeof e.up === "object" ? e.up : {};
-  for (const k of ["pitch", "anchor", "rope", "chalk", "scout", "anchors"]) e[k] = e[k] || 0;
-  e.hooks = Object.values(e.hooks || {})
-    .filter(n => typeof n === "number")
-    .sort((a, b) => a - b);
-  t.round = t.round || { id: 0, phase: "ready" };
-  t.round.id = t.round.id || 0;
-  t.round.votes = t.round.votes || {};
-  // a team that finished the stage-one prototype picks its route at Camp I; a camp vote is {route, bonus}
-  if (t.round.phase === "stage") t.round = { id: t.round.id + 1, phase: "camp", stage: 0, votes: {} };
-  // (an expedition starts on the map; one saved before there was a map climbs the first mountain on the second step)
-  if (t.round.phase === "ready") t.round = { id: t.round.id, phase: "map", votes: t.round.votes };
-  if (OLD_MOUNTAIN[e.m]) e.m = OLD_MOUNTAIN[e.m];
-  if (!MOUNTAINS[e.m]) e.m = t.round.phase === "map" ? null : "fernhill";
-  // (a team's record from before the maps keeps its climbs, under the mountains' names now)
-  if (t.stats.peaks)
-    for (const [k, v] of Object.entries(t.stats.peaks))
-      if (OLD_MOUNTAIN[k] && !t.stats.peaks[OLD_MOUNTAIN[k]]) {
-        t.stats.peaks[OLD_MOUNTAIN[k]] = v;
-        delete t.stats.peaks[k];
-      }
-  if (t.stats.best && OLD_MOUNTAIN[t.stats.best.m]) t.stats.best.m = OLD_MOUNTAIN[t.stats.best.m];
-  for (const [k, v] of Object.entries(t.round.votes)) if (!v || typeof v !== "object") delete t.round.votes[k];
-  for (const k of ["order", "cut"]) if (t.round[k]) t.round[k] = Object.values(t.round[k]);
-  return t;
-}

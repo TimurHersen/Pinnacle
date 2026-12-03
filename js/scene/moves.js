@@ -1,18 +1,33 @@
+import { tt, upper } from "../core/i18n.js";
+import { ALT } from "../data/content.js";
+import { fmt } from "../core/base.js";
+import { mAlt } from "../rules/route.js";
+import { buzz, sfx } from "../audio/sfx.js";
+import { FX, HS, IDX_C1, IDX_C2, IDX_TOP, RM, TOPY, WK } from "./state.js";
+import { R0, clamp, lerp, play, smooth, wait } from "./pixels.js";
+import { TENT_UP } from "./art.js";
+import { LEDGE_TIP, campDX, peakTop, rockEdge } from "./cliff.js";
+import { LOW, idxOf, mateIdx, restSpot } from "./route.js";
+import { CYC_H, LAND_MS, MANTLE_IN, SIT_UP, climbPhase } from "./climber-art.js";
+import { HANG, LEG } from "./climber-pose.js";
+import { pebbles, pop, puff } from "./effects.js";
+import { campSpots, hookXY, poof } from "./camp-art.js";
+import { caption, confetti, title } from "./overlays.js";
 /* ---------- sequences ---------- */
 // the time for each move up or down the wall (one hold): one steady pace for every climb, however long, in every
 // mode, so each reach, step and pull reads, and a climber never hurries
 // (and on the ground and on ledges, a brisk walk)
-const WALK = 46;
-const HOLD_MS = 650,
+export const WALK = 46;
+export const HOLD_MS = 650,
   stepMsFor = () => HOLD_MS;
-function place(r, i) {
+export function place(r, i) {
   const rs = r.rest(i);
   if (rs) {
     r.standAt(rs.x, rs.y);
     r.hi = i;
   } else r.grab(Math.max(i, 2));
 }
-function placeTeam(exp, li) {
+export function placeTeam(exp, li) {
   FX.exp = exp;
   FX.camp = null;
   FX.night = 0;
@@ -23,11 +38,11 @@ function placeTeam(exp, li) {
   place(FX.A.mate, mateIdx(li));
 }
 /* ---------- camp: pitched on arrival, slept in through the night, packed away in the morning ---------- */
-const campOf = ix => (ix === IDX_C1 ? "c1" : ix === IDX_C2 ? "c2" : null);
+export const campOf = ix => (ix === IDX_C1 ? "c1" : ix === IDX_C2 ? "c2" : null);
 // the team has both arrived on the ledge: they kneel at the tent's two corners (the one further in at the far
 // corner, so neither walks through the other) and pitch it; dusk falls, and they walk to the door and turn in
 // (making camp and breaking it take a while: a tap on the scene runs them on four times faster; campBusy marks them)
-async function makeCamp(ix, ch = "main") {
+export async function makeCamp(ix, ch = "main") {
   FX.campBusy = true;
   if (!RM.matches) caption(tt("Tap to skip"));
   try {
@@ -83,7 +98,7 @@ async function makeCamp0(ix, ch = "main") {
 // the next pitch starts from camp: dawn breaks, the team comes out, the partner packs the tent away from its far
 // corner while the leader waits by the door, and both walk back toward the wall, the leader ahead,
 // so nobody passes anybody. Both climbers' moves wait on the same morning.
-function leaveCamp(ch = "main") {
+export function leaveCamp(ch = "main") {
   if (!FX.camp) return Promise.resolve(true);
   if (FX.leaving) return FX.leaving;
   FX.campBusy = true;
@@ -138,7 +153,7 @@ function leaveCamp(ch = "main") {
     return true;
   }
 }
-async function climbRig(r, to, ms, id, ch = "main") {
+export async function climbRig(r, to, ms, id, ch = "main") {
   const ok = () => FX.ch[ch] === id,
     lead = r === FX.A.me;
   if (FX.camp && to !== FX.camp.ix && !(await leaveCamp(ch))) return false;
@@ -284,7 +299,7 @@ async function downRig(r, to, ms, id, ch) {
   return ok();
 }
 // the rope catches a falling climber: it snaps taut and twangs, the view jolts and the partner is dragged by it
-function caught(r, vr) {
+export function caught(r, vr) {
   FX.ropeJerk = FX.time;
   FX.ropeJerkKind = "catch";
   FX.shake = Math.max(FX.shake, clamp(vr / 160, 0.3, 0.8));
@@ -328,7 +343,7 @@ function pushTo(x, y, tx, floor) {
   }
   return (a + b) / 2;
 }
-async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
+export async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
   const rs = r.rest(anchor),
     near = r === FX.A.me;
   pebbles(r);
@@ -428,7 +443,7 @@ async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
   }
 }
 // reaching the summit is a celebration; reaching a camp is quieter: a title, then the team gets to work
-function arrive(name, exp, to) {
+export function arrive(name, exp, to) {
   if (typeof buzz === "function") buzz("arrive");
   const top = name === "summit";
   title(top ? tt("SUMMIT!") : upper(tt(name)), `${fmt(mAlt(exp, (to * HS) / WK + ALT.base))} m`, "camp");
@@ -442,7 +457,7 @@ function arrive(name, exp, to) {
 // off (onto the hook, the rope or down to the anchor); whoever got it right climbs to their next pitch, the higher
 // one first; and if that brings both onto a camp ledge or the top, they arrive
 // the hold a hook clipped at pitch p is on: just under the hands of a climber hanging there (none on a ledge)
-const hookIdxAt = (exp, p) => {
+export const hookIdxAt = (exp, p) => {
   const i = idxOf(exp, p);
   return i > 1 && i !== IDX_C1 && i !== IDX_C2 && i < IDX_TOP ? i - 1 : null;
 };

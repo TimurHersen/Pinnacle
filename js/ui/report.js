@@ -1,3 +1,8 @@
+import { tt } from "../core/i18n.js";
+import { ACCT } from "../net/account.js";
+import { LS } from "../core/store.js";
+import { S, acctWait, esc, fb } from "../core/base.js";
+import { ICON } from "./icons.js";
 // "Report this question": a wrong answer, an unclear question or a typo goes to reports/<question>/<player> for the
 // owner to read in the database console; each question is reported once from a device
 const repKey = qid =>
@@ -9,12 +14,12 @@ const REASONS = [
   ["unclear", tt("Unclear")],
   ["typo", tt("Typo")]
 ];
-function reportHtml(qid) {
+export function reportHtml(qid) {
   if (!qid) return "";
   const done = (LS.get("reported", {}) || {})[repKey(qid)];
   return `<div class="qreport" data-q="${esc(repKey(qid))}">${done ? `<span class="qrep-done">${tt("Reported. Thanks!")}</span>` : `<button class="qrep-open" type="button">${tt("Report this question")}</button>`}</div>`;
 }
-function wireReport(P) {
+export function wireReport(P) {
   const box = P.querySelector(".qreport");
   if (!box) return;
   box.addEventListener("click", async e => {

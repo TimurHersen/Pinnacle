@@ -1,4 +1,10 @@
-"use strict";
+import { tt } from "../core/i18n.js";
+import { LS } from "../core/store.js";
+import { $, S, esc, fb, toast } from "../core/base.js";
+import { renderLobby } from "../ui/lobby.js";
+import { closeTeam, goLobby, openTeam } from "./session.js";
+import { avatarOf, avatarSrc, profSync } from "../rules/profile.js";
+import { openProfile } from "../ui/profile-panel.js";
 /* ============================== ACCOUNTS ==============================
    Optional accounts, through Firebase Authentication: sign up or in with an email and password, or with Google.
    Everyone is signed in to Firebase from the start, as an anonymous guest, so the database can tell real players
@@ -19,7 +25,7 @@ const FIREBASE_WEB = {
   messagingSenderId: "454707911322",
   appId: "1:454707911322:web:55ca94eabc516fbed49d23"
 };
-const ACCT = { on: false, auth: null, user: null, token: null, ready: false, waiters: [] };
+export const ACCT = { on: false, auth: null, user: null, token: null, ready: false, waiters: [] };
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 function acctScript(src) {
   return new Promise((ok, no) => {
@@ -32,7 +38,7 @@ function acctScript(src) {
 }
 // (a request waits for the first sign-in, at most a couple of seconds, so even the very first one carries a token)
 // (also while the sign-in scripts are still loading: a request sent then went out without a token and was refused)
-function acctReady() {
+export function acctReady() {
   if (ACCT.ready) return Promise.resolve();
   return new Promise(r => {
     ACCT.waiters.push(r);
@@ -75,7 +81,7 @@ async function acctStart() {
     acctRender();
   });
 }
-const acctNamed = () => !!(ACCT.user && !ACCT.user.isAnonymous);
+export const acctNamed = () => !!(ACCT.user && !ACCT.user.isAnonymous);
 // after any sign-in or sign-up: turning the guest into an account keeps the same user, and Firebase may not report
 // it, so the game takes it up here itself (the icon, the profile and the account's teams switch over at once)
 async function acctSignedIn() {
@@ -123,7 +129,7 @@ async function acctAdopt(u) {
   } catch (e) {}
 }
 // (the account's copy of the team list, kept up to date as teams are made, joined or opened)
-function acctSaveTeams() {
+export function acctSaveTeams() {
   if (!acctNamed()) return;
   fb.patch("users/" + ACCT.user.uid, { teams: S.myTeams, name: S.myName || "", pid: S.uid }).catch(() => {});
 }
@@ -266,7 +272,7 @@ async function acctReset() {
     acctError(e);
   }
 }
-async function acctSignOut() {
+export async function acctSignOut() {
   if (!ACCT.auth) return;
   if (S.code) goLobby();
   // (back to a fresh guest on this device: the account keeps the progress)
@@ -297,7 +303,7 @@ function acctHtml() {
     <button class="linkbtn" id="acctReset" type="button">${tt("Forgot password?")}</button>
     <div class="err" id="acctErr"></div>`;
 }
-function acctRender() {
+export function acctRender() {
   const el = $("#acctBody");
   if (el) {
     el.innerHTML = acctHtml();
