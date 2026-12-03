@@ -5,7 +5,8 @@ description: The checklist for committing a change to Pinnacle: tests, cache ver
 
 # Committing a Pinnacle change
 
-1. `node test/rules.test.js` must say `all passed` (required for any change under `js/rules/`, `js/data/` or
+1. `node tools/check.js` must say `structure OK` (every file listed, imports sound, the game starts without an
+   error), and `node test/rules.test.js` must say `all passed` (required for any change under `js/rules/`, `js/data/` or
    `js/core/`).
 2. Cache versions in `index.html`: raise `window.V="code=N"` for any change in `css/` or `js/`; raise
    `window.AV="art=N"` **and** the boot image's `?art=N` for any changed picture under `assets/` (trails.json too).

@@ -12,4 +12,20 @@ A two-player pixel-art quiz climb (see README.md). Before any work:
    (never `t`: much of the code calls the team `t`), and each new phrase gets its Turkish in `js/lang/tr.js`.
    `node tools/i18n/missing.js` lists phrases without a translation. Map, mountain and climber names stay English.
 
+## Code rules (keep the code easy to find your way in)
+
+- **Check what exists first.** The `pinnacle-codebase` skill maps every file; a file's import lines say what it uses
+  and where that lives. Reuse a helper before writing a new one; `grep -rn "export .*name" js/` finds it.
+- **One job per file, about 400 lines at most.** A new job gets a new file in the folder of its kind: `js/core`
+  plumbing, `js/data` content, `js/rules` how a climb works (no DOM, tested), `js/net` the database and accounts,
+  `js/ui` screens and panels, `js/scene` the canvas climb, `js/audio` sound. A file that grows past ~400 lines is
+  split where its parts do separate jobs. css: a rule goes in the file of its screen (the list in `index.html`).
+- **Modules, no globals.** Import what you use, export what others use. A variable is only assigned in its own file
+  (others call a setter). Lower layers don't import upward (core/data/rules → ui or scene): it tangles the layers
+  and can start a file before what it needs has run. A few old ones remain (`tools/check.js` lists them); add none,
+  and move one down when you touch it. New js files go in `MODS` in `index.html`.
+- **Formatted by Prettier**, comments in plain prose saying why. Refactors change no behaviour, and say so.
+- Before committing: `node test/rules.test.js`, `node tools/check.js` (fails on a broken structure, starts the game),
+  `node tools/i18n/missing.js`, then the `pinnacle-release` checklist.
+
 Players only get `main`. The owner wants work committed straight to `main` (no session branch): commit there and push.

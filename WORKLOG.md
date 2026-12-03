@@ -39,6 +39,15 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor done: code rules in CLAUDE.md, and tools/check.js
+- CLAUDE.md now has the code rules: check what exists first, one job per file (~400 lines), modules and no globals,
+  no new upward imports, Prettier, and the checks to run.
+- `node tools/check.js`: fails if a js file is missing from `MODS` or a css file from its list, an import points at a
+  missing or unlisted file, or (with Playwright) the game, test mode or test.html throws while starting. It warns
+  about files over 450 lines, new `window` names and upward imports. The release skill runs it first.
+- Open (warned by check.js): `core/tick.js` is really the game's controller and imports ui/scene; rules files import
+  `TV`, `logLine`, `ICON`, `myChar` and `clamp` from ui/scene. Move each down when that code is next touched.
+
 ### 2026-12-03 — refactor: rig.js in three files (nothing else changed)
 - `class Rig` keeps its constructor and moves in rig.js; `update` (physics) is now js/scene/rig-update.js and
   `artFrame`/`blit`/`draw` js/scene/rig-draw.js, as functions using `this`, put on `Rig.prototype` exactly as class
