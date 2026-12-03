@@ -39,6 +39,11 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-03 — refactor: map-fx.js in two files (nothing else changed)
+- `MAPFX` unwrapped and cut: `map-trails.js` (trails and figures loaded once, the trail graph, routes, the painting
+  read for clouds) and `map-fx.js` (the running state, `set`, the loop, `draw`). Seeded frame-by-frame, the map's
+  canvases after 60 and 300 frames hash identically before and after. code=149.
+
 ### 2026-12-03 — refactor: title-fx.js in three files (nothing else changed)
 - `TFX` unwrapped and cut by who writes what: `title-survey.js` (reads the painting once, and owns what it found),
   `title-sky.js` (helpers), `title-fx.js` (the running state, `draw`, the loop). The one `let` holding both kinds of

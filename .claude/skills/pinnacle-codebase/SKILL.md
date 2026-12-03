@@ -36,7 +36,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
-- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-fx.js` (`MAPFX`: trails, team, clouds), `map-fit.js`
+- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-fx.js` (`MAPFX`: drawing the team, clouds and
+  weather), `map-trails.js` (trails, the trail graph, `routeTo`, the little climbers' frames, reading the painting), `map-fit.js`
   (`fitWorld`, `placePins`, drag).
 - `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, `starRow`, route map), `portraits.js`,
   `radio.js`, `report.js`, `tips.js` (`TIPS`, `coach`), `join-notice.js`.
