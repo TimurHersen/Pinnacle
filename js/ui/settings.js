@@ -70,6 +70,7 @@ export function settingsHtml() {
   <div class="setrow">${tt("Music")} <button class="btn ghost" data-set="mus"></button></div>
   <div class="setrow vol"><label for="volFx">${tt("Effects volume")}</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol", 1) * 100)}"></div>
   <div class="setrow vol"><label for="volMu">${tt("Music volume")}</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol", 1) * 100)}"></div>
+  <div class="setrow vol"><label for="volAmb">${tt("Ambience volume")}</label><input type="range" id="volAmb" min="0" max="100" step="5" value="${Math.round(LS.get("ambVol", 1) * 100)}"></div>
   ${document.documentElement.requestFullscreen ? `<div class="setrow">${tt("Fullscreen")} <button class="btn ghost" data-set="fs"></button></div>` : ""}
   <div class="setrow">${tt("Privacy")} <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">${tt("Read")}</a></div>`;
 }
@@ -100,11 +101,12 @@ export function syncSettings() {
   });
 }
 // (the volume sliders: saved, and heard at once; a tick of the effects while sliding so the level can be judged)
+const VOL = { volFx: "sfxVol", volMu: "musicVol", volAmb: "ambVol" };
 document.addEventListener("input", e => {
   const id = e.target && e.target.id;
-  if (id !== "volFx" && id !== "volMu") return;
+  if (!VOL[id]) return;
   const v = Math.max(0, Math.min(1, e.target.value / 100));
-  LS.set(id === "volFx" ? "sfxVol" : "musicVol", v);
+  LS.set(VOL[id], v);
   if (typeof sndVolumes === "function") sndVolumes();
   if (id === "volFx") sfx("pop");
 });
@@ -120,5 +122,8 @@ document.addEventListener("click", e => {
   else if (k === "mus") MUSIC.toggle();
   else $("#fsBtn").click();
   syncSettings();
+  // (a switch's click: up going on, down going off)
+  const on = k === "snd" ? SND.on : k === "mus" ? MUSIC.on : !document.fullscreenElement;
+  sfx(on ? "toggleon" : "toggleoff");
 });
 document.addEventListener("fullscreenchange", syncSettings);

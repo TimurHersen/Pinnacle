@@ -17,6 +17,7 @@ import { climberSeen } from "../rules/badges.js";
 import { charCheck, charOf } from "./climber-select.js";
 import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
+import { AMB } from "../audio/ambience.js";
 import { LOOK } from "../scene/climber-art.js";
 import { drawTopo } from "../scene/director.js";
 /* ============================== RENDER ==============================
@@ -140,6 +141,11 @@ export function render() {
     if (m !== "climb") MUSIC.tension(false);
     if (m === "map" && MUSIC.map) MUSIC.map(viewMap(t));
     MUSIC.want(true, m);
+  }
+  {
+    // (the environment's sound: the map on show, or the mountain being climbed)
+    const m = r.phase === "map" ? "map" : r.phase === "camp" ? "camp" : r.phase === "summit" ? "summit" : "climb";
+    AMB.scene(m, m === "map" ? viewMap(t) : MT(t.exp).map);
   }
   const atMap = r.phase === "map";
   $("#hud").hidden = atMap;

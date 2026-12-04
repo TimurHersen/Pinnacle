@@ -128,7 +128,7 @@ export function updateRadio(t) {
     const last = msgs[msgs.length - 1];
     rl.scrollTop = rl.scrollHeight;
     if (fresh && last && last.uid !== S.uid) {
-      sfx("tug");
+      sfx("radio");
       if (!S.radioOpen) {
         S.unread = (S.unread || 0) + 1;
         bubble(`<b>${esc(S.names[last.uid] || ptag(t, last.uid))}</b> ${esc(talkText(last.text))}`);

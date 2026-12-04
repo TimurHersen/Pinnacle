@@ -46,7 +46,7 @@ export function lookMap(dir) {
   S.mapSlide = dir;
   S.mapSlideSeen = dir;
   S.mapPop = null;
-  sfx("pop");
+  sfx("page");
   if (typeof MUSIC !== "undefined" && MUSIC.map) MUSIC.map(v); // (each map has its own piece)
   S.panelKey = null;
   S.worldKey = null;
@@ -318,7 +318,7 @@ export function renderWorld(t) {
 // the partner leads this choice); a tap anywhere else on the map closes it
 function openPop(k) {
   if (!S.team || !isOpen(S.team, k) || TV()) return;
-  sfx("pop");
+  sfx("pin");
   S.mapPop = S.mapPop === k ? null : k;
   S.worldKey = null;
   renderWorld(S.team);

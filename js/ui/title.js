@@ -350,7 +350,7 @@ export async function showHome(items, onPick) {
     }
     nav.appendChild(b);
     b.onclick = () => {
-      sfx("pop");
+      sfx("nav");
       nav.querySelectorAll(".pbtn").forEach(x => x.setAttribute("aria-current", x === b));
       onPick(it.id);
     };

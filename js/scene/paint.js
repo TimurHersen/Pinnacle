@@ -1,5 +1,6 @@
 import { MAX_GAP, total } from "../rules/route.js";
-import { sfx, windAt } from "../audio/sfx.js";
+import { sfx } from "../audio/sfx.js";
+import { ambAt } from "../audio/ambience.js";
 import { PF } from "../ui/title.js";
 import { CHK, FX, HS, IDX_C1, IDX_C2, IDX_TOP, INK, RM, TOPY } from "./state.js";
 import { C, R0, clamp, dot, hash, pdisc, rect, smooth, sprites } from "./pixels.js";
@@ -178,8 +179,12 @@ export function frame(now) {
   updateCam(dt);
   if (FX.exp) ropeStep(dt);
   FX.storm = (FX.storm || 0) + ((FX.stormOn ? 1 : 0) - (FX.storm || 0)) * Math.min(1, dt * 1.5);
-  if (typeof windAt === "function")
-    windAt(FX.mode === "game" && FX.cam ? Math.max(uOf(FX.cam.y), FX.storm) : 0, !!FX.camp);
+  // (the environment's sound follows the view: how high it is, night at camp, a storm, snow on the ledges)
+  ambAt(FX.mode === "game" && FX.cam ? uOf(FX.cam.y) : 0, !!FX.camp, {
+    night: FX.night || 0,
+    storm: FX.storm,
+    snow: !FX.noSnow
+  });
   if (FX.visible && !document.hidden) paint(t);
   FX.raf = requestAnimationFrame(frame);
 }

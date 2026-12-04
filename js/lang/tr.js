@@ -141,6 +141,7 @@ I18N.tr={
  "Music":"Müzik",
  "Effects volume":"Efekt sesi",
  "Music volume":"Müzik sesi",
+ "Ambience volume":"Ortam sesi",
  "Fullscreen":"Tam ekran",
  "Privacy":"Gizlilik",
  "Read":"Oku",

@@ -15,6 +15,7 @@ import { openCharTitle } from "./climber-select.js";
 import { openProfile } from "./profile-panel.js";
 import { sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
+import { AMB } from "../audio/ambience.js";
 import { homeMenu, showHome } from "./title.js";
 import { FX, RM } from "../scene/state.js";
 import { drawTopo } from "../scene/director.js";
@@ -56,6 +57,7 @@ export const qrHtml = code =>
   typeof QR !== "undefined" ? QR.svg(padLink(code), { label: tt("QR code to join with your phone") }) : "";
 export function renderLobby(invite) {
   if (typeof MUSIC !== "undefined") MUSIC.want(true, "home"); // the full theme on the home screen (js/audio/music.js)
+  AMB.scene("title"); // (and a high night wind under it)
   $("#teambar").innerHTML = "";
   $("#homeBtn").hidden = true;
   $("#hud").hidden = true;
@@ -115,7 +117,10 @@ export function renderLobby(invite) {
     </div>`;
   drawTopo(null);
   $("#myname").onchange = readName;
-  $("#createBtn").onclick = createTeam;
+  $("#createBtn").onclick = () => {
+    sfx("confirm");
+    createTeam();
+  };
   $("#tvBtn").onclick = () => openScreen(randCode());
   const tvOpen = () => {
     const c = ($("#tvcode").value || "").trim().toUpperCase();
@@ -174,7 +179,7 @@ export function renderLobby(invite) {
     homeMenu(true);
   };
   $("#backBtn").onclick = () => {
-    sfx("pop");
+    sfx("back");
     close();
   };
   main.onkeydown = e => {
@@ -219,7 +224,7 @@ export function renderLobby(invite) {
     }
     if (ij)
       ij.onclick = async () => {
-        sfx("pop");
+        sfx("confirm");
         if (iN) $("#myname").value = iN.value;
         await joinTeam();
         const e = $("#joinErr"),

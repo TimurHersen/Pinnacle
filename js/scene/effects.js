@@ -21,6 +21,7 @@ export function puff(x, y) {
     });
 }
 export function pebbles(r) {
+  sfx("pebbles");
   for (let i = 0; i < 6; i++)
     emit({
       k: "peb",
@@ -36,7 +37,7 @@ export function pebbles(r) {
 export function pop(r, text) {
   if (RM.matches) return;
   FX.pops.push({ x: r.N.x, y: r.N.y - 58, text, t: 0 });
-  sfx("pop");
+  sfx("word");
 }
 // a pop-up word: the signs' 5-pixel font at twice its size, gold with a dark keyline (a lone "z" stays small)
 function wordSprite(text) {

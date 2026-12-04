@@ -7,6 +7,12 @@ import { clamp, lerp } from "./pixels.js";
 import { CLIP_N, REST_MS, SIT_AFTER, SIT_DOWN, SIT_UP, STAND_MS, climbPhase } from "./climber-art.js";
 /* Rig.update: a climber's physics each frame (`this` is the rig; js/scene/rig.js puts it on the class): the move
    in progress, the rope's pull, falls, settling, and the hands and feet finding their holds */
+// (a climber's own sounds come from their side: the one on the left a little left of centre, the other right)
+const panOf = r => {
+  const o = r === FX.A.me ? FX.A.mate : FX.A.me,
+    d = r.N.x - (o ? o.N.x : r.N.x);
+  return Math.max(-0.35, Math.min(0.35, d / 60));
+};
 export function update(dt) {
   if (this.after && FX.time >= this.after.t) {
     const f = this.after.fn;
@@ -30,12 +36,13 @@ export function update(dt) {
       if (
         (np === "pull" || np === "hang") &&
         this.mode === "climb" &&
+        FX.mode === "game" && // (only the climb itself: not the lobby's demo team, unseen behind the title)
         this.pose !== "chalk" &&
         this.pose !== "rest" &&
         this.pose !== "yes" &&
         !this.pose.startsWith("shake")
       )
-        sfx("grab");
+        sfx("grab", { pan: panOf(this) });
       if (np === "chalk" && this.mode === "climb") puff(this.h[0].x, this.h[0].y); // (a puff only when they chalk up)
       this.pose = np;
     }
@@ -133,7 +140,7 @@ export function update(dt) {
     }
     if (f !== this.sndF) {
       this.sndF = f;
-      if (k) sfx(k);
+      if (k) sfx(k, { pan: panOf(this) });
     }
   }
   if (this.dizzy > 0) this.dizzy -= dt;

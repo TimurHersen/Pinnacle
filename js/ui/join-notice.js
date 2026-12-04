@@ -14,7 +14,7 @@ export function joinSeen(was, t) {
   const name = (t.members[fresh[0]].name || tt("Your partner")).slice(0, 24),
     msg = TV() ? tt("{name} roped up!", { name }) : tt("{name} joined the rope! You can climb together now.", { name });
   toast(msg);
-  sfx("fanfare");
+  sfx("join");
   if (typeof buzz === "function") buzz("arrive");
   if (document.visibilityState === "hidden") {
     titleBlink(`${name} joined!`);

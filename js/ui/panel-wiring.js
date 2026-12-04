@@ -47,7 +47,7 @@ export function wirePanel(t) {
     b.addEventListener("click", () => {
       if (b.disabled) return;
       S.mapView = +b.dataset.map;
-      sfx("pop");
+      sfx("page");
       S.panelKey = null;
       if (S.team) {
         renderPanel(S.team);
@@ -57,6 +57,7 @@ export function wirePanel(t) {
   );
   P.querySelector("#setOffBtn")?.addEventListener("click", () => {
     const v = mapPick(t);
+    if (v) sfx("confirm");
     if (v) chooseMountain(v);
   });
   P.querySelector("#padDaily")?.addEventListener("click", () => chooseDaily());
@@ -71,13 +72,19 @@ export function wirePanel(t) {
     sfx("clip");
     useHook();
   });
-  P.querySelector("#chalkBtn")?.addEventListener("click", useChalk);
-  P.querySelector("#scoutBtn")?.addEventListener("click", useScout);
+  P.querySelector("#chalkBtn")?.addEventListener("click", () => {
+    sfx("hint");
+    useChalk();
+  });
+  P.querySelector("#scoutBtn")?.addEventListener("click", () => {
+    sfx("hint");
+    useScout();
+  });
   P.querySelectorAll(".qopt[data-i]").forEach(b =>
     b.addEventListener("click", () => {
       if (S.answers[S.uid]) return;
       S.local.choice = +b.dataset.i;
-      sfx("pop");
+      sfx("pick");
       buzz("pick");
       P.querySelectorAll(".qopt").forEach(x => x.classList.toggle("sel", x === b));
       const l = $("#lockBtn");
@@ -105,7 +112,7 @@ export function updateDynamic(t) {
       n = String(Math.ceil((r.startedAt - now()) / 1000));
     if (c && c.textContent !== n) {
       c.textContent = n;
-      sfx("tick");
+      sfx("count");
       if (!RM.matches)
         c.animate(
           [
@@ -117,6 +124,11 @@ export function updateDynamic(t) {
     }
     say(tt("Next question in {n} seconds.", { n }), "count" + r.id);
     return;
+  }
+  // the question comes up as the clock starts: a card sliding in (once a round)
+  if (S._qc !== r.id) {
+    S._qc = r.id;
+    if (!S.answers[S.uid]) sfx("qcard");
   }
   {
     const q = quizById(r.qid);
@@ -142,10 +154,20 @@ export function updateDynamic(t) {
     S._beep !== r.id + ":" + s
   ) {
     S._beep = r.id + ":" + s;
-    sfx("tick");
+    sfx("tick", { v: 5 - s }); // (each second a step higher)
     buzz("tick");
   }
+  // (the clock running out on someone who hadn't answered: a muted bell, once)
+  if (rem <= 0 && !TV() && !S.answers[S.uid] && S._tu !== r.id) {
+    S._tu = r.id;
+    sfx("timeup");
+  }
   const pid = partnerId(t);
+  // (the partner locking in: two quiet notes, once a round, so it's heard without looking)
+  if (pid && !TV() && S.answers[pid] && S._pl !== r.id) {
+    S._pl = r.id;
+    sfx("partner");
+  }
   if (ptx)
     ptx.textContent = TV()
       ? memberIds(t)

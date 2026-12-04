@@ -15,13 +15,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
-- **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound. Messages both sessions
-  before every commit.
-- **Session 3, in progress (2026-12-04): the sound-effects system.** Owns `js/audio/sfx*.js` (new manager, bank,
-  ambience), `assets/sfx/`, `art/sfx/` (the generator), the volume rows in `js/ui/settings.js`, and index.html's
-  MODS and V/AV. Makes small edits only: one-line `sfx("kind")` calls in js/ui and js/scene, and phrases in
-  js/lang/tr.js. Leaves the Art session's camp files to it. Music (js/audio/music, synth, songs) is untouched.
-
+- **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
+  `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
 
 ## State (2026-11-28)
 
@@ -44,6 +39,7 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Open
 
+- Sound: the owner to listen through a climb and give notes per sound (`art/sfx/INVENTORY.md` names each one).
 - Aurora Reach has no question theme (every other map has one). Owner to choose: a theme (Weather?) or keep mixed.
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
   lammergeier, ruppell, hoodedseal, bristlecone, watermelonsnow, krummholz, sequoia, cushionplant, yellowleaves)
@@ -58,6 +54,35 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — sound effects: a designed bank, a mixer, ambience per map (code=154, art=36; Session 3)
+- Owner's request: professional sound effects throughout. Played a whole climb with every `sfx()` logged (1,589 in
+  one climb: 894 hand grabs, 363 scuffs, 180 steps) and every screen; the inventory, event by event, is
+  `art/sfx/INVENTORY.md`.
+- Sounds are rendered, not sampled: `art/sfx/` (Python: `dsp.py` the toolkit of modal impacts, grains, breath,
+  Karplus-Strong rope, bells and pads and one shared mountain-air reverb; `sounds_move.py`, `sounds_ui.py`,
+  `sounds_amb.py` the recipes; `build.py` renders, levels by weight, packs one sprite per group and encodes Ogg and
+  AAC into `assets/sfx/`, and writes `js/audio/sfx-sprites.js`). 57 kinds of sound, most with 2-6 variations, plus 9
+  ambience beds. No audio-generation connector was available (the ElevenLabs one manages voice agents). Pitched
+  sounds stay on D, F# and A, which fit every piece of the soundtrack.
+- Engine: `js/audio/sfx.js` (layers music / ambience / effects / ui through one limiter; variations never repeat
+  back to back, pitch and level spread, cooldowns stop duplicated events, a voice cap and priority, dense hands and
+  feet get quieter when they bunch up, the music dips 2.5-5 dB under right/wrong, camp, awards and the summit;
+  files load after the first tap and `sfx-synth.js`, the old synthesised sounds, stands in until they arrive),
+  `sfx-bank.js` (each sound's settings), `ambience.js` (a bed per map that hands over to high wind with height, the
+  camp at night, rain in a storm, birds/hawk/ice/rumble/shimmer spots). Settings: a new Ambience volume.
+- New sounds where there were none: the question appearing, the partner locking in, time running out, chalk/scout,
+  arriving at a camp, wall events (storm, loose rock, calm), stones knocked loose, snow under boots on snowy
+  ledges, map paging and pins, menu moves, switches, and the Art session's tent set-up (pack, fabric, tentpole,
+  peg). Replaced: the rope jerk's cartoon "boing" with a shock-loaded rope snap (still the loudest moment after the
+  summit, as strong as the rest of the jerk), the falling slide whistle with a tension sting. The summit's two
+  calls now sound once.
+- Fixed: the lobby's demo team, climbing unseen behind the title, made grabs, falls and mantles there
+  (`SND.sceneQuiet`).
+- Mixed by measuring the game's own output: a played climb recorded with each layer on its own, every sound's
+  level taken against the music. Hands and feet about 10 dB under it, taps 7-9 under, a right answer about 5 over,
+  a camp 7, the rope jerk about 9, the summit 10; ambience 8-12 dB under. Peaks stay under -4 dBFS.
+- To change a sound: its recipe in `art/sfx/`, then `python3 art/sfx/build.py` (needs numpy, scipy, ffmpeg) and
+  raise AV. To change how loud it plays: `BANK` in `js/audio/sfx-bank.js`.
 ### 2026-12-04 — canyon: wall and camp ledge painted in the backdrop's style; map-art guidelines (code=153, art=35)
 - Owner: the canyon backdrop is great, the climbing rock and ledge were ugly (orange granite blocks reading as bricks
   and hexagons, visibly repeating). The wall is now one seamless 512x512 PixelLab painting of rounded sandstone fins

@@ -64,12 +64,12 @@ async function pickChar(id) {
   if (TV()) return;
   LS.set("char", id);
   if (!S.code) {
-    sfx("pop");
+    sfx("nav");
     charScreen(soloTeam(), true);
     if (typeof acctRender === "function") acctRender();
     return;
   }
-  sfx("pop");
+  sfx("nav");
   CS.want = id;
   CS.wantAt = Date.now();
   if (CS.saving) return;
@@ -173,6 +173,7 @@ export function charScreen(t, open) {
         <button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div>`;
     gsOpen(el);
     const step = d => {
+      sfx("nav");
       const L = CHARS.filter(c => !c.soon),
         T = csTeam(),
         P = S.team ? partnerId(T) : null;
@@ -189,7 +190,7 @@ export function charScreen(t, open) {
     el.querySelector(".cs-arrow.l").onclick = () => step(-1);
     el.querySelector(".cs-arrow.r").onclick = () => step(1);
     el.querySelector("#cpDone").onclick = () => {
-      sfx("pop");
+      sfx("confirm");
       S.charOpen = false;
       S.charSeen = true;
       // (keeping the climber they were given counts as choosing it, so the picker doesn't come back every visit)

@@ -56,7 +56,11 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   `paintView`), `overlays.js` (title cards, captions), `moves.js` (camp, `climbRig`, `fallRig`), `director.js`
   (`DIR`, `runEvent`, `runSummit`, `drawTopo`).
 
-**js/audio/**: `sfx.js` (`sfx(kind)`, `buzz`, `sndUnlock`, `SND`). The soundtrack: `music.js` (`MUSIC`, the player,
+**js/audio/**: effects: `sfx.js` (the audio context, the mix layers music/ambience/effects/ui, `sfx(kind, opts)`,
+`buzz`, `SND`), `sfx-bank.js` (`BANK`: each sound's level, variation, cooldown, priority), `sfx-sprites.js` (made by
+`art/sfx/build.py`: where each sound sits in `assets/sfx/<group>`), `sfx-synth.js` (the stand-in until the files load),
+`ambience.js` (`AMB.scene`, `ambAt`: wind beds per map, night at camp, rain, spot sounds). The sounds are designed in
+`art/sfx/` (Python; `INVENTORY.md` lists every event and its sound). The soundtrack: `music.js` (`MUSIC`, the player,
 and the notation explained at its top), `synth.js` (song chain, voices, notes, drums), `instruments.js` (`PR`, `ARP`,
 `BASS`, `DR`, `MOTIF`), `songs.js` (`SONGS`: title, climb), `songs-maps.js`, `songs-summit-camp.js` (`MAPSONG`). **js/main.js**: boot.
 **js/test/testdb.js**: the in-memory database for `?test`.

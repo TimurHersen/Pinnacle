@@ -1,73 +1,122 @@
 import { LS } from "../core/store.js";
-// the volumes: effects and music each 0–1 (settings), both silent while sound is off
+import { ALIAS, BANK, GROUPS } from "./sfx-bank.js";
+import { MARK, SPRITES } from "./sfx-sprites.js";
+import { synthSfx } from "./sfx-synth.js";
+/* ---------- the sound engine: one audio context, the mix, and the effects ----------
+   Four layers, each with its own gain, all through one gentle limiter so a big moment can never clip:
+     music     the soundtrack (music.js plays into SND.musicOut; it dips for a moment under the biggest effects)
+     amb       the environment: wind, birds, rain (ambience.js plays into SND.amb)
+     sfx       gameplay effects (SND.out)
+     ui        taps and panels (SND.ui, a little under the effects, which it feeds)
+   (the environment's spot sounds, a bird or a gust, are effects played on the ambience layer)
+   The Effects, Music and Ambience volumes in the settings set them. The effects are rendered sound files (assets/sfx,
+   one sprite per group of sounds, every variation in it; art/sfx/build.py makes them), fetched after the first tap
+   (browsers allow sound only after one); until a sprite has arrived its sounds are played synthesised
+   (sfx-synth.js). How each sound plays (level, variation, cooldown, priority): sfx-bank.js. */
+// each layer's level at full volume (the files are levelled by build.py; this is the mix between the layers)
+const LEVEL = { fx: 0.5, ui: 0.8, amb: 0.16 }; // (the ambience about 10 dB under the music)
+export const SND = {
+  ctx: null,
+  out: null,
+  ui: null,
+  amb: null,
+  musicOut: null,
+  noise: null,
+  on: LS.get("sound", true),
+  last: {},
+  buf: {}
+};
 export function sndVolumes() {
-  const fx = LS.get("sfxVol", 1),
-    mu = LS.get("musicVol", 1),
-    on = SND.on;
-  if (SND.out) SND.out.gain.value = on ? 0.55 * fx : 0;
-  if (SND.musicOut) SND.musicOut.gain.value = on ? mu : 0;
+  const c = SND.ctx,
+    on = SND.on,
+    set = (n, v) => n && (c ? n.gain.setTargetAtTime(v, c.currentTime, 0.03) : (n.gain.value = v));
+  set(SND.out, on ? LEVEL.fx * LS.get("sfxVol", 1) : 0);
+  set(SND.musicOut, on ? LS.get("musicVol", 1) : 0);
+  set(SND.amb, on ? LEVEL.amb * LS.get("ambVol", 1) : 0);
 }
-/* ---------- sound: synthesised on the fly (no files), started by the first tap ---------- */
-export const SND = { ctx: null, out: null, noise: null, on: LS.get("sound", true), last: {} };
 export function sndStart() {
   if (SND.ctx || !SND.on) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
-  // (two outputs: the sound effects and the music, each with its own volume from the settings)
   try {
-    const c = (SND.ctx = new AC()),
-      o = (SND.out = c.createGain());
-    o.connect(c.destination);
+    const c = (SND.ctx = new AC({ latencyHint: "interactive" })),
+      lim = c.createDynamicsCompressor();
+    lim.threshold.value = -6;
+    lim.knee.value = 6;
+    lim.ratio.value = 8;
+    lim.attack.value = 0.003;
+    lim.release.value = 0.2;
+    lim.connect(c.destination);
+    SND.out = c.createGain();
+    SND.out.connect(lim);
+    SND.ui = c.createGain();
+    SND.ui.gain.value = LEVEL.ui;
+    SND.ui.connect(SND.out);
+    SND.amb = c.createGain();
+    SND.amb.connect(lim);
+    SND.duck = c.createGain();
+    SND.duck.connect(lim);
     SND.musicOut = c.createGain();
-    SND.musicOut.connect(c.destination);
+    SND.musicOut.connect(SND.duck);
     sndVolumes();
     const nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
       d = nb.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     SND.noise = nb;
-    // wind off the valley: looping band-passed noise with a slow swell
-    const src = c.createBufferSource(),
-      bp = c.createBiquadFilter(),
-      wg = c.createGain(),
-      lfo = c.createOscillator(),
-      lg = c.createGain();
-    src.buffer = nb;
-    src.loop = true;
-    bp.type = "bandpass";
-    bp.frequency.value = 420;
-    bp.Q.value = 0.6;
-    wg.gain.value = 0.05;
-    lfo.frequency.value = 0.13;
-    lg.gain.value = 0.035;
-    lfo.connect(lg);
-    lg.connect(wg.gain);
-    src.connect(bp);
-    bp.connect(wg);
-    wg.connect(o);
-    src.start();
-    lfo.start();
-    SND.wind = { bp, wg, lg };
   } catch (e) {
     SND.ctx = null;
   }
 }
-// the wind grows with height: louder, higher and gustier toward the summit (u: 0 at the meadow, 1 at the top); at
-// a camp it drops to a light breeze
-export function windAt(u, camp) {
-  const w = SND.wind,
-    c = SND.ctx;
-  if (!w || !c) return;
-  const k = Math.max(0, Math.min(1, u)),
-    t = c.currentTime;
-  const v = camp ? 0.03 : 0.045 + k * 0.07,
-    f = 380 + k * 520,
-    g = camp ? 0.02 : 0.03 + k * 0.05;
-  if (Math.abs((w.v || 0) - v) < 0.002 && Math.abs((w.f || 0) - f) < 8) return;
-  w.v = v;
-  w.f = f;
-  w.wg.gain.setTargetAtTime(v, t, 1.5);
-  w.bp.frequency.setTargetAtTime(f, t, 1.5);
-  w.lg.gain.setTargetAtTime(g, t, 1.5);
+// (a sound file's address with the art version, as base.js's asset() gives it: base.js can't be imported here, it
+// imports what imports this file)
+const asset = p => (window.AV ? `${p}?${window.AV}` : p);
+/* --- the files: Ogg Vorbis where the browser plays it, AAC (m4a) otherwise, or if the Ogg won't decode --- */
+const FMT = (() => {
+  try {
+    return document.createElement("audio").canPlayType('audio/ogg; codecs="vorbis"') ? ["ogg", "m4a"] : ["m4a", "ogg"];
+  } catch (e) {
+    return ["m4a", "ogg"];
+  }
+})();
+const decode = (c, ab) =>
+  new Promise((ok, no) => {
+    const p = c.decodeAudioData(ab, ok, no); // (the callback form: older Safari has no promise)
+    if (p && p.catch) p.catch(no);
+  });
+// a sound file, fetched and decoded once; null if it can't be had (the stand-in plays instead)
+const LOADING = {};
+export function loadBuf(name) {
+  if (LOADING[name]) return LOADING[name];
+  return (LOADING[name] = (async () => {
+    for (const ext of FMT) {
+      try {
+        const r = await fetch(asset(`assets/sfx/${name}.${ext}`));
+        if (!r.ok) continue;
+        return await decode(SND.ctx, await r.arrayBuffer());
+      } catch (e) {}
+    }
+    LOADING[name] = null; // (another try later, e.g. back online)
+    return null;
+  })());
+}
+// a sprite opens with a click at MARK seconds; where the decoder put it says how much it padded the start, so every
+// sound is cut exactly where build.py put it
+export async function loadSprite(g) {
+  if (SND.buf[g]) return;
+  const b = await loadBuf(g);
+  if (!b || SND.buf[g]) return;
+  const d = b.getChannelData(0),
+    n = Math.min(d.length, Math.round((MARK + 0.2) * b.sampleRate));
+  let k = 0;
+  for (let i = 1; i < n; i++) if (Math.abs(d[i]) > Math.abs(d[k])) k = i;
+  SND.buf[g] = { b, off: k / b.sampleRate - MARK };
+}
+let loaded = false;
+async function loadBank() {
+  if (loaded || !SND.ctx) return;
+  loaded = true;
+  for (const g of GROUPS) await loadSprite(g); // (one after another: the first matter most, and the line stays free)
+  for (const g of GROUPS) if (!SND.buf[g]) loaded = false; // (anything missing is fetched again at the next tap)
 }
 // (iPhones silence web audio while the ring/silent switch is on silent, unless the page plays as media: the first
 // tap asks for the playback audio session where there is one, and starts a silent looping audio element, which
@@ -102,157 +151,102 @@ function sndUnlock() {
   }
   if (SND_MEDIA && SND_MEDIA.paused) SND_MEDIA.play().catch(() => {});
 }
-addEventListener(
-  "pointerdown",
-  () => {
-    if (SND.on) sndUnlock();
-    sndStart();
-    if (SND.ctx && SND.ctx.state === "suspended") SND.ctx.resume();
-  },
-  { passive: true }
-);
-export function sfx(kind) {
-  const c = SND.ctx;
-  if (!c || !SND.on || c.state !== "running") return;
+function wake() {
+  if (SND.on) sndUnlock();
+  sndStart();
+  if (SND.ctx && SND.ctx.state === "suspended") SND.ctx.resume();
+  loadBank();
+}
+addEventListener("pointerdown", wake, { passive: true });
+addEventListener("keydown", wake, { passive: true });
+/* --- playing --- */
+const QUIET_IN_LOBBY = new Set(["move", "rope", "camp"]);
+const VOICES = []; // what is ringing now: { k, src, g, end }
+const DENSE = []; // when the last hands and feet sounded
+const lastVar = {};
+function letGo(v, now) {
+  try {
+    v.g.gain.setTargetAtTime(0, now, 0.015);
+    v.src.stop(now + 0.08);
+  } catch (e) {}
+  v.end = 0;
+}
+// the music steps back for a moment under a big effect, then returns
+function duck(db, len) {
+  const c = SND.ctx,
+    g = SND.duck && SND.duck.gain;
+  if (!g) return;
   const now = c.currentTime;
-  if (SND.last[kind] && now - SND.last[kind] < (kind === "step" ? 0.12 : 0.05)) return;
+  g.cancelScheduledValues(now);
+  g.setTargetAtTime(Math.pow(10, -db / 20), now, 0.06);
+  g.setTargetAtTime(1, now + Math.min(len, 3) * 0.55, 0.7);
+}
+// sfx("kind"), with o (all optional): v which variation, pan -1..1, gain a factor, at a delay in seconds
+export function sfx(kind, o) {
+  kind = ALIAS[kind] || kind;
+  if (kind === "step" && SND.snow) kind = "stepsnow"; // (on a snowy ledge the boots crunch; ambience.js knows the ground)
+  if (window.__SFXLOG) window.__SFXLOG.push([Math.round(performance.now()), kind]); // (for the QA scripts)
+  const c = SND.ctx,
+    B = BANK[kind];
+  if (!c || !SND.on || c.state !== "running" || !B) return;
+  o = o || {};
+  const now = c.currentTime;
+  if (SND.last[kind] != null && (now - SND.last[kind]) * 1000 < B.cd) return;
+  // (the lobby's demo team climbs unseen behind the title: its moves make no sound)
+  if (SND.sceneQuiet && (kind === "word" || QUIET_IN_LOBBY.has(SPRITES[kind] && SPRITES[kind].g))) return;
+  for (let i = VOICES.length - 1; i >= 0; i--) if (VOICES[i].end <= now) VOICES.splice(i, 1);
+  if (VOICES.length >= 20 && B.pri <= 2) return;
   SND.last[kind] = now;
-  const osc = (type, f, f2, v, a, d, at = 0) => {
-    const o = c.createOscillator(),
-      gn = c.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(f, now + at);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + at + a + d);
-    gn.gain.setValueAtTime(0, now + at);
-    gn.gain.linearRampToValueAtTime(v, now + at + a);
-    gn.gain.exponentialRampToValueAtTime(0.0001, now + at + a + d);
-    o.connect(gn);
-    gn.connect(SND.out);
-    o.start(now + at);
-    o.stop(now + at + a + d + 0.05);
-  };
-  const hiss = (f, q, v, d, at = 0) => {
-    const s = c.createBufferSource(),
-      b = c.createBiquadFilter(),
-      gn = c.createGain();
-    s.buffer = SND.noise;
-    b.type = "bandpass";
-    b.frequency.value = f;
-    b.Q.value = q;
-    gn.gain.setValueAtTime(v, now + at);
-    gn.gain.exponentialRampToValueAtTime(0.0001, now + at + d);
-    s.connect(b);
-    b.connect(gn);
-    gn.connect(SND.out);
-    s.start(now + at, Math.random());
-    s.stop(now + at + d + 0.05);
-  };
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  // (a hiss whose band sweeps from f to f2: a scrape, a whoosh)
-  const sweep = (f, f2, q, v, d, at = 0) => {
-    const s = c.createBufferSource(),
-      b = c.createBiquadFilter(),
-      gn = c.createGain();
-    s.buffer = SND.noise;
-    b.type = "bandpass";
-    b.Q.value = q;
-    b.frequency.setValueAtTime(f, now + at);
-    b.frequency.exponentialRampToValueAtTime(f2, now + at + d);
-    gn.gain.setValueAtTime(0, now + at);
-    gn.gain.linearRampToValueAtTime(v, now + at + d * 0.25);
-    gn.gain.exponentialRampToValueAtTime(0.0001, now + at + d);
-    s.connect(b);
-    b.connect(gn);
-    gn.connect(SND.out);
-    s.start(now + at, Math.random());
-    s.stop(now + at + d + 0.05);
-  };
-  if (kind === "grab") {
-    hiss(1600, 1.5, 0.2, 0.05);
-    osc("sine", 170 + Math.random() * 50, 110, 0.1, 0.003, 0.08);
+  const S = SPRITES[kind],
+    spr = S && SND.buf[S.g];
+  if (!spr) {
+    if (B.syn) synthSfx(B.syn, c, SND.out, SND.noise);
+    return;
   }
-  // a footstep: on grass and grit, a soft low thump and a short scuff, a little different every time
-  else if (kind === "step") {
-    hiss(rnd(500, 800), 0.9, 0.05, 0.05);
-    osc("sine", rnd(80, 105), 55, 0.06, 0.004, 0.05);
+  // the variation: the one asked for, or any but the last one
+  const nv = S.v.length;
+  let i = o.v != null ? Math.max(0, Math.min(nv - 1, o.v)) : Math.floor(Math.random() * nv);
+  if (o.v == null && nv > 1 && i === lastVar[kind]) i = (i + 1 + Math.floor(Math.random() * (nv - 1))) % nv;
+  lastVar[kind] = i;
+  const [t0, d] = S.v[i];
+  let gain = B.g * Math.pow(10, (-Math.random() * B.v) / 20) * (o.gain == null ? 1 : o.gain);
+  if (B.dense) {
+    while (DENSE.length && now - DENSE[0] > 0.35) DENSE.shift();
+    DENSE.push(now);
+    gain /= Math.sqrt(1 + 0.45 * Math.max(0, DENSE.length - 2));
   }
-  // a boot finding the rock on the wall
-  else if (kind === "scuff") hiss(rnd(1500, 2200), 1.4, 0.035, 0.05);
-  // pulling over a ledge's lip: an effort breath, a scrape of boots and clothes over rock, a knee down
-  else if (kind === "mantle") {
-    sweep(700, 380, 0.9, 0.06, 0.22);
-    sweep(1800, 900, 1.2, 0.07, 0.32, 0.18);
-    osc("sine", 110, 70, 0.08, 0.004, 0.09, 0.42);
-    hiss(600, 1, 0.05, 0.06, 0.42);
-  }
-  // a hook clipped into the wall: the gate of a carabiner snapping shut on metal, twice
-  else if (kind === "clip") {
-    osc("square", 2600, 2300, 0.025, 0.001, 0.03);
-    hiss(5200, 4, 0.07, 0.03);
-    osc("triangle", 3300, 3100, 0.05, 0.001, 0.09, 0.06);
-    hiss(6400, 5, 0.05, 0.04, 0.06);
-  }
-  // the rope catching a fall: a deep twang and the thud of the harness taking the weight
-  else if (kind === "catch") {
-    osc("sawtooth", 98, 82, 0.06, 0.004, 0.4);
-    osc("triangle", 196, 160, 0.1, 0.004, 0.35);
-    osc("sine", 90, 50, 0.16, 0.004, 0.14);
-    hiss(900, 1, 0.07, 0.08);
-  }
-  // air rushing past in a fall
-  else if (kind === "woosh") sweep(500, 1600, 0.6, 0.11, 0.55);
-  // tent work: a mallet on a peg, and the door's zip
-  else if (kind === "hammer") {
-    osc("sine", rnd(330, 380), 200, 0.1, 0.002, 0.05);
-    hiss(2600, 2, 0.07, 0.03);
-  } else if (kind === "zip") for (let i = 0; i < 7; i++) hiss(2600 + i * 260, 2.5, 0.035, 0.025, i * 0.032);
-  // an answer locked in: two soft wooden knocks
-  else if (kind === "lock") {
-    osc("triangle", 540, 480, 0.09, 0.002, 0.07);
-    osc("triangle", 810, 760, 0.08, 0.002, 0.11, 0.07);
-  } else if (kind === "chalk") hiss(3200, 0.8, 0.05, 0.18);
-  else if (kind === "hup") {
-    osc("square", 330, 560, 0.045, 0.01, 0.13);
-    hiss(900, 1, 0.06, 0.1);
-  }
-  // the rope coming tight: a short low creak of a loaded rope through a carabiner
-  else if (kind === "creak") {
-    sweep(260, 180, 6, 0.05, 0.22);
-    osc("triangle", 118, 96, 0.035, 0.01, 0.2);
-  } else if (kind === "whistle") osc("sine", 1150, 240, 0.08, 0.02, 0.75);
-  else if (kind === "boing") {
-    osc("triangle", 190, 85, 0.26, 0.005, 0.5);
-    osc("sine", 380, 170, 0.07, 0.005, 0.32);
-  } else if (kind === "thud") {
-    osc("sine", 130, 60, 0.22, 0.005, 0.18);
-    hiss(500, 1, 0.1, 0.08);
-  } else if (kind === "crackle") hiss(2200 + Math.random() * 1800, 4, 0.04 + Math.random() * 0.05, 0.03);
-  else if (kind === "pop") osc("sine", 520, 940, 0.06, 0.005, 0.1);
-  else if (kind === "tick")
-    osc("square", 880, 0, 0.03, 0.002, 0.05); // a count before the clock starts, and its last seconds
-  // the result: two bright notes up for a right answer, a low slide down for a wrong one
-  else if (kind === "right") {
-    osc("triangle", 660, 0, 0.1, 0.005, 0.12);
-    osc("triangle", 990, 0, 0.1, 0.005, 0.22, 0.1);
-    osc("sine", 1320, 0, 0.04, 0.005, 0.3, 0.1);
-  } else if (kind === "wrong") {
-    osc("sawtooth", 220, 130, 0.06, 0.01, 0.3);
-    osc("triangle", 165, 98, 0.12, 0.01, 0.38, 0.04);
-  } else if (kind === "tug") {
-    osc("triangle", 260, 170, 0.13, 0.004, 0.14);
-    hiss(1300, 2, 0.07, 0.06);
-  } // a message arrives on the rope radio
-  else if (kind === "restock") {
-    [660, 880, 1100].forEach((f, i) => osc("triangle", f, 0, 0.08, 0.005, 0.12, i * 0.07));
-    hiss(4200, 3, 0.06, 0.12, 0.05);
-  } else if (kind === "fanfare" || kind === "summit") {
-    const n = kind === "summit" ? [523, 659, 784, 1047, 880, 1047, 1319] : [392, 494, 587, 784];
-    n.forEach((f, i) => {
-      osc("square", f, 0, 0.045, 0.01, 0.15, i * 0.11);
-      osc("triangle", f / 2, 0, 0.09, 0.01, 0.2, i * 0.11);
-    });
-    osc("triangle", n[n.length - 1] / 4, 0, 0.12, 0.02, 0.6, n.length * 0.11);
-  }
+  const rate = Math.pow(2, ((Math.random() * 2 - 1) * B.p) / 12);
+  try {
+    const src = c.createBufferSource(),
+      g = c.createGain(),
+      at = now + (o.at || 0);
+    src.buffer = spr.b;
+    src.playbackRate.value = rate;
+    g.gain.value = gain;
+    src.connect(g);
+    let tail = g;
+    if (o.pan && c.createStereoPanner) {
+      const p = c.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, o.pan));
+      g.connect(p);
+      tail = p;
+    }
+    tail.connect(B.bus === "ui" ? SND.ui : B.bus === "amb" ? SND.amb : SND.out);
+    src.start(at, Math.max(0, t0 + spr.off), d);
+    const v = { k: kind, src, g, end: at + d / rate };
+    src.onended = () => {
+      v.end = 0;
+      try {
+        tail.disconnect();
+        g.disconnect();
+      } catch (e) {}
+    };
+    // (too many of one kind at once: the oldest goes)
+    const same = VOICES.filter(x => x.k === kind && x.end > now);
+    if (same.length >= B.max) letGo(same[0], now);
+    VOICES.push(v);
+    if (B.duck) duck(B.duck, d);
+  } catch (e) {}
 }
 
 /* ---------- haptics: a short buzz under the thumb at the moments that matter (on phones that can; iPhones can't) ----------

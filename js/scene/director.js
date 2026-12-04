@@ -5,7 +5,7 @@ import { MAX_GAP, MT, capOf, mAlt, posOf, stageOf, total } from "../rules/route.
 import { revealNow } from "../ui/tips.js";
 import { flagOf, ropeOf } from "../ui/kit.js";
 import { charOf } from "../ui/climber-select.js";
-import { sfx } from "../audio/sfx.js";
+import { SND, sfx } from "../audio/sfx.js";
 import { DEMO, FX, HS, IDX_C1, IDX_C2, IDX_TOP, RM, WK } from "./state.js";
 import { wait } from "./pixels.js";
 import { TENT_UP, THEMES, loadTheme } from "./art.js";
@@ -87,7 +87,7 @@ async function runEvent(exp, o, t) {
     FX.ropeJerk = FX.time;
     FX.ropeJerkKind = "jerk";
     FX.shake = Math.max(FX.shake, 1.8);
-    sfx("boing");
+    sfx("jerk"); // (deliberately strong, like the rest of the jerk: see the worklog)
     sfx("thud");
     pebbles(hr);
     pebbles(hr);
@@ -160,6 +160,7 @@ async function runEvent(exp, o, t) {
   if (o.arrived && ok()) {
     const to = idxOf(exp, exp.pitch);
     arrive(o.arrived, exp, to);
+    if (o.arrived !== "summit") sfx("camp"); // (a camp is a small achievement of its own)
     if (o.arrived === "summit") A.mate.cheer = 1.8;
     else if (campOf(to)) await makeCamp(to);
   }
@@ -238,6 +239,7 @@ export function drawTopo(t) {
     FX.lit = { c1: 1, c2: 1 };
     FX.litAt = {};
     FX.A.me.gear = 3;
+    SND.sceneQuiet = true; // (the demo climbs without a sound: see sfx.js)
     if (FX.mode !== "lobby") {
       FX.mode = "lobby";
       FX.exp = DEMO;
@@ -262,6 +264,11 @@ export function drawTopo(t) {
     FX.flagC = flagOf(t).c;
   }
   FX.stormOn = r.phase === "answer" && r.ev === "storm";
+  // (a wall event is heard as the question comes up: thunder far off, rocks rattling down, the wind dropping)
+  if (r.phase === "answer" && r.ev && FX.evSeen !== r.id && FX.mode === "game") {
+    FX.evSeen = r.id;
+    sfx(r.ev);
+  }
   // the hooks in the wall, each where it was clipped; a new one drops in with a word from whoever clipped it
   {
     const hs = (exp.hooks || []).map(p => hookIdxAt(exp, p)).filter(i => i != null),
@@ -330,6 +337,7 @@ export function drawTopo(t) {
   }
   if (FX.mode !== "game" || !prev || prev.n !== st.n || prev.m !== st.m) {
     FX.mode = "game";
+    SND.sceneQuiet = false;
     FX.litAt = {};
     if (r.phase !== "map") {
       FX.leadWant = leadOf(t);
