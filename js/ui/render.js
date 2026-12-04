@@ -93,6 +93,16 @@ export function render() {
       sync();
     };
     sync();
+    // (the strip's own button opens the full card or folds it again; remembered, see the qfold toggle below)
+    main.addEventListener("click", ev => {
+      const b = ev.target.closest("#qwhy");
+      if (!b) return;
+      const open = !LS.get("qopen", false);
+      LS.set("qopen", open);
+      sfx("pop");
+      document.body.classList.toggle("qfold", !open);
+      b.setAttribute("aria-expanded", String(open));
+    });
   }
   // a result seen as it happens waits a beat: the answers show first, then (with the climb) how it went
   const r = t.round;
@@ -105,6 +115,17 @@ export function render() {
   S.seen = { id: r.id, phase: r.phase };
   for (const ph of ["answer", "reveal", "camp", "summit", "map"])
     document.body.classList.toggle("ph-" + ph, r.phase === ph);
+  // (on a phone the result folds to a strip while the climbers move, so the camera has the room to keep both in view;
+  // the question, the fact and the report fold behind the strip's Why? button)
+  document.body.classList.toggle(
+    "qfold",
+    r.phase === "reveal" &&
+      S.sus !== r.id &&
+      !TV() &&
+      !PAD() &&
+      !LS.get("qopen", false) &&
+      matchMedia("(max-width: 600px)").matches
+  );
   if (typeof climberSeen === "function") climberSeen(t);
   if (typeof charCheck === "function") charCheck(t);
   // (the partner's climber is remembered, so the title screen shows this rope team on its cliff)

@@ -8,6 +8,7 @@ import { TV } from "./lobby.js";
 import { ICON } from "./icons.js";
 import { panelArt, pitchLabel, ptag, tierMarks } from "./render.js";
 import { reportHtml } from "./report.js";
+import { LS } from "../core/store.js";
 import { roundPts, summitPts } from "../rules/points.js";
 import { RM } from "../scene/state.js";
 /* FLIP: an element that stays from one render to the next (the question, each answer) is measured before and after,
@@ -298,9 +299,15 @@ export function revealView(t) {
       "reveal" + r.id,
       true
     );
+  // (a phone's folded strip: your pick if it was wrong, the right answer, and the button that opens the whole card)
+  const my = picks[S.uid],
+    ri = o.right,
+    folded = !LS.get("qopen", false);
+  const sum = `<div class="qsum"><span class="qans">${my !== undefined && my !== ri ? `<em class="bad">${LETTERS[my]}</em>` : ""}${ri !== undefined ? `<em class="good">${LETTERS[ri]}</em><i>${esc(q.o[r.order[ri]])}</i>` : ""}</span><button class="qwhy" id="qwhy" type="button" aria-expanded="${!folded}"><span class="w1">${tt("Why?")}</span><span class="w2">${tt("Less")}</span></button></div>`;
   return frameQ(
     t,
     head +
+      sum +
       `<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${oc[3]}</span></div></div>
    ${ptsLine(t, o)}
    ${other ? `<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${them(other[2])}</p>` : ""}

@@ -218,3 +218,84 @@ body.pad .qgrab {
   display: none !important;
 }
 
+/* the result strip (phones, after a question): the right answer and a Why? that opens the whole card again, so the
+   climb keeps most of the screen while the climbers move */
+.qsum {
+  display: none;
+}
+@media (max-width: 600px) {
+  body.ph-reveal:not(.pad) #panel .qsum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .qsum .qans {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 600 14px/1.3 var(--body);
+    color: #fff;
+  }
+  .qsum .qans i {
+    font-style: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qsum em {
+    flex: none;
+    font: 400 13px/1 var(--head);
+    font-style: normal;
+  }
+  .qsum em.good {
+    color: #8fe39a;
+  }
+  .qsum em.bad {
+    color: #ff8a7a;
+  }
+  .qsum em.good::after {
+    content: " \2713";
+  }
+  .qsum em.bad::after {
+    content: " \2715";
+  }
+  .qwhy {
+    flex: none;
+    margin-left: auto;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(20, 32, 46, 0.9);
+    color: #fff;
+    font: 400 13px/1 var(--head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* (the partner's name on the line under the result was navy on the dark scene) */
+  body.ph-reveal #main .mateline strong {
+    color: #fff;
+  }
+  .qwhy .w1::after {
+    content: " \25B4";
+  }
+  .qwhy .w2::after {
+    content: " \25BE";
+  }
+  body.qfold .qwhy .w2,
+  body:not(.qfold) .qwhy .w1,
+  body:not(.qfold) .qsum .qans {
+    display: none;
+  }
+  body.qfold #panel .qhead,
+  body.qfold #panel .qtext,
+  body.qfold #panel .qopts,
+  body.qfold #panel .fact,
+  body.qfold #panel .qreport {
+    display: none !important;
+  }
+}

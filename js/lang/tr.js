@@ -354,6 +354,7 @@ I18N.tr={
  "Waiting for partner":"Partner bekleniyor",
  "Less":"Daha az",
  "More":"Daha fazla",
+ "Why?":"Neden?",
  "(you)":"(sen)",
  "Pitch {i}/{n}":"Etap {i}/{n}",
  "Hooks left to clip: a fall stops at the highest hook below you.":"Takılacak kanca sayısı: bir düşüş, altındaki en yüksek kancada durur.",

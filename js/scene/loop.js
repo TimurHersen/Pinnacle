@@ -196,12 +196,12 @@ export function sceneArea() {
     // through a round. The climb is framed in the smallest space seen at this screen size instead, the one the
     // tallest panel leaves, and the view holds still whatever the panel does)
     else {
+      // (a phone's result folded to a strip is a second, roomier frame: the climb gets the space while it moves)
       const open = Math.max(150, r.top - top),
-        k = W + "x" + H,
-        M = FX.areaMin;
-      if (!M || M.k !== k) FX.areaMin = { k, h: open };
-      else if (open < M.h) M.h = open;
-      a.h = Math.max(150, FX.areaMin.h);
+        k = W + "x" + H + (document.body.classList.contains("qfold") ? ":fold" : ""),
+        M = (FX.areaMin = FX.areaMin || {});
+      if (!(k in M) || open < M[k]) M[k] = open;
+      a.h = Math.max(150, M[k]);
     }
   }
   // (a first-climb tip laid over the climb takes its part of the view: the climbers are framed clear of it)

@@ -73,7 +73,10 @@ export function updateCam(dt) {
     now = performance.now(),
     cam0 = FX.cam ? { ...FX.cam } : null,
     ox0 = FX.oxF;
-  if (now - FX.areaAt > 250 || !FX.area) {
+  // (measured again at once when a phone's result folds or opens, so the view starts to use the new room straight away)
+  const fold = document.body.classList.contains("qfold");
+  if (now - FX.areaAt > 250 || !FX.area || fold !== FX.areaFold) {
+    FX.areaFold = fold;
     FX.area = sceneArea();
     FX.areaAt = now;
   }
@@ -150,6 +153,7 @@ export function updateCam(dt) {
   // screen, which follows nobody in particular, still splits)
   const tvS = document.body.classList.contains("tv");
   FX.offPair = two && !fits && !tvS;
+  if (FX.offPair) FX.apartAt = FX.time;
   if (!two || !tvS) FX.splitK = 0;
   else if (!fits) FX.splitK = 1;
   else if (comfy) FX.splitK = Math.max(0, (FX.splitK || 0) - dt / SPLIT_OUT);
@@ -230,7 +234,9 @@ export function updateCam(dt) {
       lo = Math.max(lo, r.N.y + FEET - (ay + ah - c.my));
     }
     if (lo <= hi) {
-      const k = clamp(c.y, lo, hi);
+      // (just after they were too far apart for one view, the partner is brought back in over a moment, not in a jump)
+      let k = clamp(c.y, lo, hi);
+      if (FX.time - (FX.apartAt ?? -9) < 1.5) k = c.y + clamp(k - c.y, -500 * dt, 500 * dt);
       if (k !== c.y) {
         c.y = k;
         c.v = 0;

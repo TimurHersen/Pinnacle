@@ -39,6 +39,23 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-04 — phones: the result folds to a strip while the climbers move (code=151)
+- After a question, a phone (≤600px wide, not the TV or the pad) shows a short strip: your wrong pick ✗, the right
+  answer ✓, the result line, the partner's line and the countdown. The question, answers, fact and "Report this
+  question" sit behind the strip's Why? button (`#qwhy`); opening it is remembered (`LS` "qopen"). Body class
+  `qfold`, set in `render()`; the strip is `.qsum` in `revealView`; css in profile.css. Not folded during the
+  suspense beat.
+- The camera keeps a separate smallest-open-height per screen size and fold state (`FX.areaMin` is now a map), so it
+  frames the climb in the strip's larger space while the climbers move.
+- The camera measures the open area again as soon as the fold changes, and just after the pair was too far apart
+  for one view it brings the partner back in over a moment (it used to snap ~100px in one frame).
+- The partner's name on the reveal line was navy on the dark scene; now white.
+- QA monitor: the off-screen flag also names the phase, the fold and the open height.
+- Checked: 16 loaded phone playthroughs (seeds 4–11). In an unloaded run there are no off-screen frames. Under load, a
+  few 1–4 s spells remain when the next question opens while the climbers are still finishing their move (a skipped
+  countdown): the full question card is up then, and the edge tag points to the partner, as designed.
+- Known: on a very short phone (360x640) the opened card still runs into its countdown, as it did before.
+
 ### 2026-12-04 — the phone's "partner off screen" flag explained (no game change yet)
 - Not a camera bug: on a phone, two climbers 2 pitches apart on the tallest pitches need ~614 art px of height, but
   above the result panel there are only 385–578 even at the furthest zoom (2/2), so the camera falls back to keeping
