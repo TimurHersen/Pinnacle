@@ -15,6 +15,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
+- **Art session, in progress (2026-12-04): art sets for the other five maps** (green, jade, frost, ember, aurora;
+  owner's request, per the pinnacle-map-art skill). Touches `assets/themes/<map>/` (new), the `THEMES` entries in
+  `js/scene/art.js`, and index.html's V/AV only.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
