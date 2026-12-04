@@ -60,6 +60,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — Ash swipes with her front paws, mouth open (code=163)
+- Owner (with a picture of an excited open-mouthed cat): Ash's face is found from her yellow eyes on each frame
+  (catLayer, 143 of 148 frames); while she's after the strand her mouth is open under her nose, and the swipes are
+  her front paws, left and right in turn, rising from her chest beside her face.
+
 ### 2026-12-04 — Ash's strand is white and she reaches for it (code=162)
 - Owner (with a picture of a cat reaching up at a thread): the strand is now white, and each swipe is Ash's front
   leg shooting up from her shoulder to the nearest bit of the strand (11 px at most), paw open with a pink pad.
