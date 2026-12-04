@@ -4,6 +4,27 @@ Read this first in every session. It records what has been done, what was decide
 a session can pick up the work without re-reading the code or re-reviewing the game. Add an entry at the top of
 **Log** for every piece of work you commit (newest first, a few lines each). Keep **State** and **Open** current.
 
+## Working now (sessions: claim before you start, clear when you push)
+
+More than one Claude session works on Pinnacle at once. Before starting a piece of work, pull `main`, read this
+list, and add a line: who (session), what, and which files or folders it will touch, then commit and push that line
+alone. Don't start on files another line claims: message that session (send_message) or ask the owner. Clear your
+line in the commit that finishes the work. Message the other sessions when you push something that moves files or
+touches shared code (index.html, CLAUDE.md, skills, tools).
+
+- **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
+  `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
+- **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
+- **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound. Messages both sessions
+  before every commit.
+- **Session 3, in progress (2026-12-04): the sound-effects system.** Owns `js/audio/sfx*.js` (new manager, bank,
+  ambience), `assets/sfx/`, `art/sfx/` (the generator), the volume rows in `js/ui/settings.js`, and index.html's
+  MODS and V/AV. Makes small edits only: one-line `sfx("kind")` calls in js/ui and js/scene, and phrases in
+  js/lang/tr.js. Leaves the Art session's camp files to it. Music (js/audio/music, synth, songs) is untouched.
+- **Art session, in progress (2026-12-04): the tent set-up at camp.** New tent art and set-up frames under
+  `assets/tent/` and `assets/climbers/*/` (new camp clips), and the camp sequence in `js/scene/moves.js`,
+  `js/scene/camp-art.js`, `js/scene/art.js` (tent and clip loading), `js/scene/climber-art.js` (new clips).
+
 ## State (2026-11-28)
 
 - `main` is what players get (GitHub Pages). **Owner's standing instruction: commit straight to `main` and push**
@@ -55,6 +76,10 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   few 1–4 s spells remain when the next question opens while the climbers are still finishing their move (a skipped
   countdown): the full question card is up then, and the edge tag points to the partner, as designed.
 - Known: on a very short phone (360x640) the opened card still runs into its countdown, as it did before.
+### 2026-12-04 — "Working now": sessions claim their work
+- Two Claude sessions work on the game at once (owner's request). The worklog's new **Working now** list says who
+  is on what and which files; a session claims before starting and clears when it pushes, and messages the other
+  when it moves shared files.
 
 ### 2026-12-04 — the phone's "partner off screen" flag explained (no game change yet)
 - Not a camera bug: on a phone, two climbers 2 pitches apart on the tallest pitches need ~614 art px of height, but
