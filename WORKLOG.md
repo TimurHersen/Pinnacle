@@ -17,6 +17,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
+  - Now: **summit rewards and clothing** (owner's feature): new files js/data/wardrobe.js, js/rules/wardrobe.js,
+    js/scene/dress.js, js/scene/clothes-art.js, js/scene/courier.js, js/ui/reward.js, js/ui/wardrobe-panel.js,
+    css/reward.css, art/tools/fit.py; small hooks in climber-art.js (frame keys), rig-draw.js (blit), director.js
+    (after the summit), paint.js (draw the courier), profile.js (merge), climber-select.js (wardrobe button),
+    camp-summit.js, index.html, tr.js, test/.
 
 ## State (2026-11-28)
 
