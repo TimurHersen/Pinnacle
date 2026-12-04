@@ -17,6 +17,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
+  - Now: every map and mountain open for the owner to try (a switch in `js/rules/route.js`, progress kept),
+    `test/rules.test.js`, `index.html` version.
 
 ## State (2026-11-28)
 
