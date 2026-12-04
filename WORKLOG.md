@@ -20,6 +20,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   `js/scene/art.js`, and index.html's V/AV only.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
+  - Now: **Ash reaching for the strand** (owner's request): a PixelLab-drawn Ash with her mouth open and a front
+    paw up (assets/climbers/redcat/ash-reach.png, how it was made in art/reference/ash-reach/) is to be swapped in
+    for the drawn Ash during each swipe (js/scene/ash.js). Sprite committed, not yet used by the game.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
