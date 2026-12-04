@@ -18,5 +18,5 @@ module.exports=function load(){
   vm.createContext(ctx);
   for(const f of ["core/i18n","lang/tr","data/content","data/quiz","rules/quiz-gen","core/store","core/base","rules/route","rules/questions","rules/judge","rules/actions","ui/settings","ui/lobby","net/session","ui/icons","ui/portraits","ui/menu","ui/join-notice","ui/render","ui/panels","ui/map-panel","ui/map-fx","ui/map-fit","ui/camp-summit","ui/radio","ui/report","ui/panel-wiring","ui/tips","core/tick","rules/profile","rules/points","rules/badges","net/leaderboards","ui/kit","ui/profile-summary","ui/climber-select","ui/profile-panel"])vm.runInContext(plain(fs.readFileSync(path.join(__dirname,"..","js",f+".js"),"utf8")),ctx,{filename:f+".js"});
   return vm.runInContext(`({QUIZ,MOUNTAINS,SEG0_TIERS,FORKS,MAX_GAP,S,fixTeam,newExp,lens,total,posOf,capOf,needsChoice,tierAt,
-    pickQuiz,genQuiz,genById,quizById,PEAKS,charOf,dailyMtn,dailyQuiz,dayOf,profMerge,weekOf,applyOutcome,judge,ascentScore,ascentStars,startPitch,memberIds,MAPS,isOpen,mapDone,currentMap,posOn,nextOn})`,ctx);
+    pickQuiz,genQuiz,genById,quizById,PEAKS,charOf,dailyMtn,dailyQuiz,dayOf,profMerge,weekOf,applyOutcome,judge,ascentScore,ascentStars,startPitch,memberIds,MAPS,isOpen,mapDone,currentMap,posOn,nextOn,setAllOpen})`,ctx);
 };

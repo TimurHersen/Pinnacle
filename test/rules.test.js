@@ -1,6 +1,7 @@
 // The climb's rules, checked without a browser: node test/rules.test.js (no install needed; exits 1 on a failure)
 const assert=require("assert/strict");
 const g=require("./load.js")();
+g.setAllOpen(false); // (the game has every map open for now; these tests check the locks)
 const {QUIZ,MOUNTAINS,SEG0_TIERS,FORKS,MAX_GAP}=g;
 
 let failed=0;

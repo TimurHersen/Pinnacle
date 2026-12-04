@@ -52,8 +52,16 @@ export const goalsWon = (t, id) => {
   return !r ? 0 : r.g != null ? r.g : [0, 1, 3, 7][ascentStars({ pts: r.pts || 0 })];
 };
 export const mapDone = (t, mi) => MAPS[mi].steps[MAPS[mi].steps.length - 1].some(id => climbed(t, id));
-// (a map opens once the one before is done; one a team was already on before the maps changed stays open)
-export const mapOpen = (t, mi) => mi === 0 || mapDone(t, mi - 1) || MAPS[mi].steps.flat().some(k => climbed(t, k));
+/* Every map and mountain open, whatever the team has climbed: the owner's wish for now (2026-12-04), to try the later
+   maps. The progression below is kept as it was and still recorded; turn this off to lock the maps again. The rules
+   tests turn it off to check the locks. */
+let ALL_OPEN = true;
+export function setAllOpen(on) {
+  ALL_OPEN = !!on;
+}
+// (a map is reached once the one before is done; one a team was already on before the maps changed stays reached)
+const reached = (t, mi) => mi === 0 || mapDone(t, mi - 1) || MAPS[mi].steps.flat().some(k => climbed(t, k));
+export const mapOpen = (t, mi) => ALL_OPEN || reached(t, mi);
 export function posOn(t, mi) {
   const tr = (t.stats?.trail || {})["m" + mi];
   if (MOUNTAINS[tr] && MOUNTAINS[tr].map === mi && climbed(t, tr)) return tr;
@@ -67,14 +75,15 @@ export function nextOn(t, mi) {
 }
 export function isOpen(t, id) {
   const m = MOUNTAINS[id];
+  if (m && ALL_OPEN) return true;
   if (!m || !mapOpen(t, m.map)) return false;
   if (mapDone(t, m.map)) return true;
   return nextOn(t, m.map).includes(id);
 }
-// the map the team is on now: the furthest one open
+// the map the team is on now: the furthest one its climbs have reached (not just open: the map still opens there)
 export const currentMap = t => {
   let mi = 0;
-  while (mi < MAPS.length - 1 && mapOpen(t, mi + 1)) mi++;
+  while (mi < MAPS.length - 1 && reached(t, mi + 1)) mi++;
   return mi;
 };
 // a height on the drawn wall, as that mountain's own height in metres (the wall is drawn the same for all three)

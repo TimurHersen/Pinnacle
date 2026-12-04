@@ -17,8 +17,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
-  - Now: every map and mountain open for the owner to try (a switch in `js/rules/route.js`, progress kept),
-    `test/rules.test.js`, `index.html` version.
 
 ## State (2026-11-28)
 
@@ -30,6 +28,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   `art/maps/routes.json` (see `.claude/skills/pinnacle-map-trails`).
 
 ## Decisions (keep these unless the owner says otherwise)
+
+- **Every map is open for now (owner, 2026-12-04)**: `ALL_OPEN` in `js/rules/route.js`. The locking code stays and
+  progress is still recorded; set it to false to lock the maps again. The rules tests run with it off.
 
 - **The rope jerk stays strong.** A climber who answers right but is already MAX_GAP (2 since 2026-11-29, was 3) pitches ahead is held with the full
   jolt, shake (1.8), "ROPE JERK!" pop-up and caption. It is deliberate: it stops climbers getting too far apart.
@@ -55,6 +56,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — every map open for now (code=155; Session 3)
+- Owner's request: unlock every level to try the other maps, keeping the progression. `ALL_OPEN` (on) in
+  `js/rules/route.js` makes `mapOpen`/`isOpen` true; `currentMap` still follows real progress (the map opens where the
+  team is, the next-stop glow follows the route). Rules tests switch it off (`setAllOpen(false)`) and still pass.
 
 ### 2026-12-04 — sound effects: a designed bank, a mixer, ambience per map (code=154, art=36; Session 3)
 - Owner's request: professional sound effects throughout. Played a whole climb with every `sfx()` logged (1,589 in
