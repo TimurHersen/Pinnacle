@@ -60,6 +60,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — Ash's strand is white and she reaches for it (code=162)
+- Owner (with a picture of a cat reaching up at a thread): the strand is now white, and each swipe is Ash's front
+  leg shooting up from her shoulder to the nearest bit of the strand (11 px at most), paw open with a pink pad.
+
 ### 2026-12-04 — Ash's thread now floats past on the wind (code=161)
 - Owner: a thin strand should come through on the wind and Ash try to catch it. About every two minutes (per
   climber's phase) a thin golden strand drifts in from in front of Ember, over her head, dips behind it to Ash, who

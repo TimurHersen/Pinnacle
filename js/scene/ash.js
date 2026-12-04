@@ -1,6 +1,6 @@
-// Ash and the strand: now and then (about every two minutes) a thin strand of thread comes floating on the wind,
-// drifts past Ember's shoulder just over Ash's head and away, and Ash, her grey cat, stretches up and swipes at it as
-// it goes by. Ash is part of Ember's drawn frames, so where she is on each one comes from
+// Ash and the strand: now and then (about every two minutes) a thin white strand of thread comes floating on the
+// wind, drifts past Ember's shoulder just over Ash's head and away, and Ash, her grey cat, reaches up and swipes at
+// it as it goes by. Ash is part of Ember's drawn frames, so where she is on each one comes from
 // assets/climbers/redcat/ash.json (art/tools/ash.py); her stretch redraws her own pixels a pixel higher, and the paw
 // and the strand are drawn here, over the frame, mirrored with it.
 import { asset } from "../core/base.js";
@@ -10,10 +10,10 @@ let SPOT = null,
   asked = false;
 const KEY = /assets\/climbers\/redcat\/([^/?]+)\/(\d+)\.png/,
   CAT = new Map(),
-  THREAD = "#ffd04a",
-  THREAD_DK = "#a8741a",
-  PAW = "#aeb3bc",
-  PAW_DK = "#5c6069",
+  THREAD = "#f6f4ee",
+  THREAD_DK = "#c8c4bb",
+  FUR = "#6c707a",
+  FUR_DK = "#3d4047",
   PAD = "#e6a3a8";
 
 function spots() {
@@ -104,7 +104,8 @@ export function drawAsh(g, img, px, py, flip, t, ph) {
     cx = hx + f * (30 - 60 * p),
     cy = hy - 17 + 12 * sm(0.46, 0.6) - 5 * sm(0.8, 1) + Math.sin(p * 9 + ph) * 1.3 - pounce * 2,
     L = 7;
-  let last = null;
+  let last = null,
+    near = null;
   for (let j = 0; j <= L * 2; j++) {
     const q = j / (L * 2),
       x = cx + f * q * L,
@@ -113,24 +114,33 @@ export function drawAsh(g, img, px, py, flip, t, ph) {
       yi = Math.round(y);
     if (last && last[0] === xi && last[1] === yi) continue;
     dot(xi, yi, q > 0.7 ? THREAD_DK : THREAD);
+    const d = Math.hypot(xi - hx, yi - hy);
+    if (!near || d < near[2]) near = [xi, yi, d];
     last = [xi, yi];
   }
-  // the paw: up from her head towards the strand, a soft grey paw with a pink pad
-  if (pounce > 0.15) {
-    const r = Math.min(1, pounce * 1.25),
+  // the swipe: her front leg shoots up from her shoulder at the nearest bit of the strand (reaching at most 11
+  // pixels; if it's further she misses), grey fur with a darker edge, and her paw open at the end, pink pads up
+  if (pounce > 0.12 && near) {
+    const r = Math.min(1, pounce * 1.3),
       bx = hx + f,
-      by = hy - up,
-      tx = bx + (cx + f * 2 - bx) * r * 0.8,
-      ty = by + (cy + 1 - by) * r * 0.8;
-    for (let j = 0; j <= 4; j++) {
-      const x = bx + (tx - bx) * (j / 4),
-        y = by + (ty - by) * (j / 4);
-      dot(x, y, PAW_DK);
-      dot(x + f, y, PAW_DK);
+      by = hy + 2 - up,
+      vx = near[0] - bx,
+      vy = near[1] + 1 - by,
+      L = Math.min(11, Math.hypot(vx, vy)) * r,
+      ux = vx / (Math.hypot(vx, vy) || 1),
+      uy = vy / (Math.hypot(vx, vy) || 1),
+      tx = bx + ux * L,
+      ty = by + uy * L;
+    for (let j = 0; j <= Math.ceil(L); j++) {
+      const x = bx + ux * j,
+        y = by + uy * j;
+      dot(x - f, y, FUR_DK);
+      dot(x, y, FUR);
     }
-    dot(tx, ty - 1, PAW);
-    dot(tx + f, ty - 1, PAW);
-    dot(tx, ty, PAW);
-    dot(tx + f, ty, PAD);
+    dot(tx - f, ty - 1, FUR);
+    dot(tx, ty - 1, FUR);
+    dot(tx + f, ty - 1, FUR_DK);
+    dot(tx, ty - 2, PAD);
+    dot(tx - f, ty - 2, FUR_DK);
   }
 }
