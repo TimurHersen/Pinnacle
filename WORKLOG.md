@@ -17,6 +17,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
+  - Now: **Ash plays with a thread** (owner's request): a loose thread blows from Ember's jacket and Ash, her cat,
+    bats at it. New js/scene/ash.js and assets/climbers/redcat/ash.json (where Ash is on each frame), made by
+    art/tools/ash.py; a hook in js/scene/rig-draw.js.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
