@@ -15,8 +15,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
-- **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): joined 2026-12-04, no task yet;
-  will claim files here and message both sessions before starting or committing.
+- **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound. Messages both sessions
+  before every commit.
+- **Session 3, in progress (2026-12-04): the sound-effects system.** Owns `js/audio/sfx*.js` (new manager, bank,
+  ambience), `assets/sfx/`, `art/sfx/` (the generator), the volume rows in `js/ui/settings.js`, and index.html's
+  MODS and V/AV. Makes small edits only: one-line `sfx("kind")` calls in js/ui and js/scene, and phrases in
+  js/lang/tr.js. Leaves the Art session's camp files to it. Music (js/audio/music, synth, songs) is untouched.
 - **Art session, in progress (2026-12-04): the tent set-up at camp.** New tent art and set-up frames under
   `assets/tent/` and `assets/climbers/*/` (new camp clips), and the camp sequence in `js/scene/moves.js`,
   `js/scene/camp-art.js`, `js/scene/art.js` (tent and clip loading), `js/scene/climber-art.js` (new clips).
