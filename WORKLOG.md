@@ -25,6 +25,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   `assets/tent/` and `assets/climbers/*/` (new camp clips), and the camp sequence in `js/scene/moves.js`,
   `js/scene/camp-art.js`, `js/scene/art.js` (tent and clip loading), `js/scene/climber-art.js` (new clips).
 
+- **Code session, in progress (2026-12-04): the canyon's climbing wall and camp ledge redone in the backdrop's
+  style, plus guidelines for future maps** (owner's request). Touches `js/scene/cliff.js` (the wall), a line or two in
+  `loadTheme` in `js/scene/art.js` (told the Art session), `assets/themes/canyon/` (rock and ledge only), a new
+  `art/tools/` script, and a new skill under `.claude/skills/`.
+
 ## State (2026-11-28)
 
 - `main` is what players get (GitHub Pages). **Owner's standing instruction: commit straight to `main` and push**
