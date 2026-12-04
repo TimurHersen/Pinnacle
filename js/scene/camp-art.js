@@ -240,7 +240,7 @@ export function baseLayer(ox = FX.ox, w = FX.vw) {
   const x0 = -ox - 8,
     x1 = w - ox + 8,
     y0 = -215,
-    y1 = 120,
+    y1 = 360,
     [c, g] = mk(x1 - x0, y1 - y0),
     X = x => x - x0,
     Y = y => y - y0;
@@ -260,13 +260,24 @@ export function baseLayer(ox = FX.ox, w = FX.vw) {
     for (let x = x0 - (((x0 % G.width) + G.width) % G.width); x < x1; x += G.width) {
       g.drawImage(G, X(x), Y(gy));
     }
-    // (below the strip the earth just darkens, in a few dithered steps, down into the dark)
-    for (let k = 0; k < 5; k++) {
-      const yy = Y(gy + ART.soilAt + 6 + k * 9);
-      g.fillStyle = `rgba(6,5,9,${(0.22 + k * 0.17).toFixed(2)})`;
+    // (below the strip the earth goes on down, a few dithered steps darker, with stones in it: on a phone the space
+    // under the ground shows above the question panel, and earth fading to black there read as an empty hole)
+    for (let k = 0; k < 3; k++) {
+      const yy = Y(gy + ART.soilAt + 6 + k * 10);
+      g.fillStyle = `rgba(6,5,9,${(0.14 + k * 0.1).toFixed(2)})`;
       g.fillRect(0, yy, x1 - x0, y1);
       for (let x = (k & 1) * 2; x < x1 - x0; x += 4) g.fillRect(x, yy - 2, 2, 2);
     }
+    const [sr, sg, sb] = (ART.soil.match(/\d+/g) || [90, 60, 40]).map(Number),
+      sh = k => `rgb(${(sr * k) | 0},${(sg * k) | 0},${(sb * k) | 0})`;
+    for (let y = gy + ART.soilAt + 8; y < y1 - 4; y += 3)
+      for (let x = x0 + ((hash(y, 11) * 9) | 0); x < x1; x += 7 + ((hash(x, y) * 23) | 0)) {
+        if (hash(x * 3, y * 5) > 0.22) continue;
+        const sw = 2 + ((hash(x, y + 1) * 3) | 0),
+          d = Math.min(1, (y - gy - ART.soilAt) / 40);
+        rect(g, X(x), Y(y), sw, 2, sh(0.95 - 0.3 * d));
+        rect(g, X(x), Y(y) + 2, sw, 1, sh(0.45 - 0.15 * d));
+      }
   } else
     for (let x = x0; x < x1; x++) {
       const top = hash(x >> 1, 3) < 0.3 ? -1 : 0;

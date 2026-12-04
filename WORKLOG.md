@@ -57,6 +57,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — phone: no empty gap between the ground and the question (code=156)
+- Owner's screenshot: at base camp on a phone, a wide dark gap between the ground and the question panel. Two causes:
+  the climb was framed in the smallest space the panel had *ever* left at that screen size (one long question or
+  result kept every later short one framed high), and the earth under base camp faded to black. Now the smallest
+  space is counted afresh at each new question (`sceneArea`, loop.js; the view still holds still within a question),
+  and the earth goes on down with stones in it, a few steps darker (`baseLayer`, camp-art.js).
+
 ### 2026-12-04 — every map open for now (code=155; Session 3)
 - Owner's request: unlock every level to try the other maps, keeping the progression. `ALL_OPEN` (on) in
   `js/rules/route.js` makes `mapOpen`/`isOpen` true; `currentMap` still follows real progress (the map opens where the

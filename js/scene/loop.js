@@ -197,9 +197,15 @@ export function sceneArea() {
     // tallest panel leaves, and the view holds still whatever the panel does)
     else {
       // (a phone's result folded to a strip is a second, roomier frame: the climb gets the space while it moves)
+      // (the smallest space is counted afresh from each new question: kept for good, one long question or result
+      // left every shorter one after it with a wide empty gap between the ground and the panel. Within a question
+      // the view still holds still)
       const open = Math.max(150, r.top - top),
         k = W + "x" + H + (document.body.classList.contains("qfold") ? ":fold" : ""),
-        M = (FX.areaMin = FX.areaMin || {});
+        M = (FX.areaMin = FX.areaMin || {}),
+        ask = document.body.classList.contains("ph-answer");
+      if (ask && !FX.areaAsk) delete M[k];
+      FX.areaAsk = ask;
       if (!(k in M) || open < M[k]) M[k] = open;
       a.h = Math.max(150, M[k]);
     }
