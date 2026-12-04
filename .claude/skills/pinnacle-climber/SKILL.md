@@ -57,6 +57,9 @@ A whole climber: about 80-90 generations once the reference is approved.
    Turkish in `js/lang/tr.js` (names stay English). Raise `window.AV` and the boot image's `?art=` in index.html.
 7. **Play-test**: `CHARS=<id>,redcat PORT=8131 node tools/qa/play.js 3 phone 0 14` (and once with the base pair on
    the same seed for comparison). Same flags as the base = fine; see the pinnacle-qa skill for the harmless ones.
+7b. **Clothing** (summit prizes): any new or redrawn climber frame needs the clothing layers rebuilt with
+   `art/tools/clothes.py` (it matches every game frame to PixelLab's stored animation frames); tell the session
+   that owns clothing, or run it.
 8. Commit per the pinnacle-release skill; worklog entry.
 
 ## Pitfalls
