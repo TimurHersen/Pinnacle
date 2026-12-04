@@ -12,7 +12,13 @@ export const ART = { themeTok: 0 },
 // the face's outer edge, dim how far the painting is darkened behind the climbers; ownLedge: the ledge was drawn for
 // the game, not cut from the original. See the pinnacle-map-art skill)
 export const THEMES = {
-  canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true }
+  canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true },
+  // (Greenvale keeps the original granite and its slab wall: only its backdrop is its own)
+  green: { dir: "assets/themes/green/", snow: true },
+  jade: { dir: "assets/themes/jade/", snow: false, wall: "tile", ink: "#24301f", dim: 0.92, ownLedge: true },
+  frost: { dir: "assets/themes/frost/", snow: false, wall: "tile", ink: "#1d254d", dim: 0.92, ownLedge: true },
+  ember: { dir: "assets/themes/ember/", snow: false, wall: "tile", ink: "#090308", dim: 0.92, ownLedge: true },
+  aurora: { dir: "assets/themes/aurora/", snow: false, wall: "tile", ink: "#16244b", dim: 0.92, ownLedge: true }
 };
 export let loadTheme = () => {};
 (function loadArt() {

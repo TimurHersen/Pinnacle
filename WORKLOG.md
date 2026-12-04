@@ -15,9 +15,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
-- **Art session, in progress (2026-12-04): art sets for the other five maps** (green, jade, frost, ember, aurora;
-  owner's request, per the pinnacle-map-art skill). Touches `assets/themes/<map>/` (new), the `THEMES` entries in
-  `js/scene/art.js`, and index.html's V/AV only.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
@@ -62,6 +59,17 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — art sets for the other five maps (green, jade, frost, ember, aurora)
+- New backdrops (384x688, PixelLab create_image_pro styled from each map painting, reaching the valley floor so no
+  fill shows under them; aurora's came with white side bars, cropped to 308 wide). `THEMES` gains all five.
+- Jade, frost, ember, aurora: a seamless 512 wall painted from a rock-only crop of the backdrop (limestone columns
+  with moss; stacked glacier ice; basalt columns with lava cracks; translucent ice pillars), joins repainted with
+  wallart.py seam; a camp ledge from a 288 crop; the original ground strip recoloured into the map's ramp.
+  Greenvale keeps the original granite wall, ledge and ground (they were made for it); only its backdrop is new.
+- Checked with tools/qa/theme.js on moss, mistgate, snowcap, ashcone, starfall: walk spans 206-233, climbers read
+  on every wall. Aurora's wall joins measure stronger than the others (two seeds tried); a third pass if it shows.
+  ~400 generations.
 
 ### 2026-12-04 — Ash's paw made smaller (code=165, art=41)
 - Owner: the paw was too big (6 px, over half her head's width). Redrawn by hand in ash-reach.png at 4x4 with two
