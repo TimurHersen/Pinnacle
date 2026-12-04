@@ -99,7 +99,7 @@ const team=()=>JSON.parse(db.get("teams/TEST01"));
 const save=t=>db.put("teams/TEST01",JSON.stringify(t));
 const eng=()=>f1.contentWindow; // the game's own rules, borrowed from player 1's frame
 const v=Math.floor(Date.now()/6e4);
-function load(n){const f=n===1?f1:f2;f.src=`index.html?test&as=p${n}&tv=${v}-${Date.now()%1e5}`;}
+function load(n){const f=n===1?f1:f2;f.src=`index.html?test&prizes&as=p${n}&tv=${v}-${Date.now()%1e5}`;}
 // a new team at base camp; round numbers keep counting up so no old answer can land in a new round
 function fresh(){const old=team(),t=testTeam(UI.players===2);t.round.id=(old?.round?.id||0)+1;db.put("answers/TEST01","null");save(t);}
 

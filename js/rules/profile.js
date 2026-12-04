@@ -7,6 +7,7 @@ import { popc } from "./route.js";
 import { ICON } from "../ui/icons.js";
 import { profPoints, profStreak, rankOf } from "./points.js";
 import { myChar } from "../ui/profile-panel.js";
+import { mergeWardrobe } from "./wardrobe.js";
 /* ============================== THE CLIMBER: PROFILE, LEADERBOARDS, DAILY CLIMB, KIT ==============================
    The profile is the climber's own, across every rope team they climb with: summits, stars won on each mountain,
    maps collected, best times and daily climbs. It's kept on the device, and on the account when signed in (merged,
@@ -21,7 +22,7 @@ import { myChar } from "../ui/profile-panel.js";
 /* ---------- profile ---------- */
 export function profile() {
   const p = LS.get("profile", null) || {};
-  for (const k of ["peaks", "maps", "seen", "daily", "started", "runs", "pts", "days", "ach"])
+  for (const k of ["peaks", "maps", "seen", "daily", "started", "runs", "pts", "days", "ach", "wardrobe", "prized"])
     p[k] = p[k] && typeof p[k] === "object" ? p[k] : {};
   return p;
 }
@@ -49,6 +50,9 @@ function profMerge(a, b) {
     Object.assign(o.days, P.days || {});
     // (badges, once earned, are kept: the earliest date wins)
     for (const [k, v] of Object.entries(P.ach || {})) o.ach[k] = o.ach[k] ? Math.min(o.ach[k], v) : v;
+    // (the summit prizes won: see js/rules/wardrobe.js; what's worn is the last device's choice)
+    Object.assign(o, mergeWardrobe(o, P));
+    if (P.wear) o.wear = P.wear;
     if (P.avatar) o.avatar = P.avatar;
   }
   return o;

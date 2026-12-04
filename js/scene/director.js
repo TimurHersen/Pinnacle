@@ -10,7 +10,8 @@ import { DEMO, FX, HS, IDX_C1, IDX_C2, IDX_TOP, RM, WK } from "./state.js";
 import { wait } from "./pixels.js";
 import { TENT_UP, THEMES, loadTheme } from "./art.js";
 import { applyLead, idxOf, leadOf, mateIdx, rigOfId, rigTargets, setOwn } from "./route.js";
-import { REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
+import { LOOK, REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
+import { setWear } from "./dress.js";
 import { ROPE } from "./rope.js";
 import { pebbles, pop, puff } from "./effects.js";
 import { ensureScene } from "./loop.js";
@@ -244,6 +245,8 @@ export function drawTopo(t) {
       FX.mode = "lobby";
       FX.exp = DEMO;
       setChars("lumberjack", "woman");
+      setWear(LOOK.me, []);
+      setWear(LOOK.mate, []);
       FX.cam = null;
       runDemo();
     }
@@ -257,6 +260,12 @@ export function drawTopo(t) {
     const ids = memberIds(t),
       a = charOf(t, ids[0]);
     setChars(a, ids[1] ? charOf(t, ids[1]) : a === "woman" ? "lumberjack" : "woman");
+  }
+  // (the clothes each climber wears, their own choice: js/ui/wardrobe-panel.js)
+  {
+    const ids = memberIds(t);
+    setWear(LOOK.me, t.members[ids[0]]?.wear);
+    setWear(LOOK.mate, ids[1] ? t.members[ids[1]]?.wear : []);
   }
   // (the team's kit: its rope colour and summit flag)
   if (typeof ropeOf === "function") {

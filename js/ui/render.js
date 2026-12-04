@@ -15,6 +15,7 @@ import { updateDynamic, wirePanel } from "./panel-wiring.js";
 import { coach, revealNow } from "./tips.js";
 import { climberSeen } from "../rules/badges.js";
 import { charCheck, charOf } from "./climber-select.js";
+import { rewardKey, rewardView, wardrobeCheck, wireReward } from "./reward.js";
 import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { AMB } from "../audio/ambience.js";
@@ -129,6 +130,7 @@ export function render() {
   );
   if (typeof climberSeen === "function") climberSeen(t);
   if (typeof charCheck === "function") charCheck(t);
+  wardrobeCheck(t);
   // (the partner's climber is remembered, so the title screen shows this rope team on its cliff)
   {
     const pid = partnerId(t),
@@ -255,7 +257,8 @@ export function renderPanel(t) {
     e.rope,
     JSON.stringify(e.up || {}),
     (e.hooks || []).join("."),
-    Object.values(S.names).join(",")
+    Object.values(S.names).join(","),
+    rewardKey(t)
   ].join("|");
   if (key === S.panelKey) {
     updateDynamic(t);
@@ -291,8 +294,9 @@ export function renderPanel(t) {
               ? revealView(t)
               : r.phase === "camp"
                 ? campView(t)
-                : summitView(t);
+                : rewardView(t) || summitView(t);
   wirePanel(t);
+  wireReward(t);
   updateDynamic(t);
   if (was) flipLast(panel, was);
   // the result lands with a sound of its own

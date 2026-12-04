@@ -27,6 +27,7 @@ import {
   tieOf
 } from "./climber-art.js";
 import { FX } from "./state.js";
+import { dressed, mirrorFig, wearOf } from "./dress.js";
 import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
 import { LEG, POSES, SPR, pixelSprite } from "./climber-pose.js";
 /* Rig's drawing (`this` is the rig; js/scene/rig.js puts these on the class): which frame of the art to show
@@ -234,7 +235,7 @@ export function draw(g, t, ox, oy) {
       // (handed on as the standing figure the next draw puts at the feet, so it joins up without a jump)
       this.lastDraw = { kind: "mantle", feet: true, cx: X + a.cx, cy: Y + a.cy, fx: X + a.fx, fy: Y + a.fy };
     }
-    if (!FX.dry) g.drawImage(A.mantle[i], X + ox, Y + oy);
+    if (!FX.dry) g.drawImage(dressed(A.mantle[i], this.L) || A.mantle[i], X + ox, Y + oy);
     const tp = tieOf(A.who, "mantle", i);
     this.lastArt = ["idle", 0];
     this.tieW = { x: X + tp[0], y: Y + tp[1] };
@@ -246,17 +247,22 @@ export function draw(g, t, ox, oy) {
       b = boxOf(fr[0]),
       W = fr[0].width,
       flip = this.dir < 0,
-      key = `${A.who}|${k}|${i}|${flip}`; // (by character too: a climber who changes character never shows an old frame)
+      // (by character and clothes too: a climber who changes either never shows an old frame)
+      key = `${A.who}|${k}|${i}|${flip}|${wearOf(this.L).join()}`;
     let img = this.cache.get(key);
     if (!img) {
+      // (the frame with the clothes worn on it: js/scene/dress.js; bare, and not kept, while they load)
+      const dr = dressed(fr[i], this.L),
+        src = dr || fr[i];
       if (flip) {
         const [c, cg] = mk(W, fr[i].height);
         cg.translate(W, 0);
         cg.scale(-1, 1);
-        cg.drawImage(fr[i], 0, 0);
+        cg.drawImage(src, 0, 0);
+        if (src !== fr[i]) mirrorFig(c, src);
         img = c;
-      } else img = fr[i];
-      if (loaded(fr[i])) this.cache.set(key, img);
+      } else img = src;
+      if (dr && loaded(fr[i])) this.cache.set(key, img);
     }
     // on the wall the clip's raised hand and its wall-side edge sit on the hold; on a ledge the feet stand
     // LEG below the hips, the body centred on them (each clip anchored by its first frame, so it moves within it)

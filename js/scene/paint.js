@@ -26,6 +26,7 @@ import {
 import { stepAmbient } from "./loop.js";
 import { HEAD, updateCam } from "./camera.js";
 import { DIR } from "./director.js";
+import { drawClaw } from "./claw.js";
 // the rope's path for this frame. The climbers are placed first (drawn with nothing painted), so the rope starts from
 // the harness exactly where this frame puts it, never a frame behind. It runs from the second's harness up through
 // the hooks clipped between the two (and one just above a leader who has dropped onto it) to the leader's harness:
@@ -419,6 +420,7 @@ export function paintView(t, c, ox0, w, h, pane) {
   if (FX.night > 0) drawNight(g, w, h, t, ox, oy);
   if (FX.storm > 0.01) drawStorm(g, w, h, t);
   drawParts(g, ox, oy, t); // (after the night, so the sleepers' z's stay bright)
+  drawClaw(g, t, ox, oy); // (the summit prize: js/scene/claw.js)
 }
 // a storm on the wall (a wall event): the light goes grey and rain drives across in slanting streaks
 function drawStorm(g, w, h, t) {

@@ -17,11 +17,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
-  - Now: **summit rewards and clothing** (owner's feature): new files js/data/wardrobe.js, js/rules/wardrobe.js,
-    js/scene/dress.js, js/scene/clothes-art.js, js/scene/courier.js, js/ui/reward.js, js/ui/wardrobe-panel.js,
-    css/reward.css, art/tools/fit.py; small hooks in climber-art.js (frame keys), rig-draw.js (blit), director.js
-    (after the summit), paint.js (draw the courier), profile.js (merge), climber-select.js (wardrobe button),
-    camp-summit.js, index.html, tr.js, test/.
+  - Now: **summit rewards and clothing** (owner's feature). Landed switched off (`PRIZES_ON`, js/data/wardrobe.js;
+    on in test.html); still to come: the clothing layers (assets/clothes/<climber>/, built by art/tools/clothes.py
+    once PixelLab has dressed every piece), then switching it on. Files: js/data/wardrobe.js, js/rules/wardrobe.js,
+    js/rules/prize-time.js, js/scene/dress.js, js/scene/claw.js, js/ui/reward.js, js/ui/wardrobe-panel.js,
+    css/reward.css, assets/claw/, assets/clothes/, art/tools/clothes*.py, art/clothes/.
 
 ## State (2026-11-28)
 
@@ -61,6 +61,17 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — summit prizes: the claw machine and the wardrobe, landed switched off (code=157, art=37)
+- Each summit, a claw machine comes down on a cable from a cloud: the partner pays, the leader steers, the partner
+  lowers; two capsules tangled by a ribbon come out (one off the leader's head), both twist theirs open together,
+  and each wins a piece of clothing (15, four rarities; better climbs better odds; no duplicate until all are owned).
+  The prize is drawn once at the summit (round.prize); each step is a server time on it, so both screens agree
+  (js/rules/prize-time.js, tested). Wardrobe screen to wear what you won; clothes drawn over every climber frame
+  (js/scene/dress.js). Off for players (`PRIZES_ON`) until the clothing art is built; test.html has it on, and
+  `tools/qa/prize.js` plays it through with two players.
+- test/rules.test.js printed "all passed" before its last four tests, so those never ran; they run now (one was
+  stale on the map order and is fixed).
 
 ### 2026-12-04 — phone: no empty gap between the ground and the question (code=156)
 - Owner's screenshot: at base camp on a phone, a wide dark gap between the ground and the question panel. Two causes:

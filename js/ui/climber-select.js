@@ -1,3 +1,5 @@
+import { openWardrobe } from "./wardrobe-panel.js";
+import { PRIZES_ON } from "../data/wardrobe.js";
 import { tt } from "../core/i18n.js";
 import { acctRender } from "../net/account.js";
 import { LS } from "../core/store.js";
@@ -170,7 +172,7 @@ export function charScreen(t, open) {
           <button class="cs-arrow r" type="button" aria-label="${tt("Next climber")}">▶</button></div>
         <div class="cs-name" lang="en"></div><div class="cs-sub"></div>
         <div class="cs-roster" role="listbox" aria-label="${tt("Climbers")}"></div>
-        <button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div>`;
+        <div class="cs-btns">${PRIZES_ON ? `<button class="btn cs-ward" id="cpWard">${tt("Wardrobe")}</button>` : ""}<button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div></div>`;
     gsOpen(el);
     const step = d => {
       sfx("nav");
@@ -199,7 +201,13 @@ export function charScreen(t, open) {
       if (m && !m.char && !CS.want && S.code) pickChar(shownChar(T, S.uid));
       charScreen(null, false);
     };
+    if (PRIZES_ON)
+      el.querySelector("#cpWard").onclick = () => {
+        sfx("nav");
+        openWardrobe();
+      };
     el.onkeydown = e => {
+      if (e.target.closest?.("#wardrobe")) return;
       if (e.key === "ArrowLeft") step(-1);
       else if (e.key === "ArrowRight") step(1);
       else if (e.key === "Escape" || e.key === "Enter") el.querySelector("#cpDone").click();

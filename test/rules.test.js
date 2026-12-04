@@ -170,16 +170,14 @@ test("every tier has enough questions for three climbs of any mountain without a
     for(const k in n)most[k]=Math.max(most[k]||0,n[k]);}
   for(const k in most){const have=QUIZ.filter(q=>q.tier===+k).length;assert.ok(have>=3*most[k],`tier ${k}: ${have} questions, a climb can ask ${most[k]}`);}});
 
-console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);
-
 test("the maps: six mountains each, opened step by step, and the next map once the summit is climbed",()=>{
-  const {MAPS}=g,t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
-  assert.equal(MAPS.length,3);for(const M of MAPS)assert.equal(M.steps.flat().length,6);
-  assert.ok(g.isOpen(t,"moss"));assert.ok(!g.isOpen(t,"fernhill"));assert.ok(!g.isOpen(t,"snowcap"));assert.equal(g.currentMap(t),0);
+  const {MAPS}=g,M1=MAPS[1].steps,first=M1[0][0],second=M1[1][0],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
+  assert.ok(MAPS.length>=3);for(const M of MAPS)assert.equal(M.steps.flat().length,6);
+  assert.ok(g.isOpen(t,"moss"));assert.ok(!g.isOpen(t,"fernhill"));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
   done("moss");assert.ok(g.isOpen(t,"fernhill")&&g.isOpen(t,"pineknoll"));assert.ok(!g.isOpen(t,"stonehorn"));
   done("pineknoll");assert.ok(g.isOpen(t,"stonehorn")&&g.isOpen(t,"bramble"));assert.ok(!g.isOpen(t,"greycrown"));
-  done("bramble");assert.ok(g.isOpen(t,"greycrown"));assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,"snowcap"));
-  done("greycrown");assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,"snowcap"));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,"ashcone"));});
+  done("bramble");assert.ok(g.isOpen(t,"greycrown"));assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));
+  done("greycrown");assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
 
 test("a team's record from before the maps keeps its climbs",()=>{
   const t=g.fixTeam({name:"T",members:{},exp:{v:2,n:3,m:"frost",choice:[null,null],used:[]},round:{id:4,phase:"answer"},stats:{peaks:{moss:{n:2,pts:80},kebne:{n:1,pts:60}}}});
@@ -200,3 +198,47 @@ test("the trail: the team stands at its last climb and can only go on to the nex
   done("stonehorn");done("greycrown");assert.ok(g.isOpen(t,"pineknoll")&&g.isOpen(t,"moss"),"a done map can be climbed again");
   // (and a summit there moves the team along the trail)
   const u=team({m:"moss",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);assert.equal(n.stats.trail.m0,"moss");});
+
+// ---------- the summit prize (js/rules/wardrobe.js) ----------
+const seq=xs=>{let i=0;return()=>xs[i++%xs.length];};   // a fixed run of "random" numbers
+test("prize: odds favour a three-star climb, and a map's last summit is never common",()=>{
+  const o1=g.oddsFor(1,false),o3=g.oddsFor(3,false),om=g.oddsFor(1,true);
+  assert.ok(o3.common<o1.common&&o3.legendary>o1.legendary);assert.equal(om.common,0);
+  for(const o of [o1,o3])assert.equal(o.common+o.rare+o.epic+o.legendary,100);});
+test("prize: a map's last summit gives rare or better, whatever the dice",()=>{
+  for(let x=0;x<1;x+=0.05){const p=g.drawPrize(g.oddsFor(1,true),[],seq([x,0.3]));assert.notEqual(p.rarity,"common");}});
+test("prize: a piece not owned yet, of the drawn rarity or the nearest one that has one",()=>{
+  const commons=g.ITEMS.filter(i=>i.rarity==="common").map(i=>i.id);
+  const p=g.drawPrize(g.oddsFor(1,false),commons,seq([0,0]));   // common drawn, all owned: the nearest, rare
+  assert.equal(p.rarity,"rare");assert.ok(!p.dup);assert.ok(!commons.includes(p.id));});
+test("prize: a duplicate only when every piece is owned, and marked",()=>{
+  const all=g.ITEMS.map(i=>i.id),p=g.drawPrize(g.oddsFor(3,false),all,seq([0.99,0.5]));
+  assert.equal(p.dup,1);assert.equal(p.rarity,"legendary");});
+test("prize: one for each climber, each by their own collection",()=>{
+  const all=g.ITEMS.map(i=>i.id),P=g.drawPrizes(["a","b"],{a:{got:all},b:{got:[]}},1,false,seq([0.1,0.2]));
+  assert.equal(P.a.dup,1);assert.ok(!P.b.dup);});
+test("prize: taken into a profile once per summit, counted, and merged across devices",()=>{
+  let p={};p=g.takePrize(p,"T:1",{id:"cone"});const q=g.takePrize(p,"T:1",{id:"banana"});
+  assert.equal(q,p,"the same summit's prize isn't taken twice");p=g.takePrize(p,"T:2",{id:"cone"});
+  assert.deepEqual({...p.wardrobe},{cone:2});
+  const m=g.mergeWardrobe({wardrobe:{cone:2},prized:{"T:1":"cone"}},{wardrobe:{cone:1,cape:1},prized:{"U:3":"cape"}});
+  assert.deepEqual({...m.wardrobe},{cone:2,cape:1});assert.equal(Object.keys(m.prized).length,2);});
+test("prize: worn pieces are owned, one per slot, a costume taking two",()=>{
+  const own=["cone","party","chicken","cape","beard"];
+  assert.deepEqual([...g.fitWear(["cone","party","cape"],own)],["party","cape"],"two hats: the later one");
+  assert.deepEqual([...g.fitWear(["cone","chicken"],own)],["chicken"],"the costume's hood takes the hat's place");
+  assert.deepEqual([...g.fitWear(["banana","beard"],own)],["beard"],"not owned: not worn");});
+
+test("prize: drawn at the summit for both climbers, keyed by the summit",()=>{
+  const t=team();t.exp.run={g:7,mapDone:0};const P=g.newPrize(t,1000,seq([0.5]));
+  assert.equal(P.key,"ABC123:"+t.exp.n);assert.equal(P.t0,1000);assert.deepEqual(Object.keys(P.items).sort(),["a","b"]);
+  for(const v of Object.values(P.items))assert.notEqual(v.rarity,"common");});
+test("claw: the ceremony's stages follow the players' moves, the same on every device",()=>{
+  const C=g.CLAW,P={t0:0,items:{a:{},b:{}}},at=(s)=>g.clawStage(P,s*1000).st;
+  assert.equal(at(1),"arrive");assert.equal(at(C.arrive+30),"coin","waits for the coin");
+  P.coin=10000;assert.equal(at(12),"aim");assert.equal(at(500),"aim","waits for the drop");
+  P.drop={t:20000,x:0.5};assert.equal(at(21),"grab");assert.equal(at(20+C.grab+1),"rattle");
+  assert.equal(at(20+C.grab+C.rattle+60),"open","waits for both to twist");
+  P.open={a:40000};assert.equal(at(41),"open","one alone isn't enough");
+  P.open.b=42000;assert.equal(at(43),"reveal");assert.equal(at(42+C.reveal+1),"leave");assert.equal(at(42+C.reveal+C.leave+1),"done");});
+console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);

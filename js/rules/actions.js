@@ -2,6 +2,8 @@ import { tt } from "../core/i18n.js";
 import { FORKS, MAPS, MOUNTAINS } from "../data/content.js";
 import { genQuiz } from "./quiz-gen.js";
 import { LEAD_MS, S, fb, fmt, memberIds, now, toast } from "../core/base.js";
+import { newPrize } from "./wardrobe.js";
+import { PRIZES_ON } from "../data/wardrobe.js";
 import { MT, fixTeam, isOpen, mapDone, needsChoice, newExp, posOf, total } from "./route.js";
 import {
   DAILY,
@@ -23,6 +25,8 @@ import { TV } from "../ui/lobby.js";
 import { profile } from "./profile.js";
 import { sfx } from "../audio/sfx.js";
 /* ============================== ACTIONS ============================== */
+// how long after the summit is reached the prize machine starts coming down (ms)
+export const PRIZE_AFTER = 5000;
 export async function guarded(fn) {
   if (S.acting) return;
   S.acting = true;
@@ -50,7 +54,9 @@ export function startPitch(t) {
     exp = t.exp,
     nc = needsChoice(exp);
   if (nc >= 0) return { ...t, round: { id, phase: "camp", stage: nc, votes: {} } };
-  if (exp.pitch >= total(exp)) return { ...t, round: { id, phase: "summit" } };
+  // (the summit's prize is drawn here, once, and the claw machine comes down after the cheering: js/rules/wardrobe.js)
+  if (exp.pitch >= total(exp))
+    return { ...t, round: { id, phase: "summit", ...(PRIZES_ON ? { prize: newPrize(t, now() + PRIZE_AFTER) } : {}) } };
   const tier = tierAt(exp, exp.pitch);
   let q;
   if (exp.daily) {
