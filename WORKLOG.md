@@ -20,9 +20,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   `js/scene/art.js`, and index.html's V/AV only.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
-  - Now: **Ash reaching for the strand** (owner's request): a PixelLab-drawn Ash with her mouth open and a front
-    paw up (assets/climbers/redcat/ash-reach.png, how it was made in art/reference/ash-reach/) is to be swapped in
-    for the drawn Ash during each swipe (js/scene/ash.js). Sprite committed, not yet used by the game.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
@@ -65,6 +62,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — Ash swipes at the strand with a drawn pose (code=164, art=40)
+- Owner: the paw drawn as a line looked wrong; wanted a properly drawn Ash, mouth open, front paw up. Made with
+  PixelLab's masked inpaint (inpaint_image_pro_flash) on climb/0, ~110 generations over six rounds (notes in
+  art/reference/ash-reach/), the pale muzzle repainted in her greys: assets/climbers/redcat/ash-reach.png.
+- js/scene/ash.js swaps it in during each swipe: the drawn Ash's head and shoulders come out, the reaching Ash goes
+  where she covers them best (searched per frame, either way round, so she never overlaps Ember's head), the white
+  strand hovers at her paw tip. Not on tumble/fall/kneel. art/tools/ash.py now records Ember's side by her hair.
 
 ### 2026-12-04 — Ash swipes with her front paws, mouth open (code=163)
 - Owner (with a picture of an excited open-mouthed cat): Ash's face is found from her yellow eyes on each frame

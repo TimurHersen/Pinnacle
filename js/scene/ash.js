@@ -1,22 +1,30 @@
 // Ash and the strand: now and then (about every two minutes) a thin white strand of thread comes floating on the
-// wind, drifts past Ember's shoulder just over Ash's head and away, and Ash, her grey cat, reaches up and swipes at
-// it as it goes by. Ash is part of Ember's drawn frames, so where she is on each one comes from
-// assets/climbers/redcat/ash.json (art/tools/ash.py); her stretch redraws her own pixels a pixel higher, and the paw
-// and the strand are drawn here, over the frame, mirrored with it.
+// wind, over Ember's head and down to hover over Ash, her grey cat, who bats at it three times, mouth open, a front
+// paw up, before it drifts away. Ash is part of Ember's drawn frames, so where she is on each one comes from
+// assets/climbers/redcat/ash.json (art/tools/ash.py). Her swipe is a drawn pose, assets/climbers/redcat/ash-reach.png
+// (PixelLab, see art/reference/ash-reach/): while she swipes, the frame is swapped for one with the drawn Ash taken
+// out and the reaching Ash put in her place, lined up by her head. The strand is drawn here, over the frame.
 import { asset } from "../core/base.js";
 import { mk } from "./pixels.js";
 
 let SPOT = null,
-  asked = false;
+  asked = false,
+  REACH = null;
 const KEY = /assets\/climbers\/redcat\/([^/?]+)\/(\d+)\.png/,
-  CAT = new Map(),
+  // (where the reaching Ash's top-left goes from Ash's head as ash.json gives it, with Ember to her right; each
+  // frame then moves it up to FIT pixels to cover the drawn Ash best; and the tip of her raised paw in the sprite)
+  REL = [-9.3, -16.2],
+  FIT = [7, 3],
+  TIP = [12.5, 0],
+  PLACE = new Map(),
+  // (only her head and shoulders are swapped: the rows above this far below her head)
+  CUT = 5,
+  // (clips where she doesn't swipe: she's holding on)
+  BUSY = /^(tumble|fall|kneel)$/,
+  OLD = new Map(),
+  SWAP = new WeakMap(),
   THREAD = "#f6f4ee",
-  THREAD_DK = "#c8c4bb",
-  FUR = "#6c707a",
-  FUR_DK = "#3d4047",
-  PAD = "#e6a3a8",
-  MOUTH = "#2a1418",
-  TONGUE = "#e07f8f";
+  THREAD_DK = "#c8c4bb";
 
 function spots() {
   if (!asked) {
@@ -25,47 +33,101 @@ function spots() {
       .then(r => r.json())
       .then(j => (SPOT = j))
       .catch(() => (SPOT = {}));
+    const im = new Image();
+    im.onload = () => (REACH = im);
+    im.src = asset("assets/climbers/redcat/ash-reach.png");
   }
   return SPOT;
 }
-// Ash's own pixels on this frame (her grey fur and its dark strokes, inside her box), to draw her a pixel higher,
-// and her face: her two yellow eyes are the first pair of yellow pixels a few apart near the top of her box (the
-// harness's gold is lower down). The eyes go into her layer too, so they rise with her. Returns { c, face } where
-// face is [x between the eyes, eye row] in the frame, or null if no eyes were found.
-function catLayer(img, s, k) {
-  if (CAT.has(k)) return CAT.get(k);
+// where Ash is on this frame: [head x, head y, facing, x0, y0, x1, y1], or null
+function spotOf(img) {
+  const m = KEY.exec(img?.src || ""),
+    S = m && spots();
+  return S ? S[`${m[1]}/${m[2]}`] || null : null;
+}
+
+// The drawn Ash's head and shoulders on this frame (rows above cut), as a mask over her box: her fur is the biggest
+// patch of light grey (its mottling bridged: pixels up to two apart join), her dark outline and strokes are the
+// dark greys next to it, and the small spots it encloses are her eyes and nose. Only her top half is swapped: the
+// rest of her lies over the backpack, where nothing is drawn underneath her.
+function oldAsh(img, s, k, cut) {
+  if (OLD.has(k)) return OLD.get(k);
   const [, , , x0, y0, x1, y1] = s,
     w = x1 - x0,
     h = y1 - y0,
-    [c, g] = mk(w, h);
+    [, g] = mk(w, h);
   g.drawImage(img, x0, y0, w, h, 0, 0, w, h);
-  const d = g.getImageData(0, 0, w, h),
-    p = d.data,
-    yellow = i => p[i + 3] > 200 && p[i] > 190 && p[i + 1] > 140 && p[i] - p[i + 2] > 50;
-  let face = null;
-  for (let y = 0; y < Math.min(h, 7) && !face; y++) {
-    const xs = [];
-    for (let x = 0; x < w; x++) if (yellow((y * w + x) * 4)) xs.push(x);
-    for (let i = 0; i + 1 < xs.length && !face; i++)
-      if (xs[i + 1] - xs[i] >= 2 && xs[i + 1] - xs[i] <= 5)
-        face = [x0 + (xs[i] + xs[i + 1]) / 2, y0 + y, xs[i], xs[i + 1], y];
-  }
-  for (let i = 0; i < p.length; i += 4) {
-    const r = p[i],
-      gg = p[i + 1],
-      b = p[i + 2],
-      sat = Math.max(r, gg, b) - Math.min(r, gg, b),
+  const p = g.getImageData(0, 0, w, h).data,
+    kind = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const r = p[i * 4],
+      gg = p[i * 4 + 1],
+      b = p[i * 4 + 2],
       lum = (r + gg + b) / 3,
-      x = (i / 4) % w,
-      y = Math.floor(i / 4 / w),
-      eye = face && y === face[4] && (x === face[2] || x === face[3]);
-    if (!eye && (p[i + 3] < 200 || sat > 30 || lum < 34 || lum > 175)) p[i + 3] = 0;
+      grey = p[i * 4 + 3] > 200 && Math.max(r, gg, b) - Math.min(r, gg, b) < 30;
+    kind[i] = grey && lum > 60 && lum < 170 ? 1 : grey && lum > 15 ? 2 : 0;
   }
-  g.putImageData(d, 0, 0);
-  const v = { c, face: face && [face[0], face[1]] };
-  CAT.set(k, v);
-  return v;
+  const lab = new Int32Array(w * h),
+    near = (i, d, f) => {
+      const x = i % w,
+        y = (i / w) | 0;
+      for (let dy = -d; dy <= d; dy++)
+        for (let dx = -d; dx <= d; dx++) {
+          const X = x + dx,
+            Y = y + dy;
+          if ((dx || dy) && X >= 0 && Y >= 0 && X < w && Y < h) f(Y * w + X);
+        }
+    },
+    flood = (start, id, ok, d) => {
+      const st = [start];
+      let n = 0;
+      lab[start] = id;
+      while (st.length) {
+        const i = st.pop();
+        n++;
+        near(i, d, j => {
+          if (!lab[j] && ok(j)) {
+            lab[j] = id;
+            st.push(j);
+          }
+        });
+      }
+      return n;
+    };
+  let best = 0,
+    bestN = 0,
+    id = 0;
+  for (let i = 0; i < w * h; i++)
+    if (kind[i] === 1 && !lab[i]) {
+      const n = flood(i, ++id, j => kind[j] === 1, 2);
+      if (n > bestN) [best, bestN] = [id, n];
+    }
+  const out = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) if (lab[i] === best) out[i] = 1;
+  for (let i = 0; i < w * h; i++)
+    if (kind[i] === 2 && !out[i]) {
+      let by = false;
+      near(i, 2, j => (by ||= lab[j] === best));
+      if (by) out[i] = 1;
+    }
+  // (the small spots it encloses: not a bigger shape, like the backpack's ring)
+  lab.fill(0);
+  for (let i = 0; i < w * h; i++) if (out[i]) lab[i] = -1;
+  let hole = 0;
+  for (let i = 0; i < w * h; i++)
+    if (!lab[i]) {
+      const n = flood(i, ++hole, j => !lab[j], 1);
+      let edge = false;
+      if (n <= 6)
+        for (let j = 0; j < w * h; j++)
+          if (lab[j] === hole && (j % w === 0 || j % w === w - 1 || j < w || j >= w * (h - 1))) edge = true;
+      if (n <= 6 && !edge) for (let j = 0; j < w * h; j++) if (lab[j] === hole) out[j] = 1;
+    }
+  for (let i = 0; i < w * h; i++) if (y0 + ((i / w) | 0) >= cut) out[i] = 0;
+  OLD.set(k, out);
+  return out;
 }
+
 // The strand's visit: P seconds apart, D seconds long (per climber, by phase). Returns how far it has drifted
 // (0 coming in, 1 gone) or -1 while there is none.
 const P = 120,
@@ -75,23 +137,127 @@ function visit(t, ph) {
     s = u - Math.floor(u / P) * P;
   return s < D ? s / D : -1;
 }
-// Ash's swipes as the strand passes over her: three stretches (0..1 and back) as it comes down to her
+// Ash's three swipes while the strand hovers over her (0..1 and back each)
 function swipe(p) {
-  const s = p * D - 0.6 * D,
+  const s = p * D,
     one = k => (k >= 0 && k < 0.42 ? Math.sin((k / 0.42) * Math.PI) : 0);
-  return Math.max(one(s + 0.3), one(s - 0.25), one(s - 0.75));
+  return Math.max(one(s - 3.1), one(s - 3.6), one(s - 4.1));
+}
+// Where the reaching Ash goes on this frame (top-left, mirrored when Ember is to her left, and how many of her rows
+// are used): the spot near her head where she covers the most of the drawn Ash's head and shoulders, and the least
+// of Ember, so no bit of the old Ash or gap shows.
+function placeOf(img, s, k) {
+  if (PLACE.has(k)) return PLACE.get(k);
+  const [hx, hy, f, x0, y0, x1] = s,
+    cut = Math.round(hy) + CUT,
+    old = oldAsh(img, s, k, cut),
+    w = x1 - x0,
+    W = img.width,
+    H = img.height,
+    [, g] = mk(W, H),
+    [, sg] = mk(REACH.width, REACH.height);
+  g.drawImage(img, 0, 0);
+  sg.drawImage(REACH, 0, 0);
+  const fa = g.getImageData(0, 0, W, H).data,
+    sa = sg.getImageData(0, 0, REACH.width, REACH.height).data,
+    rw = REACH.width,
+    isOld = (x, y) => x >= x0 && x < x1 && y >= y0 && old[(y - y0) * w + x - x0],
+    by = Math.round(hy + REL[1]);
+  let oldN = 0;
+  old.forEach(v => (oldN += v));
+  let best = null;
+  // (both ways round: as drawn, paw up by Ember's head, or mirrored, paw up into the open air on her far side)
+  for (const o of [f, -f]) {
+    const bx = o > 0 ? Math.round(hx + REL[0]) : Math.round(hx - REL[0]) + 1 - rw;
+    for (let dy = -FIT[1]; dy < FIT[1]; dy++)
+      for (let dx = -FIT[0]; dx <= FIT[0]; dx++) {
+        const X = bx + dx,
+          Y = by + dy,
+          rh = Math.min(REACH.height, cut - Y);
+        if (rh <= 0) continue;
+        let cover = 0,
+          over = 0;
+        for (let y = 0; y < rh; y++)
+          for (let x = 0; x < rw; x++) {
+            if (!sa[(y * rw + (o > 0 ? x : rw - 1 - x)) * 4 + 3]) continue;
+            const fx = X + x,
+              fy = Y + y;
+            if (fx < 0 || fy < 0 || fx >= W || fy >= H) continue;
+            if (isOld(fx, fy)) cover++;
+            else if (fa[(fy * W + fx) * 4 + 3]) over++;
+          }
+        // (an old pixel left showing counts against it as much as one covered counts for it; one over Ember too)
+        const sc = 2 * cover - oldN - over;
+        if (!best || sc > best[0]) best = [sc, X, Y, rh, o];
+      }
+  }
+  const v = best && { x: best[1], y: best[2], rows: best[3], f: best[4], cut };
+  PLACE.set(k, v);
+  return v;
+}
+const reaching = (t, ph) => {
+  const p = visit(t, ph);
+  return p >= 0 && swipe(p) > 0.3;
+};
+
+// Ember's frame img with Ash reaching up, mid-swipe: getSrc() gives the frame as it would be drawn (with clothes;
+// only asked for while she swipes) and the result is mirrored when flip. Null when Ash isn't swiping, or her place
+// on this frame isn't known.
+export function ashFrame(img, getSrc, flip, t, ph) {
+  if (!reaching(t, ph) || !REACH) return null;
+  const s = spotOf(img),
+    m = KEY.exec(img.src);
+  if (!s || BUSY.test(m[1])) return null;
+  const src = getSrc();
+  if (!src?.width) return null;
+  let per = SWAP.get(src);
+  if (!per) SWAP.set(src, (per = {}));
+  const pk = flip ? "l" : "r";
+  if (per[pk]) return per[pk];
+  const k = `${m[1]}/${m[2]}`,
+    [, hy, , x0, y0, x1] = s,
+    cut = Math.round(hy) + CUT,
+    W = src.width,
+    H = src.height,
+    [c, g] = mk(W, H);
+  g.drawImage(src, 0, 0);
+  // take the drawn Ash's head and shoulders out...
+  const mask = oldAsh(img, s, k, cut),
+    w = x1 - x0,
+    d = g.getImageData(0, 0, W, H),
+    p = d.data;
+  for (let i = 0; i < mask.length; i++) if (mask[i]) p[((y0 + ((i / w) | 0)) * W + x0 + (i % w)) * 4 + 3] = 0;
+  g.putImageData(d, 0, 0);
+  // ...and put the reaching one in its place (mirrored when that fits her better)
+  const at = placeOf(img, s, k);
+  if (at) {
+    g.save();
+    if (at.f < 0) {
+      g.translate(at.x + REACH.width, 0);
+      g.scale(-1, 1);
+      g.drawImage(REACH, 0, 0, REACH.width, at.rows, 0, at.y, REACH.width, at.rows);
+    } else g.drawImage(REACH, 0, 0, REACH.width, at.rows, at.x, at.y, REACH.width, at.rows);
+    g.restore();
+  }
+  let out = c;
+  if (flip) {
+    const [fc, fg] = mk(W, H);
+    fg.translate(W, 0);
+    fg.scale(-1, 1);
+    fg.drawImage(c, 0, 0);
+    out = fc;
+  }
+  if (src.fig) out.fig = flip ? { ...src.fig, cx: W - 1 - src.fig.cx, fx: W - 1 - src.fig.fx } : src.fig;
+  per[pk] = out;
+  return out;
 }
 
-// Over Ember's frame img, drawn at (px, py) (W wide, mirrored when flip), at scene time t; ph is the climber's own
-// phase so two Embers don't move together.
+// The strand, over Ember's frame img drawn at (px, py) (W wide, mirrored when flip), at scene time t; ph is the
+// climber's own phase so two Embers don't move together.
 export function drawAsh(g, img, px, py, flip, t, ph) {
   const p = visit(t, ph);
   if (p < 0) return;
-  const m = KEY.exec(img?.src || ""),
-    S = m && spots();
-  if (!S) return;
-  const k = `${m[1]}/${m[2]}`,
-    s = S[k];
+  const s = spotOf(img);
   if (!s) return;
   const W = img.width,
     X = x => (flip ? px + W - 1 - x : px + x),
@@ -100,76 +266,39 @@ export function drawAsh(g, img, px, py, flip, t, ph) {
       g.fillRect(Math.round(X(x)), Math.round(py + y), 1, 1);
     };
   const [hx, hy, f] = s,
-    cat = catLayer(img, s, k),
     pounce = swipe(p),
-    up = pounce > 0.35 ? 1 : 0;
-  // Ash, a pixel higher as she stretches for it
-  {
-    const { c } = cat;
-    if (flip) {
-      g.save();
-      g.translate(px + W, 0);
-      g.scale(-1, 1);
-      g.drawImage(c, s[3], py + s[4] - up);
-      g.restore();
-    } else g.drawImage(c, px + s[3], py + s[4] - up);
-  }
-  // her mouth, open in excitement while she's after it: dark with a pink tongue, under her nose
-  if (cat.face && pounce > 0.05) {
-    const [mx, ey] = cat.face;
-    dot(mx, ey + 2 - up, MOUTH);
-    dot(mx, ey + 3 - up, TONGUE);
-  }
-  // the strand: blown in from in front of Ember, high over her head, then down behind it to Ash and off behind,
-  // bobbing on the wind; its tail trails out behind its head and ripples. A swipe that reaches it flicks it up.
-  const sm = (a, b) => {
-      const v = Math.min(1, Math.max(0, (p - a) / (b - a)));
-      return v * v * (3 - 2 * v);
-    },
-    cx = hx + f * (30 - 60 * p),
-    cy = hy - 17 + 12 * sm(0.46, 0.6) - 5 * sm(0.8, 1) + Math.sin(p * 9 + ph) * 1.3 - pounce * 2,
-    L = 7;
-  let last = null,
-    near = null;
-  for (let j = 0; j <= L * 2; j++) {
-    const q = j / (L * 2),
-      x = cx + f * q * L,
-      y = cy + Math.sin(t * 7 - q * 5 + ph) * 1.1 * q + q * 1.2,
-      xi = Math.round(x),
-      yi = Math.round(y);
+    // (the tip of her raised paw where the reaching Ash goes on this frame; about there if she isn't placed yet)
+    at = REACH && !BUSY.test(KEY.exec(img.src)[1]) && placeOf(img, s, KEY.exec(img.src).slice(1).join("/")),
+    tip = at
+      ? [at.x + (at.f > 0 ? TIP[0] : REACH.width - 1 - TIP[0]), at.y + TIP[1]]
+      : [hx + f * (REL[0] + 4 + TIP[0]), hy + REL[1] + TIP[1]];
+  // its path, from Ember's front (x towards her side of Ash): in high from in front of her, over her head, down
+  // to hover just over the tip of Ash's raised paw while she bats at it, then off behind and away on the wind
+  const K = [
+      [0, hx + f * 30, hy - 22],
+      [0.42, hx + f * 2, hy - 20],
+      [0.52, tip[0] - f * 4, tip[1] + 0.5],
+      [0.74, tip[0] - f * 5, tip[1] + 0.5],
+      [1, hx - f * 36, hy - 25]
+    ],
+    j = Math.max(
+      1,
+      K.findIndex(k => k[0] >= p)
+    ),
+    [a, b] = [K[j - 1], K[j]],
+    u = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0]))),
+    v = u * u * (3 - 2 * u),
+    cx = a[1] + (b[1] - a[1]) * v,
+    cy = a[2] + (b[2] - a[2]) * v + Math.sin(p * 9 + ph) * 0.6 - pounce * 1.5,
+    L = 8;
+  // (a thin strand rising gently towards its tail, rippling in the wind)
+  let last = null;
+  for (let n = 0; n <= L * 2; n++) {
+    const q = n / (L * 2),
+      xi = Math.round(cx + f * q * L),
+      yi = Math.round(cy - q * 2.5 + Math.sin(t * 7 - q * 5 + ph) * 0.9 * q);
     if (last && last[0] === xi && last[1] === yi) continue;
-    dot(xi, yi, q > 0.7 ? THREAD_DK : THREAD);
-    const d = Math.hypot(xi - hx, yi - hy);
-    if (!near || d < near[2]) near = [xi, yi, d];
+    dot(xi, yi, q > 0.75 ? THREAD_DK : THREAD);
     last = [xi, yi];
-  }
-  // the swipe: a front paw shoots up from her chest, beside her face, at the nearest bit of the strand (reaching
-  // at most 12 pixels; if it's further she misses), left and right paw in turn; grey fur with a darker edge and the
-  // paw open at the end, pink pads up
-  if (pounce > 0.12 && near) {
-    const side = Math.floor(p * D * 1.8) % 2 ? 1 : -1,
-      [mx, ey] = cat.face || [hx, hy],
-      r = Math.min(1, pounce * 1.3),
-      bx = mx + side * 2,
-      by = ey + 4 - up,
-      vx = near[0] - bx,
-      vy = near[1] + 1 - by,
-      n = Math.hypot(vx, vy) || 1,
-      L = Math.min(12, n) * r,
-      ux = vx / n,
-      uy = vy / n,
-      tx = bx + ux * L,
-      ty = by + uy * L;
-    for (let j = 0; j <= Math.ceil(L); j++) {
-      const x = bx + ux * j,
-        y = by + uy * j;
-      dot(x + side, y, FUR_DK);
-      dot(x, y, FUR);
-    }
-    dot(tx - 1, ty - 1, FUR);
-    dot(tx, ty - 1, FUR);
-    dot(tx + 1, ty - 1, FUR_DK);
-    dot(tx, ty - 2, PAD);
-    dot(tx - 1, ty - 2, FUR_DK);
   }
 }

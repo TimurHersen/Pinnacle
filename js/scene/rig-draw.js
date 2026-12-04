@@ -28,7 +28,7 @@ import {
 } from "./climber-art.js";
 import { FX } from "./state.js";
 import { dressed, mirrorFig, wearOf } from "./dress.js";
-import { drawAsh } from "./ash.js";
+import { ashFrame, drawAsh } from "./ash.js";
 import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
 import { LEG, POSES, SPR, pixelSprite } from "./climber-pose.js";
 /* Rig's drawing (`this` is the rig; js/scene/rig.js puts these on the class): which frame of the art to show
@@ -268,6 +268,8 @@ export function draw(g, t, ox, oy) {
       } else img = src;
       if (dr && loaded(fr[i])) this.cache.set(key, img);
     }
+    // (Ember's cat swiping at the strand: the frame with her reaching pose in, js/scene/ash.js)
+    if (!FX.dry) img = ashFrame(fr[i], () => dressed(fr[i], this.L) || fr[i], flip, t, this.ph) || img;
     // on the wall the clip's raised hand and its wall-side edge sit on the hold; on a ledge the feet stand
     // LEG below the hips, the body centred on them (each clip anchored by its first frame, so it moves within it)
     // (on the wall the boots, not the reaching hand, set where the body sits: the toes go a few pixels into the
