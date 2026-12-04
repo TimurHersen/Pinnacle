@@ -22,10 +22,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   MODS and V/AV. Makes small edits only: one-line `sfx("kind")` calls in js/ui and js/scene, and phrases in
   js/lang/tr.js. Leaves the Art session's camp files to it. Music (js/audio/music, synth, songs) is untouched.
 
-- **Code session, in progress (2026-12-04): the canyon's climbing wall and camp ledge redone in the backdrop's
-  style, plus guidelines for future maps** (owner's request). Touches `js/scene/cliff.js` (the wall), a line or two in
-  `loadTheme` in `js/scene/art.js` (told the Art session), `assets/themes/canyon/` (rock and ledge only), a new
-  `art/tools/` script, and a new skill under `.claude/skills/`.
 
 ## State (2026-11-28)
 
@@ -61,6 +57,19 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — canyon: wall and camp ledge painted in the backdrop's style; map-art guidelines (code=153, art=35)
+- Owner: the canyon backdrop is great, the climbing rock and ledge were ugly (orange granite blocks reading as bricks
+  and hexagons, visibly repeating). The wall is now one seamless 512x512 PixelLab painting of rounded sandstone fins
+  and grooves (`assets/themes/canyon/rock-low.png`, = rock-high), made with `create_image_pro_from_style` from a
+  rock-only crop of the backdrop, joins repainted (blanked wavy cross, inpainted). Drawn by `tileCell` in cliff.js in
+  world coordinates, no slabs, no wall features (`THEMES` `wall: "tile"`, `ink`, `dim`). The owner chose the deep
+  orange version over a paler pink one for the whole height.
+- New camp ledge in the same style (`ledge.png`, 288x131); `ownLedge` skips the old fire-pit patch and measures the
+  back cliff as a 12px rise over 16 columns (grass and shrubs stand on it). Walk span 7..261.
+- Wall chunks reach the top stage's right edge (a lower stage's chunks stopped 188px short; the backdrop showed).
+- Guidelines for the next maps: `.claude/skills/pinnacle-map-art` (rules, steps, costs ~100-150 generations a map,
+  pitfalls), `art/tools/wallart.py`, `tools/qa/theme.js <mountain> <dir>`. ~250 generations used here.
 
 ### 2026-12-04 — the tent set-up at camp (new tent, both climbers pitch it)
 - New tent (PixelLab create_image_pro, styled from the camp scene): straight-on A-frame with a level groundsheet
