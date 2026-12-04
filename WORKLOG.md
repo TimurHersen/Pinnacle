@@ -15,6 +15,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
+- **Art session, in progress (2026-12-04): the tent set-up at camp.** New tent art and set-up frames under
+  `assets/tent/` and `assets/climbers/*/` (new camp clips), and the camp sequence in `js/scene/moves.js`,
+  `js/scene/camp-art.js`, `js/scene/art.js` (tent and clip loading), `js/scene/climber-art.js` (new clips).
 
 ## State (2026-11-28)
 
