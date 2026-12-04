@@ -1,8 +1,8 @@
-// Ash and the loose thread: a strand of golden thread has come loose at Ember's shoulder and blows back over Ash,
-// her grey cat, who can't leave it alone. Every couple of seconds she stretches up and bats at it, now and then
-// twice; a hit flicks the thread away and it waves back. Ash is part of Ember's drawn frames, so where she is on
-// each one comes from assets/climbers/redcat/ash.json (art/tools/ash.py); her stretch redraws her own pixels a
-// pixel higher, and the paw and the thread are drawn here, over the frame, mirrored with it.
+// Ash and the loose thread: a short end of thread has come loose at Ember's shoulder and blows behind Ash, her
+// grey cat. Every two minutes or so she notices it and stretches up to bat at it a few times; a hit flicks it away.
+// Ash is part of Ember's drawn frames, so where she is on each one comes from assets/climbers/redcat/ash.json
+// (art/tools/ash.py); her stretch redraws her own pixels a pixel higher, and the paw and the thread are drawn here,
+// over the frame, mirrored with it.
 import { asset } from "../core/base.js";
 import { mk } from "./pixels.js";
 
@@ -48,16 +48,14 @@ function catLayer(img, s, k) {
   CAT.set(k, c);
   return c;
 }
-// where Ash is in her play: 0 watching; a pounce is a stretch (0..1 and back) with the paw out
+// where Ash is in her play: 0 is ignoring the thread; a swipe is a stretch (0..1 and back) with the paw out. She
+// leaves it alone for about two minutes at a time, then notices it and bats at it three times in a few seconds.
 function play(t, ph) {
-  const P = 1.9,
-    u = t + ph * 1.7,
-    n = Math.floor(u / P),
-    s = u - n * P,
-    // (every third pounce or so she bats twice)
-    twice = (n * 7 + Math.floor(ph * 10)) % 3 === 0,
+  const P = 120,
+    u = t + ph * 37,
+    s = u - Math.floor(u / P) * P,
     one = k => (k >= 0 && k < 0.42 ? Math.sin((k / 0.42) * Math.PI) : 0);
-  return Math.max(one(s), twice ? one(s - 0.38) : 0);
+  return Math.max(one(s), one(s - 0.7), one(s - 1.5));
 }
 
 // Over Ember's frame img, drawn at (px, py) (W wide, mirrored when flip), at scene time t; ph is the climber's own
@@ -78,26 +76,25 @@ export function drawAsh(g, img, px, py, flip, t, ph) {
   const [hx, hy, f] = s,
     pounce = play(t, ph),
     up = pounce > 0.35 ? 1 : 0;
-  // the thread: off the shoulder strap behind Ash's neck, up and back into the air over her back (Ash is drawn
-  // again over its root, so it comes out from under her), rippling in the wind;
-  // a swipe that reaches it flicks it up and away
+  // the thread: a short loose end off the shoulder strap behind Ash's neck, blowing back a little in the wind (Ash
+  // is drawn again over its root, so it comes out from under her); a swipe that reaches it flicks it up
   const ax = hx - 2 * f,
     ay = hy + 3,
-    len = 14,
-    dx = -0.6 * f,
-    dy = -0.8,
-    kick = pounce * 3.2,
-    N = 44;
+    len = 6,
+    dx = -0.55 * f,
+    dy = -0.85,
+    kick = pounce * 1.5,
+    N = 12;
   let last = null;
   for (let j = 0; j <= N; j++) {
     const q = j / N,
-      wave = Math.sin(t * 4.6 - q * 4.5 + ph) * 1.7 * q + Math.sin(t * 8.1 + q * 3 + ph * 2) * 0.35 * q,
+      wave = Math.sin(t * 2.2 - q * 3 + ph) * 0.8 * q,
       x = ax + dx * len * q + -dy * wave - f * kick * q * q * 0.6,
       y = ay + dy * len * q + dx * wave * f - kick * q * q,
       xi = Math.round(x),
       yi = Math.round(y);
     if (last && last[0] === xi && last[1] === yi) continue;
-    dot(xi, yi, q > 0.88 || q < 0.06 ? THREAD_DK : THREAD); // (its frayed end and where it comes out of the seam, darker)
+    dot(xi, yi, q < 0.25 ? THREAD_DK : THREAD); // (darker where it comes out of the seam)
     last = [xi, yi];
   }
   // Ash over the thread's root, and a pixel higher as she stretches for it
@@ -111,13 +108,13 @@ export function drawAsh(g, img, px, py, flip, t, ph) {
       g.restore();
     } else g.drawImage(c, px + s[3], py + s[4] - up);
   }
-  // the paw: up from her head towards the middle of the thread, a soft grey paw with a pink pad
+  // the paw: up from her head towards the thread's end, a soft grey paw with a pink pad
   if (pounce > 0.15) {
     const k = Math.min(1, pounce * 1.25),
       bx = hx + f,
       by = hy - up,
-      tx = bx + (ax + dx * len * 0.6 - bx) * k,
-      ty = by + (ay + dy * len * 0.6 - 1 - by) * k;
+      tx = bx + (ax + dx * len - bx) * k,
+      ty = by + (ay + dy * len - 1 - by) * k;
     for (let j = 0; j <= 4; j++) {
       const x = bx + (tx - bx) * (j / 4),
         y = by + (ty - by) * (j / 4);

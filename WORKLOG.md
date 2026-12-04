@@ -60,6 +60,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — Ash's thread made small and rare (code=160)
+- Owner: the long thread and the constant swiping looked bad. Now a short loose end (6 px) peeks out from behind
+  Ash, and she notices it only about every two minutes (three quick swipes), per climber's phase.
+
 ### 2026-12-04 — Ash plays with a loose thread (code=159, art=39)
 - Owner's request: a golden thread blows loose behind Ember's shoulder and Ash, her cat, keeps stretching up to bat
   at it (now and then twice); a hit flicks it away. js/scene/ash.js draws the thread, Ash a pixel higher and her paw
