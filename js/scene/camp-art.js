@@ -80,9 +80,11 @@ export function pennant(w, h, col, key) {
     return c;
   }));
 }
-// a tent standing on the ground at y: the generated one once it has loaded, the painted one until then
+// a tent standing on the ground at y: the generated one once it has loaded, the painted one until then. Its base row
+// (the groundsheet's bottom and the stakes' feet, the same row in every frame) goes ON the ground row, not above it:
+// a pixel higher and the sky shows between the hem and the grass
 function drawTent(g, x, y) {
-  if (ART.tent) g.drawImage(ART.tent, x, y - boxOf(ART.tent).y1 - 1);
+  if (ART.tent) g.drawImage(ART.tent, x, y - boxOf(ART.tent).y1);
   else g.drawImage(sprites().tent, x, y - 12);
 }
 // a camp shelf jutting from the cliff: the generated ledge (grassy for Camp I, snowy for Camp II) with its walkable
@@ -148,7 +150,18 @@ export function drawTentRise(g, x, y, n) {
     if (n >= TENT_UP) drawTent(g, x, y);
     return;
   }
-  g.drawImage(ART.tentUp[n - 1], x, y - (boxOf(T).y1 + 1));
+  g.drawImage(ART.tentUp[n - 1], x, y - boxOf(T).y1);
+}
+// the ledge's own grass tufts drawn again in front of the tent's base (from just above the ground row down to it), so
+// blades stand over the hem the way they would round a tent pitched in grass
+function grassFront(g, snow, x0, x1, cy, ox, oy) {
+  const L = snow ? ART.ledgeSnow : ART.ledge;
+  if (!L || ART.ledgeTop == null) return;
+  const r0 = ART.ledgeTop,
+    h = ART.ledgeGround - r0 + 1,
+    sx = Math.max(0, x0 - ledgeL()),
+    w = Math.min(ledgeW(), x1 - ledgeL()) - sx;
+  if (w > 0) g.drawImage(L, sx, r0, w, h, ledgeL() + sx + ox, cy - (ART.ledgeGround - r0) + oy, w, h);
 }
 // dust poofs: the generated cloud bursting and fading over about half a second, its foot at (x,y); until it loads,
 // three cream puffs shrinking away
@@ -183,7 +196,13 @@ export function drawCamp(g, k, cy, t, ox, oy) {
   const C2 = FX.camp;
   if (!C2 || C2.k !== k) return;
   const S = campSpots(0);
+  // the packed tent, set down at the door before it is unpacked
+  if (C2.sack && !C2.tent) prop(g, "sack", S.door - 15 + ox, cy + 1 + oy);
   drawTentRise(g, S.tentX + ox, cy + oy, C2.tent);
+  if (C2.tent > 0 || C2.sack) {
+    const b = ART.tent ? boxOf(ART.tent) : { x0: 0, x1: 70 };
+    grassFront(g, k === "c2" && !FX.noSnow, S.tentX + b.x0 - 2, S.tentX + b.x1 + 3, cy, ox, oy);
+  }
   // once the tent is up, in front of it: the cooking pot, a lantern at the door and the rope, coiled
   if (C2.tent >= TENT_UP) {
     prop(g, "pot", S.tentR + 4 + ox, cy + 1 + oy);

@@ -127,7 +127,7 @@ export function update(dt) {
     } else if (this.mode === "climb" && !this.mantling) {
       f = climbPhase(this.cy(), this.isStill()).f;
       k = f % 6 === 3 ? "scuff" : f % 6 === 1 ? "grab" : "";
-    } else if (this.mode === "work") {
+    } else if (this.mode === "work" && (this.workClip || "work") === "work") {
       f = Math.floor(t * 7 + this.ph) % CLIP_N.work;
       k = f === 3 ? "hammer" : "";
     }

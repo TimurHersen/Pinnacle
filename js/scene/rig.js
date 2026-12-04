@@ -338,10 +338,14 @@ export class Rig {
       this.L.art.stand
     );
   }
-  work(dir) {
+  // working on the ground at camp, facing dir: "work" hammers, "kneel" handles the fabric and poles, "raise" stands
+  // and lifts (played once, then held overhead); the clip starts from its first frame
+  work(dir, clip = "work") {
     this.mode = "work";
     this.mv = null;
     this.dir = dir;
+    this.workClip = clip;
+    this.workT0 = FX.time;
   }
   // off the wall: pushed out into the air (push, px/s away from the rock) with a little hop. With a rope anchor the
   // rope catches the climber len from it and they swing on it; with a floor instead they land on their feet there
