@@ -8,7 +8,12 @@ export const ART = { themeTok: 0 },
   CLOUD_N = 3,
   TENT_UP = 9;
 /* maps with their own art: the folder of their backdrop, rock, ledge and ground, and whether their heights carry snow */
-export const THEMES = { canyon: { dir: "assets/themes/canyon/", snow: false } };
+// (wall: "tile" draws the rock as one seamless painting, rock-low.png, instead of granite slabs; ink is the colour of
+// the face's outer edge, dim how far the painting is darkened behind the climbers; ownLedge: the ledge was drawn for
+// the game, not cut from the original. See the pinnacle-map-art skill)
+export const THEMES = {
+  canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true }
+};
 export let loadTheme = () => {};
 (function loadArt() {
   const pixels = im => {
@@ -61,6 +66,7 @@ export let loadTheme = () => {};
       ok = () => tok !== ART.themeTok,
       src = n => asset((THEMES[id] ? THEMES[id].dir : "assets/") + n + ".png");
     FX.noSnow = !th.snow;
+    FX.wallTile = th.wall === "tile" ? th : null;
     load(src("valley"), im => {
       if (ok()) return;
       const p = pixels(im);
@@ -169,14 +175,15 @@ export let loadTheme = () => {};
       const p = pixels(im),
         d = p.d;
       ART.ledgeTop = surface(p);
-      // the image came with a ring of logs (an old fire pit) on its grass; it is painted over with the plain grass
-      // just to its right
-      for (let y = 0; y < 32; y++)
-        for (let x = 60; x < 109; x++) {
-          const i = (y * p.w + x) * 4,
-            j = i + 50 * 4;
-          for (let k = 0; k < 4; k++) d[i + k] = d[j + k];
-        }
+      // the original image came with a ring of logs (an old fire pit) on its grass; it is painted over with the plain
+      // grass just to its right (a map's own ledge, drawn for the game, has none)
+      if (!th.ownLedge)
+        for (let y = 0; y < 32; y++)
+          for (let x = 60; x < 109; x++) {
+            const i = (y * p.w + x) * 4,
+              j = i + 50 * 4;
+            for (let k = 0; k < 4; k++) d[i + k] = d[j + k];
+          }
       const top = x => {
         for (let y = 0; y < p.h; y++) if (d[(y * p.w + x) * 4 + 3] > 40) return y;
         return p.h;
@@ -187,7 +194,11 @@ export let loadTheme = () => {};
       // so only the ledge itself is drawn, its back end against the real wall)
       while (a < p.w && top(a) > ART.ledgeTop + 4) a++;
       let w = a;
-      while (w < p.w && top(w) >= ART.ledgeTop - 6) w++;
+      // (a ledge drawn for the game has grass and shrubs standing well up off it, so only a rise of 12px or more over
+      // 16 columns running counts as the cliff at its back; the original keeps its own measure, which its camps fit)
+      if (th.ownLedge)
+        while (w < p.w && ![...Array(16)].every((_, k) => w + k >= p.w || top(w + k) < ART.ledgeTop - 12)) w++;
+      else while (w < p.w && top(w) >= ART.ledgeTop - 6) w++;
       b = w - 1;
       while (b > a && top(b) > ART.ledgeTop + 4) b--;
       ART.ledgeWalk = [a, b];

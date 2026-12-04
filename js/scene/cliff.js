@@ -146,6 +146,18 @@ function rockCell(wx, wy) {
     ((T.d[i + 2] * 0.74 + m[2] * 0.26) * 0.92 * k * sh - wm) | 0
   ];
 }
+// a map whose rock is one seamless painting (THEMES wall: "tile"): the painting laid over the face as it is, with no
+// slabs (cut into slabs, a painting of bedded or fluted rock reads as bricks). It is fixed to the world, so it runs on
+// unbroken behind the camps; the face steps LEDGE_D sideways at each camp, so each stage climbs a different part of it.
+// Dimmed a touch so the climbers stand out
+function tileCell(wx, wy) {
+  const T = ART.zones[0],
+    tx = ((wx % T.w) + T.w) % T.w,
+    ty = ((wy % T.h) + T.h) % T.h,
+    i = (ty * T.w + tx) * 4,
+    k = FX.wallTile.dim ?? 0.92;
+  return [(T.d[i] * k) | 0, (T.d[i + 1] * k) | 0, (T.d[i + 2] * k) | 0];
+}
 export const CHK_X0 = 216,
   chunkX0 = ci => FACE[stageAt(-ci * CHK - 1)];
 // (painting a chunk takes ~70 ms, far more than a frame: it is done as a generator, a few rows at a time, by the
@@ -161,7 +173,9 @@ export function* paintChunkGen(ci) {
   // (each chunk starts CHK_X0 left of the route's usual line, far enough out for the pillars under the camps)
   const yTop = -(ci + 1) * CHK,
     x0 = chunkX0(ci),
-    w = FX.wallW + LEDGE_D,
+    // (as far right as the top stage's face reaches, whatever this chunk's stage: the camera follows the climbers
+    // across, so a lower stage's wall can be in view out to there, and short of it the backdrop would show through)
+    w = FX.wallW + FACE[2] - x0 + LEDGE_D,
     [c, g] = mk(w + CHK_X0, CHK);
   c.x0 = x0;
   if (yTop + CHK < TOPY - 40) return c;
@@ -183,10 +197,10 @@ export function* paintChunkGen(ci) {
         v = null;
       if (wy < peakTop(wx)) continue;
       if (wx < L) continue;
-      if (wx === L) col = C.crack;
+      if (wx === L) col = FX.wallTile ? FX.wallTile.ink : C.crack;
       // the generated granite: warm and mossy low down, cold and snowy high up, with a dithered seam between
       else if (tex) {
-        v = rockCell(wx, wy);
+        v = FX.wallTile ? tileCell(wx, wy) : rockCell(wx, wy);
         if (wx === L + 1) v = v.map(k => (k + (255 - k) * 0.12) | 0);
       } else if (wx <= L + 2)
         col = FX.noSnow
@@ -211,7 +225,8 @@ export function* paintChunkGen(ci) {
   }
   g.putImageData(id, 0, 0);
   yield;
-  yield* wallFeatures(g, ci, yTop, x0, w);
+  // (a painted wall has its own ledges, cracks and plants)
+  if (!FX.wallTile) yield* wallFeatures(g, ci, yTop, x0, w);
   return c;
 }
 /* Over the slabs, each stretch of wall gets a few features of its own, placed by its own hash so they never
