@@ -4,7 +4,7 @@
 // the team (js/ui/reward.js sends it), so the partner sees it too.
 import { tt } from "../core/i18n.js";
 import { $, S, asset, esc } from "../core/base.js";
-import { ITEMS, RARITIES, RARITY_COLOR } from "../data/wardrobe.js";
+import { PRIZE_ITEMS as ITEMS, RARITIES, RARITY_COLOR } from "../data/wardrobe.js";
 import { fitWear, ownedIds, wardrobeOf } from "../rules/wardrobe.js";
 import { profile, profSave } from "../rules/profile.js";
 import { dressFrame, sortWear } from "../scene/dress.js";

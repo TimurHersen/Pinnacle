@@ -17,11 +17,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
-  - Now: **summit rewards and clothing** (owner's feature). Landed switched off (`PRIZES_ON`, js/data/wardrobe.js;
-    on in test.html); still to come: the clothing layers (assets/clothes/<climber>/, built by art/tools/clothes.py
-    once PixelLab has dressed every piece), then switching it on. Files: js/data/wardrobe.js, js/rules/wardrobe.js,
-    js/rules/prize-time.js, js/scene/dress.js, js/scene/claw.js, js/ui/reward.js, js/ui/wardrobe-panel.js,
-    css/reward.css, assets/claw/, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
+    js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
+    has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
 
 ## State (2026-11-28)
 
@@ -61,6 +59,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — summit prizes and the wardrobe are live (code=158, art=38)
+- The clothing is built (art/tools/clothes.py into assets/clothes/, all four climbers; Onyx and Ember wear their
+  base climber's layers, shifted to fit). PixelLab dressed every soft piece on every clip; hats are placed on the
+  clips it didn't dress by the skeleton's head, then nudged until the idle head lines up with the frame's own.
+- 13 of 15 pieces can be won: the frozen beard and the chicken costume are marked `soon` until Juniper's are drawn.
+  Kneel and raise have clothes on Birch for most pieces; on Juniper not yet (the piece doesn't show there briefly).
+- Juniper's banana hat came out as an upright yellow block; worth redrawing.
 
 ### 2026-12-04 — summit prizes: the claw machine and the wardrobe, landed switched off (code=157, art=37)
 - Each summit, a claw machine comes down on a cable from a cloud: the partner pays, the leader steers, the partner

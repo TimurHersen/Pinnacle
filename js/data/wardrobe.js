@@ -3,9 +3,9 @@
 // (a cape, a suit) bends with the body, so it has a drawn layer for every clip; a rigid one (a hat) is a single
 // layer that follows the head. The names are shown through tt(), so each has a Turkish line in js/lang/tr.js.
 
-// Whether summits give prizes yet: off until every piece is drawn on every climber (art/tools/clothes.py), so no one
-// wins a piece that doesn't show. A page opened with ?prizes in its address has them on, for testing (test.html).
-export const PRIZES_ON = typeof location !== "undefined" && /[?&]prizes\b/.test(location.search);
+// Whether summits give prizes (and the wardrobe shows): on. A page opened with ?noprizes in its address has them off,
+// to test the summit without the claw machine.
+export const PRIZES_ON = !(typeof location !== "undefined" && /[?&]noprizes\b/.test(location.search));
 
 export const RARITIES = ["common", "rare", "epic", "legendary"];
 
@@ -29,13 +29,17 @@ export const ITEMS = [
   { id: "viking", name: "Viking helmet", slot: "head", rarity: "rare" },
   { id: "propeller", name: "Propeller cap", slot: "head", rarity: "rare" },
   { id: "flamingo", name: "Flamingo ring", slot: "waist", rarity: "rare", soft: true },
-  { id: "beard", name: "Giant frozen beard", slot: "face", rarity: "rare" },
+  { id: "beard", name: "Giant frozen beard", slot: "face", rarity: "rare", soon: true },
   { id: "disco", name: "Disco backpack", slot: "back", rarity: "epic", soft: true },
   { id: "puffer", name: "Golden puffer", slot: "top", rarity: "epic", soft: true },
   { id: "cape", name: "Royal cape", slot: "back", rarity: "epic", soft: true },
   { id: "banana", name: "Banana hat", slot: "head", rarity: "legendary" },
   // The costume is a hood and a suit drawn as one piece: it takes the head and top slots together.
-  { id: "chicken", name: "Chicken costume", slot: "top", also: "head", rarity: "legendary", soft: true }
+  { id: "chicken", name: "Chicken costume", slot: "top", also: "head", rarity: "legendary", soft: true, soon: true }
 ];
+
+// The pieces that can be won now: one marked soon is still being drawn on a climber, so it isn't in the draw or the
+// wardrobe yet (art/tools/clothes.py says which).
+export const PRIZE_ITEMS = ITEMS.filter(it => !it.soon);
 
 export const itemById = id => ITEMS.find(it => it.id === id);

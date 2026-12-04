@@ -3,7 +3,7 @@
 // reload or the other player's device shows the same ones and nothing is drawn twice; each player's profile keeps
 // what they won (p.wardrobe) and, by the summit's key, that this summit's prize was taken (p.prized), so it's only
 // ever added once. No DOM here: tested in test/rules.test.js.
-import { ITEMS, ODDS, RARITIES, itemById } from "../data/wardrobe.js";
+import { PRIZE_ITEMS, ODDS, RARITIES, itemById } from "../data/wardrobe.js";
 import { S, memberIds } from "../core/base.js";
 import { ascentStars } from "./route.js";
 
@@ -49,10 +49,10 @@ export function drawPrize(odds, got, rnd) {
       .sort((a, b) => a[1] - b[1])
       .map(([r]) => r);
   for (const r of tryOrder) {
-    const fresh = ITEMS.filter(it => it.rarity === r && !have.has(it.id));
+    const fresh = PRIZE_ITEMS.filter(it => it.rarity === r && !have.has(it.id));
     if (fresh.length) return { id: fresh[Math.floor(rnd() * fresh.length)].id, rarity: r };
   }
-  const pool = ITEMS.filter(it => it.rarity === rarity);
+  const pool = PRIZE_ITEMS.filter(it => it.rarity === rarity);
   return { id: pool[Math.floor(rnd() * pool.length)].id, rarity, dup: 1 };
 }
 

@@ -152,6 +152,42 @@ def skel_head(sk, W, H):
     return ex, ey, math.degrees(math.atan2(ey - ny, ex - nx))
 
 
+def head_patch(idle0, h0, r=8):
+    """The idle frame's head: its pixels within r of the point between the ears, as (ys, xs, colours)."""
+    H, W = idle0.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    m = (idle0[..., 3] > 40) & ((yy - h0[1]) ** 2 + (xx - h0[0]) ** 2 <= r * r)
+    return np.nonzero(m), idle0[m][:, :3]
+
+
+def refine(p, patch, f):
+    """The skeleton's head pose, set right: the shift (up to 9 px) and turn (up to 16 degrees more) at which the
+    idle head lands best on this frame's own head. The skeleton points are close, but a wide hat shows the error."""
+    (ys, xs), cols = patch
+    deg0, ax, ay, bx, by = p
+    H, W = f.shape[:2]
+    best = None
+    for dd in (0, -8, 8, -16, 16):
+        a = math.radians(-(deg0 + dd))  # (PIL's turn, anticlockwise on screen, as in turned())
+        ca, sa = math.cos(a), math.sin(a)
+        rx = ca * (xs - ax) - sa * (ys - ay)
+        ry = sa * (xs - ax) + ca * (ys - ay)
+        for dy in range(-9, 10):
+            for dx in range(-9, 10):
+                X = np.round(rx + bx + dx).astype(int)
+                Y = np.round(ry + by + dy).astype(int)
+                ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H)
+                g = f[Y[ok], X[ok]]
+                on = g[:, 3] > 40
+                cost = np.abs(g[on, :3] - cols[ok][on]).sum(-1).clip(0, 200).sum() + 200 * ((~on).sum() + (~ok).sum())
+                # (a little preference for the skeleton's own guess, so a plain head doesn't drift)
+                cost += 15 * (abs(dx) + abs(dy)) + 10 * abs(dd)
+                if best is None or cost < best[0]:
+                    best = (cost, dd, dx, dy)
+    _, dd, dx, dy = best
+    return (deg0 + dd, ax, ay, bx + dx, by + dy)
+
+
 def hands_front(lay, f, idle_shifted):
     """Cut the hat where a hand passes in front: opaque pixels of f inside the hat that the head doesn't explain."""
     if idle_shifted is None:
@@ -216,6 +252,7 @@ def build_base(who, outfit):
     # on the idle frame's head, turned with the head
     sks = json.load(open(os.path.join(ROOT, "art", "clothes", f"skeletons-{who}.json")))
     h0 = skel_head(sks["idle/0"], W0, H0)
+    patch = head_patch(idle0, h0)
 
     def pose(c, i, f):
         h = skel_head(sks.get(f"{c}/{i}", []), f.shape[1], f.shape[0])
@@ -223,7 +260,7 @@ def build_base(who, outfit):
             print(who, c, i, "no head in its skeleton")
             return (0, h0[0], h0[1], h0[0], h0[1])
         # (PIL turns anticlockwise on screen; an angle measured with y down grows clockwise)
-        return (h0[2] - h[2], h0[0], h0[1], h[0], h[1])
+        return refine((h0[2] - h[2], h0[0], h0[1], h[0], h[1]), patch, f)
 
     res = {}
     for item, parts in ITEMS.items():
@@ -236,6 +273,9 @@ def build_base(who, outfit):
                 print(who, item, "missing", part)
                 continue
             rigid = part.split("-")[0] in RIGID
+            if rigid and not anim_dir(d, "idle"):
+                print(who, item, "not dressed yet:", part)
+                continue
             if rigid:
                 hat0 = idle_layer(d)
                 area0 = (hat0[..., 3] > 0).sum()
@@ -259,6 +299,9 @@ def build_base(who, outfit):
                     L[k][m] = lay[m]
                 else:
                     L[k] = lay
+        if not L:
+            print(who, item, "nothing to build yet")
+            continue
         res[item] = L
         print(who, item, len(L), "frames")
     return res
