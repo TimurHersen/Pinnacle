@@ -16,7 +16,7 @@
        if(r.tie&&q.tie&&!FX.camp){const tj=Math.hypot(r.tie[0]-q.tie[0],r.tie[1]-q.tie[1]);if(tj>lim+4)bad(`tie jump ${r.w} ${tj.toFixed(1)}px ${q.art}->${r.art}`);}});
      if(p.camY!=null&&Math.abs(cur.camY-p.camY)>40)bad('camera jump '+(cur.camY-p.camY).toFixed(0));}
    // both should be on screen unless split / hidden / at camp
-   if(!cur.split&&!FX.camp&&FX.cam){const ah=FX.aS.h,top=FX.cam.y-(FX.cam.my-FX.aS.y);for(const r of FX.rigs){if(r.hidden)continue;const y=r.N.y;if(y<top-10||y>top+ah+60)bad('off screen '+r.L.art.who+' y'+y.toFixed(0)+' view '+top.toFixed(0)+'..'+(top+ah).toFixed(0));}}
+   if(!cur.split&&!FX.camp&&FX.cam){const ah=FX.aS.h,top=FX.cam.y-(FX.cam.my-FX.aS.y);for(const r of FX.rigs){if(r.hidden)continue;const y=r.N.y;if(y<top-10||y>top+ah+60)bad('off screen '+r.L.art.who+' y'+y.toFixed(0)+' view '+top.toFixed(0)+'..'+(top+ah).toFixed(0)+(r===FX.own?' (own)':' (partner)')+(FX.offPair?' apart':'')+' zoom '+(FX.zoom||0)+'/'+FX.zoomMax+' '+r.mode);}}
    M.prev=cur;}catch(e){M.log.push({at:-1,msg:'monitor '+e.message});}};
  window.requestAnimationFrame=cb=>orig(ts=>{cb(ts);check();});
 })();

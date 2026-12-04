@@ -39,6 +39,16 @@ a session can pick up the work without re-reading the code or re-reviewing the g
 
 ## Log
 
+### 2026-12-04 — the phone's "partner off screen" flag explained (no game change yet)
+- Not a camera bug: on a phone, two climbers 2 pitches apart on the tallest pitches need ~614 art px of height, but
+  above the result panel there are only 385–578 even at the furthest zoom (2/2), so the camera falls back to keeping
+  your own climber in view with the edge tag (`FX.offPair`). It looked intermittent because the space the camera
+  frames for (the smallest seen, `FX.areaMin`) depends on which panels showed in that run.
+- The QA monitor's "off screen" flag now says whose screen it is (own/partner), "apart" when the pair can't fit, and
+  the zoom step.
+- Proposed to the owner: on phones, fold the result panel to a short strip while the climbers move (the question and
+  answers aren't repeated, the fact behind a "Why?" tap, no duplicate headline), framing the climb in that space.
+
 ### 2026-12-03 — refactor done: code rules in CLAUDE.md, and tools/check.js
 - CLAUDE.md now has the code rules: check what exists first, one job per file (~400 lines), modules and no globals,
   no new upward imports, Prettier, and the checks to run.
