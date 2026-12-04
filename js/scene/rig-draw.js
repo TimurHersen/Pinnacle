@@ -28,6 +28,7 @@ import {
 } from "./climber-art.js";
 import { FX } from "./state.js";
 import { dressed, mirrorFig, wearOf } from "./dress.js";
+import { drawAsh } from "./ash.js";
 import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
 import { LEG, POSES, SPR, pixelSprite } from "./climber-pose.js";
 /* Rig's drawing (`this` is the rig; js/scene/rig.js puts these on the class): which frame of the art to show
@@ -235,7 +236,10 @@ export function draw(g, t, ox, oy) {
       // (handed on as the standing figure the next draw puts at the feet, so it joins up without a jump)
       this.lastDraw = { kind: "mantle", feet: true, cx: X + a.cx, cy: Y + a.cy, fx: X + a.fx, fy: Y + a.fy };
     }
-    if (!FX.dry) g.drawImage(dressed(A.mantle[i], this.L) || A.mantle[i], X + ox, Y + oy);
+    if (!FX.dry) {
+      g.drawImage(dressed(A.mantle[i], this.L) || A.mantle[i], X + ox, Y + oy);
+      drawAsh(g, A.mantle[i], X + ox, Y + oy, false, t, this.ph); // (Ember's cat and her loose thread: js/scene/ash.js)
+    }
     const tp = tieOf(A.who, "mantle", i);
     this.lastArt = ["idle", 0];
     this.tieW = { x: X + tp[0], y: Y + tp[1] };
@@ -284,6 +288,7 @@ export function draw(g, t, ox, oy) {
       const cx = clipX(A, k);
       this.blit(g, img, x - R0(flip ? W - 1 - cx : cx), y + LEG - b.y1, "feet:" + k + (flip ? "<" : ">"), ox, oy);
     }
+    if (!FX.dry) drawAsh(g, fr[i], this.at[0], this.at[1], flip, t, this.ph); // (Ember's cat and her loose thread)
     // (the harness: the front of the belt as drawn on this very frame, mirrored with it)
     {
       const tp = tieOf(A.who, k, i);

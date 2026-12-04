@@ -17,9 +17,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
-  - Now: **Ash plays with a thread** (owner's request): a loose thread blows from Ember's jacket and Ash, her cat,
-    bats at it. New js/scene/ash.js and assets/climbers/redcat/ash.json (where Ash is on each frame), made by
-    art/tools/ash.py; a hook in js/scene/rig-draw.js.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
@@ -62,6 +59,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — Ash plays with a loose thread (code=159, art=39)
+- Owner's request: a golden thread blows loose behind Ember's shoulder and Ash, her cat, keeps stretching up to bat
+  at it (now and then twice); a hit flicks it away. js/scene/ash.js draws the thread, Ash a pixel higher and her paw
+  over Ember's frames (hooked in rig-draw.js); where Ash is on each frame is in assets/climbers/redcat/ash.json, made
+  by art/tools/ash.py (sit/6–8 have no Ash found, so no thread there).
 
 ### 2026-12-04 — summit prizes and the wardrobe are live (code=158, art=38)
 - The clothing is built (art/tools/clothes.py into assets/clothes/, all four climbers; Onyx and Ember wear their
