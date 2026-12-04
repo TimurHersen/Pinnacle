@@ -102,7 +102,13 @@ export function artFrame(t) {
       return ["belay", Math.floor(t * 5 + this.ph) % CLIP_N.belay];
   }
   if (this.mode === "walk") return ["walk", Math.floor(t * 13 + this.ph) % CLIP_N.walk];
-  if (this.mode === "work") return ["work", Math.floor(t * 7 + this.ph) % CLIP_N.work];
+  if (this.mode === "work") {
+    const k = this.workClip || "work",
+      e = t - (this.workT0 ?? t);
+    if (k === "raise") return ["raise", Math.min(CLIP_N.raise - 1, Math.floor(e * 7))];
+    if (k === "kneel") return ["kneel", Math.floor(e * 5) % CLIP_N.kneel];
+    return ["work", Math.floor(t * 7 + this.ph) % CLIP_N.work];
+  }
   // a quiet moment on their feet (a look up the wall, a drink), or getting up after landing hard
   if (this.clip && this.L.art.stand) {
     const at = n => Math.min(n - 1, Math.floor((this.clip.t / (this.pose === "landed" ? LAND_MS : STAND_MS)) * n));

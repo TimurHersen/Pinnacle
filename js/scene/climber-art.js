@@ -55,7 +55,9 @@ export const LOOK = {
 // (fall: tipping back off the wall and flailing, its third frame doubles as hanging back in the harness on the rope;
 // belay: braced, paying out rope at the waist; yank: dragged a stumbling step forward by a sudden pull on the rope)
 export const CLIMBER_ART = { me: "lumberjack", mate: "woman" },
-  CLIP_N = { climb: 12, idle: 4, cheer: 8, walk: 6, work: 6, fall: 6, belay: 6, yank: 6 };
+  // (kneel: kneeling with empty hands working at the ground; raise: standing, lifting something overhead. Both made
+  // for the tent's set-up at camp, from each climber's own idle frame: art/tools/climber-skeleton.py's method)
+  CLIP_N = { climb: 12, idle: 4, cheer: 8, walk: 6, work: 6, fall: 6, belay: 6, yank: 6, kneel: 6, raise: 6 };
 export const ART_POSE = {
   hang: ["climb", 0],
   chalk: ["climb", 0],
@@ -278,7 +280,8 @@ export function figOf(im) {
     : { cx: im.width / 2, cy: im.height / 2, fx: im.width / 2, fy: im.height });
 }
 // (the placements that stand a figure on its boots, so a change between them keeps the boots still)
-export const footKind = k => k.startsWith("feet:") && !k.startsWith("feet:fall") && !k.startsWith("feet:work");
+export const footKind = k =>
+  k.startsWith("feet:") && !k.startsWith("feet:fall") && !k.startsWith("feet:work") && !k.startsWith("feet:kneel");
 export const BLEND_S = 0.24;
 // where a standing clip is placed across: its first frame's boots, set where the idle clip's are, so every standing
 // clip (breathing, walking, belaying, cheering, stumbling) has the boots on the same spot and switching between them
@@ -289,7 +292,7 @@ export function clipX(A, k) {
   if (C[k] != null) return C[k];
   const f = A.clips[k][0],
     b = boxOf(f);
-  if (k === "fall" || k === "work") {
+  if (k === "fall" || k === "work" || k === "kneel") {
     const v = (b.x0 + b.x1) >> 1;
     if (loaded(f)) C[k] = v;
     return v;

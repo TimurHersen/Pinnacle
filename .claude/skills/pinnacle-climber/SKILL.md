@@ -50,6 +50,8 @@ A whole climber: about 80-90 generations once the reference is approved.
    clean-shaven..."). Check it beside the reference; it feeds the climber select, portraits and the avatar.
 5. **Into the game**: copy `<out>/<clip>-<i>.png` to `assets/climbers/<id>/<clip>/<i>.png`, south.png likewise;
    avatar = `south.png` cropped `(38,7,58,27)` to `assets/avatars/<id>.png`.
+5b. **Camp moves**: a climber also needs `kneel` and `raise` (6 frames each, 128 px) for pitching the tent:
+   `art/tools/camp-poses.py` (add the climber's look and base to its LOOK/BASE), about 6 generations.
 6. **Register** (new climbers only): `CHARS` in `js/ui/climber-select.js` gets `{id,name,base,desc:tt("...")}` (the base's
    CLIMB_GEO/MANTLE_SK/TIE_GEO are copied from it in js/scene/climber-art.js); add the id to `AVATARS`; put the description's
    Turkish in `js/lang/tr.js` (names stay English). Raise `window.AV` and the boot image's `?art=` in index.html.

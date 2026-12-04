@@ -11,7 +11,7 @@ import { LOW, idxOf, mateIdx, restSpot } from "./route.js";
 import { CYC_H, LAND_MS, MANTLE_IN, SIT_UP, climbPhase } from "./climber-art.js";
 import { HANG, LEG } from "./climber-pose.js";
 import { pebbles, pop, puff } from "./effects.js";
-import { campSpots, hookXY, poof } from "./camp-art.js";
+import { campSpots, hookXY } from "./camp-art.js";
 import { caption, confetti, title } from "./overlays.js";
 /* ---------- sequences ---------- */
 // the time for each move up or down the wall (one hold): one steady pace for every climb, however long, in every
@@ -39,9 +39,11 @@ export function placeTeam(exp, li) {
 }
 /* ---------- camp: pitched on arrival, slept in through the night, packed away in the morning ---------- */
 export const campOf = ix => (ix === IDX_C1 ? "c1" : ix === IDX_C2 ? "c2" : null);
-// the team has both arrived on the ledge: they kneel at the tent's two corners (the one further in at the far
-// corner, so neither walks through the other) and pitch it; dusk falls, and they walk to the door and turn in
-// (making camp and breaking it take a while: a tap on the scene runs them on four times faster; campBusy marks them)
+// the team has both arrived on the ledge and pitch the tent together, each at their own corner (the one further in at
+// the far corner, so neither walks through the other): the packed tent is set down, both kneel and spread the
+// fabric, the pole is laid out, both stand and lift it into shape, then each pegs out their side and it pulls taut.
+// Dusk falls, and they walk to the door and turn in. (A tap on the scene runs it on four times faster; campBusy
+// marks it.) The tent's look at each step: drawTentRise, from the frames in assets/tent/.
 export async function makeCamp(ix, ch = "main") {
   FX.campBusy = true;
   if (!RM.matches) caption(tt("Tap to skip"));
@@ -58,23 +60,42 @@ async function makeCamp0(ix, ch = "main") {
     S = campSpots(ix),
     cy = -ix * HS;
   const [me, mate] = A.me.N.x <= A.mate.N.x ? [A.me, A.mate] : [A.mate, A.me]; // (one at each corner of the tent)
-  FX.camp = { k, ix, cy, tent: 0, sleep: false };
+  FX.camp = { k, ix, cy, tent: 0, sack: 0, sleep: false };
   FX.leaving = null;
   const cp = FX.camp;
   const walk = Math.max(me.walkTo(S.meWork), mate.walkTo(S.mateWork));
   if (!(await wait(walk + 150, ch))) return false;
+  // set down and unpacked: the leader puts the packed tent down at the door, both kneel, and it is spread flat
+  me.work(1, "kneel");
+  cp.sack = 1;
+  sfx("pack");
+  if (!(await wait(380, ch))) return false;
+  mate.work(-1, "kneel");
+  if (!(await wait(420, ch))) return false;
+  cp.tent = 1;
+  sfx("fabric");
+  if (!(await wait(850, ch))) return false;
+  // the pole fitted together and laid across the fabric
+  cp.tent = 2;
+  sfx("tentpole");
+  if (!(await wait(800, ch))) return false;
+  // both stand and lift it together: the peak rises and the fabric fills out, sagging less as it goes
+  me.work(1, "raise");
+  mate.work(-1, "raise");
+  if (!(await wait(420, ch))) return false;
+  for (let n = 3; n <= TENT_UP - 1; n++) {
+    cp.tent = n;
+    if (n === 3 || n === 6) sfx("fabric");
+    if (!(await wait(n === TENT_UP - 1 ? 380 : 240, ch))) return false;
+  }
+  sfx("tentpole");
+  // pegged out: each drives in the stakes on their side, and the guy lines pull it taut
   me.work(1);
   mate.work(-1);
-  // the canvas and poles are thrown down in a puff of dust, and the tent rises between the two of them
-  // (each beat kept, none drawn out: the whole evening, from the ledge to the tent zipped shut, about four seconds)
-  if (!(await wait(220, ch))) return false;
-  poof(S.door, cy, true);
-  for (let n = 1; n <= TENT_UP; n++) {
-    cp.tent = n;
-    if (n === TENT_UP) sfx("thud");
-    if (!(await wait(n === 1 ? 240 : 120, ch))) return false;
-  }
-  if (!(await wait(260, ch))) return false;
+  if (!(await wait(1050, ch))) return false;
+  cp.tent = TENT_UP;
+  sfx("peg");
+  if (!(await wait(420, ch))) return false;
   me.standAt(me.N.x, cy);
   mate.standAt(mate.N.x, cy);
   if (!(await wait(180, ch))) return false;
@@ -134,14 +155,18 @@ export function leaveCamp(ch = "main") {
     const w = mate.walkTo(S.meWork);
     if (!(await wait(w + 100, ch))) return false;
     // the tent comes down the way it went up, and its heap is packed away in a puff of dust
-    mate.work(1);
+    mate.work(1, "kneel");
     for (let n = TENT_UP - 1; n >= 1; n--) {
       if (!(await wait(n === TENT_UP - 1 ? 220 : 110, ch))) return false;
       cp.tent = n;
     }
     if (!(await wait(200, ch))) return false;
+    // (the fabric folded away into its sack, and the sack picked up)
     cp.tent = 0;
-    poof(S.door, cp.cy, true);
+    cp.sack = 1;
+    sfx("pack");
+    if (!(await wait(450, ch))) return false;
+    cp.sack = 0;
     if (!(await wait(180, ch))) return false;
     mate.standAt(mate.N.x, cp.cy);
     const w3 = Math.max(me.walkTo(me.rest(ix).x), mate.walkTo(mate.rest(ix).x));
@@ -235,7 +260,7 @@ export async function climbRig(r, to, ms, id, ch = "main") {
         dir = tx > r.N.x ? 1 : -1;
       r.mode = "walk";
       r.dir = dir;
-      for (let x = r.N.x; dir * (tx - x) > 0;) {
+      for (let x = r.N.x; dir * (tx - x) > 0; ) {
         const nx = dir > 0 ? Math.min(tx, x + 6) : Math.max(tx, x - 6),
           d = Math.abs(nx - x) / 30;
         r.mode = "walk";

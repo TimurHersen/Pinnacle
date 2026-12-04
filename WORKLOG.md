@@ -21,9 +21,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   ambience), `assets/sfx/`, `art/sfx/` (the generator), the volume rows in `js/ui/settings.js`, and index.html's
   MODS and V/AV. Makes small edits only: one-line `sfx("kind")` calls in js/ui and js/scene, and phrases in
   js/lang/tr.js. Leaves the Art session's camp files to it. Music (js/audio/music, synth, songs) is untouched.
-- **Art session, in progress (2026-12-04): the tent set-up at camp.** New tent art and set-up frames under
-  `assets/tent/` and `assets/climbers/*/` (new camp clips), and the camp sequence in `js/scene/moves.js`,
-  `js/scene/camp-art.js`, `js/scene/art.js` (tent and clip loading), `js/scene/climber-art.js` (new clips).
 
 - **Code session, in progress (2026-12-04): the canyon's climbing wall and camp ledge redone in the backdrop's
   style, plus guidelines for future maps** (owner's request). Touches `js/scene/cliff.js` (the wall), a line or two in
@@ -64,6 +61,25 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — the tent set-up at camp (new tent, both climbers pitch it)
+- New tent (PixelLab create_image_pro, styled from the camp scene): straight-on A-frame with a level groundsheet
+  base, split into body and guy lines (`art/reference/tent-body.png`, `tent-guys.png`). Every set-up frame is made
+  from it by `art/tools/tent-stages.py` (spread flat, pole laid on it, raised in six steps with a slack sag that
+  fades, taut, then guyed out), so the design and the base row are identical in all frames. `TENT_UP` 9 → 10.
+- The float fixed: the tent was placed by its lowest pixel (the stake tips), so the hem hung 3-6 px above the
+  grass. Now every frame's base row is the groundsheet's and the stakes' feet, placed ON the ground row
+  (`drawTent`/`drawTentRise`), and `grassFront` redraws the ledge's own tufts in front of the base. Nothing of the
+  tent goes below the ground row, so no stake shows over the ledge's rock.
+- Two new clips for all four climbers, `kneel` (hands working at the ground) and `raise` (lifting overhead), made
+  from each climber's idle frame along authored skeletons (`art/tools/camp-poses.py`; Birch's kneel skeleton for
+  all, Juniper's read as a lunge). `Rig.work(dir, clip)`; kneel placed like work, raise by the feet.
+- `makeCamp`: packed tent (`props/sack.png`) set down, both kneel, fabric spread, pole laid, both stand and lift
+  (stages 3-8), both peg out (hammer), guyed out; ~7 s from the ledge, then dusk as before. Packing up runs it back
+  into the sack. Sounds called for Session 3's bank: pack, fabric, tentpole, peg (silent until the bank lands).
+- Checked: filmed in game (arrival, set-up, night, packing), base zoomed at Camp I and base camp, two QA plays
+  (Onyx/Ember and Birch/Juniper): no errors; the only new monitor flags are the camp pose changes, the same kind
+  as the known kneel/hammer ones. ~110 generations.
 
 ### 2026-12-04 — phones: the result folds to a strip while the climbers move (code=151)
 - After a question, a phone (≤600px wide, not the TV or the pad) shows a short strip: your wrong pick ✗, the right

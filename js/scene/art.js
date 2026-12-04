@@ -6,7 +6,7 @@ import { R0, clamp, lerp, mk, rect } from "./pixels.js";
    Each loads in the background; until it has, the painted version above (and the painted rock below) stands in. */
 export const ART = { themeTok: 0 },
   CLOUD_N = 3,
-  TENT_UP = 9;
+  TENT_UP = 10;
 /* maps with their own art: the folder of their backdrop, rock, ledge and ground, and whether their heights carry snow */
 export const THEMES = { canyon: { dir: "assets/themes/canyon/", snow: false } };
 export let loadTheme = () => {};
@@ -235,8 +235,9 @@ export let loadTheme = () => {};
     FX.camps = {};
     FX.base = null;
   });
-  // the tent going up: eight frames from a flat heap of canvas and poles to (the ninth) the pitched tent above,
-  // all on the pitched tent's own canvas
+  // the tent going up: nine frames (spread flat, the pole laid on it, raised in six steps sagging less as it goes,
+  // up and taut without its guy lines) before the pitched tent above, all made from the pitched tent itself on its
+  // own canvas, so every frame shares its design and its base row (art/tools/tent-stages.py)
   {
     const fr = [];
     let left = TENT_UP - 1;
@@ -254,9 +255,9 @@ export let loadTheme = () => {};
       FX.base = null;
     })
   );
-  // camp props: a coil of rope, a cooking pot, a lantern and a supply crate
+  // camp props: a coil of rope, a cooking pot, a lantern, a supply crate and the packed tent (its stuff sack)
   ART.props = {};
-  for (const n of ["coil", "pot", "lantern", "crate"])
+  for (const n of ["coil", "pot", "lantern", "crate", "sack"])
     load(asset(`assets/props/${n}.png`), im => {
       ART.props[n] = im;
       FX.base = null;
