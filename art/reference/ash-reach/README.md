@@ -16,3 +16,5 @@ stayed exactly as drawn:
 The game (js/scene/ash.js) swaps this Ash in for the drawn one on any of Ember's frames during a swipe, placed by
 Ash's head (assets/climbers/redcat/ash.json; on climb/0 the head is at 54.3, 32.2 and the sprite's top-left at
 39, 16).
+5. The paw redrawn by hand smaller (4x4, two pink toe beans) after the owner found it too big; the PixelLab
+   one is paw-big.png.

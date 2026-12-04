@@ -15,7 +15,7 @@ const KEY = /assets\/climbers\/redcat\/([^/?]+)\/(\d+)\.png/,
   // frame then moves it up to FIT pixels to cover the drawn Ash best; and the tip of her raised paw in the sprite)
   REL = [-9.3, -16.2],
   FIT = [7, 3],
-  TIP = [12.5, 0],
+  TIP = [12.5, 2],
   PLACE = new Map(),
   // (only her head and shoulders are swapped: the rows above this far below her head)
   CUT = 5,

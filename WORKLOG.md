@@ -63,6 +63,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — Ash's paw made smaller (code=165, art=41)
+- Owner: the paw was too big (6 px, over half her head's width). Redrawn by hand in ash-reach.png at 4x4 with two
+  pink toe beans (the old one is kept in art/reference/ash-reach/paw-big.png); the strand's hover point (TIP in
+  js/scene/ash.js) moved down to its tip.
+
 ### 2026-12-04 — Ash swipes at the strand with a drawn pose (code=164, art=40)
 - Owner: the paw drawn as a line looked wrong; wanted a properly drawn Ash, mouth open, front paw up. Made with
   PixelLab's masked inpaint (inpaint_image_pro_flash) on climb/0, ~110 generations over six rounds (notes in
