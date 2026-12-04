@@ -60,6 +60,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-04 — Ash's thread now floats past on the wind (code=161)
+- Owner: a thin strand should come through on the wind and Ash try to catch it. About every two minutes (per
+  climber's phase) a thin golden strand drifts in from in front of Ember, over her head, dips behind it to Ash, who
+  swipes three times, and floats away behind. Nothing is drawn between visits (js/scene/ash.js `visit`, `swipe`).
+
 ### 2026-12-04 — Ash's thread made small and rare (code=160)
 - Owner: the long thread and the constant swiping looked bad. Now a short loose end (6 px) peeks out from behind
   Ash, and she notices it only about every two minutes (three quick swipes), per climber's phase.
