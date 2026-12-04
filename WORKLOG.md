@@ -4,6 +4,18 @@ Read this first in every session. It records what has been done, what was decide
 a session can pick up the work without re-reading the code or re-reviewing the game. Add an entry at the top of
 **Log** for every piece of work you commit (newest first, a few lines each). Keep **State** and **Open** current.
 
+## Working now (sessions: claim before you start, clear when you push)
+
+More than one Claude session works on Pinnacle at once. Before starting a piece of work, pull `main`, read this
+list, and add a line: who (session), what, and which files or folders it will touch, then commit and push that line
+alone. Don't start on files another line claims: message that session (send_message) or ask the owner. Clear your
+line in the commit that finishes the work. Message the other sessions when you push something that moves files or
+touches shared code (index.html, CLAUDE.md, skills, tools).
+
+- **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
+  `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
+- **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
+
 ## State (2026-11-28)
 
 - `main` is what players get (GitHub Pages). **Owner's standing instruction: commit straight to `main` and push**
@@ -38,6 +50,11 @@ a session can pick up the work without re-reading the code or re-reviewing the g
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-04 — "Working now": sessions claim their work
+- Two Claude sessions work on the game at once (owner's request). The worklog's new **Working now** list says who
+  is on what and which files; a session claims before starting and clears when it pushes, and messages the other
+  when it moves shared files.
 
 ### 2026-12-04 — the phone's "partner off screen" flag explained (no game change yet)
 - Not a camera bug: on a phone, two climbers 2 pitches apart on the tallest pitches need ~614 art px of height, but
