@@ -15,11 +15,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
-- **Art session, in progress (2026-12-05): a new summit, and the summit cache replacing the claw machine** (owner's
-  request). Touches `js/scene/cliff.js` (peakTop), `js/scene/route.js` (summit spots), `js/scene/camp-art.js`
-  (drawSummit), `js/scene/claw.js` (redrawn as the cache), `js/ui/reward.js` (texts and actions),
-  `js/rules/prize-time.js` (stage lengths), `css/reward.css`, `assets/claw/` → `assets/cache/`, `js/lang/tr.js`.
-  The prize data model, sync and wardrobe stay as they are.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
@@ -68,6 +63,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-05 — a new summit, and the summit cache instead of the claw machine (owner)
+- The summit was the slanted top of the wall (a 0.42 slope across the whole width). `peakTop` (cliff.js) is now a
+  peak: a gentle, broken ridge up from where they top out, a flat crown (`CROWN`, SX-6..SX+108), and a steep far
+  face. On the crown: the mate at SX+2, a stone cairn with the team's flag planted in it at `CAIRN_X` (SX+32,
+  camp-art.js `drawSummit`), the cache box, the leader at SX+94 (route.js `restSpot`).
+- The claw machine is gone (`js/scene/claw.js`, `assets/claw/` removed). `js/scene/cache.js` draws the summit cache:
+  an old olive tin box beside the cairn glints; the partner knocks the frozen latch open (the old "coin" moment), the
+  leader holds Lift the lid ("drop", no steering, no close-up), a gold light spills out, two oilcloth bundles land on
+  each climber's outer side ("rattle"), both hold Untie ("open"), the pieces rise in their rarity's light. Same
+  `round.prize` moments, `clawStage`, sync and wardrobe as before (names kept; stage lengths shorter: CLAW in
+  prize-time.js). Art: `assets/cache/` (cairn, box, box-open, bundle; PixelLab, ~110 generations).
+- Checked on Mossback, Sunstone and Frostfang on a phone, every stage; QA play: no errors, only the known camp flags.
+  Known: the cairn's top stones carry a little snow on the snowless maps too.
 
 ### 2026-12-05 — the gear speaks up, fewer words, a right answer lands (code=167; Session 3)
 

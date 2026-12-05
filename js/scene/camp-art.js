@@ -1,4 +1,5 @@
 import { tt } from "../core/i18n.js";
+import { asset } from "../core/base.js";
 import { sfx } from "../audio/sfx.js";
 import { PF } from "../ui/title.js";
 import { FX, HS, IDX_C1, IDX_C2, INK, RM, TOPY } from "./state.js";
@@ -313,23 +314,24 @@ export function baseLayer(ox = FX.ox, w = FX.vw) {
   prop(g, "pot", X(-314), Y(1));
   return (FX.base = { c, x0, y0, ox, w });
 }
-// a tall flag on the tip (a red pennant on a pole, in a little cairn), and a signpost down the left ridge
+// the summit's cairn in the middle of the crown, between the two climbers' spots, with the team's flag planted in its
+// top; a signpost down the left ridge. (The cache at the cairn's foot is the prize's: js/scene/cache.js)
+export const CAIRN_X = SX + 32;
+const CAIRN = new Image();
+CAIRN.src = asset("assets/cache/cairn.png");
 export function drawSummit(g, t, ox, oy) {
-  const fx = SX - 18,
-    fy = R0(peakTop(fx)) + 1,
+  const fx = CAIRN_X,
+    gy = R0(peakTop(fx)) + 1,
     fc = FX.flagC || C.red,
-    F = pennant(15, 9, fc, "summit" + fc);
+    F = pennant(15, 9, fc, "summit" + fc),
+    ch = CAIRN.complete && CAIRN.naturalWidth ? CAIRN.height : 0,
+    fy = gy - Math.max(0, ch - 3);
+  // (the pole first, so the cairn's top stones hold it)
   rect(g, fx + ox - 1, fy - 36 + oy, 3, 37, INK);
   rect(g, fx + ox, fy - 35 + oy, 1, 35, C.metal);
   dot(g, fx + ox, fy - 37 + oy, INK);
   g.drawImage(F[RM.matches ? 0 : Math.floor(t * 6) % 4], fx + 2 + ox, fy - 37 + oy);
-  for (const [dx, dy, w, col] of [
-    [-4, -2, 4, C.metalD],
-    [1, -3, 5, C.metal],
-    [-2, -5, 4, "#9aa2b0"],
-    [-5, 0, 11, INK]
-  ])
-    rect(g, fx + dx + ox, fy + dy + oy, w, dy === 0 ? 1 : 2, col);
+  if (ch) g.drawImage(CAIRN, R0(fx - CAIRN.width / 2) + ox, gy - ch + oy);
   // the sign's post stands on the ridge just in from the cliff edge (which leans right near the top), and its board
   // reaches out left over the drop so it never hides the flag
   const sx = Math.max(SX - 62, rockEdge(TOPY) + 6),

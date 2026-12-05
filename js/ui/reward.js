@@ -1,6 +1,6 @@
-// The summit prize, on the panel: what each climber does while the claw machine (js/scene/claw.js) is at the top.
-// The partner has the coins and lets the claw down, the leader steers it (one climbing alone does both, and after a
-// while either of them can, in case the other has gone); both twist their capsule open, then the prizes are shown.
+// The summit prize, on the panel: what each climber does at the summit cache (js/scene/cache.js). The partner knocks
+// the frozen latch open, the leader lifts the lid (one climbing alone does both, and after a while either of them
+// can, in case the other has gone); both untie their bundle, then the prizes are shown.
 // Every step is a moment written on the round's prize (round.prize, js/rules/prize-time.js), so both devices follow
 // the same ceremony. This file also keeps the team's record of each climber's clothes up to date: what they own
 // (members/<uid>/got, so a prize can be one they don't have yet) and what they wear (members/<uid>/wear).
@@ -10,7 +10,7 @@ import { RARITY_COLOR, itemById } from "../data/wardrobe.js";
 import { clawStage } from "../rules/prize-time.js";
 import { fitWear, ownedIds, takePrize } from "../rules/wardrobe.js";
 import { profile, profSave } from "../rules/profile.js";
-import { CL, setClaw } from "../scene/claw.js";
+import { CA, setCache } from "../scene/cache.js";
 import { sfx } from "../audio/sfx.js";
 import { TV } from "./lobby.js";
 import { frameQ } from "./panels.js";
@@ -19,11 +19,10 @@ import { render } from "./render.js";
 
 // (how long a climber may leave a step to the other before either can do it, in seconds)
 const LATE = 20;
-// how long Lower and Twist are held, in ms; how fast the claw is steered (the glass's width a second)
-const LOWER_MS = 500,
-  TWIST_MS = 1200,
-  STEER = 0.55;
-const RW = { key: "", tick: 0, hold: null, aimSent: 0, aimAt: 0, sentGot: null, sentWear: null, taken: {} };
+// how long Lift and Untie are held, in ms
+const LIFT_MS = 500,
+  UNTIE_MS = 1200;
+const RW = { key: "", tick: 0, hold: null, sentGot: null, sentWear: null, taken: {} };
 
 const prizeOf = t => (t?.round?.phase === "summit" ? t.round.prize || null : null);
 const live = st => st !== "none" && st !== "done";
@@ -34,7 +33,7 @@ export function rewardKey(t) {
   const s = clawStage(P, now());
   return [s.st, s.t > LATE, P.coin ? 1 : 0, P.drop ? 1 : 0, JSON.stringify(P.open || {})].join(",");
 }
-// who does what: the leader (first on the rope) steers, the partner pays and lets the claw down
+// who does what: the leader (first on the rope) lifts the lid, the partner opens the latch
 function roles(t, s) {
   const ids = memberIds(t),
     late = s.t > LATE && !TV();
@@ -47,8 +46,7 @@ function roles(t, s) {
 // into the profile once it's shown, and a tick while the ceremony runs, so the panel follows its stages.
 export function wardrobeCheck(t) {
   const P = prizeOf(t);
-  setClaw(P, memberIds(t));
-  if (P && !RW.hold && P.aim != null) CL.aim = P.aim;
+  setCache(P, memberIds(t));
   if (P && !RW.tick) RW.tick = setInterval(tick, 200);
   if (TV() || !S.code) return;
   const p = profile(),
@@ -100,7 +98,7 @@ function tick() {
 // a write on the round's prize, only while it is still this round's
 function send(P, v) {
   if (prizeOf(S.team)?.key !== P.key) return;
-  fb.patch(`teams/${S.code}/round/prize`, v).catch(() => toast(tt("Couldn't reach the prize machine. Try again.")));
+  fb.patch(`teams/${S.code}/round/prize`, v).catch(() => toast(tt("Couldn't reach the summit box. Try again.")));
 }
 
 // The panel while the ceremony runs (null before it, and once it's over: the summit's own card shows then).
@@ -113,42 +111,26 @@ export function rewardView(t) {
     other = id => esc(nameOf(id)),
     mine = P.items?.[S.uid],
     tv = TV();
-  let title = tt("A prize for the summit!"),
+  let title = tt("The summit cache"),
     sub = "",
     acts = "";
-  if (s.st === "none" || s.st === "arrive") sub = tt("Wait, what's that coming out of the clouds?");
+  if (s.st === "none" || s.st === "arrive") sub = tt("Something glints in the cairn…");
   else if (s.st === "coin") {
-    if (tv) sub = tt("{name} has the coins.", { name: other(R.payer) });
-    else if (R.pay) {
-      sub = tt("A claw machine! Put a coin in to play.");
-      acts = `<button class="btn rope" id="coinBtn">${tt("Insert coin")}</button>`;
-    } else sub = tt("You've no coins on you. {name} has them.", { name: other(R.payer) });
+    sub = tt("An old summit box, left by the last team up. Its latch is frozen shut.");
+    if (!tv && R.pay) acts = `<button class="btn rope" id="coinBtn">${tt("Knock the latch open")}</button>`;
+    else sub += " " + tt("{name} is opening it.", { name: other(R.payer) });
   } else if (s.st === "aim") {
-    title = tt("Grab the prizes!");
-    const steer = R.steer && !tv,
-      lower = R.pay && !tv;
-    sub =
-      steer && lower
-        ? tt("Steer the claw over the capsules, then hold Lower.")
-        : steer
-          ? tt("Steer the claw over the capsules. {name} lets it down.", { name: other(R.payer) })
-          : lower
-            ? tt("{name} steers. Hold Lower when the claw is over the capsules.", { name: other(R.steerer) })
-            : tt("{name} steers the claw.", { name: other(R.steerer) });
-    acts =
-      (steer
-        ? `<button class="btn clawbtn" data-hold="left" aria-label="${tt("Steer left")}">◀</button><button class="btn clawbtn" data-hold="right" aria-label="${tt("Steer right")}">▶</button>`
-        : "") +
-      (lower ? `<button class="btn rope holdbtn" data-hold="lower"><i></i><span>${tt("Lower")}</span></button>` : "");
-  } else if (s.st === "grab" || s.st === "rattle") {
-    title = tt("Grab the prizes!");
-    sub = tt("Here it comes…");
-  } else if (s.st === "open") {
-    title = tt("Twist them open together!");
+    sub = tt("The latch is open.");
+    if (!tv && R.steer)
+      acts = `<button class="btn rope holdbtn" data-hold="lower"><i></i><span>${tt("Lift the lid")}</span></button>`;
+    else sub += " " + tt("{name} lifts the lid.", { name: other(R.steerer) });
+  } else if (s.st === "grab" || s.st === "rattle") sub = tt("Two bundles, one for each of you.");
+  else if (s.st === "open") {
+    title = tt("Untie them together!");
     const waiting = R.ids.filter(id => P.items?.[id] && !P.open?.[id]);
     if (mine && !P.open?.[S.uid] && !tv) {
-      sub = tt("Hold to twist your capsule open.");
-      acts = `<button class="btn rope holdbtn" data-hold="twist"><i></i><span>${tt("Twist open")}</span></button>`;
+      sub = tt("Hold to untie your bundle.");
+      acts = `<button class="btn rope holdbtn" data-hold="twist"><i></i><span>${tt("Untie")}</span></button>`;
     } else sub = tt("Waiting for {name}.", { name: waiting.map(other).join(tt(" and ")) });
   } else {
     title = tt("Your prizes");
@@ -174,7 +156,7 @@ function prizeLine(id, pr) {
   return `<div class="prize"><b>${esc(nameOf(id))}</b><span>${esc(tt(it.name))}</span><em style="--rc:${RARITY_COLOR[pr.rarity]}">${tt(RARITY_NAME[pr.rarity])}</em>${pr.dup ? `<small>${tt("Duplicate")}</small>` : `<span class="chip0 new">${tt("New")}</span>`}</div>`;
 }
 
-// The panel's buttons: Insert coin is a tap; steering, Lower and Twist are held.
+// The panel's buttons: the latch is a tap; Lift and Untie are held.
 export function wireReward(t) {
   const P = prizeOf(t),
     panel = document.querySelector("#panel");
@@ -200,9 +182,8 @@ function letGo() {
   if (!RW.hold) return;
   const h = RW.hold;
   RW.hold = null;
-  if (h.kind === "twist") CL.hold[S.uid] = 0;
+  if (h.kind === "twist") CA.hold[S.uid] = 0;
   h.el.style.removeProperty("--k");
-  if (h.kind === "left" || h.kind === "right") send(h.P, { aim: CL.aim });
 }
 for (const e of ["pointerup", "pointercancel", "blur"]) (e === "blur" ? window : document).addEventListener(e, letGo);
 
@@ -213,25 +194,18 @@ function holding(ts) {
     held = ts - h.at,
     P = h.P;
   h.last = ts;
-  if (h.kind === "left" || h.kind === "right") {
-    CL.aim = Math.max(0, Math.min(1, CL.aim + (h.kind === "left" ? -1 : 1) * STEER * dt));
-    // (the partner's screen follows a few times a second)
-    if (ts - RW.aimAt > 300) {
-      RW.aimAt = ts;
-      send(P, { aim: CL.aim });
-    }
-  } else if (h.kind === "lower") {
-    const k = held / LOWER_MS;
+  if (h.kind === "lower") {
+    const k = held / LIFT_MS;
     h.el.style.setProperty("--k", Math.min(1, k));
     if (k >= 1) {
       RW.hold = null;
       sfx("pop");
-      if (!P.drop) send(P, { aim: CL.aim, drop: { t: now(), x: CL.aim } });
+      if (!P.drop) send(P, { drop: { t: now(), x: 0.5 } });
       return;
     }
   } else if (h.kind === "twist") {
-    const k = held / TWIST_MS;
-    CL.hold[S.uid] = Math.min(1, k);
+    const k = held / UNTIE_MS;
+    CA.hold[S.uid] = Math.min(1, k);
     h.el.style.setProperty("--k", Math.min(1, k));
     if (k >= 1) {
       RW.hold = null;

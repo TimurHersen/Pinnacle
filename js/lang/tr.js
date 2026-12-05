@@ -765,5 +765,20 @@ I18N.tr={
  "Banana hat":"Muz şapka",
  "Chicken costume":"Tavuk kostümü",
  "this pitch":"bu etap",
- "hook":"kanca"
+ "hook":"kanca",
+ "A SUMMIT BOX!":"ZİRVE KUTUSU!",
+ "UNLATCHED!":"AÇILDI!",
+ "Couldn't reach the summit box. Try again.":"Zirve kutusuna ulaşılamadı. Tekrar dene.",
+ "The summit cache":"Zirve kutusu",
+ "Something glints in the cairn…":"Taş yığınında bir şey parlıyor…",
+ "An old summit box, left by the last team up. Its latch is frozen shut.":"Son çıkan ekibin bıraktığı eski bir zirve kutusu. Mandalı donmuş.",
+ "Knock the latch open":"Mandalı vurup aç",
+ "{name} is opening it.":"{name} açıyor.",
+ "The latch is open.":"Mandal açıldı.",
+ "Lift the lid":"Kapağı kaldır",
+ "{name} lifts the lid.":"{name} kapağı kaldırıyor.",
+ "Two bundles, one for each of you.":"İki bohça, her birinize bir tane.",
+ "Untie them together!":"Birlikte çözün!",
+ "Hold to untie your bundle.":"Bohçanı çözmek için basılı tut.",
+ "Untie":"Çöz"
 };

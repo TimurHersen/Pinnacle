@@ -28,7 +28,7 @@ export function restSpot(i, m) {
   // (the top: the leader, first up, walks on to the far spot and the second stops by the edge, so nobody passes
   // anybody; far enough apart that the two, facing each other, never overlap)
   if (i >= IDX_TOP) {
-    const x = m ? SX + 12 : SX + 54;
+    const x = m ? SX + 2 : SX + 94;
     return { x, y: R0(peakTop(x)) + 2 };
   }
   return null;

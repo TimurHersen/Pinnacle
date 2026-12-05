@@ -26,9 +26,22 @@ export const edgeL = y =>
 export function rockEdge(y) {
   return edgeL(y) + FACE[stageAt(y)];
 }
-// the summit: a snowy peak whose tip stands above the route's top
+// the summit: a peak, not a roof. A gentle ridge rises from where the climbers top out to a small flat crown, where
+// the two stand either side of the cairn (route.js restSpot), and the far side drops away steeply, so the top reads as
+// a point against the sky. CROWN is the crown's span from SX.
 export const SX = 64 + FACE[2],
-  peakTop = x => TOPY - 26 + Math.abs(x - SX) * 0.42 + (hash(x >> 2, 77) < 0.5 ? 0 : 1);
+  CROWN = [-6, 108],
+  // (the slopes are broken into small steps and bulges, so they read as rock and snow, not a ruled line)
+  rough = x => Math.round(Math.sin(x * 0.23) * 1.4 + Math.sin(x * 0.071 + 1.3) * 2.2),
+  peakTop = x =>
+    TOPY -
+    26 +
+    (x < SX + CROWN[0]
+      ? (SX + CROWN[0] - x) * 0.34 + rough(x)
+      : x > SX + CROWN[1]
+        ? (x - SX - CROWN[1]) * 1.05 + Math.max(0, rough(x))
+        : 0) +
+    (hash(x >> 2, 77) < 0.5 ? 0 : 1);
 // granite as irregular slabs: a jittered Voronoi grid (cells a little wider than tall), each cell lit along its
 // upper-left rim and shaded along its lower-right one, with dark cracks between cells; moss or snow on the tops
 export function rockAt(wx, wy) {
