@@ -129,9 +129,15 @@ test("each mountain shifts the difficulty a tier, within 1 to 4",()=>{
 
 test("a map's theme: about half its questions come from its category",()=>{
   let n=0;for(let i=0;i<400;i++)if(g.pickQuiz(2,[],"Animals").cat==="Animals")n++;
-  const base=QUIZ.filter(q=>q.tier===2&&q.cat==="Animals").length/QUIZ.filter(q=>q.tier===2).length;
+  const base=0.5/9;  // (the other half: one category of ten, mountains and geography at half weight)
   assert.ok(n/400>0.5&&n/400<0.5+base+0.12,String(n/400));
   assert.equal(g.pickQuiz(4,[],"Animals").tier,4);});
+test("the mix: mountains and geography are a small share, every category comes up",()=>{
+  const c={};for(let i=0;i<4000;i++){const q=g.pickQuiz(1+(i%4),[]);c[q.cat]=(c[q.cat]||0)+1;}
+  const mg=((c.Mountains||0)+(c.Geography||0))/4000;
+  assert.ok(mg>0.06&&mg<0.17,"mountains and geography: "+mg);
+  for(const k of ["Animals","Weather","Nature","Science","Space","History","Food","Sports"])assert.ok(c[k]>250,k+": "+c[k]);
+  const d="2026-12-05",seen=new Set();for(let k=0;k<12;k++)seen.add(g.dailyQuiz(d,3,k).id);assert.equal(seen.size,12);});
 test("made-up questions: right answer first, rebuilt the same from the id, closer heights on harder pitches",()=>{
   for(let tier=1;tier<=4;tier++)for(let i=0;i<300;i++){const q=g.genQuiz(tier);
     assert.ok(q&&q.o.length>=2&&new Set(q.o).size===q.o.length,q&&q.id);
@@ -156,7 +162,7 @@ test("old saves load into today's shape",()=>{
   assert.equal(g.fixTeam(null),null);});
 
 test("every question is well formed",()=>{
-  const ids=new Set(),cats=new Set(["Mountains","Animals","Weather","Geography","Nature"]);
+  const ids=new Set(),cats=new Set(["Mountains","Animals","Weather","Geography","Nature","Science","Space","History","Food","Sports"]);
   for(const q of QUIZ){assert.ok(!ids.has(q.id),"duplicate id "+q.id);ids.add(q.id);
     assert.ok([1,2,3,4].includes(q.tier),q.id+" tier");assert.ok(cats.has(q.cat),q.id+" category "+q.cat);
     assert.equal(q.o.length,4,q.id+" options");assert.equal(new Set(q.o).size,4,q.id+" repeats an option");

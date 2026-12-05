@@ -48,8 +48,8 @@ Each player chooses who they climb as (on the map: the Climber button, and on fi
 ## Goals, leaderboards and the daily climb
 
 - Every mountain has three stars to win: reach the top, climb with no falls, climb with no hooks used. A star once won stays won.
-- Climbs on the first maps are shorter (Greenvale about 8–10 pitches) and grow to full length by Frostreach. Each map leans on one question category.
-- About one pitch in five asks a question built from real peaks' heights (which is higher, put three in order, pick the right height range), and now and then a pitch brings a wall event: a storm (less time), loose rock (nearby hooks won't hold) or a calm spell (a free hint).
+- Climbs on the first maps are shorter (Greenvale about 8–10 pitches) and grow to full length by Frostreach. Each map leans on one question category. The quiz mixes ten categories (nature, animals, weather, science, space, history, food, sports, and a smaller share of mountains and geography).
+- About one pitch in twenty asks a question built from real peaks' heights (which is higher, put three in order, pick the right height range), and now and then a pitch brings a wall event: a storm (less time), loose rock (nearby hooks won't hold) or a calm spell (a free hint).
 - The climber profile (title screen → Profile) counts summits, stars, maps and best times across every rope team, on the device and on the account when signed in.
 - Leaderboards: the fastest three-star ascent of each mountain, all-time and this week (on a mountain's card), and the daily climb's fastest teams. The daily climb is one short route a day, the same mountain and questions for every team, opened from the map.
 - The kit (on the map): rope colours won by collecting maps, summit flags won with stars, and the lucky charm (three maps), which forgives one fall a climb.

@@ -131,7 +131,7 @@ export const MAPS = [
   },
   {
     id: "canyon",
-    theme: "Geography",
+    theme: "History",
     name: "Sunstone Canyons",
     label: "Medium",
     blurb: "Red rock towers, arches and a river deep below.",
@@ -239,7 +239,7 @@ export const MAPS = [
   },
   {
     id: "ember",
-    theme: "Mountains",
+    theme: "Science",
     name: "Emberlands",
     label: "Hard",
     blurb: "Volcanoes, ash and lava: the hardest questions and only two hooks.",

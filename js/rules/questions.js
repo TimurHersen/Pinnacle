@@ -11,9 +11,26 @@ export function tierAt(exp, p) {
   const T = [...stageTiers(exp, 0), ...(stageTiers(exp, 1) || []), ...(stageTiers(exp, 2) || [])];
   return clamp((T[p] || 3) + MT(exp).tier, 1, 4);
 }
-/* a question of the pitch's tier, one the team hasn't had lately. Each map leans on its own theme (Greenvale on nature,
-   Jade Peaks on animals…): about half the questions come from it, while there are fresh ones */
+/* a question of the pitch's tier, one the team hasn't had lately. A category is drawn first, then a question in it, so
+   the quiz is a mix whatever each category's count (the old pool is mostly mountains and geography): those two
+   count half (CAT_WEIGHT), every other category one. Each map leans on its own theme (Greenvale on nature, Jade Peaks
+   on animals…): about half the questions come from it, while there are fresh ones */
 const THEME_SHARE = 0.5;
+export const CAT_WEIGHT = { Mountains: 0.5, Geography: 0.5 };
+const weightOf = cat => CAT_WEIGHT[cat] ?? 1;
+// one of a list of questions: a category by weight, then a question in it (R: a random source, seeded for the daily climb)
+function byCategory(list, R = Math.random) {
+  const cats = [...new Set(list.map(q => q.cat))];
+  let r = R() * cats.reduce((s, c) => s + weightOf(c), 0),
+    cat = cats[cats.length - 1];
+  for (const c of cats)
+    if ((r -= weightOf(c)) < 0) {
+      cat = c;
+      break;
+    }
+  const inCat = list.filter(q => q.cat === cat);
+  return inCat[Math.floor(R() * inCat.length)];
+}
 export function pickQuiz(tier, used, theme) {
   const pool = QUIZ.filter(q => q.tier === tier);
   let fresh = pool.filter(q => !used.includes(q.id));
@@ -22,7 +39,7 @@ export function pickQuiz(tier, used, theme) {
     const th = fresh.filter(q => q.cat === theme);
     if (th.length) fresh = th;
   }
-  return fresh[Math.floor(Math.random() * fresh.length)];
+  return byCategory(fresh);
 }
 export const themeOf = exp => (exp.daily ? "" : (MAPS[MT(exp).map] || {}).theme || "");
 export const quizById = id =>
@@ -56,14 +73,15 @@ export function dailyMtn(day) {
   return ks[seedOf("m" + day) % ks.length];
 }
 export function dailyQuiz(day, tier, k) {
+  // (the same mix as pickQuiz: the k-th of a sequence drawn from a seeded source, without repeats while there are fresh)
   const pool = QUIZ.filter(q => q.tier === tier),
     R = seeded(seedOf(day + ":" + tier)),
-    a = pool.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(R() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    got = [];
+  for (let i = 0; i <= k; i++) {
+    const fresh = pool.filter(q => !got.includes(q));
+    got.push(byCategory(fresh.length ? fresh : pool, R));
   }
-  return a[k % a.length];
+  return got[k];
 }
 /* wall events: now and then a pitch comes with something on the wall, the same for both climbers
      storm  less time on the clock
@@ -81,8 +99,9 @@ export function rollEvent(exp) {
   const k = Object.keys(EVENTS);
   return k[Math.floor(Math.random() * k.length)];
 }
-// about one pitch in five gets a question made from real peaks' heights (see genQuiz)
-export const GEN_SHARE = 0.2;
+// now and then (one pitch in twenty) a question made from real peaks' heights (see genQuiz); it was one in five until
+// the owner found the quiz too full of mountains (2026-12-05)
+export const GEN_SHARE = 0.05;
 // the four options in a fresh order for a round: order[i] is the option shown in slot i (option 0 is the right one)
 export function shuffled4(n = 4) {
   const a = [...Array(n).keys()];

@@ -12,9 +12,6 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): fewer mountain/geography questions (owner): new
-  categories in `js/data/quiz.js`, `js/lang/tr-quiz.js`, category-even picking in `js/rules/questions.js`, map themes in
-  `js/data/content.js`, `test/rules.test.js`.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
@@ -70,6 +67,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-05 — fewer mountain and geography questions (owner)
+- 200 new questions in five new categories, Science, Space, History, Food and Sports (ten a tier each), all with
+  Turkish (`js/lang/tr-quiz.js`). The old pool was 47% mountains and geography, plus one pitch in five made from peak
+  heights.
+- `pickQuiz` (js/rules/questions.js) now draws a category first, then a question: every category counts 1 except
+  Mountains and Geography at 0.5 (`CAT_WEIGHT`), so together they are about 11%. `dailyQuiz` uses the same mix
+  (seeded). Peak-height questions (`GEN_SHARE`) down from 0.2 to 0.05.
+- Map themes: Sunstone Canyons is now History, Emberlands Science (were Geography, Mountains). The question header
+  reads "General knowledge". New test: "the mix". code=170.
 
 ### 2026-12-05 — the summit cache's own sounds (code=169, art=44; Session 3)
 
