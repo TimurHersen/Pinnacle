@@ -208,12 +208,12 @@ function cues(S) {
     mate = () => rig(CA.ids[1]) || lead();
   const st = S.st;
   if (st === "arrive" && S.t > 0.6) say("spot", () => (sfx("pebbles"), lead() && pop(lead(), tt("A SUMMIT BOX!"))));
-  if (st === "aim" && S.t < 1) say("latch", () => (sfx("clip"), mate() && pop(mate(), tt("UNLATCHED!"))));
-  if (st === "grab" && S.t > 0.3) say("lid", () => sfx("creak"));
+  if (st === "aim" && S.t < 1) say("latch", () => (sfx("latch"), mate() && pop(mate(), tt("UNLATCHED!"))));
+  if (st === "grab" && S.t > 0.3) say("lid", () => sfx("lid"));
   if (st === "rattle" && S.t > 0.2) say("out", () => sfx("fabric"));
   if (st === "reveal") {
     say("pop", () => {
-      sfx("fabric");
+      sfx("untie");
       const best = bestRarity(CA.P, RARITIES);
       sfx(best === "legendary" || best === "epic" ? "award" : "fanfare");
       if (best === "legendary") confetti(60);

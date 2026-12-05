@@ -64,6 +64,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-05 — the summit cache's own sounds (code=169, art=44; Session 3)
+
+At the art session's request: `latch` (a gloved knock, ice cracking off, the steel latch clacking free), `lid` (an
+old tin hinge groaning up, a light tap) and `untie` (a cord rubbed through a knot, a tug, the wrap falling loose),
+made in `art/sfx/sounds_cache.py`, in the camp sprite. js/scene/cache.js plays them for the latch, the lid and the
+reveal; the bundles coming out keep `fabric`. Only the camp sprite was re-encoded.
+
 ### 2026-12-05 — prize test follows the summit cache (Session 3)
 
 `tools/qa/prize.js` drove the old claw (steering); it now knocks the latch, lifts the lid and unties both bundles.

@@ -38,6 +38,10 @@ export const BANK = {
   tentup: { bus: "sfx", g: 0.9, p: 0.5, v: 1, cd: 500, max: 1, pri: 3, syn: "thud" },
   zip: { bus: "sfx", g: 0.9, p: 0.5, v: 1, cd: 600, max: 1, pri: 3, syn: "zip" },
   fabric: { bus: "sfx", g: 1.3, p: 0.8, v: 2, cd: 300, max: 1, pri: 2 },
+  // the summit cache (js/scene/cache.js): the frozen latch knocked open, the tin lid's hinge, a bundle untied
+  latch: { bus: "sfx", g: 1, p: 0.5, v: 1.5, cd: 800, max: 1, pri: 4, syn: "clip" },
+  lid: { bus: "sfx", g: 1, p: 0.5, v: 1, cd: 800, max: 1, pri: 3, syn: "creak" },
+  untie: { bus: "sfx", g: 1.1, p: 0.6, v: 2, cd: 250, max: 2, pri: 3 },
   pack: { bus: "sfx", g: 0.9, p: 0.8, v: 2, cd: 300, max: 1, pri: 2 },
   tentpole: { bus: "sfx", g: 1.2, p: 0.8, v: 2, cd: 200, max: 2, pri: 2 },
   stove: { bus: "sfx", g: 0.8, p: 0, v: 0, cd: 2000, max: 1, pri: 2 },

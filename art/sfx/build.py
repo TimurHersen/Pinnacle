@@ -16,7 +16,7 @@ from scipy.io import wavfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from dsp import SR, n_of, lp, hp, fade
-import sounds_move, sounds_ui, sounds_amb  # noqa: F401 (they fill REG)
+import sounds_move, sounds_ui, sounds_amb, sounds_cache  # noqa: F401 (they fill REG)
 from sounds_move import REG
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

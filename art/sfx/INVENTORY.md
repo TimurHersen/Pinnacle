@@ -55,6 +55,7 @@ Mix layers (each has its own gain node and the settings slider in brackets):
 | tentup | the tent rises (was "thud") | canvas filling with a whump | 2 | one-shot | 2 |
 | zip | into the tent for the night | the door zipped shut | 2 | one-shot | 2 |
 | fabric, pack, tentpole, stove | offered to the Art session's new tent set-up frames | canvas shaken out, a rucksack set down, poles clicking, a stove lit | 2 each | one-shot | 1-2 |
+| latch, lid, untie | the summit cache (js/scene/cache.js): the partner knocks it open, the leader lifts the lid, the bundles are untied | a gloved knock, ice cracking off and a steel latch clacking free; an old tin hinge groaning up, a light tap; a cord rubbed through a knot, a tug, the wrap falling loose | 3, 2, 2 | one-shot | 2-3 |
 | summit | the top (arrive and the summit phase both fire it: played once) | the biggest: a rising air swell into a bright D-major bloom of bells and choir pad, a gust and the flag snapping | 1 | layered, ducks music | 5 |
 | award | badge, new rank (was "fanfare") | a warm brass-and-bell flourish | 1 | layered | 4 |
 | join | the partner joins the rope (was "fanfare") | a carabiner clip and two friendly notes | 1 | layered | 3 |
