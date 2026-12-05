@@ -15,6 +15,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
+- **Art session, in progress (2026-12-05): a new summit, and the summit cache replacing the claw machine** (owner's
+  request). Touches `js/scene/cliff.js` (peakTop), `js/scene/route.js` (summit spots), `js/scene/camp-art.js`
+  (drawSummit), `js/scene/claw.js` (redrawn as the cache), `js/ui/reward.js` (texts and actions),
+  `js/rules/prize-time.js` (stage lengths), `css/reward.css`, `assets/claw/` → `assets/cache/`, `js/lang/tr.js`.
+  The prize data model, sync and wardrobe stay as they are.
 - **Session 3** (session_018rpfmHNLkSaoGWCvXkwscE, titled "Pinnacle Session 3"): sound (`js/audio/sfx*`,
   `ambience.js`, `assets/sfx/`, `art/sfx/`). Messages both sessions before every commit.
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
