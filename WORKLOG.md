@@ -12,6 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Session 3, now** (session_018rpfmHNLkSaoGWCvXkwscE): the map jeep redone as a PixelLab sprite that drives the
+  painted paths (owner): js/ui/map-road.js, js/data/roads.js, js/rules/road.js, assets/map/jeep/, art/tools/roadtrace.py.
 - **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): summit redesign + a bird that delivers the prize (owner):
   js/scene/cliff.js (summit), camp-art.js (drawSummit), cache.js (to become the bird delivery), js/rules/prize-time.js,
   js/ui/reward.js, tools/qa/prize.js, assets/summit/, assets/birds/, assets/cache/.
