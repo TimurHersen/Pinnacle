@@ -68,6 +68,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-05 — a finished map looks at its summit (code=172; Session 3)
+
+With no next stop the map's camera fell back to the camp, leaving the jeep (parked at the summit) in a corner. Now a
+finished map is framed on its summit.
+
 ### 2026-12-05 — the world map: one road, a jeep, locks back on (code=171; Session 3)
 
 The forked trails kept drawing wrong connections: the fork graph was rebuilt in the UI apart from the rules, each
