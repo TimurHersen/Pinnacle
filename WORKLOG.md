@@ -60,6 +60,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-05 — "the big review" saved as a skill (Session 3)
+
+The owner's plan for a full professional audit of the codebase is saved as `.claude/skills/pinnacle-big-review`:
+static tools, architecture, parallel subsystem reviewers, a security pass with the Firebase emulator, runtime
+measurement and a verified, ranked report. Not run yet: the owner will ask for it when there are tokens to spare.
+
 ### 2026-12-04 — art sets for the other five maps (green, jade, frost, ember, aurora)
 - New backdrops (384x688, PixelLab create_image_pro styled from each map painting, reaching the valley floor so no
   fill shows under them; aurora's came with white side bars, cropped to 308 wide). `THEMES` gains all five.
