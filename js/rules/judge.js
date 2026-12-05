@@ -1,4 +1,4 @@
-import { ALT, MOUNTAINS } from "../data/content.js";
+import { ALT } from "../data/content.js";
 import { clone, fmt, memberIds, now } from "../core/base.js";
 import {
   MAX_GAP,
@@ -156,10 +156,7 @@ export function applyOutcome(t, o) {
       // (the first time a map's own summit is climbed, the map is collected and the next one opens)
       const M = MT(exp);
       if (M.final && !mine.n) run.mapDone = M.map;
-      // (and the team moves along the map's trail to it, unless it was a mountain behind them, climbed again)
-      const tr = (stats.trail = clone(stats.trail || {})),
-        at = MOUNTAINS[tr["m" + M.map]];
-      if (!at || M.step >= at.step) tr["m" + M.map] = exp.m;
+      // (the team's place on the map follows from its climbs alone: js/rules/progress.js)
     }
   }
   const word = x =>

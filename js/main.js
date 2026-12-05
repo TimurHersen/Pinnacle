@@ -2,6 +2,7 @@ import { tt } from "./core/i18n.js";
 import { LS } from "./core/store.js";
 import { $, S, fb, memberIds, toast } from "./core/base.js";
 import { fixTeam, lens, posOf, stageOf } from "./rules/route.js";
+import { setAllOpen } from "./rules/progress.js";
 import { startPitch } from "./rules/actions.js";
 import { renderLobby } from "./ui/lobby.js";
 import { goLobby, openScreen, openTeam } from "./net/session.js";
@@ -133,5 +134,21 @@ $("#radioBtn").onclick = () => toggleRadio();
 // the service worker (sw.js): installed once the game has loaded, never in test mode
 if ("serviceWorker" in navigator && !window.TEST && location.protocol === "https:")
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+// (test.html's "Open every map" switch: every map and mountain open, whatever the team has climbed)
+if (window.TEST && /[?&]allmaps\b/.test(location.search)) setAllOpen(true);
 // what test.html and the QA scripts (tools/qa) reach into the game for, from outside its modules
-Object.assign(window, { S, FX, DIR, fb, posOf, memberIds, tapNext, openMenu, fixTeam, lens, stageOf, startPitch });
+Object.assign(window, {
+  S,
+  FX,
+  DIR,
+  fb,
+  posOf,
+  memberIds,
+  tapNext,
+  openMenu,
+  fixTeam,
+  lens,
+  stageOf,
+  startPitch,
+  setAllOpen
+});

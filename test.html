@@ -71,6 +71,7 @@ input[type=text]{cursor:text;width:13em}
     <button class="bad" data-force="jerkB" title="P1 wrong, P2 right: P1 falls, P2 climbs">P1 wrong · P2 right</button>
     <button class="bad" data-force="wrong">Both wrong</button>
     <button data-force="time">Time out</button></div>
+  <div class="grp"><span>Maps</span><label title="Every map and mountain open, whatever the team has climbed (reloads the players)"><input type="checkbox" id="allMaps"> Open every map</label></div>
   <div class="grp"><span>Music</span><button id="themeBtn" aria-pressed="false">Preview theme</button></div>
   <div class="grp"><span>Radio</span><select id="talkAs" aria-label="Talk as"><option value="p1">P1</option><option value="p2" selected>P2</option></select>
     <input type="text" id="talkText" placeholder="Say something…" maxlength="60" aria-label="Radio message"><button id="talkBtn">Send</button></div>
@@ -99,7 +100,7 @@ const team=()=>JSON.parse(db.get("teams/TEST01"));
 const save=t=>db.put("teams/TEST01",JSON.stringify(t));
 const eng=()=>f1.contentWindow; // the game's own rules, borrowed from player 1's frame
 const v=Math.floor(Date.now()/6e4);
-function load(n){const f=n===1?f1:f2;f.src=`index.html?test&prizes&as=p${n}&tv=${v}-${Date.now()%1e5}`;}
+function load(n){const f=n===1?f1:f2;f.src=`index.html?test&prizes&as=p${n}${document.getElementById("allMaps").checked?"&allmaps":""}&tv=${v}-${Date.now()%1e5}`;}
 // a new team at base camp; round numbers keep counting up so no old answer can land in a new round
 function fresh(){const old=team(),t=testTeam(UI.players===2);t.round.id=(old?.round?.id||0)+1;db.put("answers/TEST01","null");save(t);}
 
@@ -120,6 +121,7 @@ function pick(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{UI.view=b.dataset.view;pick("view",UI.view);layout();});
 document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{UI.size=b.dataset.size;pick("size",UI.size);fit();});
 document.querySelectorAll("[data-secs]").forEach(b=>b.onclick=()=>{db.config.secs=+b.dataset.secs;pick("secs",db.config.secs);});
+document.getElementById("allMaps").onchange=()=>{load(1);if(UI.players===2)load(2);};
 document.querySelectorAll("[data-reload]").forEach(b=>b.onclick=()=>load(+b.dataset.reload));
 document.querySelectorAll("[data-players]").forEach(b=>b.onclick=()=>{UI.players=+b.dataset.players;pick("players",UI.players);
   fresh();load(1);if(UI.players===2)load(2);else f2.src="about:blank";layout();});

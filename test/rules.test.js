@@ -1,7 +1,7 @@
 // The climb's rules, checked without a browser: node test/rules.test.js (no install needed; exits 1 on a failure)
 const assert=require("assert/strict");
 const g=require("./load.js")();
-g.setAllOpen(false); // (the game has every map open for now; these tests check the locks)
+g.setAllOpen(false); // (test.html can open every map; these tests check the locks)
 const {QUIZ,MOUNTAINS,SEG0_TIERS,FORKS,MAX_GAP}=g;
 
 let failed=0;
@@ -176,34 +176,59 @@ test("every tier has enough questions for three climbs of any mountain without a
     for(const k in n)most[k]=Math.max(most[k]||0,n[k]);}
   for(const k in most){const have=QUIZ.filter(q=>q.tier===+k).length;assert.ok(have>=3*most[k],`tier ${k}: ${have} questions, a climb can ask ${most[k]}`);}});
 
-test("the maps: six mountains each, opened step by step, and the next map once the summit is climbed",()=>{
-  const {MAPS}=g,M1=MAPS[1].steps,first=M1[0][0],second=M1[1][0],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
-  assert.ok(MAPS.length>=3);for(const M of MAPS)assert.equal(M.steps.flat().length,6);
-  assert.ok(g.isOpen(t,"moss"));assert.ok(!g.isOpen(t,"fernhill"));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
-  done("moss");assert.ok(g.isOpen(t,"fernhill")&&g.isOpen(t,"pineknoll"));assert.ok(!g.isOpen(t,"stonehorn"));
-  done("pineknoll");assert.ok(g.isOpen(t,"stonehorn")&&g.isOpen(t,"bramble"));assert.ok(!g.isOpen(t,"greycrown"));
-  done("bramble");assert.ok(g.isOpen(t,"greycrown"));assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));
-  done("greycrown");assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
+test("the maps: six mountains each on one road, opened stop by stop, and the next map once the summit is climbed",()=>{
+  const {MAPS}=g,O=MAPS[0].order,first=MAPS[1].order[0],second=MAPS[1].order[1],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
+  assert.ok(MAPS.length>=3);for(const M of MAPS){assert.equal(M.order.length,6);assert.equal(new Set(M.order).size,6);}
+  assert.ok(g.isOpen(t,O[0]));assert.ok(!g.isOpen(t,O[1]));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
+  for(let i=0;i<5;i++){done(O[i]);assert.ok(g.isOpen(t,O[i+1]),O[i+1]+" opens");if(i<4)assert.ok(!g.isOpen(t,O[i+2]),O[i+2]+" stays locked");assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));}
+  done(O[5]);assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
+
+test("progress: one place on the road, from the climbs alone; the next stop is the one after it, never one climbed or locked",()=>{
+  const t=team(),O=g.MAPS[0].order,done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};},P=()=>g.progress(t,0);
+  assert.deepEqual({...P(),order:0},{order:0,pos:-1,at:null,next:O[0],done:false,open:true});
+  done(O[0]);assert.equal(P().pos,0);assert.equal(P().next,O[1]);assert.equal(g.stopState(t,O[0]),"done");assert.equal(g.stopState(t,O[1]),"next");assert.equal(g.stopState(t,O[2]),"locked");
+  assert.ok(g.isOpen(t,O[0]),"a stop climbed can be climbed again");
+  // (a team from the forked trails that skipped a stop: its place is the furthest climbed, the skipped one is open behind it)
+  done(O[2]);assert.equal(P().at,O[2]);assert.equal(P().next,O[3]);assert.equal(g.stopState(t,O[1]),"open");assert.equal(g.stopState(t,O[4]),"locked");
+  // (climbing a stop behind again doesn't move the team back)
+  done(O[1]);assert.equal(P().at,O[2]);
+  done(O[5]);assert.ok(P().done);assert.equal(P().next,null);for(const k of O)assert.ok(g.isOpen(t,k),k+" open on a done map");
+  // (the next stop is never one climbed, and never two ahead, in any state of a map)
+  for(let m=0;m<64;m++){const u=team();O.forEach((k,i)=>{if(m>>i&1)u.stats.peaks={...(u.stats.peaks||{}),[k]:{n:1,pts:50}};});
+    const p=g.progress(u,0);if(p.next){assert.ok(!(u.stats.peaks||{})[p.next]);assert.equal(O.indexOf(p.next),p.pos+1);}
+    assert.equal(O.filter(k=>g.stopState(u,k)==="next").length,p.next?1:0);}
+  // (a map not reached has no next stop, and every stop on it is locked)
+  assert.equal(g.progress(team(),1).next,null);for(const k of g.MAPS[1].order)assert.equal(g.stopState(team(),k),"locked");
+  // (test.html's switch opens everything, and the next stop is still the one after the team's place)
+  g.setAllOpen(true);try{assert.ok(g.isOpen(team(),g.MAPS[3].order[4]));assert.equal(g.progress(team(),3).next,g.MAPS[3].order[0]);}finally{g.setAllOpen(false);}});
+
+test("every road: one leg per stop in the map's order, joined end to end, inside its painting, never crossing itself",()=>{
+  for(const [mi,M] of g.MAPS.entries())for(const sh of ["wide","tall"]){const A=M.art[sh];
+    const bad=g.checkRoad(mi,sh,A.w,A.h);assert.equal(bad.length,0,M.id+" "+sh+": "+bad.join("; "));
+    const r=g.roadOf(mi,sh);assert.equal(r.legs.map(l=>l.to).join(),M.order.join());
+    // (the jeep's drive between any two stops is the same points the legs are drawn with, end to end)
+    for(let a=-1;a<6;a++)for(let b=a+1;b<6;b++){const d=g.drive(r,a,b),end=r.at[M.order[b]],start=a<0?r.camp:r.at[M.order[a]];
+      assert.equal(JSON.stringify(d[d.length-1]),JSON.stringify(end));assert.ok(Math.hypot(d[0][0]-start[0],d[0][1]-start[1])<0.01);}}
+  // (and the check does catch a road that crosses itself, or a stop missing)
+  const {ROADS}=g,R=ROADS.green.wide,keep=JSON.stringify(R);
+  try{R.stops.bramble.at=[140,300];g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).some(x=>/cross|close/.test(x)));
+    delete R.stops.bramble;g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).length);}
+  finally{Object.assign(R,JSON.parse(keep));g.roadCacheClear();}});
 
 test("a team's record from before the maps keeps its climbs",()=>{
   const t=g.fixTeam({name:"T",members:{},exp:{v:2,n:3,m:"frost",choice:[null,null],used:[]},round:{id:4,phase:"answer"},stats:{peaks:{moss:{n:2,pts:80},kebne:{n:1,pts:60}}}});
   assert.equal(t.exp.m,"frostfang");assert.deepEqual({...t.stats.peaks.fernhill},{n:1,pts:60});assert.equal(t.stats.peaks.kebne,undefined);
-  assert.ok(g.isOpen(t,"stonehorn"));});
+  assert.equal(g.progress(t,0).at,"fernhill");assert.ok(g.isOpen(t,"pineknoll"));});
 
 test("every mountain on a map is harder than the one before it on the trail, and every map harder than the last",()=>{
   const {MAPS,MOUNTAINS}=g;let prev=null;
-  for(const M of MAPS)for(const step of M.steps){const ms=step.map(k=>MOUNTAINS[k]);
-    if(prev)for(const m of ms){assert.ok(m.secs<=prev.secs,m.id+" time");assert.ok(m.hooks<=prev.hooks,m.id+" hooks");assert.ok(m.tier>=prev.tier,m.id+" tier");}
-    prev=ms[0];}});
+  for(const M of MAPS)for(const k of M.order){const m=MOUNTAINS[k];
+    if(prev){assert.ok(m.secs<=prev.secs,m.id+" time");assert.ok(m.hooks<=prev.hooks,m.id+" hooks");assert.ok(m.tier>=prev.tier,m.id+" tier");}
+    prev=m;}});
 
-test("the trail: the team stands at its last climb and can only go on to the next step, until the map is done",()=>{
-  const t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};t.stats.trail={...(t.stats.trail||{}),["m"+g.MOUNTAINS[k].map]:k};};
-  assert.deepEqual([...g.nextOn(t,0)],["moss"]);
-  done("moss");assert.ok(!g.isOpen(t,"moss"));assert.deepEqual([...g.nextOn(t,0)],["fernhill","pineknoll"]);
-  done("fernhill");assert.ok(!g.isOpen(t,"pineknoll"),"the other branch of the fork is behind them");assert.ok(g.isOpen(t,"stonehorn")&&g.isOpen(t,"bramble"));
-  done("stonehorn");done("greycrown");assert.ok(g.isOpen(t,"pineknoll")&&g.isOpen(t,"moss"),"a done map can be climbed again");
-  // (and a summit there moves the team along the trail)
-  const u=team({m:"moss",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);assert.equal(n.stats.trail.m0,"moss");});
+test("a summit climbed moves the team along the road, with nothing else stored",()=>{
+  const u=team({m:"moss",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);
+  assert.equal(g.progress(n,0).at,"moss");assert.equal(n.stats.trail,undefined);});
 
 // ---------- the summit prize (js/rules/wardrobe.js) ----------
 const seq=xs=>{let i=0;return()=>xs[i++%xs.length];};   // a fixed run of "random" numbers

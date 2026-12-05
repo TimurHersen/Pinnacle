@@ -347,7 +347,7 @@ export function drawTopo(t) {
     FX.camps = {};
   }
   {
-    const M = MAPS.find(M => M.steps.flat().includes(exp.m)),
+    const M = MAPS.find(M => M.order.includes(exp.m)),
       th = M && THEMES[M.id] ? M.id : null;
     if (FX.theme !== th) {
       FX.theme = th;

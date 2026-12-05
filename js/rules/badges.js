@@ -75,7 +75,7 @@ const BADGES = [
     icon: "star",
     name: tt("Star chart"),
     desc: tt("Every star on one map"),
-    ok: p => MAPS.some(M => M.steps.flat().every(k => popc((p.peaks[k] || {}).g || 0) === 3))
+    ok: p => MAPS.some(M => M.order.every(k => popc((p.peaks[k] || {}).g || 0) === 3))
   },
   {
     id: "mapall",

@@ -1,24 +1,17 @@
 import { tn, tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { $, S, asset, esc, fmt, memberIds, nameOf, partnerId } from "../core/base.js";
-import {
-  GOALS,
-  climbed,
-  currentMap,
-  fmtDur,
-  goalsWon,
-  isOpen,
-  mapDone,
-  mapOpen,
-  nextOn,
-  starsOf
-} from "../rules/route.js";
+import { GOALS, fmtDur, goalsWon, starsOf } from "../rules/route.js";
+import { climbed, currentMap, isOpen, mapOpen, progress } from "../rules/progress.js";
+import { roadOf } from "../rules/road.js";
+import { pinsHtml } from "./map-pins.js";
+import { roadBusy } from "./map-road.js";
 import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
 import { ICON, starRow } from "./icons.js";
 import { SIM } from "./menu.js";
-import { leaderOf, ptag, renderPanel, tierMarks } from "./render.js";
+import { leaderOf, renderPanel, tierMarks } from "./render.js";
 import { frameQ } from "./panels.js";
 import { MAPFX } from "./map-fx.js";
 import { fitWorld, mapShape } from "./map-fit.js";
@@ -63,20 +56,20 @@ export function mapView(t) {
     mine = votes[S.uid]?.mtn;
   const mi = currentMap(t),
     M = MAPS[mi],
-    done = mapDone(t, mi),
-    next = done ? M.steps.flat() : nextOn(t, mi),
+    P = progress(t, mi),
+    next = P.done ? M.order : P.next ? [P.next] : [],
     pick = mapPick(t),
     m = pick && MOUNTAINS[pick],
     can = m && mayGo(t, pick);
   const card = k => {
     const x = MOUNTAINS[k];
     return `<button class="route mcard ${mine === k ? "sel" : ""}" data-mtn="${k}"><h4 lang="en">${esc(x.name)}</h4>
-    <span class="rmeta">${x.final ? `${ICON.flag} ${tt("Summit")}` : tt("Stop {i} of {n}", { i: x.step + 1, n: M.steps.length })}</span><span class="mfacts">${fmt(x.alt.top)} m · ${x.secs} s · ${tn(x.hooks, "{n} hook", "{n} hooks")}</span></button>`;
+    <span class="rmeta">${x.final ? `${ICON.flag} ${tt("Summit")}` : tt("Stop {i} of {n}", { i: x.step + 1, n: M.order.length })}</span><span class="mfacts">${fmt(x.alt.top)} m · ${x.secs} s · ${tn(x.hooks, "{n} hook", "{n} hooks")}</span></button>`;
   };
   return frameQ(
     t,
     `<div class="qhead"><span>${esc(M.name)} · ${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })}</span></div>
-   <p class="qsub">${next.length > 1 ? tt("<b>The trail forks.</b> Choose your path.") : tt("<b>Next stop on the trail.</b>")}</p>
+   <p class="qsub">${P.done ? tt("<b>Map complete.</b> Climb any mountain again.") : tt("<b>Next stop on the road.</b>")}</p>
    <div class="routes mts">${next.map(card).join("")}</div>
    ${can ? `<button class="btn rope" id="setOffBtn">${tt("Set off for {m}", { m: esc(m.name) })}</button>` : m ? `<p class="note">${tt("Waiting for your partner to choose {m} too.", { m: esc(m.name) })}</p>` : ""}
    ${(t.stats?.daily || {})[dayOf()] ? "" : `<button class="btn" id="padDaily">${tt("Daily climb: {m}", { m: esc(MOUNTAINS[dailyMtn(dayOf())].name) })}</button>`}`
@@ -92,7 +85,7 @@ function mayGo(t, k) {
 }
 /* the map itself, while the team chooses: one painting filling the whole screen (the part of it the question box
    leaves, when that is a column down the side), a pin on each mountain (its name, its difficulty, who picked it, a
-   flag once climbed) and the team's camp at the foot of the trails */
+   flag once climbed), the road from the team's camp and its jeep */
 // every map painting, loaded and decoded once (on the first visit to the map), so switching maps never waits on one
 const MAPIMG = {};
 export function mapImg(src) {
@@ -145,18 +138,7 @@ export function renderWorld(t) {
     pk = t.stats?.peaks || {},
     shape = mapShape(),
     mi = viewMap(t),
-    key = JSON.stringify([
-      votes,
-      pk,
-      ids,
-      shape,
-      mi,
-      t.stats?.trail || {},
-      S.mapPop,
-      t.look || {},
-      t.stats?.daily || {},
-      S.popTab
-    ]);
+    key = JSON.stringify([votes, pk, ids, shape, mi, S.mapPop, t.look || {}, t.stats?.daily || {}, S.popTab]);
   if (el.hidden) {
     el.hidden = false;
     el.classList.remove("in");
@@ -171,23 +153,10 @@ export function renderWorld(t) {
     S.worldShape = shape;
     const M = MAPS[mi],
       A = M.art[shape],
-      P = A.pins,
-      open = mapOpen(t, mi),
-      done = mapDone(t, mi),
-      next = done || !open ? [] : nextOn(t, mi);
-    // a banner on each mountain: named where the team has been or can go, "???" further along the trail
-    const pin = k => {
-      const m = MOUNTAINS[k],
-        [x, y] = P[k],
-        op = isOpen(t, k),
-        known = op || climbed(t, k),
-        tags = ids
-          .filter(i => votes[i]?.mtn === k)
-          .map(i => `<em class="${i === S.uid ? "me" : ""}">${ptag(t, i)}</em>`)
-          .join("");
-      return `<button class="wpin d${m.diff} ${votes[S.uid]?.mtn === k || S.mapPop === k ? "sel" : ""} ${op ? "" : "lk"} ${pk[k] ? "dn" : ""} ${next.includes(k) ? "nx" : ""} ${y < A.h * 0.3 ? "low" : ""}" data-mtn="${k}" style="left:${(100 * x) / A.w}%;top:${(100 * y) / A.h}%" ${op && !TV() ? "" : "disabled"} aria-label="${esc(known ? m.name : tt("Unknown mountain"))}${pk[k] ? ", " + tt("climbed") : op ? ", " + tt("next stop") : ", " + tt("further along the trail")}">
-        <span class="wflag" aria-hidden="true"></span><span class="wplate"><b lang="en">${known ? esc(m.name) : "???"}</b><small>${m.final ? `${ICON.flag} ${tt("Summit")}` : known ? tt("Stop {i}", { i: m.step + 1 }) : tt("Ahead")}</small>${known ? starRow(starsOf(t, k)) : ""}${tags ? `<span class="wtags">${tags}</span>` : ""}</span></button>`;
-    };
+      road = roadOf(mi, shape),
+      PR = progress(t, mi),
+      open = PR.open,
+      done = PR.done;
     if (fresh || !el.querySelector(".wmap")) {
       // (sliding to another map: the old one is kept for a moment as a picture, frozen, and slides away)
       // (only the map on show is kept to slide out: any other left from a quick run of switches goes at once)
@@ -216,7 +185,7 @@ export function renderWorld(t) {
           `<div class="wlock" hidden></div><div class="wtools"></div><div class="wnav"></div><div class="wpop" hidden></div>`
         );
       const im = mapImg(A.src).cloneNode();
-      im.alt = `A painted map of ${M.name}: six mountains along a winding trail`;
+      im.alt = `A painted map of ${M.name}: six mountains along one road`;
       const box = document.createElement("div");
       box.className = `wmap ${open ? "" : "locked"}`;
       box.dataset.shape = shape;
@@ -224,7 +193,7 @@ export function renderWorld(t) {
       box.append(im);
       box.insertAdjacentHTML(
         "beforeend",
-        `<canvas class="wfx" width="${A.w}" height="${A.h}" aria-hidden="true"></canvas><span class="wcamp" style="left:${(100 * A.camp[0]) / A.w}%;top:${(100 * A.camp[1]) / A.h}%">${tt("Camp")}</span><div class="wpins"></div>`
+        `<canvas class="wfx" width="${A.w}" height="${A.h}" aria-hidden="true"></canvas><span class="wcamp" style="left:${(100 * road.fire[0]) / A.w}%;top:${(100 * road.fire[1]) / A.h}%">${tt("Camp")}</span><div class="wpins"></div>`
       );
       el.insertBefore(box, el.querySelector(".wlock"));
       S.liveMap = box;
@@ -260,16 +229,17 @@ export function renderWorld(t) {
         el.classList.add("in");
       }
     }
-    S.liveMap.querySelector(".wpins").innerHTML = M.steps.flat().map(pin).join("");
+    S.liveMap.querySelector(".wpins").innerHTML = pinsHtml(t, mi, shape);
     // the map's own plate along the bottom: its name and place, the stops climbed, and arrows to the maps either side
-    const reached = M.steps.filter(st => st.some(k => climbed(t, k))).length,
-      got = M.steps.flat().reduce((a, k) => a + starsOf(t, k), 0);
+    const n = M.order.length,
+      reached = M.order.filter(k => climbed(t, k)).length,
+      got = M.order.reduce((a, k) => a + starsOf(t, k), 0);
     el.querySelector(".wnav").innerHTML =
       `<button class="wnarrow" id="mapPrev" ${mi > 0 ? "" : "disabled"} aria-label="${tt("Previous map")}">◀</button>
       <div class="wnplate"><b lang="en" class="${M.name.length > 12 ? "long" : ""}">${esc(M.name)}</b><small>${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })} · ${M.label}${done ? " · " + tt("Collected") : ""}</small><small class="wntheme">${M.theme ? tt(M.theme + " questions") : tt("Every kind of question")}</small>
-        <span class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${M.steps.length}" aria-valuenow="${reached}" aria-label="${tt("{i} of {n} stops", { i: reached, n: M.steps.length })}"><i style="width:${(100 * reached) / M.steps.length}%"></i></span>
-        <span class="wpline"><span>${tt("{i}/{n} stops", { i: reached, n: M.steps.length })}</span><span>${ICON.star}${got}/${M.steps.flat().length * 3}</span></span>
-        <span class="wndots">${MAPS.map((X, k) => `<i class="${k === mi ? "on" : ""} ${mapDone(t, k) ? "dn" : mapOpen(t, k) ? "op" : ""}"></i>`).join("")}</span></div>
+        <span class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${reached}" aria-label="${tt("{i} of {n} stops", { i: reached, n })}"><i style="width:${(100 * reached) / n}%"></i></span>
+        <span class="wpline"><span>${tt("{i}/{n} stops", { i: reached, n })}</span><span>${ICON.star}${got}/${n * 3}</span></span>
+        <span class="wndots">${MAPS.map((X, k) => `<i class="${k === mi ? "on" : ""} ${progress(t, k).done ? "dn" : mapOpen(t, k) ? "op" : ""}"></i>`).join("")}</span></div>
       <button class="wnarrow" id="mapNext" ${mi < MAPS.length - 1 ? "" : "disabled"} aria-label="${tt("Next map")}">▶</button>`;
     if (fresh && !RM.matches) {
       const pl = el.querySelector(".wnplate"),
@@ -293,7 +263,7 @@ export function renderWorld(t) {
     // (on the big screen the phones choose; it only shows the map)
     if (TV() && open) {
       lk.hidden = false;
-      lk.innerHTML = `<div class="wlplate tvnote"><b>${tt("Choose on your phones")}</b><span>${next.length > 1 ? tt("The trail forks: pick one of two mountains.") : tt("Next stop: {m}", { m: esc(MOUNTAINS[next[0]]?.name || "") })}</span></div>`;
+      lk.innerHTML = `<div class="wlplate tvnote"><b>${tt("Choose on your phones")}</b><span>${PR.next ? tt("Next stop: {m}", { m: esc(MOUNTAINS[PR.next].name) }) : tt("Climb any mountain again.")}</span></div>`;
       lk.classList.add("tv");
     } else lk.classList.remove("tv");
     el.querySelectorAll(".wpin").forEach(
@@ -311,6 +281,7 @@ export function renderWorld(t) {
     }
     renderPop(t, mi, shape);
     MAPFX.set(t, mi, shape, S.liveMap.querySelector(".wfx"), S.liveMap.querySelector("img"));
+    if (roadBusy()) S.liveMap.querySelector(".wpin.nx")?.classList.add("wait");
   }
   fitWorld();
 }
@@ -349,7 +320,7 @@ function renderPop(t, mi, shape) {
     pid = partnerId(t),
     theirs = pid && votes[pid]?.mtn;
   el.innerHTML = `<div class="wphead"><b lang="en">${esc(m.name)}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-    <small>${m.final ? `${ICON.flag} ${tt("Summit of {map}", { map: esc(MAPS[mi].name) })}` : tt("Stop {i} of {n}", { i: m.step + 1, n: 4 })} · ${fmt(m.alt.top)} m</small>
+    <small>${m.final ? `${ICON.flag} ${tt("Summit of {map}", { map: esc(MAPS[mi].name) })}` : tt("Stop {i} of {n}", { i: m.step + 1, n: MAPS[mi].order.length })} · ${fmt(m.alt.top)} m</small>
     <p>${esc(m.desc)}</p>
     <div class="wpfacts"><span><b>${m.secs} s</b>${tt("to answer")}</span><span><b>${m.hooks}</b>${tt("hooks a stage")}</span><span>${tierMarks(Math.max(1, Math.min(4, 2 + m.tier)))}<i>${tt("questions")}</i></span></div>
     <div class="ptabs" role="tablist">${[

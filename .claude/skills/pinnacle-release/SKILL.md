@@ -9,7 +9,7 @@ description: The checklist for committing a change to Pinnacle: tests, cache ver
    error), and `node test/rules.test.js` must say `all passed` (required for any change under `js/rules/`, `js/data/` or
    `js/core/`).
 2. Cache versions in `index.html`: raise `window.V="code=N"` for any change in `css/` or `js/`; raise
-   `window.AV="art=N"` **and** the boot image's `?art=N` for any changed picture under `assets/` (trails.json too).
+   `window.AV="art=N"` **and** the boot image's `?art=N` for any changed picture under `assets/`.
    (Every js file is a module fetched at `?code=N` through the import map `index.html` builds from its `MODS` list, so a
    **new js file goes in that list** — and in `test/load.js` if the rules tests need it — or it loads unversioned.)
 3. Verify visually with the `pinnacle-qa` skill when the change is visible.

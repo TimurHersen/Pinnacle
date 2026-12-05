@@ -124,7 +124,7 @@ export function progressHtml(p) {
     sk = profStreak(p),
     fmtN = n => n.toLocaleString("en-GB");
   const maps = MAPS.map((M, i) => {
-    const ks = M.steps.flat(),
+    const ks = M.order,
       st = ks.reduce((a, k) => a + popc((p.peaks[k] || {}).g || 0), 0),
       of = ks.length * 3,
       got = !!p.maps[i];

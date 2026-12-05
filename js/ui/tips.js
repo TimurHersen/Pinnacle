@@ -1,7 +1,8 @@
 import { tt } from "../core/i18n.js";
 import { LS } from "../core/store.js";
 import { $, S, esc, now, partnerId, toast } from "../core/base.js";
-import { MAX_GAP, mapOpen, posOf } from "../rules/route.js";
+import { MAX_GAP, posOf } from "../rules/route.js";
+import { mapOpen } from "../rules/progress.js";
 import { advance } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
 import { render } from "./render.js";

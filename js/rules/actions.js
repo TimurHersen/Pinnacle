@@ -4,7 +4,8 @@ import { genQuiz } from "./quiz-gen.js";
 import { LEAD_MS, S, fb, fmt, memberIds, now, toast } from "../core/base.js";
 import { newPrize } from "./wardrobe.js";
 import { PRIZES_ON } from "../data/wardrobe.js";
-import { MT, fixTeam, isOpen, mapDone, needsChoice, newExp, posOf, total } from "./route.js";
+import { MT, fixTeam, needsChoice, newExp, posOf, total } from "./route.js";
+import { isOpen, mapDone } from "./progress.js";
 import {
   DAILY,
   EVENTS,

@@ -1,6 +1,7 @@
 import { MAPS } from "../data/content.js";
 import { $, S } from "../core/base.js";
-import { currentMap, mapDone, mapOpen, nextOn } from "../rules/route.js";
+import { currentMap, mapOpen, progress } from "../rules/progress.js";
+import { roadOf } from "../rules/road.js";
 import { lookMap, mapImg, placePop, popAway, renderWorld } from "./map-panel.js";
 import { MAPFX } from "./map-fx.js";
 // where the map goes: the whole window, or (a phone on its side, where the question box is a column down the left)
@@ -51,8 +52,10 @@ export function fitWorld() {
   // (what it looks at: the team while they walk the trail; then the team and their next stop(s) together if they
   // fit, else the next stop(s); it glides from one to the other)
   const t = S.team,
-    P = M.pins,
-    next = t && mapOpen(t, mi) && !mapDone(t, mi) ? nextOn(t, mi) : [],
+    road = roadOf(mi, map.dataset.shape),
+    P = road.pin,
+    nx = t && progress(t, mi).next,
+    next = nx ? [nx] : [],
     pick = t && t.round.votes?.[S.uid]?.mtn,
     tm = MAPFX.team();
   // (the open part is between the top bar and the controls at the foot of the map: the map's card and its buttons)
@@ -68,7 +71,7 @@ export function fitWorld() {
       ? [P[pick]]
       : t && !mapOpen(t, mi)
         ? [[M.w / 2, M.h / 2]]
-        : [M.camp];
+        : [road.camp];
   if (tm && tm.walking) pts = [[tm.x, tm.y - 20]];
   else if (tm) {
     const all = [...pts, [tm.x, tm.y - 10]],

@@ -20,10 +20,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
-  - Now: **the world map's progression** (owner, 2026-12-05): one road per map through all 6 mountains, a jeep,
-    locks back on. Files: js/rules/route.js, new js/rules/progress.js, new js/data/roads.js, js/data/content.js (MAPS
-    steps/art, MOUNTAINS), js/ui/map-*.js, css/map*.css, test/rules.test.js, tools/qa map scripts, assets/maps/trails.json,
-    art/maps/routes.json, art/tools/trails2.py, .claude/skills/pinnacle-map-trails.
 
 ## State (2026-11-28)
 
@@ -31,13 +27,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   (no session branch). Report that it is live.
 - Rules tests: `node test/rules.test.js` (all pass). Raise `window.V` in `index.html` for any change in `css/` or
   `js/`, and `window.AV` (and the boot image's `?art=`) for any changed picture under `assets/`.
-- QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Map trails are hand-laid in
-  `art/maps/routes.json` (see `.claude/skills/pinnacle-map-trails`).
+- QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Each map is one road of six stops: the order in
+  `js/data/content.js`, the roads in `js/data/roads.js` (see `.claude/skills/pinnacle-map-roads`).
 
 ## Decisions (keep these unless the owner says otherwise)
 
-- **Every map is open for now (owner, 2026-12-04)**: `ALL_OPEN` in `js/rules/route.js`. The locking code stays and
-  progress is still recorded; set it to false to lock the maps again. The rules tests run with it off.
+- **Real progression, locks on (owner, 2026-12-05)**: each map is one road of six stops in a fixed order, no forks. A
+  team can climb its next stop and any stop behind it; further stops and later maps are locked. test.html's "Open
+  every map" switch opens everything for testing (`setAllOpen` in `js/rules/progress.js`).
 
 - **The rope jerk stays strong.** A climber who answers right but is already MAX_GAP (2 since 2026-11-29, was 3) pitches ahead is held with the full
   jolt, shake (1.8), "ROPE JERK!" pop-up and caption. It is deliberate: it stops climbers getting too far apart.
@@ -67,6 +64,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-05 — the world map: one road, a jeep, locks back on (code=171; Session 3)
+
+The forked trails kept drawing wrong connections: the fork graph was rebuilt in the UI apart from the rules, each
+mountain had two places (pin and trail foot), legs missing from the hand-laid file fell back to random curves, and
+the paintings' order didn't match the steps. Now each map has one order (`MAPS[].order`), progress is worked out from
+the climbs alone (`js/rules/progress.js`), and one road per painting (`js/data/roads.js` → `js/rules/road.js`) is
+both drawn and driven. A jeep with the two climbers drives to the new stop when the map is next opened; only the next
+stop has a full card. Tests check every road and every progress state. Old saves: the furthest stop climbed counts.
+Removed: `assets/maps/trails.json`, `art/maps/routes.json`, `art/tools/trails*.py`; skill `pinnacle-map-roads`.
 
 ### 2026-12-05 — fewer mountain and geography questions (owner)
 - 200 new questions in five new categories, Science, Space, History, Food and Sports (ten a tier each), all with

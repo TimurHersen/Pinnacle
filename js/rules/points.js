@@ -70,7 +70,7 @@ export function profWhere(p) {
   let mi = 0;
   while (mi < MAPS.length - 1 && p.maps[mi]) mi++;
   const M = MAPS[mi],
-    ks = M.steps.flat(),
+    ks = M.order,
     st = ks.reduce((a, k) => a + popc((p.peaks[k] || {}).g || 0), 0);
   return { mi, name: M.name, stars: st, of: ks.length * 3, all: Object.keys(p.maps).length >= MAPS.length };
 }

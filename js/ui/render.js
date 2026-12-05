@@ -2,7 +2,9 @@ import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { LS } from "../core/store.js";
 import { $, S, SUSPENSE_MS, asset, esc, fmt, memberIds, nameOf, now, partnerId } from "../core/base.js";
-import { MAX_GAP, MT, altOf, currentMap, posOf, stageOf } from "../rules/route.js";
+import { MAX_GAP, MT, altOf, posOf, stageOf } from "../rules/route.js";
+import { currentMap } from "../rules/progress.js";
+import { ROADS } from "../data/roads.js";
 import { PAD, TV } from "./lobby.js";
 import { ICON, pix } from "./icons.js";
 import { portrait } from "./portraits.js";
@@ -217,8 +219,10 @@ export const clock = rem => {
 // the team is still choosing)
 export function panelArt(t) {
   const m = t.exp.m && MOUNTAINS[t.exp.m],
-    A = MAPS[m ? m.map : currentMap(t)].art.wide,
-    [cx, cy] = m ? [A.pins[m.id][0], A.pins[m.id][1] + 26] : A.camp;
+    mi = m ? m.map : currentMap(t),
+    A = MAPS[mi].art.wide,
+    R = ROADS[MAPS[mi].id].wide,
+    [cx, cy] = m ? [R.stops[m.id].pin[0], R.stops[m.id].pin[1] + 26] : R.camp;
   const x = Math.max(0, Math.min(A.w - 112, cx - 56)),
     y = Math.max(0, Math.min(A.h - 88, cy - 44));
   return `<div class="qart"><i style="background-image:url('${asset(A.src)}');background-position:${-x}px ${-y}px"></i></div>`;

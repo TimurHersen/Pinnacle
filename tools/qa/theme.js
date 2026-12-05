@@ -1,7 +1,7 @@
 // A map's art set seen in the game, on a phone: base camp, high on stage 1, high on stage 2 (with the canvas alone),
 // and arriving at a camp ledge, then a sheet of all four. Also prints what the game measured from the ledge picture.
 //   node tools/qa/theme.js <mountain id> <outDir>        e.g. node tools/qa/theme.js sunstone /tmp/canyon
-// Mountain ids are in js/data/content.js (each map's steps); any mountain on a map with an art set (THEMES) loads it.
+// Mountain ids are in js/data/content.js (each map's order); any mountain on a map with an art set (THEMES) loads it.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const [MT, OUT] = [process.argv[2] || "sunstone", process.argv[3] || "qa-theme"];

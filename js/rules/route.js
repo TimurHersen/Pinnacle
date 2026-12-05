@@ -1,5 +1,5 @@
 import { tt } from "../core/i18n.js";
-import { ALT, FORKS, MAPS, MOUNTAINS, OLD_MOUNTAIN, SEG0_TIERS } from "../data/content.js";
+import { ALT, FORKS, MOUNTAINS, OLD_MOUNTAIN, SEG0_TIERS } from "../data/content.js";
 import { clone } from "../core/base.js";
 import { DAILY } from "./questions.js";
 /* ============================== ROUTE MATH ============================== */
@@ -36,11 +36,7 @@ export function campStops(exp) {
 }
 // the mountain an expedition is on (Kebne Wall until one is picked)
 export const MT = e => MOUNTAINS[e && e.m] || MOUNTAINS.moss;
-/* the maps' progress. The team travels each map's trail: it stands at the last mountain it climbed there (trail, or
-   for teams from before it was kept, the furthest one climbed), and the next step's mountains are where it can go:
-   one, or a fork of two. A map is done once its summit is climbed; then the next map opens, and every mountain on a
-   done map can be climbed again. */
-export const climbed = (t, id) => !!(t.stats?.peaks || {})[id];
+// (where a team is on the maps, and what it may climb, is js/rules/progress.js)
 // a mountain's star rating: the best ascent of it (0 if never climbed), and a row of three stars to show it
 // (the goals a mountain's ascents have met between them: each one, once won, stays won)
 export const starsOf = (t, id) => {
@@ -50,41 +46,6 @@ export const starsOf = (t, id) => {
 export const goalsWon = (t, id) => {
   const r = (t.stats?.peaks || {})[id];
   return !r ? 0 : r.g != null ? r.g : [0, 1, 3, 7][ascentStars({ pts: r.pts || 0 })];
-};
-export const mapDone = (t, mi) => MAPS[mi].steps[MAPS[mi].steps.length - 1].some(id => climbed(t, id));
-/* Every map and mountain open, whatever the team has climbed: the owner's wish for now (2026-12-04), to try the later
-   maps. The progression below is kept as it was and still recorded; turn this off to lock the maps again. The rules
-   tests turn it off to check the locks. */
-let ALL_OPEN = true;
-export function setAllOpen(on) {
-  ALL_OPEN = !!on;
-}
-// (a map is reached once the one before is done; one a team was already on before the maps changed stays reached)
-const reached = (t, mi) => mi === 0 || mapDone(t, mi - 1) || MAPS[mi].steps.flat().some(k => climbed(t, k));
-export const mapOpen = (t, mi) => ALL_OPEN || reached(t, mi);
-export function posOn(t, mi) {
-  const tr = (t.stats?.trail || {})["m" + mi];
-  if (MOUNTAINS[tr] && MOUNTAINS[tr].map === mi && climbed(t, tr)) return tr;
-  let best = null;
-  for (const step of MAPS[mi].steps) for (const k of step) if (climbed(t, k)) best = k;
-  return best;
-}
-export function nextOn(t, mi) {
-  const p = posOn(t, mi);
-  return p ? MAPS[mi].steps[MOUNTAINS[p].step + 1] || [] : MAPS[mi].steps[0];
-}
-export function isOpen(t, id) {
-  const m = MOUNTAINS[id];
-  if (m && ALL_OPEN) return true;
-  if (!m || !mapOpen(t, m.map)) return false;
-  if (mapDone(t, m.map)) return true;
-  return nextOn(t, m.map).includes(id);
-}
-// the map the team is on now: the furthest one its climbs have reached (not just open: the map still opens there)
-export const currentMap = t => {
-  let mi = 0;
-  while (mi < MAPS.length - 1 && reached(t, mi + 1)) mi++;
-  return mi;
 };
 // a height on the drawn wall, as that mountain's own height in metres (the wall is drawn the same for all three)
 export const mAlt = (e, a) => {
