@@ -23,6 +23,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now: **the world map's progression** (owner, 2026-12-05): one road per map through all 6 mountains, a jeep,
+    locks back on. Files: js/rules/route.js, new js/rules/progress.js, new js/data/roads.js, js/data/content.js (MAPS
+    steps/art, MOUNTAINS), js/ui/map-*.js, css/map*.css, test/rules.test.js, tools/qa map scripts, assets/maps/trails.json,
+    art/maps/routes.json, art/tools/trails2.py, .claude/skills/pinnacle-map-trails.
 
 ## State (2026-11-28)
 
