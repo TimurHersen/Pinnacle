@@ -64,6 +64,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-05 — prize test follows the summit cache (Session 3)
+
+`tools/qa/prize.js` drove the old claw (steering); it now knocks the latch, lifts the lid and unties both bundles.
+Run end to end: a prize lands in the wardrobe, no page errors.
+
 ### 2026-12-05 — a new summit, and the summit cache instead of the claw machine (owner)
 - The summit was the slanted top of the wall (a 0.42 slope across the whole width). `peakTop` (cliff.js) is now a
   peak: a gentle, broken ridge up from where they top out, a flat crown (`CROWN`, SX-6..SX+108), and a steep far

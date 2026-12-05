@@ -1,5 +1,5 @@
-// The summit prize with two players, end to end: last pitch, both right, then the claw machine: P2 puts the coin in,
-// P1 steers, P2 lowers, both twist their capsule open, the prizes show, then the summit card. Prints each panel and
+// The summit prize with two players, end to end: last pitch, both right, then the summit cache: P2 knocks the latch
+// open, P1 (the leader) lifts the lid, both untie their bundle, the prizes show, then the summit card. Prints each panel and
 // any page errors; screenshots of both screens go to <outDir> (NN_<step>.png).
 // node tools/qa/prize.js <outDir>      (in test.html both players share one browser, so one profile: what each
 // "takes" lands in the same place there, unlike two devices)
@@ -18,12 +18,12 @@ let i=0;const shot=async tag=>{await p.screenshot({path:`${OUT}/${String(i++).pa
 const panel=async n=>F(n).evaluate(()=>document.querySelector('#panel')?.innerText.replace(/\s+/g,' ').slice(0,200));
 const waitFor=async(n,sel,ms=40000)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await F(n).$(sel))return true;await p.waitForTimeout(300);}return false;};
 for(let k=0;k<6;k++){await p.waitForTimeout(2500);await shot('top'+k);console.log('p1:',await panel(1));}
-console.log('coin btn p2',await waitFor(2,'#coinBtn'),'p1 has coin?',!!await F(1).$('#coinBtn'));await shot('coin');
-await F(2).click('#coinBtn');await p.waitForTimeout(2500);await shot('aim');console.log('p1:',await panel(1),'\np2:',await panel(2));
-// steer right for 0.7 s on P1
+console.log('latch btn p2',await waitFor(2,'#coinBtn'),'p1 has coin?',!!await F(1).$('#coinBtn'));await shot('coin');
+await F(2).click('#coinBtn');await p.waitForTimeout(2500);await shot('latch');console.log('p1:',await panel(1),'\np2:',await panel(2));
 const hold=async(n,sel,ms)=>{const el=await F(n).$(sel);const bx=await el.boundingBox();await p.mouse.move(bx.x+bx.width/2,bx.y+bx.height/2);await p.mouse.down();await p.waitForTimeout(ms);await shot('hold_'+sel.replace(/\W/g,''));await p.mouse.up();};
-await hold(1,'[data-hold="right"]',700);await p.waitForTimeout(800);await shot('steered');
-await hold(2,'[data-hold="lower"]',800);
+// (whoever has "Lift the lid" holds it: the leader)
+const lid=(await F(1).$('[data-hold="lower"]'))?1:2;console.log('lid on p'+lid,await waitFor(lid,'[data-hold="lower"]'));
+await hold(lid,'[data-hold="lower"]',800);
 for(let k=0;k<10;k++){await p.waitForTimeout(900);await shot('grab'+k);}
 console.log('twist p1',await waitFor(1,'[data-hold="twist"]'),'p2',await waitFor(2,'[data-hold="twist"]'));
 await hold(1,'[data-hold="twist"]',1500);await shot('one_open');console.log('p1:',await panel(1));
