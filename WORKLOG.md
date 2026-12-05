@@ -12,6 +12,9 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): fewer mountain/geography questions (owner): new
+  categories in `js/data/quiz.js`, `js/lang/tr-quiz.js`, category-even picking in `js/rules/questions.js`, map themes in
+  `js/data/content.js`, `test/rules.test.js`.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
