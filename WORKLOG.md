@@ -45,6 +45,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Open
 
+- **Owner's gameplay notes (2026-12-05, playing on a phone)**: the helping items (hook, chalk, hint) aren't
+  discoverable; at times there is too much text on screen (e.g. the summit reveal); some actions, like a right
+  answer, want stronger feedback. Start of `.claude/skills/pinnacle-gameplay-review`.
 - Sound: the owner to listen through a climb and give notes per sound (`art/sfx/INVENTORY.md` names each one).
 - Aurora Reach has no question theme (every other map has one). Owner to choose: a theme (Weather?) or keep mixed.
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
@@ -59,6 +62,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-05 — "the gameplay review" saved as a skill (Session 3)
+
+`.claude/skills/pinnacle-gameplay-review`: bots that play like strong, average and weak players, a balance
+simulation of js/rules, recorded play judged against game-design heuristics, and a feedback page for real players,
+starting from the owner's three notes (items not discoverable, too much text, weak feedback). Not run yet.
 
 ### 2026-12-05 — "the big review" saved as a skill (Session 3)
 
