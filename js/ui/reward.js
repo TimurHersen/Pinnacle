@@ -1,27 +1,25 @@
-// The summit prize, on the panel: what each climber does at the summit cache (js/scene/cache.js). The partner knocks
-// the frozen latch open, the leader lifts the lid (one climbing alone does both, and after a while either of them
-// can, in case the other has gone); both untie their bundle, then the prizes are shown.
+// The summit prize, on the panel: the map's bird brings the team a bundle (js/scene/delivery.js); once it has landed
+// both climbers untie it together (each holds Untie), then the prizes are shown.
 // Every step is a moment written on the round's prize (round.prize, js/rules/prize-time.js), so both devices follow
 // the same ceremony. This file also keeps the team's record of each climber's clothes up to date: what they own
 // (members/<uid>/got, so a prize can be one they don't have yet) and what they wear (members/<uid>/wear).
 import { tt } from "../core/i18n.js";
 import { S, esc, fb, memberIds, nameOf, now, toast } from "../core/base.js";
 import { RARITY_COLOR, itemById } from "../data/wardrobe.js";
-import { clawStage } from "../rules/prize-time.js";
+import { prizeStage } from "../rules/prize-time.js";
 import { fitWear, ownedIds, takePrize } from "../rules/wardrobe.js";
 import { profile, profSave } from "../rules/profile.js";
-import { CA, setCache } from "../scene/cache.js";
+import { DL, setDelivery } from "../scene/delivery.js";
+import { BIRDS, birdOf } from "../scene/birds.js";
+import { FX } from "../scene/state.js";
 import { sfx } from "../audio/sfx.js";
 import { TV } from "./lobby.js";
 import { frameQ } from "./panels.js";
 import { openWardrobe } from "./wardrobe-panel.js";
 import { render } from "./render.js";
 
-// (how long a climber may leave a step to the other before either can do it, in seconds)
-const LATE = 20;
-// how long Lift and Untie are held, in ms
-const LIFT_MS = 500,
-  UNTIE_MS = 1200;
+// how long Untie is held, in ms
+const UNTIE_MS = 1200;
 const RW = { key: "", tick: 0, hold: null, sentGot: null, sentWear: null, taken: {} };
 
 const prizeOf = t => (t?.round?.phase === "summit" ? t.round.prize || null : null);
@@ -30,29 +28,21 @@ const live = st => st !== "none" && st !== "done";
 export function rewardKey(t) {
   const P = prizeOf(t);
   if (!P) return "";
-  const s = clawStage(P, now());
-  return [s.st, s.t > LATE, P.coin ? 1 : 0, P.drop ? 1 : 0, JSON.stringify(P.open || {})].join(",");
-}
-// who does what: the leader (first on the rope) lifts the lid, the partner opens the latch
-function roles(t, s) {
-  const ids = memberIds(t),
-    late = s.t > LATE && !TV();
-  const steer = ids[0],
-    pay = ids[1] || ids[0];
-  return { ids, steer: S.uid === steer || late, pay: S.uid === pay || late, payer: pay, steerer: steer };
+  const s = prizeStage(P, now());
+  return [s.st, JSON.stringify(P.open || {})].join(",");
 }
 
 // On every update of the team: the record of the climber's clothes, the prize handed to the scene, the prize taken
 // into the profile once it's shown, and a tick while the ceremony runs, so the panel follows its stages.
 export function wardrobeCheck(t) {
   const P = prizeOf(t);
-  setCache(P, memberIds(t));
+  setDelivery(P, memberIds(t));
   if (P && !RW.tick) RW.tick = setInterval(tick, 200);
   if (TV() || !S.code) return;
   const p = profile(),
     m = t.members?.[S.uid];
   if (P && !RW.taken[P.key]) {
-    const s = clawStage(P, now()),
+    const s = prizeStage(P, now()),
       mine = P.items?.[S.uid];
     if (mine && (s.st === "reveal" || s.st === "leave" || s.st === "done")) {
       RW.taken[P.key] = 1;
@@ -85,7 +75,7 @@ export function wardrobeCheck(t) {
 function tick() {
   const t = S.team,
     P = prizeOf(t);
-  if (!P || clawStage(P, now()).st === "done") {
+  if (!P || prizeStage(P, now()).st === "done") {
     clearInterval(RW.tick);
     RW.tick = 0;
   }
@@ -98,43 +88,37 @@ function tick() {
 // a write on the round's prize, only while it is still this round's
 function send(P, v) {
   if (prizeOf(S.team)?.key !== P.key) return;
-  fb.patch(`teams/${S.code}/round/prize`, v).catch(() => toast(tt("Couldn't reach the summit box. Try again.")));
+  fb.patch(`teams/${S.code}/round/prize`, v).catch(() =>
+    toast(tt("Couldn't reach the mountain. Check your connection."))
+  );
 }
 
 // The panel while the ceremony runs (null before it, and once it's over: the summit's own card shows then).
 export function rewardView(t) {
   const P = prizeOf(t);
   if (!P) return null;
-  const s = clawStage(P, now());
+  const s = prizeStage(P, now());
   if (s.st === "done") return null;
-  const R = roles(t, s),
+  const ids = memberIds(t),
     other = id => esc(nameOf(id)),
     mine = P.items?.[S.uid],
-    tv = TV();
-  let title = tt("The summit cache"),
+    tv = TV(),
+    bird = tt(BIRDS[birdOf(FX.theme)].name);
+  let title = tt("A gift from the mountain"),
     sub = "",
     acts = "";
-  if (s.st === "none" || s.st === "arrive") sub = tt("Something glints in the cairn…");
-  else if (s.st === "coin") {
-    sub = tt("An old summit box, left by the last team up. Its latch is frozen shut.");
-    if (!tv && R.pay) acts = `<button class="btn rope" id="coinBtn">${tt("Knock the latch open")}</button>`;
-    else sub += " " + tt("{name} is opening it.", { name: other(R.payer) });
-  } else if (s.st === "aim") {
-    sub = tt("The latch is open.");
-    if (!tv && R.steer)
-      acts = `<button class="btn rope holdbtn" data-hold="lower"><i></i><span>${tt("Lift the lid")}</span></button>`;
-    else sub += " " + tt("{name} lifts the lid.", { name: other(R.steerer) });
-  } else if (s.st === "grab" || s.st === "rattle") sub = tt("Two bundles, one for each of you.");
+  if (s.st === "none") sub = tt("Something is flying in…");
+  else if (s.st === "fly") sub = tt("A {bird} is bringing you something!", { bird });
   else if (s.st === "open") {
-    title = tt("Untie them together!");
-    const waiting = R.ids.filter(id => P.items?.[id] && !P.open?.[id]);
+    title = tt("Untie it together!");
+    const waiting = ids.filter(id => P.items?.[id] && !P.open?.[id]);
     if (mine && !P.open?.[S.uid] && !tv) {
-      sub = tt("Hold to untie your bundle.");
+      sub = tt("Hold to untie your end of the ribbon.");
       acts = `<button class="btn rope holdbtn" data-hold="twist"><i></i><span>${tt("Untie")}</span></button>`;
     } else sub = tt("Waiting for {name}.", { name: waiting.map(other).join(tt(" and ")) });
   } else {
     title = tt("Your prizes");
-    sub = R.ids
+    sub = ids
       .filter(id => P.items?.[id])
       .map(id => prizeLine(id, P.items[id]))
       .join("");
@@ -156,7 +140,7 @@ function prizeLine(id, pr) {
   return `<div class="prize"><b>${esc(nameOf(id))}</b><span>${esc(tt(it.name))}</span><em style="--rc:${RARITY_COLOR[pr.rarity]}">${tt(RARITY_NAME[pr.rarity])}</em>${pr.dup ? `<small>${tt("Duplicate")}</small>` : `<span class="chip0 new">${tt("New")}</span>`}</div>`;
 }
 
-// The panel's buttons: the latch is a tap; Lift and Untie are held.
+// The panel's buttons: Untie is held.
 export function wireReward(t) {
   const P = prizeOf(t),
     panel = document.querySelector("#panel");
@@ -164,10 +148,6 @@ export function wireReward(t) {
   panel.querySelector("#wardBtn")?.addEventListener("click", () => {
     sfx("nav");
     openWardrobe();
-  });
-  panel.querySelector("#coinBtn")?.addEventListener("click", () => {
-    sfx("pop");
-    if (P.coin == null) send(P, { coin: now() });
   });
   panel.querySelectorAll("[data-hold]").forEach(b =>
     b.addEventListener("pointerdown", ev => {
@@ -182,7 +162,7 @@ function letGo() {
   if (!RW.hold) return;
   const h = RW.hold;
   RW.hold = null;
-  if (h.kind === "twist") CA.hold[S.uid] = 0;
+  if (h.kind === "twist") DL.hold[S.uid] = 0;
   h.el.style.removeProperty("--k");
 }
 for (const e of ["pointerup", "pointercancel", "blur"]) (e === "blur" ? window : document).addEventListener(e, letGo);
@@ -190,22 +170,12 @@ for (const e of ["pointerup", "pointercancel", "blur"]) (e === "blur" ? window :
 function holding(ts) {
   const h = RW.hold;
   if (!h) return;
-  const dt = Math.min(0.1, (ts - h.last) / 1000),
-    held = ts - h.at,
+  const held = ts - h.at,
     P = h.P;
   h.last = ts;
-  if (h.kind === "lower") {
-    const k = held / LIFT_MS;
-    h.el.style.setProperty("--k", Math.min(1, k));
-    if (k >= 1) {
-      RW.hold = null;
-      sfx("pop");
-      if (!P.drop) send(P, { drop: { t: now(), x: 0.5 } });
-      return;
-    }
-  } else if (h.kind === "twist") {
+  if (h.kind === "twist") {
     const k = held / UNTIE_MS;
-    CA.hold[S.uid] = Math.min(1, k);
+    DL.hold[S.uid] = Math.min(1, k);
     h.el.style.setProperty("--k", Math.min(1, k));
     if (k >= 1) {
       RW.hold = null;

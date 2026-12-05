@@ -14,7 +14,7 @@ import { tone } from "./climber-pose.js";
 // in the title screen's 5-pixel font, on a square post that pokes up behind it. `post` is how far the board's right
 // end is from the post, `h` the post's height from the ground to the top of the board; snow caps both when asked.
 // Returns the picture and where the post's foot is in it.
-function signpost(text, h, o = {}) {
+export function signpost(text, h, o = {}) {
   const key = text + "|" + h + "|" + (o.snow ? 1 : 0) + "|" + (o.post ?? "");
   let S = (FX.signs || (FX.signs = new Map())).get(key);
   if (S) return S;
@@ -56,7 +56,7 @@ function signpost(text, h, o = {}) {
   return S;
 }
 // (stood with the post's foot at x, on the ground at y)
-function drawSign(g, S, x, y) {
+export function drawSign(g, S, x, y) {
   g.drawImage(S.c, x - S.fx, y - S.h + 1);
 }
 // a pennant on the breeze: w by h pixels, four frames of a wave running along it, lit where it lifts
@@ -313,30 +313,6 @@ export function baseLayer(ox = FX.ox, w = FX.vw) {
   if (ART.props.crate) prop(g, "lantern", X(-287), Y(1 - ART.props.crate.height + 1));
   prop(g, "pot", X(-314), Y(1));
   return (FX.base = { c, x0, y0, ox, w });
-}
-// the summit's cairn in the middle of the crown, between the two climbers' spots, with the team's flag planted in its
-// top; a signpost down the left ridge. (The cache at the cairn's foot is the prize's: js/scene/cache.js)
-export const CAIRN_X = SX + 32;
-const CAIRN = new Image();
-CAIRN.src = asset("assets/cache/cairn.png");
-export function drawSummit(g, t, ox, oy) {
-  const fx = CAIRN_X,
-    gy = R0(peakTop(fx)) + 1,
-    fc = FX.flagC || C.red,
-    F = pennant(15, 9, fc, "summit" + fc),
-    ch = CAIRN.complete && CAIRN.naturalWidth ? CAIRN.height : 0,
-    fy = gy - Math.max(0, ch - 3);
-  // (the pole first, so the cairn's top stones hold it)
-  rect(g, fx + ox - 1, fy - 36 + oy, 3, 37, INK);
-  rect(g, fx + ox, fy - 35 + oy, 1, 35, C.metal);
-  dot(g, fx + ox, fy - 37 + oy, INK);
-  g.drawImage(F[RM.matches ? 0 : Math.floor(t * 6) % 4], fx + 2 + ox, fy - 37 + oy);
-  if (ch) g.drawImage(CAIRN, R0(fx - CAIRN.width / 2) + ox, gy - ch + oy);
-  // the sign's post stands on the ridge just in from the cliff edge (which leans right near the top), and its board
-  // reaches out left over the drop so it never hides the flag
-  const sx = Math.max(SX - 62, rockEdge(TOPY) + 6),
-    sy = R0(peakTop(sx));
-  drawSign(g, signpost(tt("SUMMIT"), 18, { snow: !FX.noSnow, post: 6 }), sx + ox, sy + oy);
 }
 // the route's hardware: a steel hanger bolted to the rock every few holds all the way up, and on the ones between
 // the two climbers a quickdraw (a carabiner on the bolt, a short red sling, and the carabiner the rope runs through)

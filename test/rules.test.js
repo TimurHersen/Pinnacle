@@ -264,12 +264,11 @@ test("prize: drawn at the summit for both climbers, keyed by the summit",()=>{
   const t=team();t.exp.run={g:7,mapDone:0};const P=g.newPrize(t,1000,seq([0.5]));
   assert.equal(P.key,"ABC123:"+t.exp.n);assert.equal(P.t0,1000);assert.deepEqual(Object.keys(P.items).sort(),["a","b"]);
   for(const v of Object.values(P.items))assert.notEqual(v.rarity,"common");});
-test("claw: the ceremony's stages follow the players' moves, the same on every device",()=>{
-  const C=g.CLAW,P={t0:0,items:{a:{},b:{}}},at=(s)=>g.clawStage(P,s*1000).st;
-  assert.equal(at(1),"arrive");assert.equal(at(C.arrive+30),"coin","waits for the coin");
-  P.coin=10000;assert.equal(at(12),"aim");assert.equal(at(500),"aim","waits for the drop");
-  P.drop={t:20000,x:0.5};assert.equal(at(21),"grab");assert.equal(at(20+C.grab+1),"rattle");
-  assert.equal(at(20+C.grab+C.rattle+60),"open","waits for both to twist");
+test("prize delivery: the bird's flight, then both untie, the same on every device",()=>{
+  const C=g.PRIZE,P={t0:0,items:{a:{},b:{}}},at=(s)=>g.prizeStage(P,s*1000).st;
+  assert.equal(at(-1),"none");assert.equal(at(1),"fly");assert.equal(at(C.land+30),"open","waits for both to untie");
   P.open={a:40000};assert.equal(at(41),"open","one alone isn't enough");
-  P.open.b=42000;assert.equal(at(43),"reveal");assert.equal(at(42+C.reveal+1),"leave");assert.equal(at(42+C.reveal+C.leave+1),"done");});
+  P.open.b=42000;assert.equal(at(43),"reveal");assert.equal(at(42+C.reveal+1),"leave");assert.equal(at(42+C.reveal+C.leave+1),"done");
+  const Q={t0:0,items:{a:{}},open:{a:1000}};assert.equal(g.prizeStage(Q,(C.land-1)*1000).st,"fly","not before the bundle lands");
+  assert.equal(g.prizeStage(Q,(C.land+0.5)*1000).st,"reveal","untied early, it opens as it lands");});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);

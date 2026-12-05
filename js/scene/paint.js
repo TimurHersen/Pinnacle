@@ -16,17 +16,17 @@ import {
   drawCamp,
   drawHook,
   drawPoofs,
-  drawSummit,
   drawTentRise,
   holds,
   hookXY,
   pennant,
   prop
 } from "./camp-art.js";
+import { drawSummit, summitBottom } from "./summit-draw.js";
 import { stepAmbient } from "./loop.js";
 import { HEAD, updateCam } from "./camera.js";
 import { DIR } from "./director.js";
-import { drawCache } from "./cache.js";
+import { drawDelivery } from "./delivery.js";
 // the rope's path for this frame. The climbers are placed first (drawn with nothing painted), so the rope starts from
 // the harness exactly where this frame puts it, never a frame behind. It runs from the second's harness up through
 // the hooks clipped between the two (and one just above a leader who has dropped onto it) to the leader's harness:
@@ -375,7 +375,7 @@ export function paintView(t, c, ox0, w, h, pane) {
     const y = -ix * HS;
     if (y > vy0 - 70 && y < vy1 + 30) drawCamp(g, kk, y, t, ox, oy);
   }
-  if (vy0 < TOPY + 60) drawSummit(g, t, ox, oy);
+  if (vy0 < summitBottom()) drawSummit(g, t, ox, oy);
   // birds cross in front of the mountain (drawn after all of it, the wall and the valley's ranges too, so they never
   // pass behind or into the rock), and behind the climbers
   for (const b of FX.birds)
@@ -420,7 +420,7 @@ export function paintView(t, c, ox0, w, h, pane) {
   if (FX.night > 0) drawNight(g, w, h, t, ox, oy);
   if (FX.storm > 0.01) drawStorm(g, w, h, t);
   drawParts(g, ox, oy, t); // (after the night, so the sleepers' z's stay bright)
-  drawCache(g, t, ox, oy); // (the summit prize: js/scene/cache.js)
+  drawDelivery(g, t, ox, oy); // (the summit prize: js/scene/delivery.js)
 }
 // a storm on the wall (a wall event): the light goes grey and rain drives across in slanting streaks
 function drawStorm(g, w, h, t) {

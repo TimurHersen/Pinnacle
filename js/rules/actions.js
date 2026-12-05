@@ -26,8 +26,10 @@ import { TV } from "../ui/lobby.js";
 import { profile } from "./profile.js";
 import { sfx } from "../audio/sfx.js";
 /* ============================== ACTIONS ============================== */
-// how long after the summit is reached the prize machine starts coming down (ms)
-export const PRIZE_AFTER = 5000;
+// how long after the summit is reached the bird sets off with the prize (ms): after both have stepped up and the
+// "top of the world" banner (about 2.7 s) has gone,
+// so the bird is the next thing that happens rather than one more thing at once
+export const PRIZE_AFTER = 9000;
 export async function guarded(fn) {
   if (S.acting) return;
   S.acting = true;

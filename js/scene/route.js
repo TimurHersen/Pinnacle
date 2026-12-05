@@ -4,7 +4,8 @@ import { geoAlt, posOf } from "../rules/route.js";
 import { lookOf } from "../ui/render.js";
 import { FX, HS, IDX_C1, IDX_C2, IDX_TOP, WK, WY } from "./state.js";
 import { R0, hash } from "./pixels.js";
-import { SX, campDX, peakTop, rockEdge } from "./cliff.js";
+import { SX, campDX, peakTop, rockEdge, summitAt } from "./cliff.js";
+import { SUM, hasSummit } from "./summit.js";
 /* ---------- route geometry: lanes, holds, bolts and where climbers rest ----------
    The route runs up the cliff's left edge, seen side-on: holds sit on the edge, so a climber hangs in the open
    air beside the rock. Option B of each fork takes a crack a few pixels in from the edge. */
@@ -28,7 +29,8 @@ export function restSpot(i, m) {
   // (the top: the leader, first up, walks on to the far spot and the second stops by the edge, so nobody passes
   // anybody; far enough apart that the two, facing each other, never overlap)
   if (i >= IDX_TOP) {
-    const x = m ? SX + 2 : SX + 94;
+    // (on a map's own summit painting, the two spots chosen for it)
+    const x = hasSummit() ? summitAt()[0] + SUM.def.rest[m ? 0 : 1] : m ? SX + 2 : SX + 94;
     return { x, y: R0(peakTop(x)) + 2 };
   }
   return null;

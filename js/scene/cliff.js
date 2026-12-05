@@ -1,6 +1,7 @@
 import { CHK, FX, HS, IDX_C1, IDX_C2, TOPY } from "./state.js";
 import { C, R0, clamp, fbm, hash, mk, smooth } from "./pixels.js";
 import { ART } from "./art.js";
+import { SUM, hasSummit, summitRightEnd, summitTop } from "./summit.js";
 /* ---------- the cliff: granite blocks, moss low down, snow high up, painted once per chunk ---------- */
 // how high up the wall a point is, 0 to 1 (moved by the mountain's snow line: snow lower on the harder mountains)
 export const uOf = y => clamp(y / TOPY + (FX.snow || 0), 0, 1);
@@ -26,14 +27,15 @@ export const edgeL = y =>
 export function rockEdge(y) {
   return edgeL(y) + FACE[stageAt(y)];
 }
-// the summit: a peak, not a roof. A gentle ridge rises from where the climbers top out to a small flat crown, where
-// the two stand either side of the cairn (route.js restSpot), and the far side drops away steeply, so the top reads as
-// a point against the sky. CROWN is the crown's span from SX.
+// the summit: a peak, not a roof. A map with its own summit painting (js/scene/summit.js) stands on that painting's
+// top; the others on a drawn one: a gentle ridge rising from where the climbers top out to a small flat crown, where
+// the two stand either side of the cairn (route.js restSpot), and the far side dropping away steeply, so the top reads
+// as a point against the sky. CROWN is the crown's span from SX.
 export const SX = 64 + FACE[2],
   CROWN = [-6, 108],
   // (the slopes are broken into small steps and bulges, so they read as rock and snow, not a ruled line)
   rough = x => Math.round(Math.sin(x * 0.23) * 1.4 + Math.sin(x * 0.071 + 1.3) * 2.2),
-  peakTop = x =>
+  drawnTop = x =>
     TOPY -
     26 +
     (x < SX + CROWN[0]
@@ -42,6 +44,19 @@ export const SX = 64 + FACE[2],
         ? (x - SX - CROWN[1]) * 1.05 + Math.max(0, rough(x))
         : 0) +
     (hash(x >> 2, 77) < 0.5 ? 0 : 1);
+// (past the painting's right end its far slope carries on down, a little steeper than the drawn peak's)
+export const peakTop = x => {
+  if (hasSummit()) {
+    const [ax, ay] = summitAt(),
+      y = summitTop(Math.floor(x) - ax);
+    if (y != null) return ay + y;
+    const e = summitRightEnd();
+    if (e && x >= ax + e[0]) return ay + e[1] + (x - ax - e[0]) * 1.3;
+  }
+  return drawnTop(x);
+};
+// the summit painting's top-left corner in the world
+export const summitAt = () => [SX + SUM.def.at[0], TOPY + SUM.def.at[1]];
 // granite as irregular slabs: a jittered Voronoi grid (cells a little wider than tall), each cell lit along its
 // upper-left rim and shaded along its lower-right one, with dark cracks between cells; moss or snow on the tops
 export function rockAt(wx, wy) {

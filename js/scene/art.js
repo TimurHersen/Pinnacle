@@ -1,6 +1,7 @@
 import { asset } from "../core/base.js";
 import { FX, TOPY } from "./state.js";
 import { R0, clamp, lerp, mk, rect } from "./pixels.js";
+import { loadSummit } from "./summit.js";
 
 /* ---------- generated art (PixelLab): the valley backdrop, a near treeline and two granite textures ----------
    Each loads in the background; until it has, the painted version above (and the painted rock below) stands in. */
@@ -73,6 +74,12 @@ export let loadTheme = () => {};
       src = n => asset((THEMES[id] ? THEMES[id].dir : "assets/") + n + ".png");
     FX.noSnow = !th.snow;
     FX.wallTile = th.wall === "tile" ? th : null;
+    // (its summit painting, if it has one: the wall is repainted under it once it's in, since the ground has changed)
+    loadSummit(THEMES[id] ? id : null, () => {
+      if (ok()) return;
+      FX.chunks.clear();
+      FX.chunkGen = (FX.chunkGen || 0) + 1;
+    });
     load(src("valley"), im => {
       if (ok()) return;
       const p = pixels(im);
