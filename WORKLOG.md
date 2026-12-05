@@ -20,6 +20,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now: **the owner's three gameplay notes** (gear not discoverable, too much text, weak feedback on a right
+    answer). Files: js/ui/panels.js, js/ui/tips.js, js/scene/director.js, css (a new feedback file), js/lang/tr.js.
 
 ## State (2026-11-28)
 
