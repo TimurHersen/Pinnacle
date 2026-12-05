@@ -13,7 +13,7 @@ import { applyLead, idxOf, leadOf, mateIdx, rigOfId, rigTargets, setOwn } from "
 import { LOOK, REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
 import { setWear } from "./dress.js";
 import { ROPE } from "./rope.js";
-import { pebbles, pop, puff } from "./effects.js";
+import { pebbles, pop, puff, sparkle } from "./effects.js";
 import { ensureScene } from "./loop.js";
 import { caption, confetti, title } from "./overlays.js";
 import {
@@ -102,6 +102,21 @@ async function runEvent(exp, o, t) {
       if (other.r.mode === "climb") other.r.jolt(8);
     }
     if (!(await wait(950))) return;
+  }
+  // a right answer that climbs gets its own moment, as a fall gets "WHOOPS!": sparks round each climber going up, and,
+  // when nobody fell, a card (camps and the summit have their own arrivals)
+  const goers = who.filter(w => w.x.ok && w.x.to > w.x.from);
+  for (const w of goers) sparkle(w.r);
+  if (goers.length && !who.some(w => w.x.fall) && !o.arrived) {
+    const both = goers.length > 1,
+      cheer = [tt("NICE!"), tt("GREAT!"), tt("SPOT ON!"), tt("YES!")],
+      tg = T.get(goers[0].r);
+    // (both climbing: their heights differ, so the card says only that; one: where they are going)
+    title(
+      both ? tt("BOTH RIGHT!") : cheer[(t.round.id || 0) % cheer.length],
+      both ? "" : tt("Up to {alt} m", { alt: fmt(mAlt(exp, (tg * HS) / WK + ALT.base)) }),
+      "good"
+    );
   }
   const side = [];
   for (const w of who.filter(w => w.x.fall)) {

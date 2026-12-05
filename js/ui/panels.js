@@ -136,10 +136,15 @@ export function answerView(t, mine) {
   // each a pixel-art item in a pack slot, its count on the corner and its name below
   const gearImg = k => `<i class="gslot"><img class="gimg" src="${asset(`assets/ui/gear-${k}.png`)}" alt=""></i>`;
   const hookHere = (e.hooks || []).includes(pos) && pos > (e.anchor || 0);
-  const gear = `<div class="qgear">
-    <button class="gbtn ${hookHere ? "on" : ""}" id="hookBtn" aria-label="${hookHere ? tt("A hook is clipped here") : tt("Clip a hook here, {n} left", { n: e.rope })}" title="${tt("Clip a hook into the wall where you hang: a fall then stops here, not at the last camp")}" ${canHook(e, S.uid) ? "" : "disabled"}>${gearImg("hook")}<span>${hookHere ? tt("Clipped") : tt("Hook")}</span><b>${e.rope}</b></button>
+  // the gear asks to be noticed: the row bobs until this player has used any of it, and a piece glows when it
+  // would help now: the hint on a hard question, the hook when a fall would cost two pitches or more
+  const below = Math.max(e.anchor || 0, ...(e.hooks || []).filter(h => h <= pos)),
+    nudgeHook = !hookHere && canHook(e, S.uid) && pos - below >= 2,
+    nudgeHint = q.tier >= 3 && e.scout > 0 && !r.scout;
+  const gear = `<div class="qgear ${LS.get("gearUsed", false) ? "" : "fresh"}">
+    <button class="gbtn ${hookHere ? "on" : ""} ${nudgeHook ? "nudge" : ""}" id="hookBtn" aria-label="${hookHere ? tt("A hook is clipped here") : tt("Clip a hook here, {n} left", { n: e.rope })}" title="${tt("Clip a hook into the wall where you hang: a fall then stops here, not at the last camp")}" ${canHook(e, S.uid) ? "" : "disabled"}>${gearImg("hook")}<span>${hookHere ? tt("Clipped") : tt("Hook")}</span><b>${e.rope}</b></button>
     <button class="gbtn" id="chalkBtn" aria-label="${tt("Chalk, {n} left", { n: e.chalk })}" title="${tt("Chalk: wipes out two wrong answers")}" ${e.chalk > 0 && !r.cut && r.order.length > 3 ? "" : "disabled"}>${gearImg("chalk")}<span>${tt("Chalk")}</span><b>${e.chalk}</b></button>
-    <button class="gbtn" id="scoutBtn" aria-label="${tt("Hint, {n} left", { n: e.scout })}" title="${tt("Hint: a clue for this question")}" ${e.scout > 0 && !r.scout ? "" : "disabled"}>${gearImg("hint")}<span>${tt("Hint")}</span><b>${e.scout}</b></button></div>`;
+    <button class="gbtn ${nudgeHint ? "nudge" : ""}" id="scoutBtn" aria-label="${tt("Hint, {n} left", { n: e.scout })}" title="${tt("Hint: a clue for this question")}" ${e.scout > 0 && !r.scout ? "" : "disabled"}>${gearImg("hint")}<span>${tt("Hint")}</span><b>${e.scout}</b></button></div>`;
   const hint = r.scout
     ? `<div class="hint"><b>${r.free ? tt("Calm spell, a free hint") : tt("Hint")}:</b> ${esc(q.hint)}</div>`
     : "";
@@ -262,11 +267,11 @@ export function revealView(t) {
         `<div class="result wait"><div><b class="dots">${o.jerk ? tt("The rope goes tight") : tt("Testing the holds")}</b></div></div>`
     );
   // (shown as the climb starts, so an arrival is told as the push to it: the scene then shows them getting there)
-  const oc =
+  let oc =
     o.arrived === "summit"
-      ? ["good", ICON.flag, tt("Both right! Up to the summit."), tt("Watch them top out.")]
+      ? ["good", ICON.flag, tt("Both right! Up to the summit."), ""]
       : o.arrived
-        ? ["good", ICON.tent, tt("Both right! Up to {camp}.", { camp: tt(o.arrived) }), tt("Time to make camp.")]
+        ? ["good", ICON.tent, tt("Both right! Up to {camp}.", { camp: tt(o.arrived) }), ""]
         : outcomeOf(t, S.uid, o);
   if (TV()) {
     const rows = o.arrived
@@ -284,7 +289,17 @@ export function revealView(t) {
         `${q.x ? `<p class="fact">${esc(q.x)}</p>` : ""}<p class="note">${atCamp ? tt("Press Make camp on a phone.") : atTop ? tt("Press Stand on top on a phone.") : `${tt("Next question")}<span id="nextIn"></span>`}</p>`
     );
   }
-  const other = pid && !o.arrived ? outcomeOf(t, pid, o) : null;
+  let other = pid && !o.arrived ? outcomeOf(t, pid, o) : null;
+  // (fewer words under a right answer: the scene's card already says the new height, and when both climbed the
+  // partner's line would only repeat this one)
+  if (!TV() && !o.arrived && mine.ok && mine.to > mine.from) {
+    oc = [...oc];
+    oc[3] = "";
+    if (other && other[2] === oc[2]) {
+      oc[2] = tt("Both right! Up a pitch.");
+      other = null;
+    }
+  }
   const them = s => (LANG === "en" ? s.replace(/ you\b/, " them") : s);
   if (!sus)
     say(
@@ -308,7 +323,7 @@ export function revealView(t) {
     t,
     head +
       sum +
-      `<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b><span>${oc[3]}</span></div></div>
+      `<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b>${oc[3] ? `<span>${oc[3]}</span>` : ""}</div></div>
    ${ptsLine(t, o)}
    ${other ? `<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${them(other[2])}</p>` : ""}
    ${q.x ? `<p class="fact">${esc(q.x)}</p>` : ""}

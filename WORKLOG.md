@@ -20,8 +20,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
-  - Now: **the owner's three gameplay notes** (gear not discoverable, too much text, weak feedback on a right
-    answer). Files: js/ui/panels.js, js/ui/tips.js, js/scene/director.js, css (a new feedback file), js/lang/tr.js.
 
 ## State (2026-11-28)
 
@@ -47,9 +45,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Open
 
-- **Owner's gameplay notes (2026-12-05, playing on a phone)**: the helping items (hook, chalk, hint) aren't
-  discoverable; at times there is too much text on screen (e.g. the summit reveal); some actions, like a right
-  answer, want stronger feedback. Start of `.claude/skills/pinnacle-gameplay-review`.
+- **Owner's gameplay notes (2026-12-05)**: first fixes are live (code=167, see the Log). The gameplay review should
+  check whether they are enough: whether players now find and use the gear, and what text can still go.
+- Known before 2026-12-05: `tools/qa/play.js 3 phone 0 10` flags a real wall jump (lumberjack 18.7 px,
+  `climb/wall/climb,10 -> 9`, about 33 s in). Not yet looked into.
 - Sound: the owner to listen through a climb and give notes per sound (`art/sfx/INVENTORY.md` names each one).
 - Aurora Reach has no question theme (every other map has one). Owner to choose: a theme (Weather?) or keep mixed.
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
@@ -64,6 +63,19 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-05 — the gear speaks up, fewer words, a right answer lands (code=167; Session 3)
+
+From the owner's notes after playing on a phone.
+- **Gear**: the names are bigger, and the slots bob until this player first uses any gear. A slot glows gold when it
+  would help now (the hint on a hard question, the hook two or more pitches above the last catch). One first-climb tip
+  now explains all three items and lights up the gear row while it is up (it replaces the hook-only tip).
+- **Fewer words**: under a right answer the height line is gone (the scene shows it), and when both climbers got it
+  right one line says so instead of two. "Watch them top out." and "Time to make camp." are gone.
+- **A right answer lands**: gold sparks burst round each climber going up, and a card ("NICE!", "GREAT!",
+  "SPOT ON!", "YES!", or "BOTH RIGHT!") is the answer to "WHOOPS!". The result line bounces in and the right
+  answer flashes. Under reduced motion the movement is left out. Files: css/feedback.css (new), panels.js, tips.js,
+  director.js, effects.js.
 
 ### 2026-12-05 — "the gameplay review" saved as a skill (Session 3)
 

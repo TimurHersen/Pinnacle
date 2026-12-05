@@ -9,7 +9,7 @@ import { viewMap } from "./map-panel.js";
 import { sfx } from "../audio/sfx.js";
 import { DIR } from "../scene/director.js";
 /* ============================== FIRST CLIMB TIPS ==============================
-   The first time each thing matters, a short tip points at it: the map, the answers and Lock in, the hook, the
+   The first time each thing matters, a short tip points at it: the map, the answers and Lock in, the gear, the
    result, the rope, the radio, a camp, a hook clipped. Each shows once on this device (and never on the big screen);
    "Got it" moves on, "Skip tips" turns them all off. They wait for the panel to settle, and never cover the answers. */
 const TIPS = [
@@ -28,16 +28,16 @@ const TIPS = [
     text: tt("Tap an answer, then Lock in. Your partner answers too, in secret. Right climbs a pitch; wrong falls.")
   },
   {
-    id: "hook",
+    id: "gear",
     when: t =>
       t.round.phase === "answer" &&
       now() > t.round.startedAt + 600 &&
       !S.answers[S.uid] &&
       !$("#hookBtn")?.disabled &&
       S.tipsSeen.has("answer"),
-    at: "#hookBtn",
+    at: "#panel .qgear",
     text: tt(
-      "Not sure? Clip a hook. It stays in the wall where you are, and a fall stops at it instead of at the last camp."
+      "Your gear, for any question: a Hook stops a fall where you hang, Chalk wipes out two wrong answers, a Hint gives a clue. The number is how many you have left."
     )
   },
   {
@@ -75,16 +75,23 @@ const TIPS = [
 ];
 S.tipsSeen = new Set(LS.get("tips", []));
 S.tipsOff = LS.get("tipsOff", false);
+// the thing a tip points at is marked while the tip is up, so it can light up (see css/feedback.css): a tip that
+// has to sit away from its target still draws the eye there
+function unmark(keep) {
+  document.querySelectorAll(".coached").forEach(x => x !== keep && x.classList.remove("coached"));
+}
 export function coach(t) {
   const el = $("#coach");
   if (TV() || S.tipsOff || !t) {
     if (el) el.hidden = true;
+    unmark();
     return;
   }
   if (S.tip && !S.tip.when(t)) S.tip = null; // (the moment passed: the tip goes, and comes back next time)
   if (!S.tip) S.tip = TIPS.find(x => !S.tipsSeen.has(x.id) && x.when(t)) || null;
   if (!S.tip) {
     if (el) el.hidden = true;
+    unmark();
     return;
   }
   // (a tip already up is only kept in place; a new one waits half a second for the panel to settle)
@@ -127,6 +134,7 @@ function placeTip(tip) {
       LS.set("tips", [...S.tipsSeen]);
       S.tip = null;
       el.hidden = true;
+      unmark();
       if (S.team) coach(S.team);
     };
     el.querySelector(".cskip").onclick = () => {
@@ -134,9 +142,12 @@ function placeTip(tip) {
       LS.set("tipsOff", true);
       S.tip = null;
       el.hidden = true;
+      unmark();
     };
   }
   el.hidden = false;
+  unmark(target);
+  target.classList.add("coached");
   // it never covers the question: for something in the question panel it sits over the climb, just above the panel
   // (on a phone) or beside the column (on a wide screen), its arrow pointing at the thing; otherwise above or below it
   const r = target.getBoundingClientRect(),

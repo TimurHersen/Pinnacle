@@ -26,6 +26,7 @@ import { lbFill } from "../net/leaderboards.js";
 import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
+import { LS } from "../core/store.js";
 export function wirePanel(t) {
   const r = t.round,
     P = $("#panel");
@@ -68,17 +69,21 @@ export function wirePanel(t) {
     if (v?.bonus) campPick(v.bonus);
   });
   if (r.phase !== "answer") return;
+  // (once any gear has been used, the gear row stops bobbing for attention: see answerView)
   P.querySelector("#hookBtn")?.addEventListener("click", () => {
     sfx("clip");
     useHook();
+    LS.set("gearUsed", true);
   });
   P.querySelector("#chalkBtn")?.addEventListener("click", () => {
     sfx("hint");
     useChalk();
+    LS.set("gearUsed", true);
   });
   P.querySelector("#scoutBtn")?.addEventListener("click", () => {
     sfx("hint");
     useScout();
+    LS.set("gearUsed", true);
   });
   P.querySelectorAll(".qopt[data-i]").forEach(b =>
     b.addEventListener("click", () => {

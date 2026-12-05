@@ -34,6 +34,14 @@ export function pebbles(r) {
       m: 1.8
     });
 }
+// a right answer: gold sparks burst out round the climber's chest and drift down (the scene's answer to "WHOOPS!")
+export function sparkle(r) {
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 + Math.random() * 0.3,
+      v = 30 + Math.random() * 26;
+    emit({ k: "spark", x: r.N.x, y: r.N.y - 34, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 12, g: 30, l: 1.3, m: 1.3 });
+  }
+}
 export function pop(r, text) {
   if (RM.matches) return;
   FX.pops.push({ x: r.N.x, y: r.N.y - 58, text, t: 0 });
@@ -93,6 +101,17 @@ export function drawParts(g, ox, oy, t) {
     else if (p.k === "conf") {
       const f = Math.floor(t * 9 + p.ph) % 4;
       rect(g, x, y, f === 1 ? 1 : 2, f === 3 ? 1 : 2, p.c);
+    }
+    // (a spark is a little plus while it is bright, then a single cream pixel as it fades)
+    else if (p.k === "spark") {
+      if (a > 0.6) {
+        rect(g, x - 2, y, 5, 1, C.gold);
+        rect(g, x, y - 2, 1, 5, C.gold);
+        rect(g, x, y, 1, 1, C.cream);
+      } else if (a > 0.3) {
+        rect(g, x - 1, y, 3, 1, C.gold);
+        rect(g, x, y - 1, 1, 3, C.gold);
+      } else rect(g, x, y, 1, 1, C.cream);
     } else rect(g, x, y, 2, 2, "#6e6a62");
   }
   for (const p of FX.pops) {
