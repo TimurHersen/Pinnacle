@@ -68,6 +68,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-06 — the map jeep finishes one leg before the next (code=175; Session 3)
+If the team moved on again while the jeep was still driving (two results arriving close together), the move was
+marked seen at once, so when the first drive ended the jeep jumped to the newest stop. Now a stop is only marked seen
+when the jeep gets there, and it then drives on to wherever the team is now (js/ui/map-road.js).
+
 ### 2026-12-06 — Emberlands wide: the jeep follows the volcano road (code=174; Session 3)
 The jeep drove diagonally across two lava streams from Obsidian to Emberheart and cut a loop of the volcano road,
 whose colour wasn't in the map's dirt list. Now it fords one thin stream where it runs narrowest, then follows the

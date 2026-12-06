@@ -33,12 +33,13 @@ export function roadSet(t, mi, shape, T, calm) {
     k = mi + "|" + shape;
   sheet();
   if (!J || J.k !== k) J = { k, dust: [], reveal: 1, hx: 0, hy: 1, drive: null };
-  Object.assign(J, { t, mi, road, P });
-  if (!P.open) return;
-  const key = "mapseen." + S.code + "." + mi,
-    seen = LS.get(key, null),
+  const key = "mapseen." + S.code + "." + mi;
+  Object.assign(J, { t, mi, shape, road, P, key });
+  // (while it drives, a further move waits: the jeep goes on from where it stops, see roadDraw)
+  if (!P.open || J.drive) return;
+  const seen = LS.get(key, null),
     here = P.at || "camp";
-  if (!J.drive && seen !== here && P.pos >= 0 && !calm) {
+  if (seen !== here && P.pos >= 0 && !calm) {
     let from = stopIndex(road, seen);
     if (seen == null || (seen !== "camp" && from < 0) || from >= P.pos) from = P.pos - 1;
     const pts = drive(road, from, P.pos),
@@ -47,10 +48,12 @@ export function roadSet(t, mi, shape, T, calm) {
       cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const len = cum[cum.length - 1];
     if (len > 4) {
-      J.drive = { pts, cum, len, from, t0: T + 0.7, dur: Math.max(1.6, Math.min(9, 1 + len / SPEED)) };
+      J.drive = { pts, cum, len, from, here, t0: T + 0.7, dur: Math.max(1.6, Math.min(9, 1 + len / SPEED)) };
       J.reveal = 0;
       const [hx, hy] = heading(pts, 0);
       Object.assign(J, { hx, hy });
+      // (where it is going is only marked as seen when it gets there, so a closed map drives it again next time)
+      return;
     }
   }
   LS.set(key, here);
@@ -154,7 +157,10 @@ export function roadDraw(g, dt, T, calm) {
       J.started = false;
       puff(x, y, 10, 18);
       sfx("pin");
-      document.querySelector("#world .wpin.nx.wait")?.classList.replace("wait", "arrive");
+      // (it has arrived; if the team moved on again meanwhile, it sets off for there; else the next stop's card shows)
+      LS.set(J.key, D.here);
+      roadSet(J.t, J.mi, J.shape, T, calm);
+      if (!J.drive) document.querySelector("#world .wpin.nx.wait")?.classList.replace("wait", "arrive");
     }
   } else {
     const at = P.at ? road.at[P.at] : road.camp;
