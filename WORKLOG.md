@@ -68,6 +68,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-06 — Emberlands wide: the jeep follows the volcano road (code=174; Session 3)
+The jeep drove diagonally across two lava streams from Obsidian to Emberheart and cut a loop of the volcano road,
+whose colour wasn't in the map's dirt list. Now it fords one thin stream where it runs narrowest, then follows the
+whole painted road (its two browns added to `dirt` in art/maps/road-knots.json). Data only; tests pass.
+
 ### 2026-12-06 — the map jeep: a PixelLab sprite driving the painted roads (code=173, art=45; Session 3)
 The owner found the first jeep wrong: drawn in code, side-on, on an overlaid road that ignored the paintings' paths.
 Now the jeep is `assets/maps/jeep.png`, made with PixelLab in the paintings' high three-quarter view: 8 facings x

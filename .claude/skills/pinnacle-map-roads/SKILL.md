@@ -46,4 +46,4 @@ Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connecti
 
 A road change changes js/data/road-paths.js: raise `window.V`. A new jeep sheet is an asset: raise `window.AV` and `?art=`.
 Known compromises (2026-12-06): wide paintings have gaps in their painted paths, crossed straight (Greenvale's lake
-shore, Jade's ford below the falls, Ember's lava streams to the volcano road); the art session could paint links in.
+shore, Jade's ford below the falls, Ember's one short lava ford below Obsidian); the art session could paint links in.
