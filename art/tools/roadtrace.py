@@ -8,9 +8,12 @@
 # along the dirt (a pixel off the dirt costs OFF times one on it, so the road crosses a tree drawn over the path but
 # never cuts across the grass; a knot [x, y, 0] is reached straight, for a stretch with no painted path). Where a map's paths are not tan (snow, rock), lay the knots closer: between them the
 # road runs straight, and js/rules/road.js smooths it.
-import json, sys, os, heapq
+import json, sys, os, heapq, shutil
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(__file__))
+from roadpaint import cost_map, hazard, paint, report, smooth  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 OFF = 14
@@ -38,7 +41,7 @@ def snap(m, p):
 def cheapest(cost, a, b):
     # Dijkstra over the pixels, 8 neighbours, within a box around the two knots (so it stays quick)
     H, W = cost.shape
-    pad = 40
+    pad = 90
     x0, x1 = max(0, min(a[0], b[0]) - pad), min(W - 1, max(a[0], b[0]) + pad)
     y0, y1 = max(0, min(a[1], b[1]) - pad), min(H - 1, max(a[1], b[1]) + pad)
     dist = {tuple(a): 0.0}
@@ -97,7 +100,8 @@ def thin(pts, eps=1.2):
 
 def trace(key, K, orders):
     m_id, shape = key.split("|")
-    a = np.asarray(Image.open(os.path.join(ROOT, f"assets/maps/{m_id}-{shape}.png")).convert("RGB")).astype(int)
+    # (traced on the painting as its artist left it, art/maps/src; the game's copy in assets/maps gets the road painted in)
+    a = np.asarray(Image.open(os.path.join(ROOT, f"art/maps/src/{m_id}-{shape}.png")).convert("RGB")).astype(int)
     # (a map whose paths aren't tan names its own: "dirt": [[r, g, b], ...] and "tol", how far a pixel may be from one)
     if isinstance(K.get("dirt"), list):
         cols = np.array(K["dirt"])
@@ -105,7 +109,10 @@ def trace(key, K, orders):
     else:
         mask = dirt(a) if K.get("dirt", True) else None
     cost = np.where(mask, 1.0, OFF) if mask is not None else None
-    cur = snap(mask, K["start"]) if mask is not None else K["start"]
+    # ("route": the road is found over the whole picture by what each pixel costs, see roadpaint.cost_map)
+    if K.get("route"):
+        cost = cost_map(a, mask if mask is not None else np.zeros(a.shape[:2], bool), hazard(a, K.get("hazards", ["water"]), K.get("water")), K)
+    cur = snap(mask, K["start"]) if mask is not None and not K.get("route") else K["start"]
     out = {"start": cur, "legs": {}}
     for sid in orders[m_id]:
         if sid not in K:
@@ -115,13 +122,27 @@ def trace(key, K, orders):
             # (a knot [x, y, 0] is reached in a straight line: across a meadow with no painted path, where the
             # search would wander onto rock that happens to be dirt-coloured)
             free = len(k) > 2 and k[2] == 0
-            k = snap(mask, k) if mask is not None and not free else [int(k[0]), int(k[1])]
-            if mask is not None and not free:
+            k = snap(mask, k) if mask is not None and not free and not K.get("route") else [int(k[0]), int(k[1])]
+            if cost is not None and not free:
                 pts += cheapest(cost, pts[-1], k)[1:]
             else:
                 pts.append(k)
-        out["legs"][sid] = thin(unspur(pts)) if mask is not None else pts
+        out["legs"][sid] = thin(unspur(pts)) if cost is not None else pts
         cur = pts[-1]
+    # (the curve the jeep drives, painted into the picture where it has no path, with bridges over water and lava)
+    haz = hazard(a, K.get("hazards", ["water"]), K.get("water"))
+    path = mask if mask is not None else np.zeros(a.shape[:2], bool)
+    curves = {sid: smooth(L, 1.0) for sid, L in out["legs"].items()}
+    report(key, curves, path, haz)
+    img = a.astype(np.uint8).copy()
+    if "paint" in K:
+        _, nb = paint(img, path, haz, list(curves.values()), K["paint"]["core"], K["paint"]["shade"])
+        print(f"  painted in, {nb} bridge(s)")
+        Image.fromarray(img).save(os.path.join(ROOT, f"assets/maps/{m_id}-{shape}.png"), optimize=True)
+    else:
+        shutil.copy(os.path.join(ROOT, f"art/maps/src/{m_id}-{shape}.png"), os.path.join(ROOT, "assets/maps"))
+    out["legs"] = {sid: [[round(x, 1), round(y, 1)] for x, y in thin(c, 0.4)] for sid, c in curves.items()}
+    out["start"] = out["legs"][orders[m_id][0]][0]
     # (on a wide painting the bottom is under the map's card on a desktop: the jeep waits a little up the road, where
     # the road first climbs above y "lift", and the first leg starts there)
     if "lift" in K:

@@ -16,5 +16,8 @@ in art/reference/onyx-description.json with edit_image (runall2.py).
 - mapgrid.py: a map painting zoomed, with a labelled grid, its road as the game drives it, the stops and the pins: to
   place road knots (the road is worked out by tools/maps/roads.mjs, from the game's own code).
 - roadtrace.py: traces each map's road along the paths painted in its pictures, from art/maps/road-knots.json, into
-  js/data/road-paths.js (see the pinnacle-map-roads skill).
+  js/data/road-paths.js, and paints the road into assets/maps/<map>-<shape>.png from the originals in art/maps/src
+  (see the pinnacle-map-roads skill).
+- roadpaint.py: used by roadtrace.py: the cost map the road is found on, the smoothing, painting the track and its
+  bridges, and the per-leg report.
 - ties.py: measures where the rope ties in on every climber frame (TIE_GEO in js/scene/climber-art.js).

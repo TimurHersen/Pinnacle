@@ -32,18 +32,33 @@ Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connecti
 
 ## Laying or moving a road
 
-1. Look at the painting zoomed with a grid: `art/tools/mapgrid.py <map> <wide|tall> [x0 y0 x1 y1]` →
-   `qa-out/grid_<map>_<shape>.png` (the road as the game drives it in yellow, stops cyan, pins orange; prints problems).
-2. Edit the painting's knots in `art/maps/road-knots.json`: per stop, in the map's order, the knots from the stop
-   before to where the jeep parks (the last). A knot only has to sit on the right painted path, every 20-60 px and at
-   each fork. Per painting: `"dirt"` names the path's colours (`[[r,g,b], ...]` with `"tol"`) where they aren't the
-   default tan (canyon, frost, ember); `false` where the paths can't be picked out by colour (snow): then lay knots
-   densely and they are joined straight. A knot `[x, y, 0]` is reached straight even where the dirt is followed (a
-   meadow or ford with no painted path). `"lift"` (wide paintings): the jeep waits where the road first climbs above
-   that y, clear of the desktop's map card; on tall paintings keep `start` above y ≈ 588 (the phone's controls).
-3. `python3 art/tools/roadtrace.py <map> <shape>` (no arguments: all twelve), then `node test/rules.test.js`, then look
-   at it in the game (pinnacle-qa: the map at phone and desktop).
+The owner's rule (2026-12-06): the jeep drives only where a real road could be: never over a mountain, a cliff, water
+or lava. Each stop's jeep parks at the foot of its mountain (the card stays on the peak), and the road between stops
+is a road painted in the picture: the artist's own paths where they exist, and where they don't, a track that
+`art/tools/roadpaint.py` paints into the picture in its path colours, with a plank bridge over water or lava.
 
-A road change changes js/data/road-paths.js: raise `window.V`. A new jeep sheet is an asset: raise `window.AV` and `?art=`.
-Known compromises (2026-12-06): wide paintings have gaps in their painted paths, crossed straight (Greenvale's lake
-shore, Jade's ford below the falls, Ember's one short lava ford below Obsidian); the art session could paint links in.
+- `art/maps/src/<map>-<shape>.png`: the paintings as the artist made them. **Never edit `assets/maps/<map>-<shape>.png`
+  by hand**: roadtrace.py makes it from the source plus the road. A new painting goes into `art/maps/src/`.
+- `art/maps/road-knots.json`, per painting (`"<map>|<wide|tall>"`): `start` (by the camp) and per stop, in the map's
+  order, the knots from the stop before to where the jeep parks (the last). Options:
+  - `"route": true`: the road is the cheapest way over the whole picture by `roadpaint.cost_map`: a painted path costs
+    1, open ground 3, dark woods 10, water/lava 60 (so it crosses where narrowest, on a bridge), and the hand-drawn
+    `"nogo"` polygons (mountains, cliffs, mesas: `[[x, y], ...]`) 400, so it never goes there. Usually one knot per stop
+    (where it parks) is enough; add one to pick a way (e.g. not past the next stop and back).
+  - `"dirt"` (`[[r, g, b], ...]` + `"tol"`): the painting's path colours where they aren't the default tan;
+    `false` where they can't be picked out (then knots are joined straight: aurora tall follows its painted snow road).
+  - `"water"`: the water's colours where blue snow or night would pass for water (frost, aurora); `"hazards":
+    ["lava"]` on ember.
+  - `"paint": {"core", "shade"}`: paint the road in (the path's colour and its darker edge). Without it the
+    painting is copied unchanged (the road must already be painted there).
+  - `"lift"` (wide): the jeep waits where the road first climbs above that y, clear of the desktop map card; on tall
+    paintings keep `start` above y ≈ 588 (the phone's controls).
+- `python3 art/tools/roadtrace.py <map> <shape>` (no arguments: all twelve) traces, smooths (the same curve as
+  js/rules/road.js), paints, writes js/data/road-paths.js and prints per leg how much is on a path the artist painted
+  and how much crosses water/lava. Then `node test/rules.test.js`, and look at it in the game (pinnacle-qa: the map at
+  phone and desktop, and a drive).
+- To see a painting with its nogo outlines and knots, draw them over the picture (the scratch viewer used in the 2026-12-06
+  work did this with PIL in a few lines); `art/tools/mapgrid.py` shows the road the game drives.
+
+A road change changes js/data/road-paths.js (raise `window.V`) and the paintings in assets/maps (raise `window.AV` and
+`?art=`). A new jeep sheet is an asset too.

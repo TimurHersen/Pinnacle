@@ -22,9 +22,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
-  - Now (owner, 2026-12-06): **realistic jeep roads on all 12 map paintings**: re-laying the roads so the jeep never
-    crosses mountains, water or lava, and regenerating a painting's paths where it has none. Files:
-    art/maps/road-knots.json, js/data/road-paths.js, js/data/roads.js, assets/maps/*.png, art/tools/roadtrace.py.
 
 ## State (2026-11-28)
 
@@ -69,6 +66,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-06 — realistic jeep roads: painted in, at the mountains' feet (code=177, art=47; Session 3)
+The owner wanted the jeep never to drive over mountains or anywhere a road couldn't be. Each stop's jeep now parks at
+the foot of its mountain, and the road between is found over the picture by cost (paths cheap, woods dearer,
+water/lava crossed where narrowest, hand-drawn no-go outlines over every mountain, mesa and cliff) and painted into
+the picture where it has no path, with plank bridges over water and lava (art/tools/roadpaint.py). The artist's
+originals are kept in art/maps/src; assets/maps is made from them. The tall paintings mostly keep their own painted
+trails; Frost tall's last stops moved down off the glacier, Canyon tall starts on its trail, Jade tall bridges the side
+stream instead of crossing the falls.
 
 ### 2026-12-06 — the summit peak and the bird that brings the prize: Greenvale pilot (code=176, art=46; art session)
 - The summit is now a picture per map (`assets/themes/<map>/summit.png`, js/scene/summit.js), a natural peak made
