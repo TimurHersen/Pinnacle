@@ -32,10 +32,10 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=172";
+window.V="code=176";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
-window.AV="art=44";
+window.AV="art=46";
 /* A picture that fails to load (a bad copy the browser kept from while an update was going up, or a dropped
    connection) is asked for once more at a fresh address, past any cache; and drawing one that is still broken draws
    nothing instead of throwing, which would stop that whole frame of the scene. */
@@ -65,7 +65,7 @@ img.broken{visibility:hidden}
 </head>
 <body>
 <a id="privLink" href="privacy.html">Privacy</a>
-<div id="boot" role="status" aria-label="Loading Pinnacle"><img src="assets/emblem.png?art=44" alt=""><i></i></div>
+<div id="boot" role="status" aria-label="Loading Pinnacle"><img src="assets/emblem.png?art=46" alt=""><i></i></div>
 <div class="scene" id="scene">
   <canvas id="topo" role="img" aria-label="A rope team climbing a granite cliff from base camp to the summit"></canvas>
   <div class="fx" id="fx" aria-hidden="true"></div>
@@ -100,7 +100,7 @@ for(const s of [...(TRQ?["lang/tr-quiz"]:[]),...(/[?&]test(=|&|$)/.test(location
 // Then the game's modules: each file imports by name what it uses from the others. The import map gives every file
 // this minute's version (?code=), and one entry imports them all in this order (a module's own imports run first).
 const MODS=["core/i18n","lang/tr",
-  "data/content","data/roads","data/quiz","data/wardrobe","rules/quiz-gen","ui/qr","net/account",
+  "data/content","data/roads","data/road-paths","data/quiz","data/wardrobe","rules/quiz-gen","ui/qr","net/account",
   "core/store","core/base","rules/route","rules/progress","rules/road","rules/questions","rules/judge","rules/actions","ui/settings","ui/lobby","net/session","ui/icons","ui/portraits","ui/menu","ui/join-notice","ui/render","ui/panels","ui/map-ground","ui/map-road","ui/map-pins","ui/map-panel","ui/map-fx","ui/map-fit","ui/camp-summit","ui/reward","ui/wardrobe-panel","ui/radio","ui/report","ui/panel-wiring","ui/tips","core/tick",
   "rules/wardrobe","rules/prize-time","rules/profile","rules/points","rules/badges","net/leaderboards","ui/kit","ui/profile-summary","ui/climber-select","ui/profile-panel",
   "audio/sfx-bank","audio/sfx-sprites","audio/sfx-synth","audio/sfx","audio/ambience","audio/instruments","audio/songs","audio/songs-maps","audio/songs-summit-camp","audio/synth","audio/music","ui/title","ui/title-survey","ui/title-sky","ui/title-fx",

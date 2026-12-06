@@ -13,6 +13,8 @@ PixelLab characters (reusable for new animations):
 - Birch (the lumberjack): 61243147-bdd1-49c3-9111-0b93fccce6b5
 Ember's frames were redrawn from art/reference/ember-ref.png with transfer_outfit (runall3.py); Onyx's from the text
 in art/reference/onyx-description.json with edit_image (runall2.py).
-- mapgrid.py: a map painting zoomed, with a labelled grid, its road as the game draws it, the stops and the pins: to
-  lay or move a road in js/data/roads.js (the road is worked out by tools/maps/roads.mjs, from the game's own code).
+- mapgrid.py: a map painting zoomed, with a labelled grid, its road as the game drives it, the stops and the pins: to
+  place road knots (the road is worked out by tools/maps/roads.mjs, from the game's own code).
+- roadtrace.py: traces each map's road along the paths painted in its pictures, from art/maps/road-knots.json, into
+  js/data/road-paths.js (see the pinnacle-map-roads skill).
 - ties.py: measures where the rope ties in on every climber frame (TIE_GEO in js/scene/climber-art.js).

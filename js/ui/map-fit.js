@@ -71,7 +71,9 @@ export function fitWorld() {
       ? [P[pick]]
       : t && !mapOpen(t, mi)
         ? [[M.w / 2, M.h / 2]]
-        : [road.camp];
+        : t && progress(t, mi).done
+          ? [P[road.order[road.order.length - 1]]] // (a finished map looks at its summit, where the jeep is)
+          : [road.camp];
   if (tm && tm.walking) pts = [[tm.x, tm.y - 20]];
   else if (tm) {
     const all = [...pts, [tm.x, tm.y - 10]],

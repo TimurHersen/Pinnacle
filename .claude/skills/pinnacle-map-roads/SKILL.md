@@ -1,6 +1,6 @@
 ---
 name: pinnacle-map-roads
-description: How Pinnacle's world map progression works (each map one road of six stops in a fixed order, the team's jeep, the stop cards) and how to lay, move or check a road on a map painting (js/data/roads.js, art/tools/mapgrid.py, the road tests). Use when a road, a stop, a card or the jeep looks wrong, or a map or mountain is added or moved.
+description: How Pinnacle's world map progression works (each map one road of six stops in a fixed order, the team's jeep, the stop cards) and how to lay, move or check a road on a map painting (art/maps/road-knots.json, art/tools/roadtrace.py, js/data/roads.js, the road tests). Use when a road, a stop, a card or the jeep looks wrong, or a map or mountain is added or moved.
 ---
 
 # Map roads and progression
@@ -14,23 +14,36 @@ Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connecti
   `stopState(t, id)`: done / next / open (behind the team, never climbed: old forked saves) / locked. `isOpen`,
   `mapDone`, `mapOpen`, `currentMap` live here too. `setAllOpen(true)` opens everything: test.html's "Open every map"
   switch (the game's `?allmaps` flag, test mode only).
-- **Where the road runs**: `js/data/roads.js`, per map and shape (`wide`, `tall`): `camp` (the painted camp's fire),
-  optional `start` (where the road leaves it; on tall paintings above the phone's bottom controls), and per stop `pin`
-  (its card on the mountain) and `at` (where the jeep parks), with optional `via` waypoints on the way to it.
-- **The road itself**: `js/rules/road.js` `roadOf(mi, shape)`: one centripetal Catmull-Rom curve through camp, vias
-  and stops, cut into one leg per stop. `drive(road, from, to)` is the path the jeep drives, the same points. `checkRoad`
-  says what's wrong (order, gaps, ends not at stops, outside the painting, stops too close, legs crossing).
-- **Drawing**: `js/ui/map-road.js` (the road behind, the dashed leg to the next stop with a ring at its end, nothing
-  further on; the jeep, drawn in code with the two climbers' map sprites riding; its drive when the team has moved
-  since this device last saw the map, key `mapseen.<code>.<mi>`), `js/ui/map-pins.js` (the cards), `css/map-stops.css`.
+- **Where the road runs**: along the paths painted in each picture. `art/maps/road-knots.json` holds, per painting
+  (`"<map>|<wide|tall>"`), a few hand-placed knots per leg; `art/tools/roadtrace.py` snaps them onto the painted path
+  and follows it between them, writing `js/data/road-paths.js` (`ROAD_PATHS`: `start` and, per stop, the leg's points,
+  the last where the jeep parks). Never edit road-paths.js by hand. `js/data/roads.js` keeps only what's hand-placed:
+  `camp` (the painted fire, for the "Camp" label) and per stop `pin` (its card on the mountain).
+- **The road itself**: `js/rules/road.js` `roadOf(mi, shape)`: a centripetal Catmull-Rom curve through the traced
+  points, one leg per stop. `drive(road, from, to)` is what the jeep drives. `checkRoad` says what's wrong (order,
+  gaps, ends not at stops, outside the painting, stops closer than 24 px). Legs may overlap: painted paths fork, and the
+  jeep sometimes drives back along a spur.
+- **Drawing**: `js/ui/map-road.js`. Nothing is drawn over the road (the owner's call, 2026-12-06: the painted paths are
+  the road). The jeep is `assets/maps/jeep.png`, made with PixelLab (object 7dcb8125-7112-45ba-9f4f-1fe9a9ffacb0,
+  high top-down, 64 px): 8 rows (south, then clockwise: SE, E, NE, N, NW, W, SW) x 9 frames (0 parked, 1-8 a drive
+  cycle). It faces its direction of travel (smoothed through bends), cycles frames with distance driven, throws dust,
+  and parks facing the way on, with a ring on the ground at the next stop. It drives when the team has moved since this
+  device last saw the map (key `mapseen.<code>.<mi>`). The cards: `js/ui/map-pins.js`, `css/map-stops.css`.
 
 ## Laying or moving a road
 
-1. `python3 art/tools/mapgrid.py <map> <wide|tall> [x0 y0 x1 y1]` → `qa-out/grid_<map>_<shape>.png`: the painting with a
-   grid in painting pixels, the road as the game draws it (yellow), the stops numbered (cyan) and the pins (orange). It
-   prints any road problem.
-2. Edit `js/data/roads.js`. Keep the jeep's stops on open ground near their mountain's foot, the road on painted paths
-   where it can, never back across itself; on tall paintings keep `at` and `start` above y ≈ 565 (the phone's controls).
-3. `node test/rules.test.js` checks every road; then look at it in the game (pinnacle-qa: the map at phone and desktop).
+1. Look at the painting zoomed with a grid: `art/tools/mapgrid.py <map> <wide|tall> [x0 y0 x1 y1]` →
+   `qa-out/grid_<map>_<shape>.png` (the road as the game drives it in yellow, stops cyan, pins orange; prints problems).
+2. Edit the painting's knots in `art/maps/road-knots.json`: per stop, in the map's order, the knots from the stop
+   before to where the jeep parks (the last). A knot only has to sit on the right painted path, every 20-60 px and at
+   each fork. Per painting: `"dirt"` names the path's colours (`[[r,g,b], ...]` with `"tol"`) where they aren't the
+   default tan (canyon, frost, ember); `false` where the paths can't be picked out by colour (snow): then lay knots
+   densely and they are joined straight. A knot `[x, y, 0]` is reached straight even where the dirt is followed (a
+   meadow or ford with no painted path). `"lift"` (wide paintings): the jeep waits where the road first climbs above
+   that y, clear of the desktop's map card; on tall paintings keep `start` above y ≈ 588 (the phone's controls).
+3. `python3 art/tools/roadtrace.py <map> <shape>` (no arguments: all twelve), then `node test/rules.test.js`, then look
+   at it in the game (pinnacle-qa: the map at phone and desktop).
 
-No asset is involved: a road change is a code change (raise `window.V`).
+A road change changes js/data/road-paths.js: raise `window.V`. A new jeep sheet is an asset: raise `window.AV` and `?art=`.
+Known compromises (2026-12-06): wide paintings have gaps in their painted paths, crossed straight (Greenvale's lake
+shore, Jade's ford below the falls, Ember's one short lava ford below Obsidian); the art session could paint links in.

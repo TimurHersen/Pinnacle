@@ -209,10 +209,10 @@ test("every road: one leg per stop in the map's order, joined end to end, inside
     // (the jeep's drive between any two stops is the same points the legs are drawn with, end to end)
     for(let a=-1;a<6;a++)for(let b=a+1;b<6;b++){const d=g.drive(r,a,b),end=r.at[M.order[b]],start=a<0?r.camp:r.at[M.order[a]];
       assert.equal(JSON.stringify(d[d.length-1]),JSON.stringify(end));assert.ok(Math.hypot(d[0][0]-start[0],d[0][1]-start[1])<0.01);}}
-  // (and the check does catch a road that crosses itself, or a stop missing)
-  const {ROADS}=g,R=ROADS.green.wide,keep=JSON.stringify(R);
-  try{R.stops.bramble.at=[140,300];g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).some(x=>/cross|close/.test(x)));
-    delete R.stops.bramble;g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).length);}
+  // (and the check does catch a stop parked on top of another, or a stop missing)
+  const {ROAD_PATHS}=g,R=ROAD_PATHS["green|wide"],keep=JSON.stringify(R);
+  try{R.legs.bramble[R.legs.bramble.length-1]=R.legs.stonehorn[R.legs.stonehorn.length-1].map(v=>v+3);g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).some(x=>/close/.test(x)));
+    delete R.legs.bramble;g.roadCacheClear();assert.ok(g.checkRoad(0,"wide",688,384).length);}
   finally{Object.assign(R,JSON.parse(keep));g.roadCacheClear();}});
 
 test("a team's record from before the maps keeps its climbs",()=>{

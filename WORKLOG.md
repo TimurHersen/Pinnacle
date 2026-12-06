@@ -12,9 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): summit redesign + a bird that delivers the prize (owner):
-  js/scene/cliff.js (summit), camp-art.js (drawSummit), cache.js (to become the bird delivery), js/rules/prize-time.js,
-  js/ui/reward.js, tools/qa/prize.js, assets/summit/, assets/birds/, assets/cache/.
+- **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): summits and birds for the other five maps (Greenvale is
+  done): js/scene/summit.js, birds.js, delivery.js, js/ui/reward.js, assets/themes/*/summit.png, assets/birds/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
@@ -23,6 +22,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now (owner, 2026-12-06): **realistic jeep roads on all 12 map paintings**: re-laying the roads so the jeep never
+    crosses mountains, water or lava, and regenerating a painting's paths where it has none. Files:
+    art/maps/road-knots.json, js/data/road-paths.js, js/data/roads.js, assets/maps/*.png, art/tools/roadtrace.py.
 
 ## State (2026-11-28)
 
@@ -31,7 +33,7 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - Rules tests: `node test/rules.test.js` (all pass). Raise `window.V` in `index.html` for any change in `css/` or
   `js/`, and `window.AV` (and the boot image's `?art=`) for any changed picture under `assets/`.
 - QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Each map is one road of six stops: the order in
-  `js/data/content.js`, the roads in `js/data/roads.js` (see `.claude/skills/pinnacle-map-roads`).
+  `js/data/content.js`, the roads traced along the paintings' own paths (`art/maps/road-knots.json` → `art/tools/roadtrace.py` → `js/data/road-paths.js`; see `.claude/skills/pinnacle-map-roads`).
 
 ## Decisions (keep these unless the owner says otherwise)
 
@@ -67,6 +69,41 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-06 — the summit peak and the bird that brings the prize: Greenvale pilot (code=176, art=46; art session)
+- The summit is now a picture per map (`assets/themes/<map>/summit.png`, js/scene/summit.js), a natural peak made
+  by inpainting the real wall top (art/tools/summit-cut.py). `peakTop()` follows its top edge, so the wall, the
+  climbers, the rest spots and the flag all sit on it. Only Greenvale has one yet; other maps keep the drawn peak.
+- The summit cache box is gone (js/scene/cache.js, assets/cache/box*.png). Instead a bird (js/scene/birds.js; the
+  golden eagle for now on every map) flies in 9 s after the summit (`PRIZE_AFTER`, after the banner), drops one
+  bundle between the climbers and flies off (js/scene/delivery.js). Both hold Untie on their end of the ribbon;
+  then the prizes rise out and settle on their climbers. Timeline in js/rules/prize-time.js (`prizeStage`),
+  the same on every device; tested. tools/qa/prize.js passes (a prize reached the wardrobe, no errors).
+- Next: a summit and a distinct bird for each of the other five maps; Session 3 makes the bird and landing sounds.
+
+### 2026-12-06 — the map jeep finishes one leg before the next (code=175; Session 3)
+If the team moved on again while the jeep was still driving (two results arriving close together), the move was
+marked seen at once, so when the first drive ended the jeep jumped to the newest stop. Now a stop is only marked seen
+when the jeep gets there, and it then drives on to wherever the team is now (js/ui/map-road.js).
+
+### 2026-12-06 — Emberlands wide: the jeep follows the volcano road (code=174; Session 3)
+The jeep drove diagonally across two lava streams from Obsidian to Emberheart and cut a loop of the volcano road,
+whose colour wasn't in the map's dirt list. Now it fords one thin stream where it runs narrowest, then follows the
+whole painted road (its two browns added to `dirt` in art/maps/road-knots.json). Data only; tests pass.
+
+### 2026-12-06 — the map jeep: a PixelLab sprite driving the painted roads (code=173, art=45; Session 3)
+The owner found the first jeep wrong: drawn in code, side-on, on an overlaid road that ignored the paintings' paths.
+Now the jeep is `assets/maps/jeep.png`, made with PixelLab in the paintings' high three-quarter view: 8 facings x
+(parked + an 8-frame drive cycle: wheels, bounce, dust), two climbers riding. It turns to face the way it drives and
+parks facing the way on. Each road follows the paths painted in its picture: hand knots in `art/maps/road-knots.json`,
+traced by `art/tools/roadtrace.py` into `js/data/road-paths.js`; `js/data/roads.js` keeps only camp and pins. Nothing
+is drawn over the road any more but a ring at the next stop. Wide roads start above y 288, clear of the desktop card.
+Wide paintings' path gaps are crossed straight (see the skill); the art session could paint links in.
+
+### 2026-12-05 — a finished map looks at its summit (code=172; Session 3)
+
+With no next stop the map's camera fell back to the camp, leaving the jeep (parked at the summit) in a corner. Now a
+finished map is framed on its summit.
 
 ### 2026-12-05 — the world map: one road, a jeep, locks back on (code=171; Session 3)
 
