@@ -23,6 +23,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now (owner, 2026-12-06): **realistic jeep roads on all 12 map paintings**: re-laying the roads so the jeep never
+    crosses mountains, water or lava, and regenerating a painting's paths where it has none. Files:
+    art/maps/road-knots.json, js/data/road-paths.js, js/data/roads.js, assets/maps/*.png, art/tools/roadtrace.py.
 
 ## State (2026-11-28)
 
