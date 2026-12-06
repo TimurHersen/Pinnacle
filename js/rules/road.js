@@ -1,10 +1,12 @@
 import { MAPS } from "../data/content.js";
 import { ROADS } from "../data/roads.js";
+import { ROAD_PATHS } from "../data/road-paths.js";
 /* ============================== THE ROAD ==============================
-   Each map's road on a painting, worked out once from js/data/roads.js: one smooth line from the camp through every
-   stop in the map's order (MAPS[].order), cut into legs, one per stop, each ending exactly where the jeep parks.
-   The map draws these legs and the jeep drives along the very same points, so what is drawn is what is driven.
-   No DOM here: test/rules.test.js checks every road with checkRoad. */
+   Each map's road on a painting, worked out once: the paths painted in the picture, as traced into
+   js/data/road-paths.js, from the camp through every stop in the map's order (MAPS[].order), smoothed into one line
+   and cut into legs, one per stop, each ending exactly where the jeep parks. The jeep drives these points; the cards'
+   places on the mountains come from js/data/roads.js. No DOM here: test/rules.test.js checks every road with
+   checkRoad. */
 const ROAD_CACHE = {};
 // a centripetal Catmull-Rom curve from b to c (a and d the knots either side), as points about a pixel apart; it
 // passes through every knot, and the centripetal form never loops or overshoots into a knot's neighbour
@@ -40,10 +42,13 @@ export function roadOf(mi, shape) {
   if (ROAD_CACHE[key]) return ROAD_CACHE[key];
   const M = MAPS[mi],
     R = ROADS[M.id][shape],
-    knots = [{ p: R.start || R.camp, stop: "camp" }];
+    T = ROAD_PATHS[M.id + "|" + shape],
+    knots = [{ p: T.start, stop: "camp" }];
   for (const id of M.order) {
-    for (const v of R.stops[id].via || []) knots.push({ p: v });
-    knots.push({ p: R.stops[id].at, stop: id });
+    const L = T.legs[id];
+    // (the traced points, less the first, which is where the leg before ended)
+    L.slice(1, -1).forEach(p => knots.push({ p }));
+    knots.push({ p: L[L.length - 1], stop: id });
   }
   const P = knots.map(k => k.p),
     legs = [];
@@ -62,10 +67,11 @@ export function roadOf(mi, shape) {
   const at = {},
     pin = {};
   for (const id of M.order) {
-    at[id] = R.stops[id].at;
+    const L = T.legs[id];
+    at[id] = L[L.length - 1];
     pin[id] = R.stops[id].pin;
   }
-  return (ROAD_CACHE[key] = { camp: R.start || R.camp, fire: R.camp, order: M.order, at, pin, legs });
+  return (ROAD_CACHE[key] = { camp: T.start, fire: R.camp, order: M.order, at, pin, legs });
 }
 // (forget the roads worked out so far: for the rules tests, which change the data to check the check)
 export function roadCacheClear() {
@@ -81,22 +87,18 @@ export function drive(road, from, to) {
   if (!out.length) out.push(from < 0 ? road.camp.slice() : road.at[road.order[from]].slice());
   return out;
 }
-// (two segments cross where each one's ends lie on opposite sides of the other)
-function roadCross(p, q, r, s) {
-  const o = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  return o(p, q, r) * o(p, q, s) < 0 && o(r, s, p) * o(r, s, q) < 0;
-}
 /* everything that would make the road wrong, as sentences (none: it's sound). A road is sound when it has one leg per
    stop in the map's order, each leg starts where the one before ends (the first at the camp) and ends exactly where
-   its stop's jeep parks, no step along it jumps, it stays inside the painting, the stops are apart, and no leg
-   crosses or touches another except a neighbour where they meet. */
+   its stop's jeep parks, no step along it jumps, it stays inside the painting and the stops are apart. (Legs may run
+   over each other: the painted paths fork, and the jeep sometimes drives back along a spur to go on.) */
 export function checkRoad(mi, shape, w, h) {
   const M = MAPS[mi],
     R = ROADS[M.id]?.[shape],
+    T = ROAD_PATHS[M.id + "|" + shape],
     bad = [];
-  if (!R) return [`${M.id} ${shape}: no road`];
+  if (!R || !T) return [`${M.id} ${shape}: no road`];
   const ids = Object.keys(R.stops);
-  if (ids.length !== M.order.length || M.order.some(k => !R.stops[k]))
+  if (ids.length !== M.order.length || M.order.some(k => !R.stops[k] || !T.legs[k]))
     return [`${M.id} ${shape}: the stops (${ids}) are not the map's order (${M.order})`];
   const road = roadOf(mi, shape),
     same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01;
@@ -119,26 +121,5 @@ export function checkRoad(mi, shape, w, h) {
     for (let j = i + 1; j < stops.length; j++)
       if (Math.hypot(stops[i][0] - stops[j][0], stops[i][1] - stops[j][1]) < 24)
         bad.push(`${M.id} ${shape}: stops ${i} and ${j} are too close`);
-  // (each leg against every other but its neighbours, a few pixels' steps at a time, and neighbours past their joint)
-  const coarse = L => L.pts.filter((p, k) => k % 3 === 0 || k === L.pts.length - 1);
-  const C = road.legs.map(coarse);
-  for (let i = 0; i < C.length; i++)
-    for (let j = i + 1; j < C.length; j++) {
-      const A = j === i + 1 ? C[i].slice(0, -3) : C[i],
-        B = j === i + 1 ? C[j].slice(3) : C[j];
-      let hit = false;
-      for (let a = 0; a + 1 < A.length && !hit; a++)
-        for (let b = 0; b + 1 < B.length && !hit; b++) hit = roadCross(A[a], A[a + 1], B[b], B[b + 1]);
-      if (hit) bad.push(`${M.id} ${shape}: legs to ${road.legs[i].to} and ${road.legs[j].to} cross`);
-    }
-  // (and within a leg, no loop)
-  C.forEach((L, i) => {
-    for (let a = 0; a + 1 < L.length; a++)
-      for (let b = a + 2; b + 1 < L.length; b++)
-        if (roadCross(L[a], L[a + 1], L[b], L[b + 1])) {
-          bad.push(`${M.id} ${shape}: the leg to ${road.legs[i].to} loops`);
-          return;
-        }
-  });
   return bad;
 }

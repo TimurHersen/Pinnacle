@@ -16,12 +16,12 @@ To find a name: `grep -rn "export .*\bname\b" js/`.
   `toast`, `now`/`setSkew` (the database's clock), `fb` (database REST + listen), `conn`.
 - `tick.js`: the quarter-second tick, `nextAfterMs`, `autoNext`.
 
-**js/data/** what the game is made of: `content.js` (route `FORKS`/`ALT`, `MAPS` with each map's `order`, `MOUNTAINS`), `roads.js` (`ROADS`: where each map's road and stops lie on its paintings), `quiz.js` (`QUIZ`:
+**js/data/** what the game is made of: `content.js` (route `FORKS`/`ALT`, `MAPS` with each map's `order`, `MOUNTAINS`), `roads.js` (`ROADS`: each painting's camp and the stops' card pins), `road-paths.js` (`ROAD_PATHS`: the painted roads as traced by art/tools/roadtrace.py; generated), `quiz.js` (`QUIZ`:
 id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface), `tr-quiz.js` (questions).
 
 **js/rules/** how a climb works (tested by `node test/rules.test.js`)
 - `progress.js`: where a team is on the maps (`progress`, `stopState`, `isOpen`, `mapDone`, `currentMap`), from its climbs
-  alone; `road.js`: each map's road worked out from `data/roads.js` (`roadOf`, `drive`, `checkRoad`).
+  alone; `road.js`: each map's road worked out from `data/road-paths.js` (`roadOf`, `drive`, `checkRoad`).
 - `route.js`: stages, pitches, `MT`, `posOf`, `MAX_GAP`, `newExp`, `fixTeam` (a team record's shape),
   `GOALS`, `ascentStars`, `fmtDur`.
 - `questions.js`: `pickQuiz`, `quizById`, daily climb, `EVENTS`. `quiz-gen.js`: `PEAKS`, `genQuiz`, `genById`.
@@ -38,8 +38,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
-- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), `map-road.js` (the road and the
-  jeep), `map-fx.js` (`MAPFX`: clouds and weather, calls map-road), `map-ground.js` (the little climbers' frames, reading
+- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), `map-road.js` (the
+  PixelLab jeep driving the painted road), `map-fx.js` (`MAPFX`: clouds and weather, calls map-road), `map-ground.js` (the little climbers' frames, reading
   the painting), `map-fit.js`
   (`fitWorld`, `placePins`, drag).
 - `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, `starRow`, route map), `portraits.js`,

@@ -12,8 +12,6 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Session 3, now** (session_018rpfmHNLkSaoGWCvXkwscE): the map jeep redone as a PixelLab sprite that drives the
-  painted paths (owner): js/ui/map-road.js, js/data/roads.js, js/rules/road.js, assets/map/jeep/, art/tools/roadtrace.py.
 - **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): summit redesign + a bird that delivers the prize (owner):
   js/scene/cliff.js (summit), camp-art.js (drawSummit), cache.js (to become the bird delivery), js/rules/prize-time.js,
   js/ui/reward.js, tools/qa/prize.js, assets/summit/, assets/birds/, assets/cache/.
@@ -33,7 +31,7 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 - Rules tests: `node test/rules.test.js` (all pass). Raise `window.V` in `index.html` for any change in `css/` or
   `js/`, and `window.AV` (and the boot image's `?art=`) for any changed picture under `assets/`.
 - QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Each map is one road of six stops: the order in
-  `js/data/content.js`, the roads in `js/data/roads.js` (see `.claude/skills/pinnacle-map-roads`).
+  `js/data/content.js`, the roads traced along the paintings' own paths (`art/maps/road-knots.json` → `art/tools/roadtrace.py` → `js/data/road-paths.js`; see `.claude/skills/pinnacle-map-roads`).
 
 ## Decisions (keep these unless the owner says otherwise)
 
@@ -69,6 +67,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-06 — the map jeep: a PixelLab sprite driving the painted roads (code=173, art=45; Session 3)
+The owner found the first jeep wrong: drawn in code, side-on, on an overlaid road that ignored the paintings' paths.
+Now the jeep is `assets/maps/jeep.png`, made with PixelLab in the paintings' high three-quarter view: 8 facings x
+(parked + an 8-frame drive cycle: wheels, bounce, dust), two climbers riding. It turns to face the way it drives and
+parks facing the way on. Each road follows the paths painted in its picture: hand knots in `art/maps/road-knots.json`,
+traced by `art/tools/roadtrace.py` into `js/data/road-paths.js`; `js/data/roads.js` keeps only camp and pins. Nothing
+is drawn over the road any more but a ring at the next stop. Wide roads start above y 288, clear of the desktop card.
+Wide paintings' path gaps are crossed straight (see the skill); the art session could paint links in.
 
 ### 2026-12-05 — a finished map looks at its summit (code=172; Session 3)
 
