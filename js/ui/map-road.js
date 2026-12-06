@@ -14,8 +14,9 @@ import { sfx } from "../audio/sfx.js";
    dust, and only then does the next stop's card appear. */
 let J = null;
 const SPEED = 40; // (painting pixels a second at full speed)
-const CELL = 64; // (one frame of the sheet)
-const FOOT = 38; // (how far down a frame the ground under the jeep's middle is)
+const CELL = 40; // (one frame of the sheet: art/tools/jeepsmall.py scales PixelLab's 64px frames down, as the
+// jeep at full size was far too big against the paintings' roads and trees)
+const FOOT = 24; // (how far down a frame the ground under the jeep's middle is)
 let SHEET = null;
 const sheet = () => {
   if (!SHEET) {
@@ -118,7 +119,7 @@ function puff(x, y, n, spread) {
 function jeep(g, x, y, row, frame) {
   g.fillStyle = "rgba(10,12,20,.28)";
   g.beginPath();
-  g.ellipse(R(x), R(y) + 6, 17, 7, 0, 0, 7);
+  g.ellipse(R(x), R(y) + 4, 11, 4.5, 0, 0, 7);
   g.fill();
   const im = sheet();
   if (!im.complete || !im.naturalWidth) return;
@@ -151,11 +152,11 @@ export function roadDraw(g, dt, T, calm) {
       J.started = true;
       sfx("pebbles");
     }
-    if (moving && Math.random() < dt * 22) puff(x - J.hx * 14, y - J.hy * 8, 1, 5);
+    if (moving && Math.random() < dt * 22) puff(x - J.hx * 9, y - J.hy * 5, 1, 4);
     if (u >= 1) {
       J.drive = null;
       J.started = false;
-      puff(x, y, 10, 18);
+      puff(x, y, 8, 12);
       sfx("pin");
       // (it has arrived; if the team moved on again meanwhile, it sets off for there; else the next stop's card shows)
       LS.set(J.key, D.here);

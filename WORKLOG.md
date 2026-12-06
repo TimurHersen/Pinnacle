@@ -67,6 +67,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-06 — a smaller jeep on the map (code=178, art=48; Session 3)
+The owner found the jeep far too big on the paintings. PixelLab's 64 px sheet is kept as art/maps/src/jeep-64.png and
+`art/tools/jeepsmall.py 40` scales each frame to 40 px (Lanczos, hard edge) into assets/maps/jeep.png; map-road.js
+draws 40 px cells with its foot, shadow and dust scaled to match.
+
 ### 2026-12-06 — realistic jeep roads: painted in, at the mountains' feet (code=177, art=47; Session 3)
 The owner wanted the jeep never to drive over mountains or anywhere a road couldn't be. Each stop's jeep now parks at
 the foot of its mountain, and the road between is found over the picture by cost (paths cheap, woods dearer,
