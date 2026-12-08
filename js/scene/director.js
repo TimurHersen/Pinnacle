@@ -9,6 +9,7 @@ import { SND, sfx } from "../audio/sfx.js";
 import { DEMO, FX, HS, IDX_C1, IDX_C2, IDX_TOP, RM, WK } from "./state.js";
 import { wait } from "./pixels.js";
 import { TENT_UP, THEMES, loadTheme } from "./art.js";
+import { loadSummit, summitOf } from "./summit.js";
 import { applyLead, idxOf, leadOf, mateIdx, rigOfId, rigTargets, setOwn } from "./route.js";
 import { LOOK, REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
 import { setWear } from "./dress.js";
@@ -357,6 +358,17 @@ export function drawTopo(t) {
       FX.camps = {};
       FX.base = null;
       FX.signs = null;
+    }
+    // (the mountain's own summit painting, if it has one: the wall is repainted under it once it's in, since the
+    // ground has changed)
+    const sk = summitOf(exp.m);
+    if (FX.summit !== sk) {
+      FX.summit = sk;
+      loadSummit(sk, () => {
+        if (FX.summit !== sk) return;
+        FX.chunks.clear();
+        FX.chunkGen = (FX.chunkGen || 0) + 1;
+      });
     }
   }
   if (FX.mode !== "game" || !prev || prev.n !== st.n || prev.m !== st.m) {

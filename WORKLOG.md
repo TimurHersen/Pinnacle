@@ -12,10 +12,9 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Summit redesign, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): the owner's brief of 2026-12-08:
-  a climbable, dramatic summit (three mockups first, then the chosen one in the game). Files: js/scene/summit.js,
-  cliff.js (peak and the last pitch), camera.js (framing the last pitch), route.js/moves.js (ledges on the last pitch),
-  birds.js, delivery.js, assets/themes/*/summit.png, art/summit/. Then the other maps' summits and birds.
+- **Summits, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): more summits and the other maps'
+  birds, when the owner asks. Files: js/scene/summit.js, summit-draw.js, birds.js, delivery.js, assets/summits/,
+  assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
@@ -68,6 +67,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-08 — new summits: the old stone gate and the beacon crag (code=180, art=49; session 2)
+The owner found the summit flat and generic and asked for a climbable, memorable top. Of three mockups (art/summit/build/
+mockups-2026-12-08.png) the owner chose two, both now on Greenvale, alternating by mountain (`SUMMIT_OF`): the gate (a
+wide platform, an arch, banner pillars) and the crag (a prow with icicles, two flickering fire bowls, the flag in a
+cairn). Each painting's left side is the climbing face itself, so the climbers climb it and pull over onto it; its
+monuments are a separate picture, never ground; the wall leaves the gaps the painting leaves (the hollow under the
+prow). Summits now belong to mountains, not maps. How to make another: art/summit/README.md. The old Greenvale summit
+(and its dithered box and white seam) is gone. ~65 PixelLab generations.
 
 ### 2026-12-08 — handoff: the summit and bird redesign (art session, moving to a fresh session)
 - **Done, on main since edd3987 (code=176, art=46):** the Greenvale pilot. The owner said "merge this to main", so it

@@ -1,7 +1,7 @@
 import { CHK, FX, HS, IDX_C1, IDX_C2, TOPY } from "./state.js";
 import { C, R0, clamp, fbm, hash, mk, smooth } from "./pixels.js";
 import { ART } from "./art.js";
-import { SUM, hasSummit, summitRightEnd, summitTop } from "./summit.js";
+import { SUM, hasSummit, summitGap, summitRightEnd, summitTop } from "./summit.js";
 /* ---------- the cliff: granite blocks, moss low down, snow high up, painted once per chunk ---------- */
 // how high up the wall a point is, 0 to 1 (moved by the mountain's snow line: snow lower on the harder mountains)
 export const uOf = y => clamp(y / TOPY + (FX.snow || 0), 0, 1);
@@ -51,12 +51,19 @@ export const peakTop = x => {
       y = summitTop(Math.floor(x) - ax);
     if (y != null) return ay + y;
     const e = summitRightEnd();
-    if (e && x >= ax + e[0]) return ay + e[1] + (x - ax - e[0]) * 1.3;
+    if (e && x >= ax + e[0])
+      return ay + e[1] + (x - ax - e[0]) * 1.3 + Math.max(0, rough(x)) + (hash(x >> 2, 77) < 0.5 ? 0 : 1);
   }
   return drawnTop(x);
 };
 // the summit painting's top-left corner in the world
 export const summitAt = () => [SX + SUM.def.at[0], TOPY + SUM.def.at[1]];
+// (open sky the summit painting leaves below its top, under an overhang: no wall there)
+export const openSky = (wx, wy) => {
+  if (!hasSummit()) return false;
+  const [ax, ay] = summitAt();
+  return summitGap(Math.floor(wx) - ax, Math.floor(wy) - ay);
+};
 // granite as irregular slabs: a jittered Voronoi grid (cells a little wider than tall), each cell lit along its
 // upper-left rim and shaded along its lower-right one, with dark cracks between cells; moss or snow on the tops
 export function rockAt(wx, wy) {
@@ -223,7 +230,7 @@ export function* paintChunkGen(ci) {
       const wx = px - CHK_X0 + x0;
       let col = null,
         v = null;
-      if (wy < peakTop(wx)) continue;
+      if (wy < peakTop(wx) || openSky(wx, wy)) continue;
       if (wx < L) continue;
       if (wx === L) col = FX.wallTile ? FX.wallTile.ink : C.crack;
       // the generated granite: warm and mossy low down, cold and snowy high up, with a dithered seam between
@@ -268,7 +275,7 @@ function* wallFeatures(g, ci, yTop, x0, w) {
     col = c => {
       g.fillStyle = c;
     };
-  const inRock = (wx, wy) => wx >= rockEdge(wy) + CLEAR && wy <= -2 && wy >= peakTop(wx) + 6;
+  const inRock = (wx, wy) => wx >= rockEdge(wy) + CLEAR && wy <= -2 && wy >= peakTop(wx) + 6 && !openSky(wx, wy);
   // water streaks: wide, soft dark bands running down the face, where water runs after rain
   for (let k = 0; k < (rnd(5) < 0.7 ? 1 + (rnd(6) < 0.4 ? 1 : 0) : 0); k++) {
     const sx = R0(rockEdge(yTop) + CLEAR + 20 + rnd(200 + k) * (w - CLEAR - 80)),

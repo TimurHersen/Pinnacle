@@ -57,7 +57,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `rope.js` (`class Rope`), `effects.js` (particles, pop-up words), `camp-art.js` (tents, signs, summit),
   `loop.js` (`ensureScene`, `sceneArea`), `camera.js` (`updateCam`, zoom), `paint.js` (rope pins, `frame`, `paint`,
   `paintView`), `overlays.js` (title cards, captions), `moves.js` (camp, `climbRig`, `fallRig`), `director.js`
-  (`DIR`, `runEvent`, `runSummit`, `drawTopo`).
+  (`DIR`, `runEvent`, `runSummit`, `drawTopo`), `summit.js` (`SUMMITS` and `SUMMIT_OF`: each mountain's own summit
+  painting, its ground and gaps; how to make one: art/summit/README.md), `summit-draw.js` (the painting, its monuments,
+  flames, flag and sign).
 
 **js/audio/**: effects: `sfx.js` (the audio context, the mix layers music/ambience/effects/ui, `sfx(kind, opts)`,
 `buzz`, `SND`), `sfx-bank.js` (`BANK`: each sound's level, variation, cooldown, priority), `sfx-sprites.js` (made by
