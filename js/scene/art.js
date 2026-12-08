@@ -13,8 +13,9 @@ export const ART = { themeTok: 0 },
 // the game, not cut from the original. See the pinnacle-map-art skill)
 export const THEMES = {
   canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true },
-  // (Greenvale keeps the original granite and its slab wall: only its backdrop is its own)
-  green: { dir: "assets/themes/green/", snow: true },
+  // (Greenvale's rock is one painting of broken granite in its summits' style, mossy low down and snowy high up:
+  // rock-low.png and rock-high.png are the same picture, its ledges moss in one and snow in the other)
+  green: { dir: "assets/themes/green/", snow: true, wall: "tile", ink: "#0c1021", dim: 0.92 },
   jade: { dir: "assets/themes/jade/", snow: false, wall: "tile", ink: "#24301f", dim: 0.92, ownLedge: true },
   frost: { dir: "assets/themes/frost/", snow: false, wall: "tile", ink: "#1d254d", dim: 0.92, ownLedge: true },
   ember: { dir: "assets/themes/ember/", snow: false, wall: "tile", ink: "#090308", dim: 0.92, ownLedge: true },

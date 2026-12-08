@@ -68,6 +68,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-08 — Greenvale's wall: one painting of broken granite (code=181, art=50; session 2)
+The owner liked the summits' rock and found the wall's slabs read as octagons, hexagons and squares. Greenvale's wall
+is now one seamless painting (wall: "tile") grown by PixelLab from the crag summit's own rock: natural broken granite,
+its ledges mossy low down and snowy high up (`tileCell` picks the snowy copy above a ragged line). It meets the
+summits without a seam. How it was made: art/walls/green/README.md. ~85 PixelLab generations.
+
 ### 2026-12-08 — new summits: the old stone gate and the beacon crag (code=180, art=49; session 2)
 The owner found the summit flat and generic and asked for a climbable, memorable top. Of three mockups (art/summit/build/
 mockups-2026-12-08.png) the owner chose two, both now on Greenvale, alternating by mountain (`SUMMIT_OF`): the gate (a

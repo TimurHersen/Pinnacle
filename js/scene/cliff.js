@@ -186,7 +186,11 @@ function rockCell(wx, wy) {
 // unbroken behind the camps; the face steps LEDGE_D sideways at each camp, so each stage climbs a different part of it.
 // Dimmed a touch so the climbers stand out
 function tileCell(wx, wy) {
-  const T = ART.zones[0],
+  // (a map with snow: the mossy painting low down, the snowy one high up, meeting in a ragged band where single
+  // pixels of each mingle, so the snow line never runs straight)
+  const Z = ART.zones,
+    z = uOf(wy) + (fbm(wx * 0.021 + wy * 0.013 + 4) - 0.5) * 0.16 + (hash(wx, wy * 3 + 1) - 0.5) * 0.05,
+    T = Z[2] !== Z[0] && z > ZONE_MID + 0.08 ? Z[2] : Z[0],
     tx = ((wx % T.w) + T.w) % T.w,
     ty = ((wy % T.h) + T.h) % T.h,
     i = (ty * T.w + tx) * 4,
