@@ -22,6 +22,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
+  - Now: **map: one marker, the opening drive, jeep motion polish** (owner via orchestrator): js/ui/map-road.js,
+    js/ui/map-pins.js, css/map-stops.css.
 
 ## State (2026-11-28)
 
