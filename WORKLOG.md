@@ -67,6 +67,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-08 — code session handoff (nothing uncommitted)
+- All my work is on main (last: f397e55, the phone frame per question and the earth under base camp). Open, waiting on
+  the owner: fix the lumberjack's wall jump (see Open: `tools/qa/play.js 3 phone 0 10`, about 33 s, climb frame
+  10 -> 9 moves him about 19 px)? Not started.
+
 ### 2026-12-08 — the map's one marker, the opening drive, jeep motion (code=179; Session 3)
 The owner found three "you are here" markers at a fresh map's camp (the next stop's flag, its bobbing arrow, a ring).
 The jeep is now the only one: it parks at the foot of the next stop, so a fresh map opens with it driving from the camp
