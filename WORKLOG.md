@@ -12,8 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Art session, now** (session_018rpfmEX5HfmNYP77j3hC6K): summits and birds for the other five maps (Greenvale is
-  done): js/scene/summit.js, birds.js, delivery.js, js/ui/reward.js, assets/themes/*/summit.png, assets/birds/.
+- **Summit and bird redesign, handed off** (was session_018rpfmEX5HfmNYP77j3hC6K; the next session takes this line
+  over, see the 2026-12-08 handoff in the Log): summits and birds for the other five maps (Greenvale is done): js/scene/summit.js, birds.js, delivery.js, js/ui/reward.js, assets/themes/*/summit.png, assets/birds/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
@@ -67,6 +67,34 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-08 — handoff: the summit and bird redesign (art session, moving to a fresh session)
+- **Done, on main since edd3987 (code=176, art=46):** the Greenvale pilot. The owner said "merge this to main", so it
+  is live for players. The pilot was first held on branch `claude/affectionate-gauss-h4jnt6` (commit ad53c7d).
+  - A natural summit picture for Greenvale (`assets/themes/green/summit.png`; `SUMMITS` in js/scene/summit.js) that
+    `peakTop()` follows. Other maps still use the drawn peak.
+  - The summit cache box is replaced by a bird delivery: js/scene/birds.js, js/scene/delivery.js, js/ui/reward.js,
+    js/rules/prize-time.js (`prizeStage`, tested), tools/qa/prize.js (passes).
+  - `PRIZE_AFTER = 9000` in js/rules/actions.js: the bird comes after the "top of the world" banner.
+  - Only the golden eagle exists so far (`BIRDS.green`). `birdOf()` falls back to it, so it flies on every map.
+- **How a summit is made:** extract the real wall top from the game (`import('./js/scene/cliff.js')` and `chunk()`).
+  Fill a target peak silhouette with the wall's mid rock colour and blank the rest of the mask. Then
+  `inpaint_image` (no_background, 384 canvas, 25 generations), then `art/tools/summit-cut.py <inpainted> <mask>
+  <out>`. Sources are in art/summit/. A bird is one approved reference (art/birds/<map>-ref.png), then
+  `animate_image` for the wing beat (8 frames). Note each frame's talon point in `feet`.
+- **Left to do:**
+  - A summit (landmark plus details) and a distinct bird for Jade Peaks, Sunstone Canyons, Frostreach, Emberlands and
+    Aurora Reach, about 200 PixelLab generations. Ask the owner before each batch, with its cost.
+  - Each new bird needs an entry in `BIRDS` with its name's Turkish in js/lang/tr.js.
+  - Send Session 3 the list of all six birds. It makes the wingbeat/flyby, a call per bird, and the landing in snow
+    and grass.
+  - Check the delivery on a phone, which hasn't been done yet.
+  - Then QA every map, raise code and art above main's, and write a worklog entry.
+- **Owner's open decisions:**
+  - Go ahead with the other five maps.
+  - The Greenvale peak's fairly flat, table-like top: keep it or redo it (25 generations).
+  - The 9 s wait before the bird comes.
+  - The owner sent two images earlier that came through with no visible content. Ask what they showed.
+- PixelLab use: about 72 generations on the pilot, against about 50 planned.
 ### 2026-12-08 — code session handoff (nothing uncommitted)
 - All my work is on main (last: f397e55, the phone frame per question and the earth under base camp). Open, waiting on
   the owner: fix the lumberjack's wall jump (see Open: `tools/qa/play.js 3 phone 0 10`, about 33 s, climb frame
