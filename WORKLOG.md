@@ -12,8 +12,10 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Summit and bird redesign, handed off** (was session_018rpfmEX5HfmNYP77j3hC6K; the next session takes this line
-  over, see the 2026-12-08 handoff in the Log): summits and birds for the other five maps (Greenvale is done): js/scene/summit.js, birds.js, delivery.js, js/ui/reward.js, assets/themes/*/summit.png, assets/birds/.
+- **Summit redesign, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): the owner's brief of 2026-12-08:
+  a climbable, dramatic summit (three mockups first, then the chosen one in the game). Files: js/scene/summit.js,
+  cliff.js (peak and the last pitch), camera.js (framing the last pitch), route.js/moves.js (ledges on the last pitch),
+  birds.js, delivery.js, assets/themes/*/summit.png, art/summit/. Then the other maps' summits and birds.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
