@@ -68,6 +68,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-08 — Greenvale's camps are plateaus, not ledges (code=182, art=51; session 2)
+The owner found the camp ledge didn't fit the new rock and asked for a plateau of the mountain itself. Camp I and II
+now stand on a flat, grassy step painted into the wall (snowy at Camp II): a rounded rocky lip over the lower face,
+broken granite under it running into the wall, the next face rising from its back. Same footprint as the old ledge,
+so the camp, tent and climbers are unchanged. Sources: art/walls/green/plateau/. 10 PixelLab generations.
+
 ### 2026-12-08 — Greenvale's wall: one painting of broken granite (code=181, art=50; session 2)
 The owner liked the summits' rock and found the wall's slabs read as octagons, hexagons and squares. Greenvale's wall
 is now one seamless painting (wall: "tile") grown by PixelLab from the crag summit's own rock: natural broken granite,

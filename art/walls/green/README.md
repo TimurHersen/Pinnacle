@@ -9,3 +9,11 @@ its ledges mossy; rock-high.png: the same picture with snow, used high up). Made
 4. `seam2-*`: one more shift-and-repaint of the cross (25 gen), then the large-scale light evened out (a wide blur of
    the brightness divided out) -> `even.png` = rock-high.png; its bright snow recoloured to moss -> rock-low.png.
 The game lays it over the face (`tileCell` in js/scene/cliff.js), mossy below and snowy above a ragged line.
+
+## The camps' plateau (assets/themes/green/ledge.png)
+The camps are no longer a shelf stuck on the wall but a flat step in the mountain: the lower face rises to a level,
+grassy top and the next face rises from its back. `plateau/`: the frame round Camp I (bg.png, wall.png), the outline
+painted into it (paint.py: init.png, mask.png, 10 gen, seed 3 -> out3-0.png, comp3.png), cut out with the sky clear,
+its bottom along a crack and its right end along another, so the wall carries on under it. It keeps the old ledge's
+contract (right end 30 px into the upper face, its top the camp's ground), so tents and climbers stand where they did.
+Camp II's snowy copy is made by the game (wintry in js/scene/art.js).
