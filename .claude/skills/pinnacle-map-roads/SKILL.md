@@ -27,9 +27,12 @@ Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connecti
   the road). The jeep is `assets/maps/jeep.png`, made with PixelLab (object 7dcb8125-7112-45ba-9f4f-1fe9a9ffacb0,
   high top-down, 64 px; kept as `art/maps/src/jeep-64.png`, and `python3 art/tools/jeepsmall.py 40` scales it to the
   40 px sheet the game draws, as 64 px was far too big on the paintings): 8 rows (south, then clockwise: SE, E, NE, N, NW, W, SW) x 9 frames (0 parked, 1-8 a drive
-  cycle). It faces its direction of travel (smoothed through bends), cycles frames with distance driven, throws dust,
-  and parks facing the way on, with a ring on the ground at the next stop. It drives when the team has moved since this
-  device last saw the map (key `mapseen.<code>.<mi>`). The cards: `js/ui/map-pins.js`, `css/map-stops.css`.
+  cycle). The jeep is the map's only "you are here" (owner, 2026-12-08): it parks at the foot of the **next** stop (the
+  summit once the map is done), so a fresh map opens with it driving from the camp to the first mountain; the next
+  stop's card has no flag, arrow or ring, just a notch up at its peak. It drives at a steady speed along the road
+  (cosine ease in and out, `profile`/`covered`), faces its way (smoothed through bends), leans out of bends, bounces,
+  throws dust and settles on its springs when it stops; it sets off only once the map is uncovered (`uncovered`). It
+  drives when where it belongs has moved since this device last saw the map (key `mapseen.<code>.<mi>`). The cards: `js/ui/map-pins.js`, `css/map-stops.css`.
 
 ## Laying or moving a road
 

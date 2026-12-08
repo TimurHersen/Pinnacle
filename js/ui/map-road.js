@@ -6,17 +6,20 @@ import { LS } from "../core/store.js";
 import { sfx } from "../audio/sfx.js";
 /* ---------- the team's jeep on the map (drawn on js/ui/map-fx.js's canvas, at the painting's pixels) ----------
    The road is the one painted in the picture (js/rules/road.js follows it, from js/data/road-paths.js), so nothing
-   is drawn over it: only the jeep, the dust it throws up, and a ring on the ground where the next stop is. The jeep
-   (assets/maps/jeep.png, made with PixelLab in the paintings' own high three-quarter view: 8 rows, one per facing,
-   south first and on clockwise; 9 frames each, the first parked, the rest a drive cycle) waits where the team last
-   climbed, facing the way on. When a climb has moved the team on, the next time the map is opened on this device it
-   drives there along the road: it pulls away, turns with every bend, bounces along, slows to a stop in a puff of
-   dust, and only then does the next stop's card appear. */
+   is drawn over it: only the jeep and the dust it throws up. The jeep (assets/maps/jeep.png, made with PixelLab in
+   the paintings' own high three-quarter view: 8 rows, one per facing, south first and on clockwise; 9 frames each,
+   the first parked, the rest a drive cycle) is the team's one "you are here": it waits at the foot of the mountain
+   the team climbs next (on a finished map, at its summit). So a fresh map opens with the jeep driving from the camp
+   to the first mountain, and each climb sends it on to the next one, the next time the map is opened on this device:
+   it pulls away, holds a steady speed along the road whatever its bends, leans into them and bounces over the ground,
+   slows to a stop in a puff of dust, and only then does the next stop's card appear. */
 let J = null;
-const SPEED = 40; // (painting pixels a second at full speed)
+const SPEED = 38; // (painting pixels a second at cruising speed)
 const CELL = 40; // (one frame of the sheet: art/tools/jeepsmall.py scales PixelLab's 64px frames down, as the
 // jeep at full size was far too big against the paintings' roads and trees)
 const FOOT = 24; // (how far down a frame the ground under the jeep's middle is)
+const T_IN = 0.8, // (seconds to pull away to cruising speed, and to slow to a stop)
+  T_OUT = 1.0;
 let SHEET = null;
 const sheet = () => {
   if (!SHEET) {
@@ -25,48 +28,82 @@ const sheet = () => {
   }
   return SHEET;
 };
-/* the road and the jeep for map mi on this shape's painting; called each time the map is drawn afresh. If the team's
-   place has moved since this device last saw this map, the jeep drives from there (just the last leg if that place
+// where on the road the jeep belongs (an index in the map's order): below the next stop, or the summit once all done
+const target = P => (P.next ? P.pos + 1 : P.pos);
+/* the road and the jeep for map mi on this shape's painting; called each time the map is drawn afresh. If where the
+   jeep belongs has moved since this device last saw this map, it drives there (just the last leg if where it was
    isn't known, or is ahead: a reset), unless motion is turned down */
 export function roadSet(t, mi, shape, T, calm) {
   const road = roadOf(mi, shape),
     P = progress(t, mi),
     k = mi + "|" + shape;
   sheet();
-  if (!J || J.k !== k) J = { k, dust: [], reveal: 1, hx: 0, hy: 1, drive: null };
+  if (!J || J.k !== k) J = { k, dust: [], hx: 0, hy: 1, lean: 0, ang: null, drive: null, settle: -9 };
   const key = "mapseen." + S.code + "." + mi;
   Object.assign(J, { t, mi, shape, road, P, key });
   // (while it drives, a further move waits: the jeep goes on from where it stops, see roadDraw)
   if (!P.open || J.drive) return;
-  const seen = LS.get(key, null),
-    here = P.at || "camp";
-  if (seen !== here && P.pos >= 0 && !calm) {
+  const to = target(P),
+    seen = LS.get(key, null),
+    here = road.order[to];
+  if (seen !== here && to >= 0 && !calm) {
     let from = stopIndex(road, seen);
-    if (seen == null || (seen !== "camp" && from < 0) || from >= P.pos) from = P.pos - 1;
-    const pts = drive(road, from, P.pos),
+    if (seen == null || (seen !== "camp" && from < 0) || from >= to) from = to - 1;
+    const pts = drive(road, from, to),
       cum = [0];
     for (let i = 1; i < pts.length; i++)
       cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const len = cum[cum.length - 1];
     if (len > 4) {
-      J.drive = { pts, cum, len, from, here, t0: T + 0.7, dur: Math.max(1.6, Math.min(9, 1 + len / SPEED)) };
-      J.reveal = 0;
+      J.drive = { pts, cum, len, here, t0: null, ...profile(len) };
       const [hx, hy] = heading(pts, 0);
-      Object.assign(J, { hx, hy });
+      Object.assign(J, { hx, hy, ang: null });
       // (where it is going is only marked as seen when it gets there, so a closed map drives it again next time)
       return;
     }
   }
   LS.set(key, here);
 }
+/* how a drive of len pixels goes: it eases up to its cruising speed, holds it (the same speed on a bend as on a
+   straight, as the road is measured along its length), and eases to a stop. A long drive (catching up several stops)
+   cruises faster so it never takes much over ten seconds; a short one never reaches full speed. */
+function profile(len) {
+  let v = Math.max(SPEED, len / 8),
+    ti = T_IN,
+    to = T_OUT;
+  const ramps = (v * (ti + to)) / 2;
+  if (ramps > len) {
+    const k = Math.sqrt(len / ramps);
+    ti *= k;
+    to *= k;
+    v *= k;
+  }
+  const tc = Math.max(0, (len - (v * (ti + to)) / 2) / v);
+  return { v, ti, to, tc, dur: ti + tc + to };
+}
+// (the distance covered after s seconds of a drive, and the speed then: a smooth cosine ramp at each end)
+function covered(D, s) {
+  const { v, ti, tc, to, len } = D;
+  if (s <= 0) return [0, 0];
+  if (s < ti)
+    return [
+      v * (s / 2 - (ti / (2 * Math.PI)) * Math.sin((Math.PI * s) / ti)),
+      (v * (1 - Math.cos((Math.PI * s) / ti))) / 2
+    ];
+  if (s < ti + tc) return [(v * ti) / 2 + v * (s - ti), v];
+  const r = Math.min(to, s - ti - tc);
+  if (r >= to) return [len, 0];
+  return [
+    Math.min(len, (v * ti) / 2 + v * tc + v * (r / 2 + (to / (2 * Math.PI)) * Math.sin((Math.PI * r) / to))),
+    (v * (1 + Math.cos((Math.PI * r) / to))) / 2
+  ];
+}
 export function roadStop() {
   J = null;
 }
 // (while the jeep is on its way, the next stop's card waits hidden; it pops up when the jeep stops)
 export const roadBusy = () => !!(J && J.drive);
-// (a smooth start and a gentle stop: the share of the way covered after share u of the time)
-const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-// (the point at distance d along a drive, and its index)
+// (the point at distance d along a drive, between the traced points, and the index of the one after it)
 function along(D, d) {
   let lo = 0,
     hi = D.cum.length - 1;
@@ -75,7 +112,11 @@ function along(D, d) {
     if (D.cum[m] < d) lo = m + 1;
     else hi = m;
   }
-  return { x: D.pts[lo][0], y: D.pts[lo][1], i: lo };
+  if (!lo) return { x: D.pts[0][0], y: D.pts[0][1], i: 0 };
+  const a = D.pts[lo - 1],
+    b = D.pts[lo],
+    k = (d - D.cum[lo - 1]) / (D.cum[lo] - D.cum[lo - 1] || 1);
+  return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, i: lo };
 }
 // (which way a line of points heads at point i, from a few pixels behind to a few ahead)
 function heading(pts, i) {
@@ -86,24 +127,6 @@ function heading(pts, i) {
 }
 // (the sheet's row for a heading: 0 south, then clockwise as seen on the map: south-east, east, ... south-west)
 const facing = (hx, hy) => ((Math.round(Math.atan2(hx, hy) / (Math.PI / 4)) % 8) + 8) % 8;
-// (a flat ring on the ground where the next stop is, opening and fading on a loop)
-function ring(g, x, y, T, calm) {
-  for (const ph of calm ? [0.4] : [0, 0.5]) {
-    const u = calm ? ph : (T * 0.8 + ph) % 1,
-      rx = 5 + u * 10,
-      a = calm ? 0.8 : 1 - u;
-    g.strokeStyle = `rgba(24,16,10,${(0.5 * a).toFixed(2)})`;
-    g.lineWidth = 3;
-    g.beginPath();
-    g.ellipse(R(x), R(y) + 0.5, rx, rx * 0.45, 0, 0, 7);
-    g.stroke();
-    g.strokeStyle = `rgba(255,214,107,${a.toFixed(2)})`;
-    g.lineWidth = 1.5;
-    g.beginPath();
-    g.ellipse(R(x), R(y), rx, rx * 0.45, 0, 0, 7);
-    g.stroke();
-  }
-}
 // the dust thrown up behind the back wheels, and the puff when it stops
 function puff(x, y, n, spread) {
   for (let i = 0; i < n; i++)
@@ -115,8 +138,17 @@ function puff(x, y, n, spread) {
       l: 0.6 + Math.random() * 0.5
     });
 }
-// the jeep with its feet at (x, y): a soft shadow, then the frame of the sheet for its facing
-function jeep(g, x, y, row, frame) {
+// (is the map on show? the middle of the screen's map shows the map itself, or something on it, not a screen over it)
+function uncovered(cv) {
+  if (document.hidden || !cv?.isConnected) return false;
+  const W = cv.closest("#world")?.getBoundingClientRect();
+  if (!W || !W.width) return false;
+  return !!document.elementFromPoint(W.left + W.width / 2, W.top + W.height / 2)?.closest("#world");
+}
+/* the jeep with its feet at (x, y): a soft shadow on the ground, then the frame of the sheet for its facing, leaned
+   by lean (radians, about its wheels) and lifted by lift pixels for a bump. The shadow stays on the ground, so a bump
+   reads as the body leaving it. */
+function jeep(g, x, y, row, frame, lean, lift) {
   g.fillStyle = "rgba(10,12,20,.28)";
   g.beginPath();
   g.ellipse(R(x), R(y) + 4, 11, 4.5, 0, 0, 7);
@@ -124,7 +156,11 @@ function jeep(g, x, y, row, frame) {
   const im = sheet();
   if (!im.complete || !im.naturalWidth) return;
   g.imageSmoothingEnabled = false;
-  g.drawImage(im, frame * CELL, row * CELL, CELL, CELL, R(x) - CELL / 2, R(y) - FOOT, CELL, CELL);
+  g.save();
+  g.translate(R(x), R(y) + 4);
+  if (Math.abs(lean) > 0.01) g.rotate(lean);
+  g.drawImage(im, frame * CELL, row * CELL, CELL, CELL, -CELL / 2, -FOOT - 4 - R(lift), CELL, CELL);
+  g.restore();
 }
 /* draws the jeep for this frame; gives back where it is ({x, y, walking} for the camera), or null while the map is
    locked */
@@ -134,29 +170,43 @@ export function roadDraw(g, dt, T, calm) {
     D = J.drive;
   let x,
     y,
-    moving = false,
+    speed = 0,
     dist = 0;
   if (D) {
-    const u = Math.max(0, Math.min(1, (T - D.t0) / D.dur)),
-      p = along(D, ease(u) * D.len);
+    // (it sets off a moment after the map is in view: not while the climber choice or the climb still covers it)
+    if (D.t0 == null && uncovered(g.canvas)) D.t0 = T + 0.7;
+    const s = D.t0 == null ? -1 : T - D.t0;
+    [dist, speed] = covered(D, s);
+    const p = along(D, dist);
     x = p.x;
     y = p.y;
-    dist = ease(u) * D.len;
-    moving = u > 0 && u < 1;
     // (it turns with the road, a little behind each bend, so it doesn't flicker between two facings)
     const [hx, hy] = heading(D.pts, p.i),
       k = Math.min(1, dt * 8);
     J.hx += (hx - J.hx) * k;
     J.hy += (hy - J.hy) * k;
-    if (u > 0 && !J.started) {
+    // (it leans out of a bend, the harder the faster it takes it, and rocks a little on its springs as it goes)
+    const ang = Math.atan2(J.hy, J.hx);
+    let turn = J.ang == null ? 0 : ang - J.ang;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    if (turn < -Math.PI) turn += 2 * Math.PI;
+    J.ang = ang;
+    const want = Math.max(-0.12, Math.min(0.12, (-turn / Math.max(dt, 1e-3)) * 0.05 * (speed / SPEED)));
+    J.lean += (want - J.lean) * Math.min(1, dt * 6);
+    if (s > 0 && !J.started) {
       J.started = true;
       sfx("pebbles");
+      puff(x - J.hx * 9, y - J.hy * 5, 5, 6);
     }
-    if (moving && Math.random() < dt * 22) puff(x - J.hx * 9, y - J.hy * 5, 1, 4);
-    if (u >= 1) {
+    if (speed > 2 && Math.random() < dt * 26 * (speed / SPEED)) puff(x - J.hx * 9, y - J.hy * 5, 1, 4);
+    if (s >= D.dur) {
       J.drive = null;
       J.started = false;
-      puff(x, y, 8, 12);
+      J.settle = T;
+      J.keep = true;
+      x = D.pts[D.pts.length - 1][0];
+      y = D.pts[D.pts.length - 1][1];
+      puff(x, y, 10, 14);
       sfx("pin");
       // (it has arrived; if the team moved on again meanwhile, it sets off for there; else the next stop's card shows)
       LS.set(J.key, D.here);
@@ -164,15 +214,23 @@ export function roadDraw(g, dt, T, calm) {
       if (!J.drive) document.querySelector("#world .wpin.nx.wait")?.classList.replace("wait", "arrive");
     }
   } else {
-    const at = P.at ? road.at[P.at] : road.camp;
+    const to = target(P),
+      at = to >= 0 ? road.at[road.order[to]] : road.camp;
     x = at[0];
     y = at[1];
-    // (parked, it faces the way on; at the end of the map, the way it came)
-    const leg = P.next ? road.legs[P.pos + 1].pts : P.pos >= 0 ? road.legs[P.pos].pts : null;
-    if (leg) [J.hx, J.hy] = heading(leg, P.next ? 0 : leg.length - 1);
-    J.reveal = Math.min(1, J.reveal + dt / 0.8);
+    // (parked, it faces the way the road came in)
+    // (after a drive this visit, it stays facing the way it drove in, rather than turning on the spot)
+    if (to >= 0 && !J.keep) [J.hx, J.hy] = heading(road.legs[to].pts, road.legs[to].pts.length - 1);
+    J.lean *= Math.max(0, 1 - dt * 8);
   }
-  if (P.next && !D && J.reveal > 0.6) ring(g, road.at[P.next][0], road.at[P.next][1], T, calm);
+  // (a bump in the road every few pixels, more often the faster it goes; and when it stops, it sinks on its springs
+  // and settles)
+  const lift = calm
+      ? 0
+      : (speed > 4 && Math.sin(dist * 0.9) > 0.55 ? 1 : 0) +
+        (speed > 4 && Math.sin(dist * 0.23 + 1.3) > 0.93 ? 1 : 0) -
+        (T - J.settle < 0.45 ? Math.round(Math.sin((T - J.settle) * 14) * 1.2) : 0),
+    sway = calm || speed < 4 ? 0 : Math.sin(dist * 0.31) * 0.02;
   // dust, under the jeep
   J.dust = J.dust.filter(d => (d.l -= dt) > 0);
   for (const d of J.dust) {
@@ -183,6 +241,7 @@ export function roadDraw(g, dt, T, calm) {
     g.fillRect(R(d.x), R(d.y), d.l > 0.5 ? 2 : 1, d.l > 0.5 ? 2 : 1);
   }
   // (driving, the wheels turn with the ground covered: a frame every two and a half pixels)
-  jeep(g, x, y, facing(J.hx, J.hy), moving && !calm ? 1 + (Math.floor(dist / 2.5) % 8) : 0);
+  const moving = speed > 0.5 && !calm;
+  jeep(g, x, y, facing(J.hx, J.hy), moving ? 1 + (Math.floor(dist / 2.5) % 8) : 0, calm ? 0 : J.lean + sway, lift);
   return { x, y, walking: !!D };
 }

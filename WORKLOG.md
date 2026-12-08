@@ -22,8 +22,6 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   - Now: **summit rewards and clothing**: live. Still to come: the last pieces (those marked `soon` in
     js/data/wardrobe.js) and the clothes on the kneel and raise clips, rebuilt with art/tools/clothes.py once PixelLab
     has dressed them. Files: js/data/wardrobe.js, assets/clothes/, art/tools/clothes*.py, art/clothes/.
-  - Now: **map: one marker, the opening drive, jeep motion polish** (owner via orchestrator): js/ui/map-road.js,
-    js/ui/map-pins.js, css/map-stops.css.
 
 ## State (2026-11-28)
 
@@ -68,6 +66,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-08 — the map's one marker, the opening drive, jeep motion (code=179; Session 3)
+The owner found three "you are here" markers at a fresh map's camp (the next stop's flag, its bobbing arrow, a ring).
+The jeep is now the only one: it parks at the foot of the next stop, so a fresh map opens with it driving from the camp
+to the first mountain (once the map is uncovered); the next stop's card loses its flag, arrow and ring and gets a notch
+up at the peak. The drive holds a steady speed with eased ends, leans out of bends, bounces and settles (map-road.js).
 
 ### 2026-12-06 — a smaller jeep on the map (code=178, art=48; Session 3)
 The owner found the jeep far too big on the paintings. PixelLab's 64 px sheet is kept as art/maps/src/jeep-64.png and

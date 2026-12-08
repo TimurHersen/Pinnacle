@@ -92,43 +92,34 @@
   box-shadow: inset 0 0 0 1px #8d92a1;
 }
 
-/* the next stop: the loudest thing on the map. A taller flag, a bigger card, and a gold arrow bobbing over the flag */
+/* the next stop: the loudest thing on the map, as one big card on its mountain with a notch pointing up at the peak.
+   No flag or arrow of its own: the jeep parked at the mountain's foot is the map's one "you are here" (the owner's
+   call, 2026-12-08: three markers by the camp were too many) */
 .wpin.nx {
   z-index: 3;
 }
 .wpin.nx .wflag {
-  width: 22px;
-  height: 30px;
-  background:
-    linear-gradient(var(--fc), var(--fc)) 4px 2px/16px 11px no-repeat,
-    linear-gradient(#0a0d17, #0a0d17) 0 0/4px 30px no-repeat;
+  width: 0;
+  height: 0;
+  background: none;
+  animation: none;
 }
 .wpin.nx b {
   font-size: 12px;
 }
 .wpin.nx .wplate {
   padding: 6px 10px 5px !important;
+  top: 9px;
 }
-.wpin.nx::before {
+.wpin.nx .wplate::before {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 4px);
+  bottom: 100%;
   margin-left: -7px;
   border: 7px solid transparent;
-  border-top: 9px solid #ffd36b;
-  border-bottom: 0;
-  filter: drop-shadow(0 2px 0 #0a0d17);
-  animation: nx-bob 1s ease-in-out infinite;
-}
-@keyframes nx-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+  border-bottom: 8px solid var(--pcInk, var(--panel));
+  border-top: 0;
 }
 /* (it arrives with a pop the first time it's drawn: once the jeep has stopped, js/ui/map-road.js shows it) */
 .wpin.nx.arrive .wplate {
@@ -151,7 +142,6 @@
   visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
-  .wpin.nx::before,
   .wpin.nx.arrive .wplate {
     animation: none;
   }
