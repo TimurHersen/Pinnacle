@@ -12,6 +12,9 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Session 2, now: climbing contact** (owner approved 2026-12-11): no hold pegs, climb frames placed by their own
+  hand and toes, the arete's near side behind the climbing lane, one grab sound per hand, contact dust. Files:
+  js/scene/climber-art.js, cliff.js, camp-art.js, paint.js, rig-update.js, effects.js.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
