@@ -138,7 +138,7 @@ export const tieOf = (who, k, i) => {
    the pull (half of it on each of its two frames), so whatever grips the rock stays still on it. The frame and the
    rise come from how far the climber has climbed. Hanging still, they show the whole grip of the last pull (both
    hands and both boots on the rock), never a hand in the air.
-   Each frame is set across by its own hand and toes: the wall-side pixel of the hand (top quarter of the figure) and
+   Each frame is set across by its own hand and toes: the wall-side pixel of the hand (the top two-fifths of the figure: a hand held low on the still grip is below its top quarter) and
    of the boot (bottom tenth), each against the rock at its own row, so the whole grip touches the face wherever it
    wanders. The figure goes as far in as the limb furthest from the rock needs, so the other limb and the knees may
    press a little into it, at most KNEE_IN pixels past the knee line (CLIMB_GEO.wall, measured from the base
@@ -176,7 +176,7 @@ function contactOf(im) {
           }
       return [bx, by];
     };
-  return (im.ct = [far(b.y0, b.y0 + ((h / 4) | 0)), far(b.y1 - ((h / 10) | 0), b.y1)]);
+  return (im.ct = [far(b.y0, b.y0 + ((h * 0.4) | 0)), far(b.y1 - ((h / 10) | 0), b.y1)]);
 }
 export function climbPhase(y, still) {
   const D = -y,

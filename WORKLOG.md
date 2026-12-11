@@ -82,6 +82,17 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — Onyx's hands on the rock (code=188, art=53; session 2)
+- Onyx's 12 climb frames redrawn from his reference picture with the near hand moved out to the rock in Birch's
+  skeletons (art/reference/onyx-climb/: edited keypoints and how; 4.3 generations). Same face, hair and jacket as the
+  reference, checked zoomed.
+- The game finds the hand in the top two-fifths of a climb frame (was a quarter): on the still grip the hand is held
+  lower, and the head was taken for it. Hands more than 2 px off the rock now: Birch 2%, Juniper 1%, Onyx 1% (was
+  30%), Ember 1%; boots 0% for all.
+- His clothing layers for the climb refitted with the new `art/tools/clothes-refit.py` (no outfit exports needed):
+  shifted to the new frames, and the puffer's and chicken suit's sleeves carried over the longer reach.
+- Checked: CHARS=modcut,redcat play.js seed 3 phone 0 14: no errors, only the harmless idle->climb tie jumps.
+
 ### 2026-12-11 — the answer's beat, reward sounds, spindrift (code=187; session 2)
 From the game-feel audit's presentation-week plan.
 - While the holds are tested (the 1.4 s after locking in), a climber on the wall gathers: sinks 2 px into the grip
