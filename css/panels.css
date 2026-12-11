@@ -342,3 +342,18 @@ input:focus {
   border-color: #6b5420;
 }
 
+/* the text size setting (js/ui/settings.js): the panels, menus and game screens drawn larger; they still fill
+   the width they're given (zoom lays them out in their own scale), and the climb's picture keeps its size */
+html[data-ts] #main > *,
+html[data-ts] .msheet,
+html[data-ts] .gscreen > :not(.gs-sky) {
+  zoom: var(--ts, 1);
+}
+.tsrow {
+  display: flex;
+  gap: 6px;
+}
+.tsrow .btn[aria-pressed="true"] {
+  outline: 3px solid currentColor;
+  outline-offset: 1px;
+}

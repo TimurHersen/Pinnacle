@@ -82,6 +82,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — relaxed timer and text size (code=191; session 2)
+Two of the audit's launch items (A11Y-1, A11Y-3).
+- **Relaxed timer**: a team setting in the team menu (t.opts.slow): every question gets half as long again
+  (`secsFor`, js/rules/actions.js; the storm still cuts it). The clock is the team's, so both climbers have the same;
+  it starts from the next question and goes in the expedition log.
+- **Text size**: Normal / Large / Larger in Settings (this device): the panels, menus and game screens at 1.15 or 1.3
+  times (css zoom, panels.css), so they still fit their column; the climb's picture keeps its size.
+- Checked: rules test (1.5x); in test.html on a phone: the question at Larger fits, the menu toggle, the next
+  question 56 s -> 84 s, the log line; no errors.
+
 ### 2026-12-11 — Ash's own wearable: the princess nemes (code=190, art=54; session 2)
 Owner: Ash (Ember's cat) gets her own wearables, starting with one head piece that makes her an Egyptian princess.
 - The **Princess nemes** (epic, in the summit draw): the striped royal head cloth in gold and lapis with a gold brow

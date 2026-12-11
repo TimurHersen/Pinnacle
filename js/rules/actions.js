@@ -74,7 +74,7 @@ export function startPitch(t) {
   exp.used = [...exp.used, q.id].slice(-100);
   if (!exp.t0) exp.t0 = now();
   const ev = rollEvent(exp),
-    dur = window.TEST?.secs() || MT(exp).secs;
+    dur = secsFor(t);
   return {
     ...t,
     exp,
@@ -91,6 +91,10 @@ export function startPitch(t) {
     }
   };
 }
+// a question's time: the mountain's, half as long again when the team has chosen the relaxed timer (t.opts.slow, set
+// from the team menu: the clock is the team's, so both climbers have the same)
+export const RELAXED = 1.5;
+export const secsFor = t => window.TEST?.secs() || Math.round(MT(t.exp).secs * (t.opts && t.opts.slow ? RELAXED : 1));
 export function advance(withAnchor) {
   const rid = S.team.round.id;
   guarded(t => {
@@ -128,7 +132,7 @@ export function climbOn() {
         phase: "answer",
         order: shuffled4((quizById(t.round.qid)?.o || [0, 0, 0, 0]).length),
         startedAt: now() + LEAD_MS,
-        dur: window.TEST?.secs() || MT(t.exp).secs
+        dur: secsFor(t)
       }
     };
   });

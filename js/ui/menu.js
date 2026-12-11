@@ -1,7 +1,7 @@
 import { tt } from "../core/i18n.js";
 import { $, S, esc, fb, memberIds, now, toast } from "../core/base.js";
 import { fmtDur } from "../rules/route.js";
-import { guarded } from "../rules/actions.js";
+import { RELAXED, guarded } from "../rules/actions.js";
 import { logLine, logText, settingsHtml, syncSettings } from "./settings.js";
 import { TV, inviteLink } from "./lobby.js";
 import { goLobby, updateOnline } from "../net/session.js";
@@ -28,6 +28,7 @@ export function openMenu() {
         .reverse()
         .map(l => `<li>${esc(logText(l))}</li>`)
         .join("")}</ol></section>
+      <section><h3>${tt("Team settings")}</h3><div class="setrow">${tt("Relaxed timer")} <button class="btn ghost" id="slowBtn" aria-pressed="${!!t.opts?.slow}">${t.opts?.slow ? tt("On") : tt("Off")}</button></div><p class="note">${tt("Half as much time again on every question, for both climbers. From the next question.")}</p></section>
       <section><h3>${tt("Settings")}</h3>${settingsHtml()}</section>
       ${simHtml(t)}
     </div>
@@ -41,6 +42,7 @@ export function openMenu() {
   el.querySelectorAll("[data-stand]").forEach(b => (b.onclick = () => standIn(+b.dataset.stand)));
   $("#menuX").onclick = $("#menuBack").onclick = closeMenu;
   $("#menuInvite").onclick = invite;
+  $("#slowBtn").onclick = () => setSlow(!t.opts?.slow);
   $("#menuLeave").onclick = goLobby;
   el.onclick = e => {
     if (e.target === el) closeMenu();
@@ -100,6 +102,24 @@ function setSim(rate) {
     toast(
       rate == null ? tt("Simulated partner removed") : tt("Simulated partner: right {rate}% of the time", { rate })
     );
+  });
+}
+// the relaxed timer: the team's (both climbers see one clock), from the next question (js/rules/actions.js secsFor)
+function setSlow(on) {
+  sfx(on ? "toggleon" : "toggleoff");
+  guarded(t => {
+    if (!!t.opts?.slow === on) return null;
+    t.opts = { ...(t.opts || {}), slow: on };
+    t.log = t.log.slice(-39);
+    t.log.push(
+      logLine(on ? "{name} turned on the relaxed timer." : "{name} turned off the relaxed timer.", {
+        name: t.members[S.uid]?.name || ""
+      })
+    );
+    return t;
+  }).then(() => {
+    openMenu();
+    toast(on ? tt("Relaxed timer on: {x}× the time, from the next question", { x: RELAXED }) : tt("Relaxed timer off"));
   });
 }
 // the stand-in takes the away partner's place on the rope: their height, their vote and their turn to lead

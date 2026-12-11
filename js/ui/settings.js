@@ -63,6 +63,20 @@ document.addEventListener("click", async e => {
   appSync();
 });
 
+// Text size: the panels (the question and its answers, the menus, the game screens) at a larger scale, for players who
+// find the pixel lettering small. The climb's own picture keeps its size. Kept on this device.
+export const TEXT_SIZES = [1, 1.15, 1.3];
+const TS_NAME = ["Normal", "Large", "Larger"];
+export const textSize = () => Math.max(0, Math.min(TEXT_SIZES.length - 1, LS.get("textSize", 0) | 0));
+export function applyTextSize() {
+  const k = TEXT_SIZES[textSize()],
+    h = document.documentElement;
+  if (!h?.style) return;
+  h.style.setProperty("--ts", k);
+  if (k > 1) h.dataset.ts = "";
+  else delete h.dataset.ts;
+}
+applyTextSize();
 export function settingsHtml() {
   return `<div class="setrow"><label for="langSel">${tt("Language")}</label><select id="langSel" class="langsel">${LANGS.map(l => `<option value="${l.id}" ${l.id === LANG ? "selected" : ""}>${l.name}</option>`).join("")}</select></div>
   <div class="setrow">${tt("Tips")} <button class="btn ghost" data-set="tips">${tt("Show again")}</button></div>
@@ -71,6 +85,7 @@ export function settingsHtml() {
   <div class="setrow vol"><label for="volFx">${tt("Effects volume")}</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol", 1) * 100)}"></div>
   <div class="setrow vol"><label for="volMu">${tt("Music volume")}</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol", 1) * 100)}"></div>
   <div class="setrow vol"><label for="volAmb">${tt("Ambience volume")}</label><input type="range" id="volAmb" min="0" max="100" step="5" value="${Math.round(LS.get("ambVol", 1) * 100)}"></div>
+  <div class="setrow">${tt("Text size")} <span class="tsrow">${TEXT_SIZES.map((k, i) => `<button class="btn ghost" data-ts="${i}" aria-pressed="${i === textSize()}" aria-label="${tt(TS_NAME[i])}">${["A", "A+", "A++"][i]}</button>`).join("")}</span></div>
   ${document.documentElement.requestFullscreen ? `<div class="setrow">${tt("Fullscreen")} <button class="btn ghost" data-set="fs"></button></div>` : ""}
   <div class="setrow">${tt("Privacy")} <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">${tt("Read")}</a></div>`;
 }
@@ -92,6 +107,7 @@ export const logText = l => {
   return tt(l.k, v);
 };
 export function syncSettings() {
+  document.querySelectorAll("[data-ts]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.ts === textSize()));
   document.querySelectorAll("[data-set]").forEach(b => {
     const k = b.dataset.set;
     if (k === "tips") return;
@@ -111,6 +127,14 @@ document.addEventListener("input", e => {
   if (id === "volFx") sfx("pop");
 });
 document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-ts]");
+  if (t) {
+    LS.set("textSize", +t.dataset.ts);
+    applyTextSize();
+    syncSettings();
+    sfx("pop");
+    return;
+  }
   const b = e.target.closest && e.target.closest("[data-set]");
   if (!b) return;
   const k = b.dataset.set;

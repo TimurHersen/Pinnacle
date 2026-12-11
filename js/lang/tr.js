@@ -860,5 +860,16 @@ I18N.tr={
  "Princess nemes":"Prenses nemesi",
  "Companion":"Yol arkadaşı",
  "Ash":"Ash",
- "This is for Ash, Ember's cat. Pick Ember above to put it on her.":"Bu, Ember'ın kedisi Ash için. Ona giydirmek için yukarıdan Ember'ı seç."
+ "This is for Ash, Ember's cat. Pick Ember above to put it on her.":"Bu, Ember'ın kedisi Ash için. Ona giydirmek için yukarıdan Ember'ı seç.",
+ "Team settings":"Takım ayarları",
+ "Relaxed timer":"Rahat süre",
+ "Half as much time again on every question, for both climbers. From the next question.":"Her soruda yarısı kadar ek süre, iki tırmanıcı için de. Bir sonraki sorudan itibaren.",
+ "Relaxed timer on: {x}× the time, from the next question":"Rahat süre açık: {x} kat süre, bir sonraki sorudan itibaren",
+ "Relaxed timer off":"Rahat süre kapalı",
+ "Text size":"Yazı boyutu",
+ "Normal":"Normal",
+ "Large":"Büyük",
+ "Larger":"Daha büyük",
+ "{name} turned on the relaxed timer.":"{name} rahat süreyi açtı.",
+ "{name} turned off the relaxed timer.":"{name} rahat süreyi kapattı."
 };

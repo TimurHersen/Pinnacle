@@ -88,6 +88,12 @@ test("loose rock: hooks within two pitches below don't hold; a calm spell gives 
     assert.ok(p.ev);if(p.ev==="storm")assert.ok(p.dur<g.MOUNTAINS.snowcap.secs);if(p.ev==="calm")assert.ok(p.scout);
     const v=team({pitch:0});v.round={id:1,phase:"reveal"};Math.random=()=>0.01;assert.equal(g.startPitch(v).round.ev,undefined);
   }finally{Math.random=R;}});
+test("the relaxed timer: half as long again on every question, for the whole team",()=>{
+  const R=Math.random;try{Math.random=()=>0.99;
+    const u=team({pitch:3});u.round={id:1,phase:"reveal"};const d0=g.startPitch(u).round.dur;
+    const v=team({pitch:3});v.round={id:1,phase:"reveal"};v.opts={slow:true};const d1=g.startPitch(v).round.dur;
+    assert.ok(!g.startPitch(u).round.ev,"no wall event in this test");assert.equal(d1,Math.round(d0*1.5));
+  }finally{Math.random=R;}});
 test("the daily climb: the same mountain, route and questions for everyone; short; not counted on the map",()=>{
   const d="2026-11-19";assert.equal(g.dailyMtn(d),g.dailyMtn(d));assert.ok([1,2,3].includes(MOUNTAINS[g.dailyMtn(d)].map));
   for(let k=0;k<5;k++)assert.equal(g.dailyQuiz(d,2,k).id,g.dailyQuiz(d,2,k).id);
