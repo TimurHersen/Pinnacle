@@ -22,7 +22,20 @@ import { mergeWardrobe } from "./wardrobe.js";
 /* ---------- profile ---------- */
 export function profile() {
   const p = LS.get("profile", null) || {};
-  for (const k of ["peaks", "maps", "seen", "daily", "started", "runs", "pts", "days", "ach", "wardrobe", "prized"])
+  for (const k of [
+    "peaks",
+    "maps",
+    "seen",
+    "daily",
+    "started",
+    "runs",
+    "pts",
+    "days",
+    "ach",
+    "wardrobe",
+    "prized",
+    "merges"
+  ])
     p[k] = p[k] && typeof p[k] === "object" ? p[k] : {};
   return p;
 }
@@ -50,7 +63,8 @@ function profMerge(a, b) {
     Object.assign(o.days, P.days || {});
     // (badges, once earned, are kept: the earliest date wins)
     for (const [k, v] of Object.entries(P.ach || {})) o.ach[k] = o.ach[k] ? Math.min(o.ach[k], v) : v;
-    // (the summit prizes won: see js/rules/wardrobe.js; what's worn is the last device's choice)
+    // (the summit prizes won and the merges made: see js/rules/wardrobe.js and inventory.js; each climber's outfit is
+    // the one changed last, and the old single list of what's worn the last device's)
     Object.assign(o, mergeWardrobe(o, P));
     if (P.wear) o.wear = P.wear;
     if (P.avatar) o.avatar = P.avatar;

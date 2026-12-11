@@ -8,7 +8,9 @@ import { tt } from "../core/i18n.js";
 import { S, esc, fb, memberIds, nameOf, now, toast } from "../core/base.js";
 import { RARITY_COLOR, itemById } from "../data/wardrobe.js";
 import { pickOf, prizeStage } from "../rules/prize-time.js";
-import { fitWear, ownedIds, takePrize } from "../rules/wardrobe.js";
+import { takePrize } from "../rules/wardrobe.js";
+import { adoptWear, equip, inventory, ownedDefs, wearDefs } from "../rules/inventory.js";
+import { myChar } from "./profile-panel.js";
 import { profile, profSave } from "../rules/profile.js";
 import { DL, setDelivery } from "../scene/delivery.js";
 import { BIRDS, birdOf } from "../scene/birds.js";
@@ -57,9 +59,19 @@ export function wardrobeCheck(t) {
       }
     }
   }
+  // (a profile from before each climber had an outfit: what was worn becomes the outfit of the climber played)
+  if (p.wear && !p.outfits) {
+    const q = adoptWear(p, myChar());
+    if (q !== p) {
+      profSave(q);
+      return wardrobeCheck(t);
+    }
+  }
   if (m) {
-    const got = ownedIds(p).sort().join(),
-      wear = (p.wear || []).join();
+    // (the team's record: the items owned, each once, and those the climber being played wears)
+    const inv = inventory(p),
+      got = ownedDefs(inv).sort().join(),
+      wear = wearDefs(p, myChar(), inv).join();
     if (got !== (m.got || []).slice().sort().join() && RW.sentGot !== got) {
       RW.sentGot = got;
       fb.patch(`teams/${S.code}/members/${S.uid}`, { got: got ? got.split(",") : null }).catch(
@@ -96,8 +108,8 @@ function pickMine(P, as) {
   send(P, { [`pick/${S.uid}`]: { as, t: now() } });
   if (as === "wear")
     setTimeout(() => {
-      const p = profile();
-      profSave({ ...p, wear: fitWear([...(p.wear || []), mine.id], ownedIds(p)) });
+      const r = equip(profile(), myChar(), "s:" + P.key);
+      if (r) profSave(r.p);
       if (S.team) wardrobeCheck(S.team);
     }, FLY * 1000);
 }

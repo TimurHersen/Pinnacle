@@ -277,4 +277,63 @@ test("prize delivery: the bird's flight, then both untie, the same on every devi
   assert.equal(g.pickOf({t0:0,items:{a:{}},open:{a:0},pick:{a:{as:"x",t:0}}},"a").t,(C.land+C.reveal)*1000,"a pick never flies before the burst ends");
   const Q={t0:0,items:{a:{}},open:{a:1000}};assert.equal(g.prizeStage(Q,(C.land-1)*1000).st,"fly","not before the bundle lands");
   assert.equal(g.prizeStage(Q,(C.land+0.5)*1000).st,"reveal","untied early, it opens as it lands");});
+// ---------- the wardrobe's pieces and merging (js/rules/inventory.js, merge.js) ----------
+// (a profile that won these items at summits T:1, T:2, ...)
+const won=(...ds)=>{let p={};ds.forEach((d,i)=>{p=g.takePrize(p,"T:"+(i+1),{id:d});});return p;};
+test("wardrobe: every piece won is its own, with its own id, and an old count without summits still counts",()=>{
+  const inv=g.inventory(won("cone","cone","cape"));
+  assert.equal(inv.items.length,3);assert.equal(inv.byDef.cone.length,2);assert.notEqual(inv.byDef.cone[0].id,inv.byDef.cone[1].id);
+  const old=g.inventory({wardrobe:{party:2},prized:{"T:1":"party"}});assert.equal(old.byDef.party.length,2,"one by its summit, one from the old count");});
+test("wardrobe: one jacket, one climber; taking it moves it",()=>{
+  let p=won("puffer");const id=g.inventory(p).byDef.puffer[0].id;
+  p=g.equip(p,"lumberjack",id,1).p;let r=g.equip(p,"woman",id,2);
+  assert.equal(r.from,"lumberjack");const O=g.outfitsOf(r.p);
+  assert.deepEqual([...O.woman],[id]);assert.deepEqual([...O.lumberjack],[],"Birch no longer wears it");
+  assert.equal(Object.values(g.wornBy(O)).length,1);});
+test("wardrobe: two jackets, two climbers, each wearing their own",()=>{
+  let p=won("puffer","puffer");const [a,b]=g.inventory(p).byDef.puffer.map(x=>x.id);
+  p=g.equip(p,"lumberjack",a,1).p;const r=g.equip(p,"woman",b,2);assert.equal(r.from,null);
+  const O=g.outfitsOf(r.p);assert.deepEqual([...O.lumberjack],[a]);assert.deepEqual([...O.woman],[b]);});
+test("wardrobe: one piece per slot, a costume taking two; a piece on two climbers stays with the one changed last",()=>{
+  let p=won("cone","party","cape");const I=g.inventory(p),[cone,party,cape]=["cone","party","cape"].map(d=>I.byDef[d][0].id);
+  p=g.equip(p,"woman",cone,1).p;p=g.equip(p,"woman",cape,2).p;p=g.equip(p,"woman",party,3).p;
+  assert.deepEqual([...g.wearDefs(p,"woman")].sort(),["cape","party"],"the new hat replaces the old");
+  const clash={...p,outfits:{woman:[party],lumberjack:[party]},outfitAt:{woman:5,lumberjack:9}};
+  const O=g.outfitsOf(clash);assert.deepEqual([...O.lumberjack],[party]);assert.deepEqual([...O.woman],[]);
+  assert.deepEqual([...g.outfitsOf(g.unequip(p,"woman",cape,4)).woman],[party]);});
+test("wardrobe: the old single outfit becomes the played climber's",()=>{
+  const p={...won("cone","cape"),wear:["cape","cone"]},q=g.adoptWear(p,"modcut",1);
+  assert.deepEqual([...g.wearDefs(q,"modcut")].sort(),["cape","cone"]);assert.equal(g.adoptWear(q,"woman"),q,"once only");});
+test("merge: only spare pieces: never the last one, never one worn, never legendary",()=>{
+  let p=won("cone","cone","cone","party","banana","banana");const I=g.inventory(p);
+  p=g.equip(p,"woman",I.byDef.cone[1].id,1).p;
+  const sp=g.spares(p);assert.equal(sp.cone.length,2,"three cones: the worn one is the one kept, two are spare");assert.ok(!sp.cone.some(x=>x.id===I.byDef.cone[1].id));
+  assert.ok(!sp.party,"the only party hat");assert.ok(!sp.banana,"legendary is protected");
+  assert.equal(g.mergeCheck(p,[I.byDef.cone[1].id,I.byDef.cone[2].id,I.byDef.cone[0].id]).ok,false);});
+test("merge: three spares of one rarity; the chances shown are the ones rolled, adding to 100",()=>{
+  assert.equal(g.MERGE.outcomes.reduce((a,o)=>a+o.p,0),100);
+  const p=won("cone","cone","party","party","explorer","explorer","viking"),sp=g.spares(p),ids=[sp.cone[0].id,sp.party[0].id,sp.explorer[0].id];
+  const c=g.mergeCheck(p,ids);assert.ok(c.ok);assert.equal(c.rarity,"common");
+  assert.equal(g.mergeCheck(p,ids.slice(0,2)).why,"count");
+  const odds=g.mergeOdds("common",["cone"],["viking"]);assert.deepEqual(odds.map(o=>o.p),g.MERGE.outcomes.map(o=>o.p));
+  assert.ok(odds[0].pool.every(it=>it.rarity==="rare"));assert.ok(odds[1].pool.every(it=>it.rarity==="common"&&it.id!=="cone"));});
+test("merge: the pieces are used up exactly once, the result added once, and a second merge changes nothing",()=>{
+  const p=won("cone","cone","party","party","explorer","explorer"),sp=g.spares(p),ids=[sp.cone[0].id,sp.party[0].id,sp.explorer[0].id];
+  const r=g.doMerge(p,ids,"u1",100),inv=g.inventory(r.p);
+  for(const x of ids)assert.ok(!inv.has(x),"used up");assert.equal(inv.items.length,3+(r.piece?1:0));
+  if(r.piece)assert.equal(inv.get(r.piece).d,r.rec.out);
+  const again=g.doMerge(r.p,ids,"u1",200);assert.equal(again.p,r.p);assert.ok(again.again);
+  assert.deepEqual(g.doMerge(p,ids,"u1",100).rec,r.rec,"the same pieces always give the same outcome");});
+test("merge: across devices nothing comes back and nothing doubles",()=>{
+  const p=won("cone","cone","party","party","explorer","explorer"),sp=g.spares(p),ids=[sp.cone[0].id,sp.party[0].id,sp.explorer[0].id];
+  const a=g.doMerge(p,ids,"u1",100).p,m=g.profMerge(p,a),inv=g.inventory(m);
+  for(const x of ids)assert.ok(!inv.has(x),"the other device's copy doesn't bring them back");
+  // (both devices merged a shared piece offline: the later merge does nothing)
+  const b={...p,merges:{mzz:{in:[ids[0],"T:x","T:y"],out:"viking",r:"up",at:200}}};
+  const both=g.inventory(g.profMerge(a,b));assert.ok(!both.has("m:mzz"),"a merge of pieces already used gives nothing");});
+test("merge: over many merges the outcomes follow the chances",()=>{
+  const n={up:0,same:0,none:0};
+  for(let i=0;i<3000;i++){const p=won("cone","cone","party","party","explorer","explorer"),sp=g.spares(p),ids=[sp.cone[0].id,sp.party[0].id,sp.explorer[0].id];
+    const r=g.doMerge(p,ids,"player"+i,1);n[r.rec.r]++;}
+  assert.ok(Math.abs(n.up/3000-0.6)<0.04&&Math.abs(n.same/3000-0.25)<0.04&&Math.abs(n.none/3000-0.15)<0.04,JSON.stringify(n));});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);

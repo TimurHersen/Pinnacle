@@ -12,10 +12,6 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Session 2, now: the wardrobe** (owner approved 2026-12-11): items as individual pieces with ids, an outfit per
-  climber, merging three spare copies (60% one rarity up / 25% same rarity / 15% nothing), a new wardrobe screen.
-  Files: js/data/wardrobe.js, js/rules/wardrobe*.js, js/rules/profile.js, js/ui/wardrobe*.js, js/ui/reward.js,
-  js/scene/dress.js, css/wardrobe*.css, test/.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
@@ -85,6 +81,32 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-11 — the wardrobe: pieces of your own, an outfit per climber, merging spares (code=189; session 2)
+Owner's brief: a full wardrobe and collection. Decided with the owner: merging takes 3 spare pieces of one rarity,
+60% one rarity up / 25% a different piece of the same rarity / 15% nothing; only spare pieces (never the last copy,
+never worn, never legendary).
+- **Pieces you own, one by one** (js/rules/inventory.js): each piece has its own id, worked out from the record that
+  only grows (p.prized: "s:<summit>"; old counts above it: "l:<item>:<i>"; p.merges, replayed in order: "m:<merge>"),
+  so devices merged can neither duplicate a piece nor bring a used one back.
+- **An outfit per climber** (p.outfits / p.outfitAt): one piece on one climber at a time, a second copy for a second
+  climber; a piece put on one is taken off another ("Take from Birch"). The old single list (p.wear) becomes the
+  played climber's outfit once (`adoptWear`) and is still written for older versions. The team record (members.wear)
+  is what the climber being played wears; "Wear it" at a summit dresses that climber.
+- **Merging** (js/rules/merge.js, MERGE in js/data/wardrobe.js): the chances shown are the ones rolled; the outcome is
+  settled by the pieces put in (no re-rolls, a second tap or device changes nothing); a piece not owned yet comes out
+  when there is one. Saved before its animation, which a tap skips.
+- **The screen** (js/ui/wardrobe-panel.js, wardrobe-grid.js, merge-panel.js, wardrobe-state.js; css/wardrobe*.css):
+  a stage with the four climbers, the one being dressed in their outfit, its six slots (tap to take off), "Trying on"
+  for a piece picked; the collection with found count, shelves, filters (found, new, worn, copies), sort, cards with
+  copies, who wears them and New; each copy's card with Wear / Take off / Take from; the merge bench with sockets,
+  the chances, a second confirmation, the pieces spiralling into light, then the piece in its rays or dust.
+- No server: ownership and merging are checked on the device (Firebase has no game server); fine for free
+  cosmetics, not cheat-proof.
+- Checked: 10 new rules tests (one piece one climber, two copies two climbers, slots, the old outfit, spares only,
+  chances = config, merge once, devices, outcome rates over 3,000 merges); a browser run on desktop and phone
+  (scratchpad ward/qa.js: dress, take, two copies, merge, reload: all held, no errors); prize.js (P1 wears: on the
+  played climber's outfit and the team record); play.js seed 7 desktop (no errors).
 
 ### 2026-12-11 — Onyx's hands on the rock (code=188, art=53; session 2)
 - Onyx's 12 climb frames redrawn from his reference picture with the near hand moved out to the rock in Birch's

@@ -29,5 +29,6 @@ await (await F(2).$('.rcard .rc-bag')).click();
 for(let k=0;k<4;k++){await p.waitForTimeout(1000);await shot('reveal'+k);}
 console.log('p1:',await panel(1),'\np2:',await panel(2));
 await p.waitForTimeout(5000);await shot('after');console.log('p1:',await panel(1));
-const prof=await F(1).evaluate(()=>JSON.stringify({w:JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('profile'))))?.wardrobe}));console.log(prof);
+// (P1's prize: counted, on the outfit of the climber P1 plays, and on the team's record so P2 sees it; P2's in the bag)
+const prof=await F(1).evaluate(async()=>{const P=(await import('./js/rules/profile.js')).profile(),I=await import('./js/rules/inventory.js');return JSON.stringify({w:P.wardrobe,outfits:I.outfitsOf(P),teamWear:Object.fromEntries(Object.entries(S.team.members).map(([k,m])=>[k,m.wear||[]]))});});console.log(prof);
 console.log('errors:',JSON.stringify(errs));await b.close();srv.close();})();

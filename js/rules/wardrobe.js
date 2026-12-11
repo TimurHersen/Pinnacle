@@ -91,11 +91,25 @@ export function takePrize(p, key, prize) {
   return { ...p, wardrobe: w, prized };
 }
 
-// Two devices' collections merged (as the profile is): the larger count of each piece, every summit's prize kept.
+// Two devices' collections merged (as the profile is): the larger count of each piece, every summit's prize and
+// every merge kept (js/rules/inventory.js works out the pieces from them), and each climber's outfit as it was
+// changed last.
 export function mergeWardrobe(a, b) {
   const w = { ...wardrobeOf(a) };
   for (const [k, v] of Object.entries(wardrobeOf(b))) w[k] = Math.max(w[k] || 0, v);
-  return { wardrobe: w, prized: { ...(a?.prized || {}), ...(b?.prized || {}) } };
+  const outfits = { ...(a?.outfits || {}) },
+    outfitAt = { ...(a?.outfitAt || {}) };
+  for (const [c, ids] of Object.entries(b?.outfits || {}))
+    if ((b.outfitAt?.[c] || 0) >= (outfitAt[c] || 0)) {
+      outfits[c] = ids;
+      outfitAt[c] = b.outfitAt?.[c] || 0;
+    }
+  const o = {
+    wardrobe: w,
+    prized: { ...(a?.prized || {}), ...(b?.prized || {}) },
+    merges: { ...(a?.merges || {}), ...(b?.merges || {}) }
+  };
+  return a?.outfits || b?.outfits ? { ...o, outfits, outfitAt } : o;
 }
 
 // What may be worn: pieces owned, one per slot (a costume that takes two slots takes both), the later choice winning.

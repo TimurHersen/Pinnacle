@@ -1,0 +1,337 @@
+/* The wardrobe (js/ui/wardrobe-panel.js, wardrobe-grid.js, merge-panel.js): a stage with the climber being dressed,
+   the climbers to switch between and what they wear, then the collection or the merge bench. On a wide screen the
+   stage stands on the left and the shelves scroll beside it; on a phone they stack. */
+.wardrobe {
+  place-items: start center;
+}
+.wd-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 100%);
+  display: grid;
+  gap: 12px;
+  grid-template-areas: "top" "stage" "body";
+  transform: translateY(14px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.gscreen.in .wd-wrap {
+  transform: none;
+}
+@media (min-width: 860px) {
+  .wd-wrap {
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    grid-template-areas: "top top" "stage body";
+    align-items: start;
+  }
+  .wd-stage {
+    position: sticky;
+    top: 8px;
+  }
+}
+.wd-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wd-top .gs-eyebrow {
+  text-align: left;
+  margin-right: auto;
+}
+.wd-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(6, 12, 20, 0.6);
+}
+.wd-tabs button,
+.wd-shelves button,
+.wd-filters button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  color: #b9cbe0;
+  background: transparent;
+}
+.wd-tabs button {
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.wd-tabs button[aria-selected="true"] {
+  background: #f2b233;
+  color: #1a1208;
+  box-shadow: 0 2px 0 #000;
+}
+.wd-x {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid #0b0f14;
+  background: rgba(20, 32, 46, 0.9);
+  color: var(--cream, #f4ead2);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #000;
+}
+
+/* ---------- the stage ---------- */
+.wd-stage {
+  grid-area: stage;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(rgba(36, 64, 94, 0.55), rgba(10, 18, 30, 0.75));
+  border: 2px solid rgba(159, 182, 207, 0.18);
+}
+.wd-who {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.wd-who button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: rgba(6, 12, 20, 0.5);
+  color: #c9d8e8;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.12s;
+}
+.wd-who button img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  background: #1b2c40;
+}
+.wd-who button[aria-selected="true"] {
+  border-color: #f2b233;
+  background: rgba(242, 178, 51, 0.16);
+  color: #fff;
+}
+.wd-who button:active {
+  transform: translateY(2px);
+}
+.wd-who em,
+.wd-who i {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  font-style: normal;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: #3c82dc;
+  color: #fff;
+}
+.wd-who em {
+  background: #2f9e5b;
+}
+.wd-hero {
+  position: relative;
+  width: 100%;
+  height: min(30vh, 300px);
+  display: grid;
+  place-items: end center;
+}
+@media (min-width: 860px) {
+  .wd-hero {
+    height: 340px;
+  }
+}
+.wd-fig {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+}
+/* (a new climber on the stage steps in) */
+.wd-hero.swap .wd-fig {
+  animation: wdswap 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+@keyframes wdswap {
+  0% {
+    transform: translateY(10px) scale(0.92);
+    opacity: 0.3;
+  }
+}
+.wd-prev {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(6, 12, 20, 0.85);
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+}
+.wd-prev.go {
+  animation: wdflash 1.6s ease both;
+}
+@keyframes wdflash {
+  10%,
+  75% {
+    opacity: 1;
+  }
+}
+.wd-name {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.wd-name b {
+  font: 400 16px/1 var(--head);
+  color: #fff;
+}
+.wd-name span {
+  color: #9fb6cf;
+  font-size: 13px;
+}
+.wd-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.wd-slot {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  border-radius: 9px;
+  border: 2px dashed rgba(159, 182, 207, 0.25);
+  color: #8aa1b8;
+  font: inherit;
+  font-size: 10px;
+  background: transparent;
+}
+.wd-slot i,
+.wd-slot img {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+}
+button.wd-slot {
+  border-style: solid;
+  border-color: rgba(242, 178, 51, 0.6);
+  background: rgba(242, 178, 51, 0.12);
+  color: #f4ead2;
+  cursor: pointer;
+}
+
+/* (inside the wardrobe: its own headings, buttons and select over the game's global ones) */
+.wardrobe .wd-wrap {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 860px) {
+  .wardrobe .wd-wrap {
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  }
+}
+.wardrobe h3 {
+  color: #fff;
+}
+.wardrobe .wd-sort select {
+  font:
+    400 13px/1.2 system-ui,
+    sans-serif;
+  height: auto;
+  min-height: 32px;
+  width: auto;
+}
+.wardrobe .btn:not(.rope) {
+  background: rgba(232, 238, 246, 0.12);
+  color: #f4ead2;
+  border-color: rgba(232, 238, 246, 0.35);
+}
+.wardrobe .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.wd-prev.keep {
+  opacity: 1;
+  background: rgba(242, 178, 51, 0.92);
+  color: #1a1208;
+}
+@media (max-width: 520px) {
+  .wd-top .gs-eyebrow {
+    display: none;
+  }
+  .wd-tabs {
+    margin-right: auto;
+  }
+  .wd-copies li {
+    grid-template-columns: 1fr auto;
+  }
+  .wd-copies li span {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .wd-copies li .btn {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+/* (the postcard theme, css/postcard.css, sets headings, plain buttons and selects for the cream panels with
+   !important; the wardrobe stands on a night stage, so it sets its own the same way) */
+.wardrobe {
+  --pcRed: #f2b233;
+}
+.wardrobe h3 {
+  color: #fff !important;
+}
+.wardrobe .btn:not(.rope):not(.google) {
+  color: #f4ead2 !important;
+  box-shadow: inset 0 0 0 2px rgba(244, 234, 210, 0.7) !important;
+}
+.wardrobe .wd-copies .btn,
+.wardrobe .actions .btn {
+  font-size: 13px !important;
+  padding: 10px 14px !important;
+}
+.wardrobe .wd-sort select {
+  font:
+    400 13px/1.2 system-ui,
+    sans-serif !important;
+  color: #e8eef6 !important;
+  border-bottom: 2px solid rgba(232, 238, 246, 0.5) !important;
+  padding: 4px 2px !important;
+}
+.wardrobe .wd-sort select option {
+  color: #10202f;
+}
+.wardrobe .wd-x {
+  color: #f4ead2 !important;
+}
+/* (the shelves and the bench on their own dark panel, as the stage is, so text reads over the sky) */
+.wd-body {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(6, 12, 20, 0.62);
+  border: 2px solid rgba(159, 182, 207, 0.14);
+}
+.wardrobe .wd-card em {
+  color: color-mix(in srgb, var(--rc) 70%, #fff);
+}

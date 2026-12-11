@@ -43,3 +43,28 @@ export const ITEMS = [
 export const PRIZE_ITEMS = ITEMS.filter(it => !it.soon);
 
 export const itemById = id => ITEMS.find(it => it.id === id);
+
+// Merging spare pieces (js/rules/merge.js): `need` spare pieces of one rarity go in and one outcome comes out, with
+// these chances in percent (they must add up to 100; the wardrobe shows them as they are here, and the merge rolls
+// from them). "up": a piece one rarity higher; "same": a different piece of the same rarity; "none": nothing, the
+// pieces are used up. Either piece is one the player doesn't own yet when there is one. Only spare pieces go in:
+// never the last of an item, never one a climber wears, never one of the protected rarities. Chosen by the owner
+// (2026-12-11): three spare pieces, 60 / 25 / 15.
+export const MERGE = {
+  need: 3,
+  outcomes: [
+    { k: "up", p: 60 },
+    { k: "same", p: 25 },
+    { k: "none", p: 15 }
+  ],
+  protect: ["legendary"]
+};
+// The wardrobe's shelves: each slot under the name the player sees (a costume shows on its main slot's shelf).
+export const SHELVES = [
+  { slot: "head", name: "Hats" },
+  { slot: "face", name: "Face" },
+  { slot: "top", name: "Tops" },
+  { slot: "back", name: "Backs" },
+  { slot: "waist", name: "Waist" },
+  { slot: "shoes", name: "Shoes" }
+];
