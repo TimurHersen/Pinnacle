@@ -780,5 +780,18 @@ I18N.tr={
  "Untie it together!":"Birlikte çözün!",
  "Hold to untie your end of the ribbon.":"Kurdelenin kendi ucunu çözmek için basılı tut.",
  "golden eagle":"altın kartal",
+ "LOOKING GOOD!":"ÇOK YAKIŞTI!",
+ "IN THE PACK!":"ÇANTAYA!",
+ "Your prize":"Ödülün",
+ "Your prize!":"Ödülün!",
+ "You have this one already":"Bu sende zaten var",
+ "New!":"Yeni!",
+ "Wear it":"Giy",
+ "Put in bag":"Çantaya koy",
+ "It's open!":"Açıldı!",
+ "Wear it now, or keep it in your bag for later.":"Şimdi giy ya da sonra için çantanda sakla.",
+ "Wearing it":"Giyiyor",
+ "In the bag":"Çantada",
+ "Choosing…":"Seçiyor…",
  "Untie":"Çöz"
 };

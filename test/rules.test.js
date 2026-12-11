@@ -268,7 +268,13 @@ test("prize delivery: the bird's flight, then both untie, the same on every devi
   const C=g.PRIZE,P={t0:0,items:{a:{},b:{}}},at=(s)=>g.prizeStage(P,s*1000).st;
   assert.equal(at(-1),"none");assert.equal(at(1),"fly");assert.equal(at(C.land+30),"open","waits for both to untie");
   P.open={a:40000};assert.equal(at(41),"open","one alone isn't enough");
-  P.open.b=42000;assert.equal(at(43),"reveal");assert.equal(at(42+C.reveal+1),"leave");assert.equal(at(42+C.reveal+C.leave+1),"done");
+  P.open.b=42000;assert.equal(at(43),"reveal");assert.equal(at(42+C.reveal+1),"choose","then each picks: wear it or bag it");
+  P.pick={a:{as:"wear",t:(42+C.reveal+2)*1000}};assert.equal(at(42+C.reveal+3),"choose","one pick isn't enough");
+  assert.deepEqual({...g.pickOf(P,"a")},{as:"wear",t:(42+C.reveal+2)*1000});assert.equal(g.pickOf(P,"b"),null);
+  P.pick.b={as:"bag",t:(42+C.reveal+4)*1000};const L=42+C.reveal+4;
+  assert.equal(at(L+0.5),"leave");assert.equal(at(L+C.leave+0.5),"done");
+  delete P.pick.b;assert.equal(at(42+C.reveal+C.choose-1),"choose");assert.equal(at(42+C.reveal+C.choose+0.5),"leave","time up: the rest stays in the bag");
+  assert.equal(g.pickOf({t0:0,items:{a:{}},open:{a:0},pick:{a:{as:"x",t:0}}},"a").t,(C.land+C.reveal)*1000,"a pick never flies before the burst ends");
   const Q={t0:0,items:{a:{}},open:{a:1000}};assert.equal(g.prizeStage(Q,(C.land-1)*1000).st,"fly","not before the bundle lands");
   assert.equal(g.prizeStage(Q,(C.land+0.5)*1000).st,"reveal","untied early, it opens as it lands");});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);

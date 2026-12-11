@@ -12,10 +12,6 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Summit reward reveal, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): the prize bursts out of
-  the bundle, a reward card pops up, each player picks Wear it or Put in bag, the piece flies onto the climber or into
-  the pack. Files: js/ui/reward.js, a new js/ui/reward-card.js, js/scene/delivery.js and a new js/scene/prize-reveal.js,
-  js/rules/prize-time.js (+ its tests), css/reward.css, js/lang/tr.js (new phrases). Not js/data/wardrobe.js.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
@@ -70,6 +66,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-11 — the summit reward: a burst, a reward card, wear it or bag it (code=183; session 2)
+The owner found the prizes' reveal dull and wanted a real reward, with a choice to wear the piece or keep it. Untied,
+the bundle now bursts (a flash, a ring of light, sparks in the prizes' colours); each piece shoots up and pops to full
+size over its own climber, turning in its rarity's light. Each player gets a reward card over the scene (js/ui/
+reward-card.js: big crisp picture, light turning behind it, sparkles, rarity ribbon, NEW or already-had, Wear it /
+Put in bag). The pick is written on the round (`pick/<uid>`), so both screens fly the piece to its climber: to
+where it is worn (hat to head, slippers to feet) or into the pack (js/scene/prize-reveal.js). Wearing it puts it on
+once it lands; a piece no longer goes on by itself. A new stage, choose, waits up to 25 s (js/rules/prize-time.js,
+tested); whatever isn't picked by then goes in the bag. tools/qa/prize.js now picks (P1 wears, P2 bags).
 
 ### 2026-12-08 — Greenvale's camps are plateaus, not ledges (code=182, art=51; session 2)
 The owner found the camp ledge didn't fit the new rock and asked for a plateau of the mountain itself. Camp I and II

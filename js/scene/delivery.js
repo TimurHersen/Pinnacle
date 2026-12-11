@@ -1,21 +1,21 @@
 // The summit prize on the scene: the map's bird (js/scene/birds.js) brings it. Once the cheering at the top is done,
 // the bird comes in from the left, high over the valley, glides down over the summit with the team's bundle in its
 // talons, lets it go just above the climbers and climbs away to the right. The bundle drops, lands between them with a
-// bump and a puff of snow, and waits; both untie it together (the panel's Untie, js/ui/reward.js), and the two prizes
-// rise out of it in their rarity's light and settle onto their climbers. Which stage shows is worked out from the
+// bump and a puff of snow, and waits; both untie it together (the panel's Untie, js/ui/reward.js), and it bursts open
+// (the prizes, chosen and flown to their climbers: js/scene/prize-reveal.js). Which stage shows is worked out from the
 // round's prize (js/rules/prize-time.js), so both devices agree; the bird's flight is a fixed path in time from the
 // prize's start, so it is in the same place on both. (This replaced the summit cache, 2026-12-05: the owner wanted a
 // bird to bring the reward, and no box.)
 import { tt } from "../core/i18n.js";
 import { S as GS, asset, now } from "../core/base.js";
-import { RARITIES, RARITY_COLOR } from "../data/wardrobe.js";
-import { PRIZE, bestRarity, prizeStage } from "../rules/prize-time.js";
-import { PF } from "../ui/title.js";
+import { RARITIES } from "../data/wardrobe.js";
+import { bestRarity, prizeStage } from "../rules/prize-time.js";
 import { sfx } from "../audio/sfx.js";
 import { FX, RM } from "./state.js";
 import { C, R0, clamp, lerp, rect, smooth } from "./pixels.js";
 import { rigOfId } from "./route.js";
 import { pop } from "./effects.js";
+import { drawReveal } from "./prize-reveal.js";
 import { confetti } from "./overlays.js";
 import { peakTop, summitAt } from "./cliff.js";
 import { SUM, hasSummit } from "./summit.js";
@@ -26,21 +26,12 @@ const BUNDLE = new Image();
 BUNDLE.src = asset("assets/prize/bundle.png");
 const ok = i => i.complete && i.naturalWidth > 0;
 // the prize, the climbers in order and this device's input: hold ({uid: 0..1}, how far each has untied the bundle)
-export const DL = { P: null, ids: [], hold: {}, icons: {}, said: {} };
+export const DL = { P: null, ids: [], hold: {}, said: {} };
 export function setDelivery(P, ids) {
   if (P?.key !== DL.P?.key) Object.assign(DL, { hold: {}, said: {} });
   DL.P = P;
   DL.ids = ids;
 }
-// the piece itself, for the reveal: the item's front view (art/tools/clothes.py makes them)
-const icon = id => {
-  if (!DL.icons[id]) {
-    DL.icons[id] = new Image();
-    DL.icons[id].src = asset(`assets/clothes/icons/${id}.png`);
-  }
-  return DL.icons[id];
-};
-const out = k => 1 - (1 - clamp(k, 0, 1)) ** 3;
 // the bird's flight, in seconds from the prize's start: in from the left until it lets go (REL), away to the right
 // until it is gone (GONE); the bundle lands FALL later
 const REL = 2.7,
@@ -105,7 +96,8 @@ export function drawDelivery(g, t, ox, oy) {
   }
   // the bird, on its way in and out (over the bundle it carries, so the talons close over it)
   if (tb > 0 && tb < GONE) drawBird(g, t, tb, dx, gy, rel, ox, oy);
-  if (S.st === "reveal" || S.st === "leave") reveal(g, S, t, dx, gy - bh, ox, oy);
+  if (S.st === "reveal" || S.st === "choose" || S.st === "leave")
+    drawReveal(g, S, t, DL, rigsInOrder(), dx, gy - bh, ox, oy);
 }
 
 function drawBird(g, t, tb, dx, gy, rel, ox, oy) {
@@ -142,7 +134,7 @@ function drawBird(g, t, tb, dx, gy, rel, ox, oy) {
 function drawBundle(g, S, t, x, y, sx, sy, ox, oy) {
   const P = DL.P,
     b = BUNDLE,
-    open = S.st === "reveal" || S.st === "leave",
+    open = S.st === "reveal" || S.st === "choose" || S.st === "leave",
     shaking = Object.entries(DL.hold).some(([id, h]) => h > 0 && !P.open?.[id]),
     h = Math.max(0, ...Object.values(DL.hold)),
     sh = !RM.matches && shaking ? R0(Math.sin(t * 34) * h * 1.6) : 0;
@@ -180,62 +172,6 @@ function glow(g, x, y, t, a0) {
   }
   g.restore();
 }
-// the reveal: each piece rises out of the bundle in its light over the pair, then settles onto its climber
-function reveal(g, S, t, bx, by, ox, oy) {
-  const P = DL.P,
-    rigs = rigsInOrder();
-  if (!rigs.length) return;
-  const k = S.st === "reveal" ? S.t : PRIZE.reveal,
-    two = DL.ids.length > 1 && rigs[1];
-  DL.ids.forEach((id, i) => {
-    const it = P.items?.[id];
-    if (!it || k >= 5) return;
-    const r = rigs[i] || rigs[0],
-      ic = icon(it.id),
-      w = ok(ic) ? ic.width : 24,
-      h0 = ok(ic) ? ic.height : 24,
-      mid = (rigs[0].N.x + (rigs[1] || rigs[0]).N.x) / 2 + ox,
-      tx = two ? mid + (i ? 1 : -1) * (w / 2 + 3) : mid,
-      ty = Math.min(...rigs.map(q => q.N.y)) + oy - 52 - h0 / 2,
-      rise = out((k - i * 0.15) / 1.4),
-      // (settling: it shrinks down onto its climber)
-      sink = clamp((k - 4.2) / 0.8, 0, 1),
-      ix = R0(lerp(lerp(bx + ox, tx, rise), r.N.x + ox, sink)),
-      iy = R0(lerp(lerp(by + 6 + oy, ty, rise), r.N.y - 30 + oy, sink));
-    if (sink < 1) rays(g, ix, iy, t, RARITY_COLOR[it.rarity], 1 - sink, it.rarity === "legendary");
-    if (ok(ic)) {
-      const sc = 1 - sink * 0.6;
-      g.drawImage(
-        ic,
-        R0(ix - (ic.width * sc) / 2),
-        R0(iy - (ic.height * sc) / 2),
-        R0(ic.width * sc),
-        R0(ic.height * sc)
-      );
-    }
-    if (it.dup && k > 1 && sink === 0)
-      PF.draw(g, tt("DUPLICATE"), R0(ix - PF.width(tt("DUPLICATE")) / 2), iy + 14, C.cream);
-  });
-}
-// the light a piece rises in: turning rays of its rarity's colour
-function rays(g, x, y, t, col, a, big) {
-  if (RM.matches) return;
-  g.save();
-  g.globalAlpha = 0.55 * a;
-  g.fillStyle = col;
-  const n = big ? 12 : 8,
-    L = big ? 34 : 24;
-  for (let i = 0; i < n; i++) {
-    const an = t * 0.9 + (i * Math.PI * 2) / n;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(x + Math.cos(an - 0.12) * L, y + Math.sin(an - 0.12) * L);
-    g.lineTo(x + Math.cos(an + 0.12) * L, y + Math.sin(an + 0.12) * L);
-    g.fill();
-  }
-  g.restore();
-}
-
 // sounds, a puff of snow and the climbers' words, once each as the moments pass (a device that joins late skips
 // the ones already gone by)
 function cues(S, tb) {

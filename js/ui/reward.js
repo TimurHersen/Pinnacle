@@ -1,26 +1,29 @@
 // The summit prize, on the panel: the map's bird brings the team a bundle (js/scene/delivery.js); once it has landed
-// both climbers untie it together (each holds Untie), then the prizes are shown.
+// both climbers untie it together (each holds Untie), it bursts open, and each climber's own piece pops up on their
+// reward card (js/ui/reward-card.js) for them to wear it or put it in their bag.
 // Every step is a moment written on the round's prize (round.prize, js/rules/prize-time.js), so both devices follow
 // the same ceremony. This file also keeps the team's record of each climber's clothes up to date: what they own
 // (members/<uid>/got, so a prize can be one they don't have yet) and what they wear (members/<uid>/wear).
 import { tt } from "../core/i18n.js";
 import { S, esc, fb, memberIds, nameOf, now, toast } from "../core/base.js";
 import { RARITY_COLOR, itemById } from "../data/wardrobe.js";
-import { prizeStage } from "../rules/prize-time.js";
+import { pickOf, prizeStage } from "../rules/prize-time.js";
 import { fitWear, ownedIds, takePrize } from "../rules/wardrobe.js";
 import { profile, profSave } from "../rules/profile.js";
 import { DL, setDelivery } from "../scene/delivery.js";
 import { BIRDS, birdOf } from "../scene/birds.js";
+import { FLY } from "../scene/prize-reveal.js";
 import { FX } from "../scene/state.js";
 import { sfx } from "../audio/sfx.js";
 import { TV } from "./lobby.js";
 import { frameQ } from "./panels.js";
 import { openWardrobe } from "./wardrobe-panel.js";
+import { RARITY_NAME, hideCard, showCard } from "./reward-card.js";
 import { render } from "./render.js";
 
 // how long Untie is held, in ms
 const UNTIE_MS = 1200;
-const RW = { key: "", tick: 0, hold: null, sentGot: null, sentWear: null, taken: {} };
+const RW = { key: "", tick: 0, hold: null, sentGot: null, sentWear: null, taken: {}, picked: {} };
 
 const prizeOf = t => (t?.round?.phase === "summit" ? t.round.prize || null : null);
 const live = st => st !== "none" && st !== "done";
@@ -29,7 +32,7 @@ export function rewardKey(t) {
   const P = prizeOf(t);
   if (!P) return "";
   const s = prizeStage(P, now());
-  return [s.st, JSON.stringify(P.open || {})].join(",");
+  return [s.st, JSON.stringify(P.open || {}), JSON.stringify(P.pick || {})].join(",");
 }
 
 // On every update of the team: the record of the climber's clothes, the prize handed to the scene, the prize taken
@@ -44,12 +47,11 @@ export function wardrobeCheck(t) {
   if (P && !RW.taken[P.key]) {
     const s = prizeStage(P, now()),
       mine = P.items?.[S.uid];
-    if (mine && (s.st === "reveal" || s.st === "leave" || s.st === "done")) {
+    // (it's theirs once the bundle bursts: in the bag until they choose to wear it)
+    if (mine && s.st !== "none" && s.st !== "fly" && s.st !== "open") {
       RW.taken[P.key] = 1;
       const q = takePrize(p, P.key, mine);
       if (q !== p) {
-        // (a new piece goes straight on; a duplicate changes nothing)
-        if (!mine.dup) q.wear = fitWear([...(q.wear || []), mine.id], ownedIds(q));
         profSave(q);
         return wardrobeCheck(t);
       }
@@ -85,6 +87,20 @@ function tick() {
     render();
   }
 }
+// the climber's choice for their piece: written on the round (so both screens fly it to them), and, to wear it, put
+// on once it has landed on their head
+function pickMine(P, as) {
+  const mine = P.items?.[S.uid];
+  if (!mine || P.pick?.[S.uid] || RW.picked[P.key]) return;
+  RW.picked[P.key] = as;
+  send(P, { [`pick/${S.uid}`]: { as, t: now() } });
+  if (as === "wear")
+    setTimeout(() => {
+      const p = profile();
+      profSave({ ...p, wear: fitWear([...(p.wear || []), mine.id], ownedIds(p)) });
+      if (S.team) wardrobeCheck(S.team);
+    }, FLY * 1000);
+}
 // a write on the round's prize, only while it is still this round's
 function send(P, v) {
   if (prizeOf(S.team)?.key !== P.key) return;
@@ -117,14 +133,21 @@ export function rewardView(t) {
       acts = `<button class="btn rope holdbtn" data-hold="twist"><i></i><span>${tt("Untie")}</span></button>`;
     } else sub = tt("Waiting for {name}.", { name: waiting.map(other).join(tt(" and ")) });
   } else {
-    title = tt("Your prizes");
+    const picked = !!(P.pick?.[S.uid] || RW.picked[P.key]);
+    title = s.st === "reveal" ? tt("It's open!") : mine && !picked && !tv ? tt("Your prize!") : tt("Your prizes");
     sub = ids
       .filter(id => P.items?.[id])
-      .map(id => prizeLine(id, P.items[id]))
+      .map(id => prizeLine(id, P.items[id], s.st === "reveal" ? null : pickOf(P, id), s.st))
       .join("");
-    if (mine && !mine.dup && !tv) sub += `<p class="note">${tt("You're wearing it now.")}</p>`;
-    if (mine && !tv) acts = `<button class="btn" id="wardBtn">${tt("Wardrobe")}</button>`;
+    if (s.st === "choose" && mine && !picked && !tv) {
+      sub += `<p class="note">${tt("Wear it now, or keep it in your bag for later.")}</p>`;
+      acts = `<button class="btn" data-pick="wear">${tt("Wear it")}</button><button class="btn rope" data-pick="bag">${tt("Put in bag")}</button>`;
+    } else if (mine && !tv && s.st !== "reveal") acts = `<button class="btn" id="wardBtn">${tt("Wardrobe")}</button>`;
   }
+  // (the card over the scene while this climber chooses)
+  if (s.st === "choose" && mine && !P.pick?.[S.uid] && !RW.picked[P.key] && !tv)
+    showCard(P.key, mine, as => pickMine(P, as));
+  else hideCard();
   return frameQ(
     t,
     `<div class="qhead"><span>${tt("Summit")} · ${tt("Prize")}</span></div>
@@ -133,11 +156,20 @@ export function rewardView(t) {
    ${acts ? `<div class="actions clawacts">${acts}</div>` : ""}`
   );
 }
-const RARITY_NAME = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" };
-function prizeLine(id, pr) {
+function prizeLine(id, pr, pk, st) {
   const it = itemById(pr.id);
   if (!it) return "";
-  return `<div class="prize"><b>${esc(nameOf(id))}</b><span>${esc(tt(it.name))}</span><em style="--rc:${RARITY_COLOR[pr.rarity]}">${tt(RARITY_NAME[pr.rarity])}</em>${pr.dup ? `<small>${tt("Duplicate")}</small>` : `<span class="chip0 new">${tt("New")}</span>`}</div>`;
+  const what = pk
+      ? pk.as === "wear"
+        ? tt("Wearing it")
+        : tt("In the bag")
+      : st === "leave"
+        ? tt("In the bag")
+        : st === "choose"
+          ? tt("Choosing…")
+          : "",
+    tag = pr.dup ? `<small>${tt("Duplicate")}</small>` : `<span class="chip0 new">${tt("New")}</span>`;
+  return `<div class="prize"><b>${esc(nameOf(id))}</b><span>${esc(tt(it.name))}</span><em style="--rc:${RARITY_COLOR[pr.rarity]}">${tt(RARITY_NAME[pr.rarity])}</em>${tag}${what ? `<i>${what}</i>` : ""}</div>`;
 }
 
 // The panel's buttons: Untie is held.
@@ -145,6 +177,13 @@ export function wireReward(t) {
   const P = prizeOf(t),
     panel = document.querySelector("#panel");
   if (!P || !panel) return;
+  panel.querySelectorAll("[data-pick]").forEach(b =>
+    b.addEventListener("click", () => {
+      sfx(b.dataset.pick === "wear" ? "confirm" : "pack");
+      hideCard();
+      pickMine(P, b.dataset.pick);
+    })
+  );
   panel.querySelector("#wardBtn")?.addEventListener("click", () => {
     sfx("nav");
     openWardrobe();

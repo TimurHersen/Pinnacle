@@ -138,3 +138,247 @@
   text-align: center;
   margin: 0;
 }
+
+/* ---------- the reward card (js/ui/reward-card.js): the climber's own prize, popping up over the scene ---------- */
+.rcard {
+  position: absolute;
+  left: 50%;
+  top: max(84px, 12%);
+  z-index: 5;
+  width: min(280px, 80vw, 56vh);
+  transform: translateX(-50%);
+  animation: rc-in 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@media (min-width: 900px) {
+  .rcard {
+    left: 34%;
+    top: max(150px, 17%);
+  }
+}
+.rc-box {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: linear-gradient(#18233a, #0d1524);
+  border: 3px solid var(--rc);
+  box-shadow:
+    0 0 0 3px #05070d,
+    0 0 28px 6px color-mix(in srgb, var(--rc) 55%, transparent),
+    0 10px 0 rgba(0, 0, 0, 0.35);
+  color: #eef3fa;
+  text-align: center;
+  overflow: hidden;
+}
+/* (a gleam sweeping over the card now and then) */
+.rc-box::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: rc-gleam 3.2s 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.rc-top {
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb6cf;
+}
+.rc-stage {
+  position: relative;
+  width: 150px;
+  height: min(130px, 20vh);
+  display: grid;
+  place-items: center;
+}
+/* (light turning behind the piece, in its rarity's colour) */
+.rc-rays {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--rc) 70%, transparent) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: rc-spin 9s linear infinite;
+  opacity: 0.8;
+}
+.rc-ic {
+  position: relative;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px color-mix(in srgb, var(--rc) 70%, transparent));
+  animation:
+    rc-pop 0.7s 0.15s cubic-bezier(0.2, 1.8, 0.4, 1) both,
+    rc-bob 2.4s 0.9s ease-in-out infinite;
+}
+/* (sparkles blinking round it, each in its own place and time) */
+.rc-sp {
+  position: absolute;
+  left: calc(50% + 58px * cos(calc(var(--i) * 45deg + 10deg)));
+  top: calc(50% + 50px * sin(calc(var(--i) * 45deg + 10deg)));
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow:
+    0 -4px 0 -1px #fff,
+    0 4px 0 -1px #fff,
+    -4px 0 0 -1px #fff,
+    4px 0 0 -1px #fff;
+  opacity: 0;
+  animation: rc-twinkle 1.6s calc(var(--i) * 0.2s + 0.5s) ease-in-out infinite;
+}
+.rc-sp:nth-child(odd) {
+  background: var(--rc);
+}
+.rc-rar {
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #05070d;
+  background: var(--rc);
+  padding: 5px 12px 4px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.rc-name {
+  font: 400 22px/1.1 var(--head);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rc-tag {
+  font: 700 13px/1 var(--body);
+  color: #ffd36b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: rc-stamp 0.45s 0.6s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.rc-tag.dup {
+  color: #9fb6cf;
+}
+.rc-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  width: 100%;
+}
+.rc-btns .btn {
+  flex: 1;
+  padding: 9px 6px;
+}
+/* (wearing it is the main choice: bright, in the rarity's colour; the bag beside it quieter. The card is dark, so
+   these override the light postcard buttons, css/postcard.css, which set theirs with !important) */
+.rcard .rc-btns .btn.rc-wear {
+  background: var(--rc) !important;
+  color: #05070d !important;
+  box-shadow: 0 3px 0 #05070d !important;
+}
+.rcard.r-rare .rc-btns .btn.rc-wear,
+.rcard.r-epic .rc-btns .btn.rc-wear {
+  color: #fff !important;
+}
+.rcard .rc-btns .btn.rc-bag {
+  background: transparent !important;
+  color: #dfe8f3 !important;
+  box-shadow: inset 0 0 0 2px #6a7a90 !important;
+}
+/* the rarest: a stronger light, and the rays faster */
+.rcard.r-legendary .rc-box,
+.rcard.r-epic .rc-box {
+  box-shadow:
+    0 0 0 3px #05070d,
+    0 0 44px 12px color-mix(in srgb, var(--rc) 70%, transparent),
+    0 10px 0 rgba(0, 0, 0, 0.35);
+}
+.rcard.r-legendary .rc-rays {
+  animation-duration: 5s;
+}
+/* chosen: the card goes the way the piece goes, down onto the climber or away into the pack */
+.rcard.go-wear {
+  animation: rc-wear 0.5s ease-in both;
+}
+.rcard.go-bag {
+  animation: rc-bag 0.5s ease-in both;
+}
+@keyframes rc-in {
+  from {
+    transform: translateX(-50%) translateY(40px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes rc-pop {
+  from {
+    transform: scale(0.2) translateY(30px);
+    opacity: 0;
+  }
+}
+@keyframes rc-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes rc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rc-gleam {
+  0%,
+  60% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+@keyframes rc-twinkle {
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes rc-stamp {
+  from {
+    transform: scale(2.2) rotate(-8deg);
+    opacity: 0;
+  }
+}
+@keyframes rc-wear {
+  to {
+    transform: translateX(-50%) translateY(120px) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes rc-bag {
+  to {
+    transform: translateX(-80%) translateY(160px) scale(0.1) rotate(-20deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rcard,
+  .rc-ic,
+  .rc-rays,
+  .rc-sp,
+  .rc-tag,
+  .rc-box::after {
+    animation: none !important;
+  }
+  .rc-sp {
+    opacity: 0.6;
+  }
+}
+/* (a prize line's state: choosing, wearing it, in the bag) */
+.qsub.reward .prize i {
+  font-style: normal;
+  color: #6a7a90;
+  font-size: 13px;
+}
