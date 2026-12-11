@@ -53,9 +53,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   live rules are the old open ones. Before pasting, play one two-device climb, then paste; if anything breaks, paste
   the previous rules back (git history). Note: the audit's first run created a test team "Solo Test" (7J5VK7) in the
   live database; delete it in the console.
-- **External audit report (2026-12-11)**: findings and roadmap in the published report; fixed items are in the Log.
-  Still open from it, owner's call: solo play's visibility (it exists, see js/ui/panels.js), prize duplicates after
-  ~13 summits, the timer with no accessibility option, hooks dependence, a build step (bundling) for load time.
+- **External audit report (2026-12-11)**: report https://claude.ai/artifact/EmrjvJeCXqftUqV5tJa1AN. The owner's
+  checklist of everything left is https://claude.ai/artifact/XuRENfzu3av4B618DTRHiV (its database collection `items`,
+  one doc per item: g group you/next/launch/later, t, d, who, done, at). When you finish an item, tick it there
+  (ArtifactData update `done:true, at:<date>`) and add new open work there too. Summary of what it holds:
+  approved next, three more Greenvale summits (twin horns, knife ridge, broken tower) and their phone check; before a
+  soft launch, privacy page (SEC-8), word filter and report (SEC-9), relaxed timer (A11Y-1), text size (A11Y-3),
+  reload on new version and cache cleanup (NET-5/8), late-answer grace (NET-4), first load (PERF-1), sideways map
+  card (UI-3), first-question gear tip (FTUE-3); later, wardrobe past 13 (PROG-1), questions (CONT-1/2), import
+  cycle and god functions (ARCH-1/R1), scene and sync tests, late curve (BAL-3/4), music (AUD-1). Owner's call:
+  solo play's visibility on the title.
 - **Owner's gameplay notes (2026-12-05)**: first fixes are live (code=167, see the Log). The gameplay review should
   check whether they are enough: whether players now find and use the gear, and what text can still go.
 - Known before 2026-12-05: `tools/qa/play.js 3 phone 0 10` flags a real wall jump (lumberjack 18.7 px,
