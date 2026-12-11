@@ -82,6 +82,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — a late answer gets a few seconds (code=195; session 2)
+Audit NET-4: the round was judged 2 s after the clock, so a partner whose answer was still on a slow line fell. Now,
+if a climber who is online hasn't answered yet, the judging waits up to 5 s past the clock (js/core/tick.js LATE_S);
+an away climber still gets 2 s. Checked: a timed-out round still resolves; play.js runs; rules tests.
+
 ### 2026-12-11 — the climb in step: even frame timing, a little brisker (code=194; session 2)
 Owner: the climbing looked a little out of sync. Measured in a climb (scratchpad pace/log.js): the climb clip's frame
 is picked by height, a frame every 2 px, eight to a hold; at 650 ms a hold a frame lasted 81 ms, which no whole number

@@ -39,6 +39,7 @@ function autoNext(t) {
   }
 }
 let tickN = 0;
+const LATE_S = 5;
 setInterval(() => {
   if (++tickN % 40 === 0) updateOnline();
   const t = S.team;
@@ -59,10 +60,14 @@ setInterval(() => {
     submit({ choice: S.local.choice ?? null });
   }
   const all = memberIds(t).every(id => S.answers[id]);
+  // (a climber who is online but whose answer hasn't come in yet may only be on a slow line: their own device locks it
+  // in at its zero, so the judging waits a few seconds more for it before counting it as no answer, a fall)
+  const late = memberIds(t).some(id => id !== SIM && !S.answers[id] && S.online.has(id)),
+    grace = late ? -LATE_S : -2;
   // the pitch's leader judges; the partner steps in if the leader is away or slow
   const mine =
     TV() || r.leader === S.uid || !t.members[r.leader] || !S.online.has(r.leader) || r.leader === SIM || rem <= -10;
-  if ((all || rem <= -2) && mine && Date.now() - (S._lastTry || 0) > 2500) {
+  if ((all || rem <= grace) && mine && Date.now() - (S._lastTry || 0) > 2500) {
     S._lastTry = Date.now();
     tryResolve();
   }
