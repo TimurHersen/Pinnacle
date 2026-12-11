@@ -199,23 +199,26 @@ function tileCell(wx, wy) {
 }
 /* The near side of the arete. The route runs up the mountain's edge seen side-on, so with nothing left of the face
    the climbers hung against the sky and valley and read as beside the mountain, not on it. A band of the same rock
-   in shade stands behind the climbing lane: a ragged outer edge with a thin lit rim, darker toward the corner where it
-   meets the lit face. It narrows away over the meadow and above each camp ledge, where the climbers and the tent
-   stand in the open. */
-const NEAR_W = 28;
+   in shade stands behind the climbing lane, close to the face's own colours so it reads as the same mountain turning
+   away, not a layer laid on it: a gently uneven outer edge, a little darker toward the corner where it meets the lit
+   face. It narrows away over the meadow and above each camp ledge, where the climbers and the tent stand in the open,
+   and is left out under each camp's plateau, which juts out past the face below it (there the band read as a second
+   pillar of rock under the overhang). */
+const NEAR_W = 24,
+  UNDER = 150; // (how far below a camp's ledge the band stays out from under its plateau)
 function nearW(wy) {
   let k = clamp(-wy / 120, 0, 1);
   for (const c of [IDX_C1, IDX_C2]) {
     const dy = wy + c * HS;
-    k = Math.min(k, dy > 0 ? clamp(dy / 30, 0, 1) : clamp(-dy / 140, 0, 1));
+    k = Math.min(k, dy > 0 ? clamp((dy - UNDER) / 70, 0, 1) : clamp(-dy / 140, 0, 1));
   }
-  return k <= 0 ? 0 : R0(k * (NEAR_W + (fbm(wy * 0.045 + 2) - 0.5) * 16 + (hash(wy >> 2, 41) - 0.5) * 3));
+  return k <= 0 ? 0 : R0(k * (NEAR_W + (fbm(wy * 0.03 + 2) - 0.5) * 10));
 }
 function nearSide(d, i, wx, wy, L, nb, tex, hex) {
   const u = (L - wx) / nb;
   if (!nb || u > 1) return;
   const b = FX.wallTile ? tileCell(wx, wy) : tex ? rockCell(wx, wy) : hex(rockAt(wx, wy)),
-    k = u > 0.93 ? 0.78 : 0.36 + u * 0.14;
+    k = 0.58 + u * 0.12;
   d[i] = (b[0] * k + 16 * (1 - k)) | 0;
   d[i + 1] = (b[1] * k + 18 * (1 - k)) | 0;
   d[i + 2] = (b[2] * k + 30 * (1 - k)) | 0;

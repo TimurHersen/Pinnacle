@@ -82,6 +82,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — owner's look notes: the rock strip, birds, white dots, the pot, the sign (code=192; session 2)
+- The shaded rock behind the climbing lane (cliff.js `nearW`/`nearSide`) read as an extra layer, most of all under
+  a camp's plateau, where it looked like a second pillar under the overhang: it is now left out for 150 px below each
+  camp ledge, its edge is gentler, and its colour is much closer to the face's own (no bright rim).
+- Birds fly behind the mountain: drawn after the valley and before the wall, camps and summit (paint.js).
+- White dots: the right-answer sparkle faded into cream single pixels drifting round the climbers for 0.4 s (about 30
+  a time); now ten sparks for 0.8 s that go out as dark gold. The chalk puff (four cream squares rising from the
+  chest) is a little dust off the hands that settles (effects.js `sparkle`, `puff`; director.js at the hand).
+- The camp's cooking pot stood past the tent's right corner against the mountain's face (and the coiled rope reached
+  it): the pot is at the tent's open left corner, the coil in front of its right side (camp-art.js drawCamp).
+- No signpost on the camp ledges (the owner didn't like it; the panel names the camp). Base camp keeps its sign.
+- Checked: camp capture (tent up, night), wall capture (no cream dots over 60 frames), play.js seed 3 phone: no
+  errors.
+
 ### 2026-12-11 — relaxed timer and text size (code=191; session 2)
 Two of the audit's launch items (A11Y-1, A11Y-3).
 - **Relaxed timer**: a team setting in the team menu (t.opts.slow): every question gets half as long again

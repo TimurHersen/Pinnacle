@@ -7,17 +7,20 @@ import { C, R0, mk, rect } from "./pixels.js";
 function emit(p) {
   if (FX.parts.length < 300 && !RM.matches) FX.parts.push(p);
 }
+// a chalk puff: a little dust off the hands, a few single specks in two soft tones that drift out and settle as they
+// fade (four cream squares rising from the chest read as floating dots, not chalk)
 export function puff(x, y) {
-  for (let i = 0; i < 4; i++)
+  for (let i = 0, n = 2 + (Math.random() < 0.5); i < n; i++)
     emit({
       k: "chalk",
-      x: x + (Math.random() - 0.5) * 3,
+      c: i % 2 ? "#d8d3c7" : "#ebe7dc",
+      x: x + (Math.random() - 0.5) * 4,
       y: y + (Math.random() - 0.5) * 2,
-      vx: (Math.random() - 0.5) * 8,
-      vy: -2 - Math.random() * 4,
-      g: -1,
-      l: 0.7,
-      m: 0.7
+      vx: (Math.random() - 0.5) * 10,
+      vy: 2 + Math.random() * 4,
+      g: 18,
+      l: 0.35 + Math.random() * 0.2,
+      m: 0.55
     });
 }
 // grit knocked off where a hand or a boot meets the rock: two or three specks of rock that drop away from the face
@@ -65,11 +68,13 @@ export function pebbles(r) {
     });
 }
 // a right answer: gold sparks burst out round the climber's chest and drift down (the scene's answer to "WHOOPS!")
+// (a short, tight burst: ten sparks for 0.8 s that go out as gold; longer, they faded to cream pixels drifting all
+// round the climber and read as stray white dots)
 export function sparkle(r) {
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2 + Math.random() * 0.3,
-      v = 30 + Math.random() * 26;
-    emit({ k: "spark", x: r.N.x, y: r.N.y - 34, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 12, g: 30, l: 1.3, m: 1.3 });
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + Math.random() * 0.3,
+      v = 26 + Math.random() * 20;
+    emit({ k: "spark", x: r.N.x, y: r.N.y - 34, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 10, g: 30, l: 0.8, m: 0.8 });
   }
 }
 export function pop(r, text) {
@@ -126,7 +131,7 @@ export function drawParts(g, ox, oy, t) {
     const a = p.l / p.m,
       x = R0(p.x) + ox,
       y = R0(p.y) + oy;
-    if (p.k === "chalk") rect(g, x, y, a > 0.5 ? 2 : 1, a > 0.5 ? 2 : 1, "#f4f1e8");
+    if (p.k === "chalk") rect(g, x, y, 1, 1, p.c || "#ebe7dc");
     else if (p.k === "grit") rect(g, x, y, 1, 1, p.c);
     else if (p.k === "drift") rect(g, x, y, a > 0.4 ? 4 : 2, 1, a > 0.4 ? "#ffffff" : "#dfeaf5");
     // (confetti flutters: each scrap turns edge-on and back as it falls)
@@ -134,7 +139,7 @@ export function drawParts(g, ox, oy, t) {
       const f = Math.floor(t * 9 + p.ph) % 4;
       rect(g, x, y, f === 1 ? 1 : 2, f === 3 ? 1 : 2, p.c);
     }
-    // (a spark is a little plus while it is bright, then a single cream pixel as it fades)
+    // (a spark is a little plus while it is bright, then a single dark gold pixel as it goes out)
     else if (p.k === "spark") {
       if (a > 0.6) {
         rect(g, x - 2, y, 5, 1, C.gold);
@@ -143,7 +148,7 @@ export function drawParts(g, ox, oy, t) {
       } else if (a > 0.3) {
         rect(g, x - 1, y, 3, 1, C.gold);
         rect(g, x, y - 1, 1, 3, C.gold);
-      } else rect(g, x, y, 1, 1, C.cream);
+      } else rect(g, x, y, 1, 1, "#c8901e");
     } else rect(g, x, y, 2, 2, "#6e6a62");
   }
   for (const p of FX.pops) {

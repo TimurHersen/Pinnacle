@@ -360,6 +360,15 @@ export function paintView(t, c, ox0, w, h, pane) {
       const y = R0(climb * L.par);
       if (y < h) g.drawImage(L.c, 0, y);
     }
+  // birds cross the sky in front of the valley's ranges and behind the mountain being climbed: drawn before its wall,
+  // camps and summit, so they fly behind it and out the other side
+  for (const b of FX.birds)
+    for (let i = 0; i < b.n; i++)
+      g.drawImage(
+        sprites().bird[Math.floor(b.t * 7 + i * 1.3) % 4],
+        R0(b.x - i * 13),
+        R0(b.y * h + (i % 2 ? 5 : -2) * i + Math.sin(b.t * 1.4 + i) * 2)
+      );
   if (vy1 > -215) {
     const B = baseLayer(ox0, w);
     g.drawImage(B.c, B.x0 + ox, B.y0 + oy);
@@ -377,15 +386,6 @@ export function paintView(t, c, ox0, w, h, pane) {
     if (y > vy0 - 70 && y < vy1 + 30) drawCamp(g, kk, y, t, ox, oy);
   }
   if (vy0 < summitBottom()) drawSummit(g, t, ox, oy);
-  // birds cross in front of the mountain (drawn after all of it, the wall and the valley's ranges too, so they never
-  // pass behind or into the rock), and behind the climbers
-  for (const b of FX.birds)
-    for (let i = 0; i < b.n; i++)
-      g.drawImage(
-        sprites().bird[Math.floor(b.t * 7 + i * 1.3) % 4],
-        R0(b.x - i * 13),
-        R0(b.y * h + (i % 2 ? 5 : -2) * i + Math.sin(b.t * 1.4 + i) * 2)
-      );
   // the next pitch's goal: a little gold pennant pinned to the rock at the route, with the pitch's number beside it
   // (outlined, so it reads against the busy granite)
   if (FX.label) {

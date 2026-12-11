@@ -122,10 +122,8 @@ function campLayer(k, cy) {
       }
       if (!snow && hash(x, 4) < 0.35) dot(g, X(x), Y(cy - 1), hash(x, 6) < 0.5 ? C.grassL : C.mossH);
     }
-  // the ledge waits empty but for its sign: the team pitches its own camp when it gets here
-  // (the sign stands at the ledge's far end, before where the tent will go)
-  const sx = ART.ledge && ART.ledgeWalk ? ledgeL() + ART.ledgeWalk[0] + 6 : -122;
-  drawSign(g, signpost(k === "c1" ? tt("CAMP I") : tt("CAMP II"), 46, { snow }), X(sx), Y(cy));
+  // the ledge waits empty: the team pitches its own camp when it gets here (no signpost on it: the owner didn't like
+  // it there, 2026-12-11, and the panel names the camp)
   return (FX.camps[k] = { c, x0, y0 });
 }
 // where things go on a camp ledge, from the ledge's walkable span: the tent at the outer end, where each climber
@@ -141,7 +139,7 @@ export function campSpots(ix) {
   // (the tent faces out of the screen, so its door is in the middle; one climber pegs out each corner)
   const tentL = walk0 + 22,
     tentR = tentL + tw;
-  return { tentX: tentL - tb.x0, tentR, meWork: tentL + 18, mateWork: tentR - 18, door: tentL + (tw >> 1) };
+  return { tentX: tentL - tb.x0, tentL, tentR, meWork: tentL + 18, mateWork: tentR - 18, door: tentL + (tw >> 1) };
 }
 // the tent at stage n of going up: 0 nothing, 1 the canvas and poles in a heap, and so on up to TENT_UP, pitched
 export function drawTentRise(g, x, y, n) {
@@ -204,11 +202,13 @@ export function drawCamp(g, k, cy, t, ox, oy) {
     const b = ART.tent ? boxOf(ART.tent) : { x0: 0, x1: 70 };
     grassFront(g, k === "c2" && !FX.noSnow, S.tentX + b.x0 - 2, S.tentX + b.x1 + 3, cy, ox, oy);
   }
-  // once the tent is up, in front of it: the cooking pot, a lantern at the door and the rope, coiled
+  // once the tent is up, in front of it: the cooking pot at its open (left) corner, a lantern at the door and the
+  // rope, coiled, in front of its right side (the pot used to stand past the right corner, against the mountain's
+  // face, and the coil reached it too)
   if (C2.tent >= TENT_UP) {
-    prop(g, "pot", S.tentR + 4 + ox, cy + 1 + oy);
+    prop(g, "pot", S.tentL - 16 + ox, cy + 1 + oy);
     prop(g, "lantern", S.door - 18 + ox, cy + 1 + oy);
-    prop(g, "coil", S.tentR - 18 + ox, cy + 1 + oy);
+    prop(g, "coil", S.tentR - 32 + ox, cy + 1 + oy);
   }
 }
 // a camp prop standing on the ground at y, its left edge at x

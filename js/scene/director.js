@@ -11,7 +11,7 @@ import { wait } from "./pixels.js";
 import { TENT_UP, THEMES, loadTheme } from "./art.js";
 import { loadSummit, summitOf } from "./summit.js";
 import { applyLead, idxOf, leadOf, mateIdx, rigOfId, rigTargets, setOwn } from "./route.js";
-import { LOOK, REST_MS, SLUMP_MS, climbPhase, setChars } from "./climber-art.js";
+import { LOOK, REST_MS, SLUMP_MS, climbGrip, climbPhase, setChars } from "./climber-art.js";
 import { setWear } from "./dress.js";
 import { ROPE } from "./rope.js";
 import { pebbles, pop, puff, sparkle } from "./effects.js";
@@ -71,7 +71,12 @@ async function runEvent(exp, o, t) {
   const who = memberIds(t)
     .map(u => ({ r: rigOfId(t, u), x: (o.pl || {})[u] || {} }))
     .filter(w => w.r);
-  for (const w of who) puff(w.r.N.x + 5, w.r.N.y - 38);
+  // (chalking up: a little dust off the hands, at the hand on the wall)
+  for (const w of who) {
+    const gp = w.r.mode === "climb" && !w.r.mantling && climbGrip(w.r.L, w.r.cy(), w.r.isStill());
+    if (gp) puff(gp[0][0] - 2, gp[0][1] + 2);
+    else puff(w.r.N.x + 5, w.r.N.y - 38);
+  }
   sfx("chalk");
   // (while the holds are tested, a climber still on the wall gathers: sinks a little into the grip, and shakes out
   // the arm first where the pose allows it; the next move springs off that, so the answer's reply starts at once)
