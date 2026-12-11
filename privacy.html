@@ -26,13 +26,15 @@ a{color:var(--ink);text-decoration-thickness:2px}
 <body>
 <main>
 <header><img src="assets/logo.png" alt=""><h1>PINNACLE</h1></header>
-<p class="date">Privacy policy · last updated 20 November 2026</p>
+<p class="date">Privacy policy · last updated 11 December 2026</p>
 <p>Pinnacle is a free quiz climbing game played in your browser. This page explains what it stores about you, why, and how to have it removed. There are no ads, no tracking and no analytics, and nothing is ever sold or shared for marketing.</p>
 
 <h2>Playing as a guest</h2>
 <ul>
 <li>When you open the game you are signed in anonymously, so the game can tell real players apart. This gives your device a random player id; no name or email is attached.</li>
-<li>The name you type for yourself, your rope teams, your answers during a game, your chosen climber and your progress on each mountain are saved in the game's database (Google Firebase), so you and your partner can play together.</li>
+<li>The name you type for yourself, your rope teams, your answers during a game, your chosen climber, the clothes you won and wear, and your progress on each mountain are saved in the game's database (Google Firebase), so you and your partner can play together.</li>
+<li><b>A rope team's record can be read by anyone who has its team code</b> (the code is in the invite link and on a big screen's QR code): the team's name, its climbers' names and player ids, the climbers they chose and what they wear, whether each is online, the answers of the current round, and the team's progress.</li>
+<li><b>Rope radio:</b> the messages you send your partner are stored with the round's answers, readable the same way, and cleared once the team has climbed on a few rounds (the newest ones stay until then). Rude words are starred out.</li>
 <li>Your settings, your player id and a copy of your progress are also kept in your browser's local storage on this device.</li>
 </ul>
 
@@ -45,7 +47,7 @@ a{color:var(--ink);text-decoration-thickness:2px}
 </ul>
 
 <h2>Leaderboards</h2>
-<p>When a rope team finishes a climb, the team's climbers' names, the mountain, the time taken and the stars earned can appear on the public leaderboards, where other players can see them.</p>
+<p>When a rope team finishes a climb, the team's name, the mountain, the time taken and the stars earned can appear on the public leaderboards, where other players can see them. The team's code is part of each leaderboard entry, so it can be seen there too. Team names pass through a word filter.</p>
 
 <h2>Services the game uses</h2>
 <ul>
@@ -58,13 +60,14 @@ a{color:var(--ink);text-decoration-thickness:2px}
 
 <h2>Keeping and removing your data</h2>
 <ul>
+<li><b>How long things are kept:</b> rope teams, their records and the leaderboards are kept until removal is asked for; there is no automatic expiry yet. Round answers and radio messages are cleared as the team climbs on (see above).</li>
 <li>Signing out leaves your account and its progress in place, and starts a fresh guest on that device.</li>
 <li>Clearing your browser's site data removes everything stored on that device.</li>
-<li>To have your account and everything linked to it deleted, ask through the contact link below and it will be removed.</li>
+<li>To have your account, a rope team, or a leaderboard entry deleted, ask through the contact link below and it will be removed. Guests can ask too: give the team code. The link opens a public GitHub issue, so don't put your email or anything personal in it; the team code is enough to find the data.</li>
 </ul>
 
 <h2>Children</h2>
-<p>Pinnacle is a family-friendly game. It does not knowingly collect more than the details above from anyone, and an account is never required to play.</p>
+<p>Pinnacle is a family-friendly game. It does not knowingly collect more than the details above from anyone, and an account is never required to play. Names, team names and radio messages pass through a word filter, but there is no age check, and players can type their own names and messages, so young children should play with a grown-up nearby.</p>
 
 <h2>Contact</h2>
 <p>Questions, or a request to delete your data: <a href="https://github.com/TimurHersen/Pinnacle/issues">open an issue on the game's GitHub page</a>.</p>

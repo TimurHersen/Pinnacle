@@ -82,6 +82,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — the privacy page says what is really stored and shown (session 2)
+Audit SEC-8. privacy.html now says: a team's record (names, player ids, climbers, clothes, online, the round's
+answers, progress) is readable by anyone with its team code; rope-radio messages are stored with the answers and
+cleared as the team climbs on, rude words starred; leaderboards show the team's name (not the climbers'), with its
+code; nothing expires automatically yet; guests can ask for removal by team code, and the GitHub issue is public so
+nothing personal should go in it; the word filter and no age check. Open for the owner: a private contact for
+deletion requests (an email or form) instead of public issues; automatic expiry of old teams. Press Start 2P stays on
+Google Fonts (self-hosting the full font would add ~110 KB to the first load; a subset needs renaming under its OFL).
+
 ### 2026-12-11 — a late answer gets a few seconds (code=195; session 2)
 Audit NET-4: the round was judged 2 s after the clock, so a partner whose answer was still on a slow line fell. Now,
 if a climber who is online hasn't answered yet, the judging waits up to 5 s past the clock (js/core/tick.js LATE_S);
