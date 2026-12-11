@@ -12,6 +12,10 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Session 2, now: the wardrobe** (owner approved 2026-12-11): items as individual pieces with ids, an outfit per
+  climber, merging three spare copies (60% one rarity up / 25% same rarity / 15% nothing), a new wardrobe screen.
+  Files: js/data/wardrobe.js, js/rules/wardrobe*.js, js/rules/profile.js, js/ui/wardrobe*.js, js/ui/reward.js,
+  js/scene/dress.js, css/wardrobe*.css, test/.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
