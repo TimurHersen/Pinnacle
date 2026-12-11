@@ -1,10 +1,10 @@
 import { FX, RM } from "./state.js";
 import { sfx } from "../audio/sfx.js";
-import { pebbles, puff } from "./effects.js";
+import { grit, pebbles, puff } from "./effects.js";
 import { LEG } from "./climber-pose.js";
 import { caught } from "./moves.js";
 import { clamp, lerp } from "./pixels.js";
-import { CLIP_N, REST_MS, SIT_AFTER, SIT_DOWN, SIT_UP, STAND_MS, climbPhase } from "./climber-art.js";
+import { CLIP_N, REST_MS, SIT_AFTER, SIT_DOWN, SIT_UP, STAND_MS, climbGrip, climbPhase } from "./climber-art.js";
 /* Rig.update: a climber's physics each frame (`this` is the rig; js/scene/rig.js puts it on the class): the move
    in progress, the rope's pull, falls, settling, and the hands and feet finding their holds */
 // (a climber's own sounds come from their side: the one on the left a little left of centre, the other right)
@@ -33,16 +33,6 @@ export function update(dt) {
     }
     const np = c.frames[c.i][0];
     if (np !== this.pose) {
-      if (
-        (np === "pull" || np === "hang") &&
-        this.mode === "climb" &&
-        FX.mode === "game" && // (only the climb itself: not the lobby's demo team, unseen behind the title)
-        this.pose !== "chalk" &&
-        this.pose !== "rest" &&
-        this.pose !== "yes" &&
-        !this.pose.startsWith("shake")
-      )
-        sfx("grab", { pan: panOf(this) });
       if (np === "chalk" && this.mode === "climb") puff(this.h[0].x, this.h[0].y); // (a puff only when they chalk up)
       this.pose = np;
     }
@@ -132,7 +122,11 @@ export function update(dt) {
       f = Math.floor(t * 13 + this.ph) % CLIP_N.walk;
       k = f === 0 || f === 3 ? "step" : "";
     } else if (this.mode === "climb" && !this.mantling) {
-      f = climbPhase(this.cy(), this.isStill()).f;
+      // (the cycle is lined up with the hold before its phase is read, as the drawing does, so the first sound of a
+      // move comes on its first frame and not off a stale phase)
+      const still = this.isStill();
+      this.cycSync(still);
+      f = climbPhase(this.cy(), still).f;
       k = f % 6 === 3 ? "scuff" : f % 6 === 1 ? "grab" : "";
     } else if (this.mode === "work" && (this.workClip || "work") === "work") {
       f = Math.floor(t * 7 + this.ph) % CLIP_N.work;
@@ -141,6 +135,11 @@ export function update(dt) {
     if (f !== this.sndF) {
       this.sndF = f;
       if (k) sfx(k, { pan: panOf(this) });
+      // (now and then a little grit falls where the hand or the boot met the rock)
+      if ((k === "grab" && Math.random() < 0.35) || (k === "scuff" && Math.random() < 0.25)) {
+        const p = climbGrip(this.L, this.cy(), false);
+        if (p) grit(...p[k === "grab" ? 0 : 1]);
+      }
     }
   }
   if (this.dizzy > 0) this.dizzy -= dt;

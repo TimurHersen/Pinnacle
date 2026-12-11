@@ -197,6 +197,30 @@ function tileCell(wx, wy) {
     k = FX.wallTile.dim ?? 0.92;
   return [(T.d[i] * k) | 0, (T.d[i + 1] * k) | 0, (T.d[i + 2] * k) | 0];
 }
+/* The near side of the arete. The route runs up the mountain's edge seen side-on, so with nothing left of the face
+   the climbers hung against the sky and valley and read as beside the mountain, not on it. A band of the same rock
+   in shade stands behind the climbing lane: a ragged outer edge with a thin lit rim, darker toward the corner where it
+   meets the lit face. It narrows away over the meadow and above each camp ledge, where the climbers and the tent
+   stand in the open. */
+const NEAR_W = 28;
+function nearW(wy) {
+  let k = clamp(-wy / 120, 0, 1);
+  for (const c of [IDX_C1, IDX_C2]) {
+    const dy = wy + c * HS;
+    k = Math.min(k, dy > 0 ? clamp(dy / 30, 0, 1) : clamp(-dy / 140, 0, 1));
+  }
+  return k <= 0 ? 0 : R0(k * (NEAR_W + (fbm(wy * 0.045 + 2) - 0.5) * 16 + (hash(wy >> 2, 41) - 0.5) * 3));
+}
+function nearSide(d, i, wx, wy, L, nb, tex, hex) {
+  const u = (L - wx) / nb;
+  if (!nb || u > 1) return;
+  const b = FX.wallTile ? tileCell(wx, wy) : tex ? rockCell(wx, wy) : hex(rockAt(wx, wy)),
+    k = u > 0.93 ? 0.78 : 0.36 + u * 0.14;
+  d[i] = (b[0] * k + 16 * (1 - k)) | 0;
+  d[i + 1] = (b[1] * k + 18 * (1 - k)) | 0;
+  d[i + 2] = (b[2] * k + 30 * (1 - k)) | 0;
+  d[i + 3] = 255;
+}
 export const CHK_X0 = 216,
   chunkX0 = ci => FACE[stageAt(-ci * CHK - 1)];
 // (painting a chunk takes ~70 ms, far more than a frame: it is done as a generator, a few rows at a time, by the
@@ -231,12 +255,16 @@ export function* paintChunkGen(ci) {
       L = rockEdge(wy);
     if (wy > 0) continue;
     if (L - x0 >= w) continue;
-    for (let px = Math.max(0, L - x0 + CHK_X0); px < w + CHK_X0; px++) {
+    const nb = nearW(wy);
+    for (let px = Math.max(0, L - nb - x0 + CHK_X0); px < w + CHK_X0; px++) {
       const wx = px - CHK_X0 + x0;
       let col = null,
         v = null;
       if (wy < peakTop(wx) || openSky(wx, wy)) continue;
-      if (wx < L) continue;
+      if (wx < L) {
+        nearSide(d, (py * (w + CHK_X0) + px) * 4, wx, wy, L, nb, tex, hex);
+        continue;
+      }
       if (wx === L) col = FX.wallTile ? FX.wallTile.ink : C.crack;
       // the generated granite: warm and mossy low down, cold and snowy high up, with a dithered seam between
       else if (tex) {

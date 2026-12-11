@@ -12,9 +12,6 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Session 2, now: climbing contact** (owner approved 2026-12-11): no hold pegs, climb frames placed by their own
-  hand and toes, the arete's near side behind the climbing lane, one grab sound per hand, contact dust. Files:
-  js/scene/climber-art.js, cliff.js, camp-art.js, paint.js, rig-update.js, effects.js.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
@@ -84,6 +81,25 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-11 — climbers on the rock, not beside it (code=186; session 2)
+The owner's game-feel audit (report: https://claude.ai/artifact/UkMzzRkdjwo2BqYvdwyGtn) measured why climbers looked
+like they hovered on little square steps; this fixes the causes, not another offset.
+- The hold pegs are gone (`holds()` in camp-art.js): flat beige rectangles every 12 px in the old wall's colours,
+  read by nothing, a patch over the gap between hands and rock.
+- Each climbing frame is placed by its own hand and toes against the rock at their own rows (`climbAt`,
+  climber-art.js; `contactOf` measures each frame once), with the knees allowed at most 4 px past the old knee line.
+  The reskins are measured from their own frames. Hands more than 2 px off the rock: lumberjack 56% -> 4%, woman 37%
+  -> 5%, redcat 38% -> 2.5%, modcut 73% -> 32% (modcut's own climb hands need redrawing). The pull-up onto a ledge
+  still starts from the old knee line (`xw`), which its frames were fitted to.
+- The arete's near side, in shade, stands behind the climbing lane (`nearW`/`nearSide`, cliff.js), narrowing away
+  over the meadow and above the camps, so the climbers read against rock, not sky.
+- One grab sound per hand (the pose script's second trigger is gone; 104 grabs to 42 scuffs before, 42 to 42 now),
+  and the cycle is synced before the sound reads it. A few specks of grit fall from some grips and steps (`grit`).
+- Checked: rules tests, check.js, i18n; play.js seed 3 phone and seed 7 desktop (no errors, no wall jumps);
+  theme.js on all six maps (base, both stages, camp); the summit top-out. Tools: scratchpad gap.js/sfxsync.js.
+- Still open from the audit: modcut's climb art, a new climb clip with real reaches (post-presentation), filling the
+  1.4 s answer beat, star and map-complete sounds, spindrift and water glints.
 
 ### 2026-12-11 — fixes from the external audit (code=185, art=52; session 2)
 The owner asked for a full pre-investment audit (report: see Open) and then for the clear fixes, each documented

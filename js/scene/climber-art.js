@@ -138,17 +138,46 @@ export const tieOf = (who, k, i) => {
    the pull (half of it on each of its two frames), so whatever grips the rock stays still on it. The frame and the
    rise come from how far the climber has climbed. Hanging still, they show the whole grip of the last pull (both
    hands and both boots on the rock), never a hand in the air.
-   Each frame is set across by its own wall line (CLIMB_GEO.wall: where its knees and boots meet the rock, measured
-   from the art), so the body sits on the face; the holds are drawn where the hands close and the boots stand (grip:
-   the reaching hand's top row on the frame it takes hold; sole: the standing boot's sole on a still frame). */
+   Each frame is set across by its own hand and toes: the wall-side pixel of the hand (top quarter of the figure) and
+   of the boot (bottom tenth), each against the rock at its own row, so the whole grip touches the face wherever it
+   wanders. The figure goes as far in as the limb furthest from the rock needs, so the other limb and the knees may
+   press a little into it, at most KNEE_IN pixels past the knee line (CLIMB_GEO.wall, measured from the base
+   climbers' art). Placing by one anchor (the hand, then the toes, then the knee line) always left the other limbs
+   in the air; and the reskinned climbers, drawn afresh on the same skeletons, hold their hands elsewhere, so each
+   frame is measured from its own picture, not the base's numbers. The knee line also places the pull-up onto a
+   ledge (xw), whose frames were fitted to it. */
 export const CYC_H = 12,
   CYC_PELV = 58,
   CYC_RISE = [0, 0, 0, 0, 6, 12],
   CLIMB_BOOT = 96;
 export const CLIMB_GEO = {
-  lumberjack: { wall: [84, 85, 85, 85, 84, 84, 83, 83, 84, 86, 85, 84], grip: [19, 17], sole: 102 },
-  woman: { wall: [83, 83, 83, 83, 83, 84, 84, 84, 83, 84, 84, 83], grip: [21, 19], sole: 100 }
+  lumberjack: { wall: [84, 85, 85, 85, 84, 84, 83, 83, 84, 86, 85, 84] },
+  woman: { wall: [83, 83, 83, 83, 83, 84, 84, 84, 83, 84, 84, 83] }
 };
+const KNEE_IN = 4;
+// a climbing frame's contact points: [x, row] of the hand's and of the boot's wall-side pixel, measured once
+function contactOf(im) {
+  if (im.ct) return im.ct;
+  if (!loaded(im) || !im.width) return null;
+  const b = boxOf(im),
+    [, g] = mk(im.width, im.height);
+  g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, im.width, im.height).data,
+    h = b.y1 - b.y0,
+    far = (y0, y1) => {
+      let bx = -1,
+        by = y0;
+      for (let y = y0; y <= y1; y++)
+        for (let x = b.x1; x > bx; x--)
+          if (d[(y * im.width + x) * 4 + 3] > 40) {
+            bx = x;
+            by = y;
+            break;
+          }
+      return [bx, by];
+    };
+  return (im.ct = [far(b.y0, b.y0 + ((h / 4) | 0)), far(b.y1 - ((h / 10) | 0), b.y1)]);
+}
 export function climbPhase(y, still) {
   const D = -y,
     h = Math.floor(D / CYC_H),
@@ -175,7 +204,20 @@ export function climbAt(L, y, still) {
     P = climbPhase(y, still),
     top = -P.rise - CYC_PELV,
     b = top + CLIMB_BOOT;
-  return { f: P.f, x: edgeL(b) + FACE[stageAt(Math.min(b, y))] + 1 - g.wall[P.f], y: top };
+  const st = FACE[stageAt(Math.min(b, y))],
+    xw = edgeL(b) + st + 1 - g.wall[P.f],
+    im = L.art?.clips?.climb?.[P.f],
+    c = im && contactOf(im);
+  if (!c) return { f: P.f, x: xw, xw, y: top };
+  const x = Math.max(...c.map(([lx, ly]) => edgeL(top + ly) + st + 1 - lx));
+  return { f: P.f, x: Math.min(x, xw + KNEE_IN), xw, y: top };
+}
+// where a climbing frame's hand and boot touch the rock, in the world: [[x, y] of the hand, [x, y] of the boot]
+export function climbGrip(L, y, still) {
+  const P = climbAt(L, y, still),
+    im = L.art?.clips?.climb?.[P.f],
+    c = im && contactOf(im);
+  return c ? c.map(([lx, ly]) => [P.x + lx + 1, P.y + ly]) : null;
 }
 export const REST_N = 9,
   REST_MS = 1700; // the resting and dangling clips: nine frames each, the rest played once through

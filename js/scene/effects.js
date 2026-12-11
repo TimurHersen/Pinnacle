@@ -20,6 +20,21 @@ export function puff(x, y) {
       m: 0.7
     });
 }
+// grit knocked off where a hand or a boot meets the rock: two or three specks of rock that drop away from the face
+export function grit(x, y) {
+  for (let i = 0, n = 2 + (Math.random() < 0.4); i < n; i++)
+    emit({
+      k: "grit",
+      c: Math.random() < 0.5 ? "#8d8578" : "#b3ab9c",
+      x: x - Math.random() * 2,
+      y: y + Math.random() * 2,
+      vx: -4 - Math.random() * 8,
+      vy: -6 + Math.random() * 6,
+      g: 160,
+      l: 0.45 + Math.random() * 0.25,
+      m: 0.7
+    });
+}
 export function pebbles(r) {
   sfx("pebbles");
   for (let i = 0; i < 6; i++)
@@ -97,6 +112,7 @@ export function drawParts(g, ox, oy, t) {
       x = R0(p.x) + ox,
       y = R0(p.y) + oy;
     if (p.k === "chalk") rect(g, x, y, a > 0.5 ? 2 : 1, a > 0.5 ? 2 : 1, "#f4f1e8");
+    else if (p.k === "grit") rect(g, x, y, 1, 1, p.c);
     // (confetti flutters: each scrap turns edge-on and back as it falls)
     else if (p.k === "conf") {
       const f = Math.floor(t * 9 + p.ph) % 4;

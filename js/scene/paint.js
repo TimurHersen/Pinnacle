@@ -17,7 +17,6 @@ import {
   drawHook,
   drawPoofs,
   drawTentRise,
-  holds,
   hookXY,
   pennant,
   prop
@@ -412,7 +411,6 @@ export function paintView(t, c, ox0, w, h, pane) {
   // (the climbers keep the camera's fraction of a pixel, so the one it follows holds still on screen rather than
   // flickering a pixel up and down as their rounding and the camera's take turns)
   FX.sub = oyF - R0(oyF);
-  holds(g, ox, oy, vy0, vy1);
   drawHook(g, ox, oy);
   FX.rope.draw(g, ox, oy, pane ? { from: 1, fromEnd: pane.r === FX.A.me, len: 70, fade: 16 } : {});
   FX.A.mate.draw(g, t, ox, oy);

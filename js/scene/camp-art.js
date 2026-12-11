@@ -2,12 +2,12 @@ import { tt } from "../core/i18n.js";
 import { asset } from "../core/base.js";
 import { sfx } from "../audio/sfx.js";
 import { PF } from "../ui/title.js";
-import { FX, HS, IDX_C1, IDX_C2, INK, RM, TOPY } from "./state.js";
+import { FX, IDX_C1, IDX_C2, INK, RM } from "./state.js";
 import { C, R0, clamp, dot, hash, mk, pdisc, pineSprite, rect, sprites } from "./pixels.js";
 import { ART, TENT_UP } from "./art.js";
-import { SX, ZONE_HIGH, campDX, peakTop, rockAt, rockEdge, uOf } from "./cliff.js";
+import { campDX, rockAt } from "./cliff.js";
 import { boltXY } from "./route.js";
-import { CLIMB_GEO, CYC_H, CYC_PELV, boxOf } from "./climber-art.js";
+import { boxOf } from "./climber-art.js";
 import { tone } from "./climber-pose.js";
 /* ---------- camps, base camp and the summit ---------- */
 // a wooden signpost: a small hand-cut board (notched corners, a lit top edge, grain, a nail at each end) lettered
@@ -346,39 +346,4 @@ function drawHook1(g, ox, oy, i) {
   rect(g, x - 1, y + 8 + d, 3, 4, INK);
   dot(g, x - 2, y + 7 + d, "#fff1cf");
   dot(g, x + 2, y + 12 + d, "#b5741c");
-}
-// The holds: where the climb puts a hand or a boot, the face's edge has a knob or a nub of its own rock standing out
-// (lit on top, dark beneath, snow-capped high up): a knob for each hand to close round, a smaller nub for each boot.
-// The climb is the same for both climbers, so they are where each of them grips (see climbAt). Only the near hand's
-// and boot's are drawn (each every other hold: the far ones are behind the body), so the edge reads as rough rock,
-// not a ladder. None just under a camp's lip, which is the ledge's own rock.
-export function holds(g, ox, oy, vy0, vy1) {
-  if (!FX.exp || FX.mode !== "game" || !FX.A) return;
-  const G = CLIMB_GEO.lumberjack,
-    top = Math.min(FX.A.me.N.y, FX.A.mate.N.y);
-  const k0 = Math.floor(-(vy1 + 40) / CYC_H / 2) * 2,
-    k1 = Math.ceil(-(vy0 - 40) / CYC_H);
-  for (let k = k0; k <= k1; k += 2) {
-    const base = -k * CYC_H - CYC_PELV;
-    for (const [y0, hand] of [
-      [base + G.grip[0] + 2, 1],
-      [base - CYC_H + G.sole, 0]
-    ]) {
-      const y = R0(y0);
-      if (y > -8 || y < TOPY + 30 || [-IDX_C1 * HS, -IDX_C2 * HS].some(c => y >= c - 2 && y < c + 40)) continue;
-      if (y < vy0 - 6 || y > vy1 + 6) continue;
-      const e = rockEdge(y),
-        snowy = uOf(y) > ZONE_HIGH && !FX.noSnow,
-        out = hand ? 3 : 2,
-        h = hand ? 3 : 2,
-        x = e - out + ox,
-        yy = y + oy,
-        lit = snowy ? C.snow : "#a08a6c",
-        mid = snowy ? C.snowS : "#7d6a52";
-      rect(g, x, yy, out + 1, h, mid);
-      rect(g, x, yy, out + 1, 1, lit);
-      rect(g, x, yy + h, out + 1, 1, "#2a1e16");
-      if (hand && y > top - 20) dot(g, x + 1, yy, "#f4f1e8");
-    }
-  }
 }

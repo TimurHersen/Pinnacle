@@ -210,7 +210,7 @@ export class Rig {
     if (A && A.mantle && this.mode === "climb") {
       const M = A.mantleAt,
         P = climbAt(this.L, this.cy(), true),
-        x0 = P.x + M.off[0],
+        x0 = P.xw + M.off[0],
         y0 = P.y + M.off[1],
         n = MANTLE_N - 1;
       const xe = (tip != null ? tip + MANTLE_IN : x0 + M.foot[0] + 22) - M.foot[n];
@@ -234,7 +234,7 @@ export class Rig {
     const hy = climbPhase(p.y, true).f === 5 ? p.y : p.y + CYC_H,
       M = A.mantleAt,
       P = climbAt(this.L, hy, true),
-      x0 = P.x + M.off[0],
+      x0 = P.xw + M.off[0],
       y0 = P.y + M.off[1],
       n = MANTLE_N - 1;
     const xe = (tip != null ? tip + MANTLE_IN : x0 + M.foot[0] + 22) - M.foot[n];
@@ -259,7 +259,7 @@ export class Rig {
       M = A.mantleAt,
       P = climbAt(this.L, hy, true),
       n = MANTLE_N - 1;
-    const x0 = P.x + M.off[0];
+    const x0 = P.xw + M.off[0];
     return (tip != null ? tip + MANTLE_IN : x0 + M.foot[0] + 22) - M.foot[n] + M.foot[n];
   }
   // (hard: off a fall, they land in a crouch and get up slowly)
