@@ -12,9 +12,12 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Summits, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): more summits and the other maps'
-  birds, when the owner asks. Files: js/scene/summit.js, summit-draw.js, birds.js, delivery.js, assets/summits/,
-  assets/birds/, art/summit/.
+- **Summit reward reveal, now** (session_018rpfmHV54zdJqsWd3iXDXm, "Pinnacle session 2"): the prize bursts out of
+  the bundle, a reward card pops up, each player picks Wear it or Put in bag, the piece flies onto the climber or into
+  the pack. Files: js/ui/reward.js, a new js/ui/reward-card.js, js/scene/delivery.js and a new js/scene/prize-reveal.js,
+  js/rules/prize-time.js (+ its tests), css/reward.css, js/lang/tr.js (new phrases). Not js/data/wardrobe.js.
+- **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
+  maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
   `assets/`, `art/`; code only in the map-art loader (`THEMES`/`loadTheme` in js/scene) after telling the code session.
 - **Code session** (session_018rpfmEnge5FpaQHT2h1EjM): code structure and gameplay under `js/`, `css/`, `tools/`.
