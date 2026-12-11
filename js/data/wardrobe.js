@@ -17,7 +17,7 @@ export const RARITY_COLOR = { common: "#e8e8ee", rare: "#3c82dc", epic: "#9a46d2
 
 // The order slots are drawn in, back to front, over the climber: the cape and backpack go behind the body's
 // outline, a hat over everything.
-export const SLOTS = ["back", "top", "shoes", "waist", "face", "head"];
+export const SLOTS = ["back", "top", "shoes", "waist", "face", "head", "pet"];
 
 export const ITEMS = [
   { id: "cone", name: "Traffic cone hat", slot: "head", rarity: "common" },
@@ -35,8 +35,16 @@ export const ITEMS = [
   { id: "cape", name: "Royal cape", slot: "back", rarity: "epic", soft: true },
   { id: "banana", name: "Banana hat", slot: "head", rarity: "legendary" },
   // The costume is a hood and a suit drawn as one piece: it takes the head and top slots together.
-  { id: "chicken", name: "Chicken costume", slot: "top", also: "head", rarity: "legendary", soft: true, soon: true }
+  { id: "chicken", name: "Chicken costume", slot: "top", also: "head", rarity: "legendary", soft: true, soon: true },
+  // A companion's piece is worn by the companion, not the climber: only a climber who has that companion can put it
+  // on (COMPANIONS). Drawn on Ash's head by js/scene/ash.js; at: where her head point goes on its picture.
+  { id: "nemes", name: "Princess nemes", slot: "pet", pet: "ash", rarity: "epic", at: [6, 7] }
 ];
+// Which climbers carry a companion, and who: Ember has Ash, her cat, on her shoulder.
+export const COMPANIONS = { redcat: "ash" };
+// Whether a climber can wear a piece: every climber can wear every piece of their own; a companion's piece only on a
+// climber who has that companion.
+export const fits = (it, climber) => !!it && (!it.pet || COMPANIONS[climber] === it.pet);
 
 // The pieces that can be won now: one marked soon is still being drawn on a climber, so it isn't in the draw or the
 // wardrobe yet (art/tools/clothes.py says which).
@@ -66,5 +74,6 @@ export const SHELVES = [
   { slot: "top", name: "Tops" },
   { slot: "back", name: "Backs" },
   { slot: "waist", name: "Waist" },
-  { slot: "shoes", name: "Shoes" }
+  { slot: "shoes", name: "Shoes" },
+  { slot: "pet", name: "Companion" }
 ];

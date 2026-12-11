@@ -5,6 +5,7 @@
 // (PixelLab, see art/reference/ash-reach/): while she swipes, the frame is swapped for one with the drawn Ash taken
 // out and the reaching Ash put in her place, lined up by her head. The strand is drawn here, over the frame.
 import { asset } from "../core/base.js";
+import { itemById } from "../data/wardrobe.js";
 import { mk } from "./pixels.js";
 
 let SPOT = null,
@@ -203,6 +204,46 @@ const reaching = (t, ph) => {
 // Ember's frame img with Ash reaching up, mid-swipe: getSrc() gives the frame as it would be drawn (with clothes;
 // only asked for while she swipes) and the result is mirrored when flip. Null when Ash isn't swiping, or her place
 // on this frame isn't known.
+/* Ash's own wearables (js/data/wardrobe.js, slot "pet"): small pictures (art/tools/pet-wear.py) set on her head where
+   ash.json puts it, as a layer the size of the frame. Where Ash sits behind Ember, Ember's red hair and her face stay
+   in front of the piece: its pixels over them are left out. null while the picture or ash.json is still loading. */
+const HATS = new Map(),
+  HAT_ART = new Map();
+export function ashHat(img, id) {
+  const it = itemById(id),
+    s = spotOf(img);
+  if (!it || !s || !loaded(img)) return s === null && SPOT ? false : null;
+  let art = HAT_ART.get(id);
+  if (!art) {
+    art = new Image();
+    art.src = asset(`assets/clothes/pet/${id}.png`);
+    HAT_ART.set(id, art);
+  }
+  if (!art.complete || !art.naturalWidth) return null;
+  const k = img.src + "|" + id;
+  if (HATS.has(k)) return HATS.get(k);
+  const W = img.width,
+    H = img.height,
+    [c, g] = mk(W, H),
+    ox = Math.round(s[0]) - it.at[0],
+    oy = Math.round(s[1]) - it.at[1];
+  g.drawImage(img, 0, 0);
+  const under = g.getImageData(0, 0, W, H).data;
+  g.clearRect(0, 0, W, H);
+  g.drawImage(art, ox, oy);
+  const d = g.getImageData(0, 0, W, H),
+    p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    const [r, gg, b, a] = [under[i], under[i + 1], under[i + 2], under[i + 3]];
+    if (a > 40 && ((r > 110 && gg < r * 0.55) || (r > 190 && gg > 140 && b > 100))) p[i + 3] = 0;
+  }
+  g.putImageData(d, 0, 0);
+  HATS.set(k, c);
+  return c;
+}
+const loaded = im => im.complete !== false && im.width > 0;
+
 export function ashFrame(img, getSrc, flip, t, ph) {
   if (!reaching(t, ph) || !REACH) return null;
   const s = spotOf(img),
@@ -239,6 +280,9 @@ export function ashFrame(img, getSrc, flip, t, ph) {
     } else g.drawImage(REACH, 0, 0, REACH.width, at.rows, at.x, at.y, REACH.width, at.rows);
     g.restore();
   }
+  // (her piece stays on her head: the reaching Ash is lined up by her head, so it goes back on over her)
+  const hat = src.pet && ashHat(img, src.pet);
+  if (hat) g.drawImage(hat, 0, 0);
   let out = c;
   if (flip) {
     const [fc, fg] = mk(W, H);

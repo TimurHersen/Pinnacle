@@ -12,9 +12,10 @@
        order: its pieces are used up and its result, if any, is "m:<mergeId>". A merge whose pieces were already used
        by an earlier one (two devices merging the same piece offline) does nothing.
    What each climber wears is p.outfits {climber: [pieceIds]} (when each was last changed: p.outfitAt), checked
-   against what is owned: a piece used up or unknown is dropped, a piece on two climbers stays with the one changed
+   against what is owned: a piece used up or unknown, or one the climber can't wear (a companion's piece on a
+   climber without that companion), is dropped, a piece on two climbers stays with the one changed
    last, and one piece per slot (a costume taking two). */
-import { itemById } from "../data/wardrobe.js";
+import { fits, itemById } from "../data/wardrobe.js";
 
 // a short stable hash of a string, in base 36
 export function hash36(s) {
@@ -78,7 +79,7 @@ export function outfitsOf(p, inv = inventory(p)) {
       keep = [];
     for (const id of [...(Array.isArray(O[c]) ? O[c] : [])].reverse()) {
       const it = inv.get(id);
-      if (!it || taken.has(id)) continue;
+      if (!it || taken.has(id) || !fits(itemById(it.d), c)) continue;
       const s = slotsOf(it.d);
       if (s.some(x => slots.has(x))) continue;
       s.forEach(x => slots.add(x));
@@ -103,7 +104,7 @@ export const wearDefs = (p, c, inv = inventory(p)) => (outfitsOf(p, inv)[c] || [
 export function equip(p, c, id, now = Date.now()) {
   const inv = inventory(p),
     it = inv.get(id);
-  if (!it || !c) return null;
+  if (!it || !c || !fits(itemById(it.d), c)) return null;
   const O = outfitsOf(p, inv),
     from = Object.keys(O).find(k => k !== c && O[k].includes(id)) || null,
     s = new Set(slotsOf(it.d)),

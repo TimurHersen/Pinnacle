@@ -8,6 +8,7 @@ import { asset } from "../core/base.js";
 import { SLOTS, itemById } from "../data/wardrobe.js";
 import { boxOf, figOf, loaded } from "./climber-art.js";
 import { mk } from "./pixels.js";
+import { ashHat } from "./ash.js";
 
 let INDEX = null,
   asked = false;
@@ -57,7 +58,16 @@ export function dressFrame(img, ids) {
     key = `${who}/${clip}/${n}|${ids.join()}`;
   if (DONE.has(key)) return DONE.get(key);
   const parts = [];
+  let pet = null;
   for (const id of ids) {
+    // (a companion's piece: drawn on the companion, js/scene/ash.js; a frame without her shows none)
+    if (itemById(id)?.pet) {
+      const h = ashHat(img, id);
+      if (h === null) return null;
+      if (h) parts.push([h, [0, 0, img.width, img.height, 0, 0]]);
+      pet = id;
+      continue;
+    }
     const r = ix[who]?.[id]?.[`${clip}/${n}`];
     if (!r) continue;
     const s = sheet(who, id);
@@ -71,6 +81,7 @@ export function dressFrame(img, ids) {
     for (const [s, [sx, sy, w, h, dx, dy]] of parts) g.drawImage(s, sx, sy, w, h, dx, dy, w, h);
     c.fig = figOf(img);
     c.bb = boxOf(img);
+    c.pet = pet;
     out = c;
   }
   DONE.set(key, out);

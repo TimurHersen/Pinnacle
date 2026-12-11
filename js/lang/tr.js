@@ -856,5 +856,9 @@ I18N.tr={
  "Backs":"Sırt",
  "Waist":"Bel",
  "Shoes":"Ayakkabılar",
- "Trying on: {item}":"Deneniyor: {item}"
+ "Trying on: {item}":"Deneniyor: {item}",
+ "Princess nemes":"Prenses nemesi",
+ "Companion":"Yol arkadaşı",
+ "Ash":"Ash",
+ "This is for Ash, Ember's cat. Pick Ember above to put it on her.":"Bu, Ember'ın kedisi Ash için. Ona giydirmek için yukarıdan Ember'ı seç."
 };

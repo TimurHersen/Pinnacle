@@ -4,7 +4,7 @@
 // climber who wears it.
 import { tt } from "../core/i18n.js";
 import { esc } from "../core/base.js";
-import { PRIZE_ITEMS, RARITIES, RARITY_COLOR, SHELVES, itemById } from "../data/wardrobe.js";
+import { PRIZE_ITEMS, RARITIES, RARITY_COLOR, SHELVES, fits, itemById } from "../data/wardrobe.js";
 import { wornBy } from "../rules/inventory.js";
 import { sfx } from "../audio/sfx.js";
 import { RARITY_NAME } from "./reward-card.js";
@@ -62,25 +62,30 @@ function card(it, copies, worn, fresh) {
   return `<button class="wd-item${got ? "" : " locked"}${mine ? " on" : ""}${W.sel === it.id ? " sel" : ""}" role="listitem" data-id="${it.id}" style="--rc:${RARITY_COLOR[it.rarity]}" ${got ? "" : "disabled"} aria-label="${esc(label)}, ${tt(RARITY_NAME[it.rarity])}${copies.length > 1 ? ", " + tt("{n} copies", { n: copies.length }) : ""}${mine ? ", " + tt("Worn") : ""}">
     <img src="${icon(it.id)}" alt="">${copies.length > 1 ? `<i class="n">×${copies.length}</i>` : ""}${fresh ? `<i class="new">${tt("New")}</i>` : ""}
     <span>${got ? esc(tt(it.name)) : "?"}</span><small>${tt(RARITY_NAME[it.rarity])}</small>
-    ${others.length ? `<em>${others.map(c => esc(nameOfChar(c))).join(", ")}</em>` : ""}</button>`;
+    ${others.length ? `<em>${it.pet ? tt("Ash") : others.map(c => esc(nameOfChar(c))).join(", ")}</em>` : ""}</button>`;
 }
 // the card of the item picked: what it is, and each copy owned with what it can do
 function detail(it, copies, worn) {
-  const where = x => (x.src === "merge" ? tt("From a merge") : tt("Won at a summit")),
+  // (a companion's piece is worn by the companion: "on Ash", and only a climber who has her can put it on)
+  const ok = fits(it, W.who),
+    who = c => esc(it.pet ? tt("Ash") : nameOfChar(c)),
+    where = x => (x.src === "merge" ? tt("From a merge") : tt("Won at a summit")),
     rows = copies.map((x, i) => {
       const w = worn[x.id],
-        act =
-          w === W.who
+        act = !ok
+          ? ""
+          : w === W.who
             ? `<button class="btn" data-off="${x.id}">${tt("Take off")}</button>`
             : w
-              ? `<button class="btn" data-on="${x.id}">${tt("Take from {name}", { name: esc(nameOfChar(w)) })}</button>`
+              ? `<button class="btn" data-on="${x.id}">${tt("Take from {name}", { name: who(w) })}</button>`
               : `<button class="btn rope" data-on="${x.id}">${tt("Wear it")}</button>`;
-      return `<li><b>${tt("Copy {n}", { n: i + 1 })}</b><span>${where(x)} · ${w ? tt("on {name}", { name: esc(nameOfChar(w)) }) : tt("In the bag")}</span>${act}</li>`;
+      return `<li><b>${tt("Copy {n}", { n: i + 1 })}</b><span>${where(x)} · ${w ? tt("on {name}", { name: who(w) }) : tt("In the bag")}</span>${act}</li>`;
     }),
     free = copies.filter(x => !worn[x.id]).length,
     held = copies.filter(x => worn[x.id] && worn[x.id] !== W.who).length;
-  const note =
-    copies.some(x => worn[x.id] === W.who) || free
+  const note = !ok
+    ? `<p class="wd-note">${tt("This is for Ash, Ember's cat. Pick Ember above to put it on her.")}</p>`
+    : copies.some(x => worn[x.id] === W.who) || free
       ? ""
       : held
         ? `<p class="wd-note">${copies.length === 1 ? tt("You have one, and another climber wears it: wearing it here takes it from them.") : tt("Every copy is worn by another climber: wearing one here takes it from them.")}</p>`

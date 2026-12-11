@@ -82,6 +82,21 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — Ash's own wearable: the princess nemes (code=190, art=54; session 2)
+Owner: Ash (Ember's cat) gets her own wearables, starting with one head piece that makes her an Egyptian princess.
+- The **Princess nemes** (epic, in the summit draw): the striped royal head cloth in gold and lapis with a gold brow
+  band, lappets by her cheeks and the uraeus (golden cobra) on top. Drawn pixel by pixel in art/tools/pet-wear.py
+  (assets/clothes/pet/nemes.png and its icon); new companion pieces go there too.
+- A companion's piece takes the new "pet" slot and only fits a climber who has that companion (COMPANIONS and `fits`
+  in js/data/wardrobe.js; enforced in js/rules/inventory.js `equip` and `outfitsOf`). The wardrobe shows a
+  Companion shelf, a Companion slot only on Ember, "on Ash", and for another climber a note to pick Ember instead.
+- Drawn on Ash's head where ash.json puts it (`ashHat`, js/scene/ash.js, used by dress.js): Ember's hair and face stay
+  in front where Ash sits behind her, and when Ash swipes at the thread it goes back on over the reaching pose.
+- Checked: rules test (fits only Ember; dropped from another climber's outfit); the dressed frames of 10 clips
+  (idle, climb, walk, cheer, belay, fall, look, mantle, dangle); the wardrobe (Birch: note, no Wear; Ember: worn, in
+  the Companion slot); CHARS=redcat,lumberjack play.js seed 3 phone: no errors. Not seen live: the swipe moment
+  (about every two minutes, by the clock).
+
 ### 2026-12-11 — the wardrobe: pieces of your own, an outfit per climber, merging spares (code=189; session 2)
 Owner's brief: a full wardrobe and collection. Decided with the owner: merging takes 3 spare pieces of one rarity,
 60% one rarity up / 25% a different piece of the same rarity / 15% nothing; only spare pieces (never the last copy,

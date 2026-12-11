@@ -6,7 +6,7 @@
 import { tt } from "../core/i18n.js";
 import { $, S, asset, esc } from "../core/base.js";
 import { LS } from "../core/store.js";
-import { SHELVES, itemById } from "../data/wardrobe.js";
+import { COMPANIONS, SHELVES, fits, itemById } from "../data/wardrobe.js";
 import { fitWear } from "../rules/wardrobe.js";
 import { adoptWear, equip, inventory, outfitsOf, unequip, wearDefs } from "../rules/inventory.js";
 import { profile, profSave } from "../rules/profile.js";
@@ -113,7 +113,7 @@ export function openWardrobe(tab) {
 export function shownDefs() {
   const p = profile(),
     defs = wearDefs(p, W.who);
-  if (!W.sel || W.tab !== "coll" || defs.includes(W.sel) || !itemById(W.sel)) return defs;
+  if (!W.sel || W.tab !== "coll" || defs.includes(W.sel) || !fits(itemById(W.sel), W.who)) return defs;
   return fitWear([...defs, W.sel], [...defs, W.sel]);
 }
 export function paintFig() {
@@ -174,18 +174,20 @@ export function fill() {
   const worn = (O[W.who] || []).map(id => inv.get(id));
   el.querySelector(".wd-name").innerHTML =
     `<b>${esc(nameOfChar(W.who))}</b><span>${worn.length ? tt("{n} worn", { n: worn.length }) : tt("Nothing worn yet")}</span>`;
-  el.querySelector(".wd-slots").innerHTML = SHELVES.map(sh => {
-    const it = worn.find(x => {
-      const d = itemById(x.d);
-      return d.slot === sh.slot || d.also === sh.slot;
-    });
-    return it
-      ? `<button class="wd-slot on" data-piece="${it.id}" title="${esc(tt(itemById(it.d).name))}" aria-label="${esc(tt("Take off {item}", { item: tt(itemById(it.d).name) }))}"><img src="${icon(it.d)}" alt=""><span>${tt(sh.name)}</span></button>`
-      : `<div class="wd-slot"><i></i><span>${tt(sh.name)}</span></div>`;
-  }).join("");
+  el.querySelector(".wd-slots").innerHTML = SHELVES.filter(sh => sh.slot !== "pet" || COMPANIONS[W.who])
+    .map(sh => {
+      const it = worn.find(x => {
+        const d = itemById(x.d);
+        return d.slot === sh.slot || d.also === sh.slot;
+      });
+      return it
+        ? `<button class="wd-slot on" data-piece="${it.id}" title="${esc(tt(itemById(it.d).name))}" aria-label="${esc(tt("Take off {item}", { item: tt(itemById(it.d).name) }))}"><img src="${icon(it.d)}" alt=""><span>${tt(sh.name)}</span></button>`
+        : `<div class="wd-slot"><i></i><span>${tt(sh.name)}</span></div>`;
+    })
+    .join("");
   // (a piece picked and not worn yet is only tried on: the stage says so)
   const pv = el.querySelector(".wd-prev"),
-    trying = W.tab === "coll" && W.sel && !worn.some(x => x.d === W.sel);
+    trying = W.tab === "coll" && W.sel && fits(itemById(W.sel), W.who) && !worn.some(x => x.d === W.sel);
   pv.classList.toggle("keep", !!trying);
   if (trying) pv.textContent = tt("Trying on: {item}", { item: tt(itemById(W.sel).name) });
   else if (!pv.classList.contains("go")) pv.textContent = "";

@@ -336,4 +336,10 @@ test("merge: over many merges the outcomes follow the chances",()=>{
   for(let i=0;i<3000;i++){const p=won("cone","cone","party","party","explorer","explorer"),sp=g.spares(p),ids=[sp.cone[0].id,sp.party[0].id,sp.explorer[0].id];
     const r=g.doMerge(p,ids,"player"+i,1);n[r.rec.r]++;}
   assert.ok(Math.abs(n.up/3000-0.6)<0.04&&Math.abs(n.same/3000-0.25)<0.04&&Math.abs(n.none/3000-0.15)<0.04,JSON.stringify(n));});
+test("wardrobe: a companion's piece only on a climber who has that companion (Ash's nemes on Ember)",()=>{
+  let p=won("nemes");const id=g.inventory(p).byDef.nemes[0].id;
+  assert.equal(g.equip(p,"lumberjack",id,1),null,"Birch has no Ash");
+  p=g.equip(p,"redcat",id,2).p;assert.deepEqual([...g.wearDefs(p,"redcat")],["nemes"]);
+  const bad={...p,outfits:{lumberjack:[id]},outfitAt:{lumberjack:3}};assert.deepEqual([...g.outfitsOf(bad).lumberjack],[]);
+  assert.ok(g.fits(g.itemById("cone"),"redcat")&&!g.fits(g.itemById("nemes"),"woman"));});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);
