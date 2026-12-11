@@ -1,4 +1,5 @@
 import { tt } from "../core/i18n.js";
+import { cleanText } from "../rules/words.js";
 import { $, S, esc, fb, memberIds, partnerId, toast } from "../core/base.js";
 import { TV, qrHtml } from "./lobby.js";
 import { ICON } from "./icons.js";
@@ -12,7 +13,9 @@ const talkOf = () =>
     .sort((a, b) => a.at - b.at);
 const CALLS = ["A?", "B?", "C?", "D?", "Not sure", "Trust me", "Clip a hook", "Save it"];
 // (a quick call goes over the radio in English and each phone shows it in its own language; typed messages as typed)
-const talkText = s => (CALLS.includes(s) ? tt(s) : s);
+// (a quick call in the reader's language; a typed message with its rude words starred out, here too in case it came
+// from an older version of the game: js/rules/words.js)
+const talkText = s => (CALLS.includes(s) ? tt(s) : cleanText(s));
 // (on the big screen the radio's place holds the way in: the QR code and who is on the rope)
 function renderTvJoin(t) {
   const el = $("#radio"),
@@ -99,6 +102,7 @@ async function sendTalk(text) {
     .trim()
     .replace(/\s+/g, " ")
     .slice(0, 60);
+  text = cleanText(text);
   if (!text || !S.team) return;
   const r = S.team.round,
     k = talkOf().filter(m => m.uid === S.uid).length;

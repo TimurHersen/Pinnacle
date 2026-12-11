@@ -871,5 +871,10 @@ I18N.tr={
  "Large":"Büyük",
  "Larger":"Daha büyük",
  "{name} turned on the relaxed timer.":"{name} rahat süreyi açtı.",
- "{name} turned off the relaxed timer.":"{name} rahat süreyi kapattı."
+ "{name} turned off the relaxed timer.":"{name} rahat süreyi kapattı.",
+ "Please pick another name.":"Lütfen başka bir ad seç.",
+ "Please pick another team name.":"Lütfen başka bir takım adı seç.",
+ "A new version of Pinnacle is ready.":"Pinnacle'ın yeni bir sürümü hazır.",
+ "Reload":"Yenile",
+ "Later":"Sonra"
 };

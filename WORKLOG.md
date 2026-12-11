@@ -82,6 +82,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — a word filter, an update prompt, and the cache cleaned (code=193; session 2)
+Launch items from the audit (SEC-9, NET-5, NET-8).
+- **Word filter** (js/rules/words.js, `isRude`, `cleanText`): English and Turkish lists; Turkish letters folded,
+  digits read as letters, stretched letters shrunk, the worst words caught even spelt out with gaps, whole-word only
+  for the rest so Scunthorpe, Peacock, Sikkim, Göteborg, "sık sık" pass. Player and team names with a rude word are
+  refused ("Please pick another name."); radio messages are starred out when sent and when shown.
+- **Update prompt** (js/ui/update-check.js): every ten minutes and when the tab comes back, the page on the server is
+  read (index.html?vcheck, which the service worker lets through) and a newer window.V offers Reload / Later in a bar.
+  Never reloads by itself.
+- **Service worker** (sw.js, cache pinnacle-3): told the page's versions after it registers, it drops cached files of
+  older code and art versions, so the cache no longer grows with every release.
+- Checked: 3 rules tests (caught, innocent pass, starring); in the browser: the bar shows for an older V, a rude name
+  and team name are refused, and the sweep keeps only the current versions (old code=150 / art=40 copies dropped).
+
 ### 2026-12-11 — owner's look notes: the rock strip, birds, white dots, the pot, the sign (code=192; session 2)
 - The shaded rock behind the climbing lane (cliff.js `nearW`/`nearSide`) read as an extra layer, most of all under
   a camp's plateau, where it looked like a second pillar under the overhang: it is now left out for 150 px below each

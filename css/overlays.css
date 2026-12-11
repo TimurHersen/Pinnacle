@@ -156,3 +156,28 @@
   text-transform: uppercase;
   z-index: 20;
 }
+/* a newer version is out (js/ui/update-check.js): a bar at the top offering a reload */
+.upbar {
+  position: fixed;
+  z-index: 90;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(380px, calc(100% - 32px));
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--pc, #f7efdc);
+  color: var(--pcInk, #1e245a);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+}
+.upbar .btn {
+  min-height: 36px;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}

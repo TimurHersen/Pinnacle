@@ -348,4 +348,13 @@ test("wardrobe: a companion's piece only on a climber who has that companion (As
   p=g.equip(p,"redcat",id,2).p;assert.deepEqual([...g.wearDefs(p,"redcat")],["nemes"]);
   const bad={...p,outfits:{lumberjack:[id]},outfitAt:{lumberjack:3}};assert.deepEqual([...g.outfitsOf(bad).lumberjack],[]);
   assert.ok(g.fits(g.itemById("cone"),"redcat")&&!g.fits(g.itemById("nemes"),"woman"));});
+test("words: rude words are caught, plain or lightly disguised, in English and Turkish",()=>{
+  for(const x of ["fuck off","F U C K","f.u.c.k","Sh1t","shiiiit","BITCH","orospu","s1ktir","Siktir git","göt","piç","yarrak","@sshole","Nazi climbers"])
+    assert.ok(g.isRude(x),x);});
+test("words: innocent names and words pass",()=>{
+  for(const x of ["Scunthorpe","Peacock Peak","Sikkim Seekers","Göteborg","Class Act","I got it","sık sık","Summit Seekers","Grape","Dickens","Bitcoin","Ayşe","Mehmet","OC","pic of the top","Assumption","Glass Holes"])
+    assert.ok(!g.isRude(x),x);});
+test("words: a message keeps its words with the rude ones starred out",()=>{
+  assert.equal(g.cleanText("go shit now"),"go ★★★★ now");assert.equal(g.cleanText("nice climb"),"nice climb");
+  assert.ok(!/fuck/i.test(g.cleanText("f u c k you")));});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);

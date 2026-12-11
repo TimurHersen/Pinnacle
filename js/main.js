@@ -132,8 +132,15 @@ $("#radioBtn").onclick = () => toggleRadio();
   }, 80);
 }
 // the service worker (sw.js): installed once the game has loaded, never in test mode
+// (once it runs, it is told this page's versions, so it drops cached files of older ones)
 if ("serviceWorker" in navigator && !window.TEST && location.protocol === "https:")
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  addEventListener("load", () =>
+    navigator.serviceWorker
+      .register("sw.js")
+      .then(() => navigator.serviceWorker.ready)
+      .then(r => r.active?.postMessage({ sweep: [window.V, window.AV] }))
+      .catch(() => {})
+  );
 // (test.html's "Open every map" switch: every map and mountain open, whatever the team has climbed)
 if (window.TEST && /[?&]allmaps\b/.test(location.search)) setAllOpen(true);
 // what test.html and the QA scripts (tools/qa) reach into the game for, from outside its modules

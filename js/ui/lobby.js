@@ -1,4 +1,5 @@
 import { tt } from "../core/i18n.js";
+import { isRude } from "../rules/words.js";
 import { MAPS } from "../data/content.js";
 import { QR } from "./qr.js";
 import { acctRender, acctSaveTeams, authId, seatFor } from "../net/account.js";
@@ -24,9 +25,14 @@ function rememberTeam(code, name) {
   LS.set("teams", S.myTeams);
   if (typeof acctSaveTeams === "function") acctSaveTeams();
 }
+// (a name with a rude word in it isn't taken: js/rules/words.js)
+let rudeName = false;
+const noName = () => (rudeName ? tt("Please pick another name.") : tt("Add your name first."));
 function readName() {
   const el = $("#myname");
   const v = ((el ? el.value : S.myName) || "").trim().slice(0, 24);
+  rudeName = isRude(v);
+  if (rudeName) return "";
   if (v) {
     S.myName = v;
     LS.set("name", v);
@@ -239,11 +245,16 @@ async function createTeam() {
   const err = $("#createErr");
   const me = readName();
   if (!me) {
-    err.textContent = tt("Add your name first.");
+    err.textContent = noName();
     $("#myname").focus();
     return;
   }
   const name = ($("#tname").value || "").trim() || tt("Rope Team");
+  if (isRude(name)) {
+    err.textContent = tt("Please pick another team name.");
+    $("#tname").focus();
+    return;
+  }
   const code = randCode();
   const btn = $("#createBtn");
   btn.disabled = true;
@@ -286,7 +297,7 @@ async function joinTeam() {
   }
   const me = readName();
   if (!me) {
-    err.textContent = tt("Add your name first.");
+    err.textContent = noName();
     $("#myname").focus();
     return;
   }
