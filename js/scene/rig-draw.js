@@ -285,8 +285,14 @@ export function draw(g, t, ox, oy) {
     // (on the wall: where the climb puts this frame, see climbAt; the rest and fist-pump frames, made from the still
     // grip, sit where it does)
     if (k === "climb" && this.mode === "climb" && !this.mantling) {
-      const P = climbAt(this.L, this.cy(), this.isStill());
-      this.blit(g, img, P.x + ox + jx, P.y + R0(FX.sub || 0) + oy + jo, "wall", ox, oy);
+      const P = climbAt(this.L, this.cy(), this.isStill()),
+        // (gathering for the next move while the holds are tested: 2 px down into the grip, eased in; the move springs
+        // off it, and with no move to make they ease back up)
+        ga = this.gatherT != null && this.isStill() ? FX.time - this.gatherT : null,
+        gk = ga == null ? 0 : ga < 1.6 ? smooth(clamp(ga / 0.6, 0, 1)) : 1 - smooth(clamp((ga - 1.6) / 0.4, 0, 1)),
+        gy = R0(2 * gk);
+      if (this.gatherT != null && (!this.isStill() || ga > 2)) this.gatherT = null;
+      this.blit(g, img, P.x + ox + jx, P.y + R0(FX.sub || 0) + oy + jo + gy, "wall", ox, oy);
     } else if (k === "climb") {
       const P = climbAt(this.L, this.cy(), true);
       this.blit(g, img, P.x + ox, P.y + oy, "wall", ox, oy);

@@ -312,4 +312,13 @@ export function renderPanel(t) {
     }
     sfx((TV() ? Object.values(r.result?.pl || {}).some(x => x.ok) : r.result?.pl?.[S.uid]?.ok) ? "right" : "wrong");
   }
+  // the summit card's own moment: a new star or a whole map finished gets the award sting and the grade pops, once
+  // per climb (the summit's own sound has long finished by the time the prizes are opened and the card shows)
+  const run = t.exp?.run,
+    grade = r.phase === "summit" && panel.querySelector(".goals") && panel.querySelector(".grade");
+  if (grade && run && (run.newStars > 0 || run.mapDone != null) && S.awarded !== t.exp.n) {
+    S.awarded = t.exp.n;
+    grade.classList.add("fresh");
+    sfx("award");
+  }
 }

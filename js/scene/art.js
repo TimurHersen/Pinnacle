@@ -15,11 +15,35 @@ export const THEMES = {
   canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true },
   // (Greenvale's rock is one painting of broken granite in its summits' style, mossy low down and snowy high up:
   // rock-low.png and rock-high.png are the same picture, its ledges moss in one and snow in the other)
-  green: { dir: "assets/themes/green/", snow: true, wall: "tile", ink: "#0c1021", dim: 0.92, ownLedge: true },
+  green: {
+    dir: "assets/themes/green/",
+    snow: true,
+    drift: 0.62,
+    wall: "tile",
+    ink: "#0c1021",
+    dim: 0.92,
+    ownLedge: true
+  },
   jade: { dir: "assets/themes/jade/", snow: false, wall: "tile", ink: "#24301f", dim: 0.92, ownLedge: true },
-  frost: { dir: "assets/themes/frost/", snow: false, wall: "tile", ink: "#1d254d", dim: 0.92, ownLedge: true },
+  frost: {
+    dir: "assets/themes/frost/",
+    snow: false,
+    drift: 0.3,
+    wall: "tile",
+    ink: "#1d254d",
+    dim: 0.92,
+    ownLedge: true
+  },
   ember: { dir: "assets/themes/ember/", snow: false, wall: "tile", ink: "#090308", dim: 0.92, ownLedge: true },
-  aurora: { dir: "assets/themes/aurora/", snow: false, wall: "tile", ink: "#16244b", dim: 0.92, ownLedge: true }
+  aurora: {
+    dir: "assets/themes/aurora/",
+    snow: false,
+    drift: 0.3,
+    wall: "tile",
+    ink: "#16244b",
+    dim: 0.92,
+    ownLedge: true
+  }
 };
 export let loadTheme = () => {};
 (function loadArt() {
@@ -73,6 +97,7 @@ export let loadTheme = () => {};
       ok = () => tok !== ART.themeTok,
       src = n => asset((THEMES[id] ? THEMES[id].dir : "assets/") + n + ".png");
     FX.noSnow = !th.snow;
+    FX.drift = th.drift ?? null; // (from how high up a gust blows spindrift across the face: js/scene/loop.js)
     FX.wallTile = th.wall === "tile" ? th : null;
     load(src("valley"), im => {
       if (ok()) return;

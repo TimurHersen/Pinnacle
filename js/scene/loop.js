@@ -9,6 +9,8 @@ import { LOOK } from "./climber-art.js";
 import { Rig } from "./rig.js";
 import { Rope } from "./rope.js";
 import { campSpots } from "./camp-art.js";
+import { uOf } from "./cliff.js";
+import { spindrift } from "./effects.js";
 import { frame, prefetch } from "./paint.js";
 import { dirReset } from "./director.js";
 /* ---------- setup, loop and frame ---------- */
@@ -158,6 +160,19 @@ export function stepAmbient(dt) {
   });
   const c = FX.cam;
   if (!c) return;
+  // high on a snowy mountain (each map's art set says from how high: FX.drift), now and then a gust blows spindrift across the face, with its sound
+  if (
+    FX.mode === "game" &&
+    FX.drift != null &&
+    !RM.matches &&
+    uOf(c.y) > FX.drift &&
+    (FX.nextGust = (FX.nextGust ?? 8) - dt) < 0
+  ) {
+    FX.nextGust = 10 + Math.random() * 14;
+    const y0 = c.y - c.my;
+    spindrift(-FX.ox, FX.vw - FX.ox, y0, y0 + FX.vh);
+    sfx("gust", { pan: -0.4, gain: 0.55 });
+  }
   const cp = FX.camp;
   // while the team sleeps, a "z" drifts up from the tent now and then
   if (cp && cp.sleep && !RM.matches && (FX.nextZ = (FX.nextZ || 0) - dt) < 0) {

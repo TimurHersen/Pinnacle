@@ -35,6 +35,21 @@ export function grit(x, y) {
       m: 0.7
     });
 }
+// spindrift: a gust lifts snow off the face and drives it across in short streaks (x0..x1, y0..y1: the view, world)
+export function spindrift(x0, x1, y0, y1) {
+  const n = 18 + ((Math.random() * 14) | 0);
+  for (let i = 0; i < n; i++)
+    emit({
+      k: "drift",
+      x: x0 + Math.random() * (x1 - x0) * 1.2,
+      y: y0 + Math.random() * (y1 - y0),
+      vx: -70 - Math.random() * 60,
+      vy: 6 + Math.random() * 12,
+      g: 0,
+      l: 0.5 + Math.random() * 1.1 + (i / n) * 0.6,
+      m: 1.4
+    });
+}
 export function pebbles(r) {
   sfx("pebbles");
   for (let i = 0; i < 6; i++)
@@ -113,6 +128,7 @@ export function drawParts(g, ox, oy, t) {
       y = R0(p.y) + oy;
     if (p.k === "chalk") rect(g, x, y, a > 0.5 ? 2 : 1, a > 0.5 ? 2 : 1, "#f4f1e8");
     else if (p.k === "grit") rect(g, x, y, 1, 1, p.c);
+    else if (p.k === "drift") rect(g, x, y, a > 0.4 ? 4 : 2, 1, a > 0.4 ? "#ffffff" : "#dfeaf5");
     // (confetti flutters: each scrap turns edge-on and back as it falls)
     else if (p.k === "conf") {
       const f = Math.floor(t * 9 + p.ph) % 4;

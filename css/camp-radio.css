@@ -26,6 +26,20 @@
   gap: 10px;
   flex-wrap: wrap;
 }
+.grade.fresh .stars {
+  animation: starPop 0.7s steps(7) 0.15s both;
+}
+@keyframes starPop {
+  0% {
+    transform: scale(0.4);
+  }
+  55% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 .grade b {
   font: 400 12px/1.4 var(--head);
   text-transform: uppercase;

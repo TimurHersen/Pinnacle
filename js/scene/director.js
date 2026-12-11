@@ -73,6 +73,17 @@ async function runEvent(exp, o, t) {
     .filter(w => w.r);
   for (const w of who) puff(w.r.N.x + 5, w.r.N.y - 38);
   sfx("chalk");
+  // (while the holds are tested, a climber still on the wall gathers: sinks a little into the grip, and shakes out
+  // the arm first where the pose allows it; the next move springs off that, so the answer's reply starts at once)
+  for (const w of who)
+    if (w.r.mode === "climb" && w.r.isStill() && !RM.matches) {
+      w.r.gatherT = FX.time;
+      if (w.r.L.art?.rest && climbPhase(w.r.cy(), true).f === 5)
+        w.r.play([
+          ["rest", REST_MS],
+          ["hang", 1e9]
+        ]);
+    }
   if (!(await wait(SUSPENSE_MS))) return;
   if (typeof revealNow === "function") revealNow(t.round.id); // (the panel shows how it went as the climb starts)
   // the rope jerk: the one too far ahead is snapped back onto their holds, the rope twangs, their partner feels it

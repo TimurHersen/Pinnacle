@@ -82,6 +82,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — the answer's beat, reward sounds, spindrift (code=187; session 2)
+From the game-feel audit's presentation-week plan.
+- While the holds are tested (the 1.4 s after locking in), a climber on the wall gathers: sinks 2 px into the grip
+  and, on the grip that has one, shakes out the arm; the move springs off it, or they ease back up (director.js
+  runEvent sets `gatherT`; rig-draw.js draws it).
+- The summit card plays the award sting and pops its stars once per climb when there's a new star or a map is
+  complete (render.js, `.grade.fresh` in camp-radio.css). Both were silent.
+- Spindrift: on snowy heights a gust now and then drives snow across the face with the gust sound (loop.js
+  stepAmbient, effects.js `spindrift`). Each art set says from how high (`drift` in THEMES: Greenvale 0.62,
+  Frostlands and Aurora 0.3); `noSnow` only means a set paints its own snow.
+- Checked: rules tests, check.js, i18n; play.js seed 3 phone and seed 7 desktop (no errors, no wall jumps); prize.js
+  (no errors); spindrift counted in the game on Frostfang (25-30 streaks per gust, 10-24 s apart), none on
+  Stonehorn's summit (below its snow line).
+
 ### 2026-12-11 — climbers on the rock, not beside it (code=186; session 2)
 The owner's game-feel audit (report: https://claude.ai/artifact/UkMzzRkdjwo2BqYvdwyGtn) measured why climbers looked
 like they hovered on little square steps; this fixes the causes, not another offset.
