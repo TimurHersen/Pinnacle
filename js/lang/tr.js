@@ -38,7 +38,7 @@ I18N.tr={
  "<b>The rope.</b> You're tied together and can be at most {n} pitches apart. Get further ahead and the rope jerks and holds you until your partner catches up, so help each other.":"<b>İp.</b> Birbirinize bağlısınız ve en fazla {n} etap ayrı olabilirsiniz. Daha fazla öne geçersen ip seni çeker ve partnerin yetişene kadar tutar; o yüzden birbirinize yardım edin.",
  "<b>Hooks.</b> During a question, clip a hook into the wall where you hang. It stays there: a fall, yours or your partner's, stops at the highest hook below. With no hook below, you fall back to the last camp (the rope catches you {n} pitches below your partner).":"<b>Kancalar.</b> Bir soru sırasında asılı olduğun yerde duvara kanca tak. Orada kalır: senin ya da partnerinin düşüşü, aşağıdaki en yüksek kancada durur. Aşağıda kanca yoksa son kampa düşersin (ip seni partnerinin {n} etap altında yakalar).",
  "<b>Gear.</b> Chalk wipes out two wrong answers. A hint gives you a clue.":"<b>Ekipman.</b> Tebeşir iki yanlış cevabı siler. İpucu sana bir fikir verir.",
- "<b>Maps.</b> {maps}: six mountains each, along a trail. Climb one to open the next step, sometimes one mountain, sometimes a choice of two. Climb a map's summit to collect it and open the next. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.":"<b>Haritalar.</b> {maps}: her birinde bir patika boyunca altı dağ. Bir dağa tırman, sıradaki adım açılsın: bazen tek dağ, bazen iki seçenek. Bir haritanın zirvesine çıkınca haritayı toplar ve sıradakini açarsın. İlerledikçe sorular zorlaşır, süre kısalır ve daha az kanca taşırsın.",
+ "<b>Maps.</b> {maps}: six mountains each, along one road. Climb one to open the next. Climb a map's summit to collect it and open the next map. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.":"<b>Haritalar.</b> {maps}: her birinde tek bir yol boyunca altı dağ. Bir dağa tırman, sıradaki açılsın. Bir haritanın zirvesine çıkınca haritayı toplar ve sıradaki haritayı açarsın. İlerledikçe sorular zorlaşır, süre kısalır ve daha az kanca taşırsın.",
  "<b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.":"<b>Kamplar</b> ekipmanını yeniler ve yolun devamı için bir ekstra ekipman seçersin.",
  "<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.":"<b>İp telsizi</b> ayrıyken konuşmanızı sağlar. Yan yanaysanız, konuşun yeter.",
  "Climber profile":"Tırmanıcı profili",
@@ -793,5 +793,12 @@ I18N.tr={
  "Wearing it":"Giyiyor",
  "In the bag":"Çantada",
  "Choosing…":"Seçiyor…",
+ "A stand-in is climbing in your place. Join the team again with its code to take it back.":"Senin yerine bir yedek tırmanıyor. Yerini geri almak için ekibe koduyla yeniden katıl.",
+ "Couldn't take over that place. To move to a new device, sign in to your account on both.":"O yer devralınamadı. Yeni bir cihaza geçmek için iki cihazda da hesabına giriş yap.",
+ "{name} has been away for a while. A stand-in can climb in their place until they're back. How often should it be right?":"{name} bir süredir yok. O dönene kadar yerine bir yedek tırmanabilir. Ne sıklıkla doğru bilsin?",
+ "A stand-in is on the rope. Your partner can join again to take their place back.":"Bir yedek ipte. Partnerin yerini geri almak için yeniden katılabilir.",
+ "A stand-in took {name}'s place while they're away.":"{name} yokken yerini bir yedek aldı.",
+ "I'm {name}":"Ben {name}",
+ "this climber":"bu tırmanıcı",
  "Untie":"Çöz"
 };

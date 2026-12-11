@@ -17,3 +17,8 @@ painted into it (paint.py: init.png, mask.png, 10 gen, seed 3 -> out3-0.png, com
 its bottom along a crack and its right end along another, so the wall carries on under it. It keeps the old ledge's
 contract (right end 30 px into the upper face, its top the camp's ground), so tents and climbers stand where they did.
 Camp II's snowy copy is made by the game (wintry in js/scene/art.js).
+
+## Repair, 2026-12-11
+`wrapfix-*`: the painting's top and bottom edges didn't meet over columns ~190-320 (a straight seam where the wall
+repeats; found by the audit's frame captures). Shifted by half vertically, a wavy band over that stretch repainted
+(10 gen), shifted back into `even.png`, and the moss copy remade.

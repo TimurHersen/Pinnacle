@@ -6,7 +6,7 @@ import { CHK, FX, HS, IDX_C1, IDX_C2, IDX_TOP, INK, RM, TOPY } from "./state.js"
 import { C, R0, clamp, dot, hash, pdisc, rect, smooth, sprites } from "./pixels.js";
 import { drawCloud, drawSky } from "./backdrop.js";
 import { ART, TENT_UP, drawValley } from "./art.js";
-import { CHK_X0, LEDGE_TIP, campDX, chunk, chunkRange, paintChunkGen, rockEdge, uOf } from "./cliff.js";
+import { CHK_X0, LEDGE_TIP, campDX, chunk, chunkKey, chunkRange, paintChunkGen, rockEdge, uOf } from "./cliff.js";
 import { holdXY, idxOf } from "./route.js";
 import { ropeTones } from "./rope.js";
 import { drawParts, stepParts } from "./effects.js";
@@ -199,19 +199,21 @@ export function prefetch() {
       until = performance.now() + (dl && dl.timeRemaining ? Math.min(dl.timeRemaining(), 8) : 5);
     if (c && FX.cv) {
       let B = FX.build;
-      if (B && (B.gen !== FX.chunkGen || FX.chunks.has(B.ci))) B = FX.build = null;
+      if (B && (B.gen !== FX.chunkGen || FX.chunks.get(B.ci)?.key === chunkKey())) B = FX.build = null;
       if (!B) {
         const [n1, n2] = chunkRange(c.y - 2 * FX.vh - CHK, c.y + 2 * FX.vh + CHK),
           mid = chunkRange(c.y, c.y)[0],
           todo = [];
-        for (let ci = n1; ci <= n2; ci++) if (!FX.chunks.has(ci)) todo.push(ci);
+        const key = chunkKey();
+        for (let ci = n1; ci <= n2; ci++) if (FX.chunks.get(ci)?.key !== key) todo.push(ci);
         todo.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
         if (todo.length) B = FX.build = { ci: todo[0], it: paintChunkGen(todo[0]), gen: FX.chunkGen };
       }
       while (B && performance.now() < until) {
         const r = B.it.next();
         if (r.done) {
-          FX.chunks.set(B.ci, r.value);
+          // (kept only if nothing it depends on changed while it was painted: js/scene/cliff.js chunk() checks too)
+          if (B.gen === FX.chunkGen) FX.chunks.set(B.ci, r.value);
           if (FX.chunks.size > 24) FX.chunks.delete(FX.chunks.keys().next().value);
           FX.build = B = null;
         }

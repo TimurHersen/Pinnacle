@@ -148,6 +148,7 @@ export let loadTheme = () => {};
       };
       for (const p of [lo, mid, hi]) mean(p);
       ART.zones = th.snow ? [lo, mid, hi] : [lo, lo, lo];
+      ART.zonesV = (ART.zonesV || 0) + 1;
       ART.rockLo = lo;
       FX.chunks.clear();
       FX.chunkGen = (FX.chunkGen || 0) + 1;
@@ -167,6 +168,7 @@ export let loadTheme = () => {};
           mean(mid);
         }
         ART.zones = [lo, mid, ice];
+        ART.zonesV = (ART.zonesV || 0) + 1;
         FX.chunks.clear();
         FX.chunkGen = (FX.chunkGen || 0) + 1;
       });

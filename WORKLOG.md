@@ -48,6 +48,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Open
 
+- **Paste database.rules.json into the Firebase console (owner), not before ~2026-12-18:** the game version with
+  seats (code=185) should run for about a week first, so active teams' climbers have taken their seats. Until then the
+  live rules are the old open ones. Before pasting, play one two-device climb, then paste; if anything breaks, paste
+  the previous rules back (git history). Note: the audit's first run created a test team "Solo Test" (7J5VK7) in the
+  live database; delete it in the console.
+- **External audit report (2026-12-11)**: findings and roadmap in the published report; fixed items are in the Log.
+  Still open from it, owner's call: solo play's visibility (it exists, see js/ui/panels.js), prize duplicates after
+  ~13 summits, the timer with no accessibility option, hooks dependence, a build step (bundling) for load time.
 - **Owner's gameplay notes (2026-12-05)**: first fixes are live (code=167, see the Log). The gameplay review should
   check whether they are enough: whether players now find and use the gear, and what text can still go.
 - Known before 2026-12-05: `tools/qa/play.js 3 phone 0 10` flags a real wall jump (lumberjack 18.7 px,
@@ -66,6 +74,29 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-11 — fixes from the external audit (code=185, art=52; session 2)
+The owner asked for a full pre-investment audit (report: see Open) and then for the clear fixes, each documented
+before/after. Done, each checked:
+- **Security (audit SEC-1..4, Critical/High):** a team now has two seats, `auth/a` and `auth/b`, each a climber's
+  sign-in `{u, p}`. database.rules.json lets only those sign-ins write the team, its answers, presence and its
+  leaderboard rows (and only real mountains, plausible times, no deletes, answers/chat/presence only as yourself).
+  The game takes its seat on create/join, and an older team's climbers take theirs the first time they open it
+  (js/net/session.js claimSeat). Emulator: 35 successful attacks before, 9 after (all harmless: public reads, new
+  teams, own records); 31/31 honest-play steps pass. **The new rules are NOT live until pasted** (see Open).
+  Behaviour change: a guest can no longer take over a seat from a new device (an account can).
+- **Profile wipe (NET-1):** signing in on a second device no longer erases the account's cloud profile (patch, not put).
+- **Absent partner (NET-2):** after 5 minutes away, the team menu offers a stand-in in the partner's place; they take
+  it back by joining again.
+- **Phone held sideways (UI-1, Critical):** the gear row and Lock in no longer sit over the answers (css/touch.css).
+- **Wall:** a straight seam where Greenvale's rock painting wraps was repainted; painted wall chunks now carry the
+  settings they were painted with and are repainted when those change.
+- **Rope jerk pose (ANIM-2):** the held climber shows the fall clip's tipped-back frame during the jolt, instead of
+  the climb clip running backwards. Same strength (decision kept). The QA monitor no longer flags it.
+- **Contrast:** red labels on cream deepened to #b8322a (5.2:1); the title's sign-in bubble had dark text on navy.
+- **Smaller:** Google's sign-in script loads after the page, not before the title (~1.4 s sooner on a slow phone);
+  captions wrap on phones; three hints that gave the answer away rewritten; How to play matches the one-road maps;
+  "I'm <name>" seat buttons translated. Tried and reverted (no measurable gain): finer chunk-paint slicing.
 
 ### 2026-12-11 — the summit reward: a burst, a reward card, wear it or bag it (code=183; session 2)
 The owner found the prizes' reveal dull and wanted a real reward, with a choice to wear the piece or keep it. Untied,

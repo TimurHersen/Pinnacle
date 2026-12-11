@@ -26,6 +26,19 @@ const FIREBASE_WEB = {
   appId: "1:454707911322:web:55ca94eabc516fbed49d23"
 };
 export const ACCT = { on: false, auth: null, user: null, token: null, ready: false, waiters: [] };
+// this device's sign-in id (a guest's or an account's), which a rope team lists under auth so the database's rules let
+// only its own climbers write to it (database.rules.json); null in test mode or before sign-in
+export const authId = () => (window.TEST ? null : ACCT.user?.uid || null);
+/* A team's two seats, auth.a and auth.b: each the sign-in {u} of one climber and their player id {p}. The rules let
+   only those sign-ins write to the team (seat b may be taken once, by a second climber joining). seatFor gives the
+   seat this device should hold in team t as player pid: its own, or the empty one; null if both are someone else's. */
+export function seatFor(t, pid) {
+  const u = authId(),
+    A = t?.auth || {};
+  if (!u) return null;
+  for (const k of ["a", "b"]) if (A[k]?.u === u) return k;
+  return !A.a ? "a" : !A.b ? "b" : null;
+}
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 function acctScript(src) {
   return new Promise((ok, no) => {
@@ -117,7 +130,9 @@ async function acctAdopt(u) {
       S.myName = name;
       LS.set("name", name);
     }
-    await fb.put("users/" + u.uid, {
+    // (a patch, not a put: the account's stored profile, users/<uid>/profile, stays, so profSync below merges it with
+    // this device's instead of finding it wiped)
+    await fb.patch("users/" + u.uid, {
       pid: S.uid,
       name: S.myName || name || "",
       teams,
@@ -195,6 +210,13 @@ function gisLoad() {
       })
       .catch(() => false))
   );
+}
+function gisLater() {
+  if (GIS || ACCT.gisLater) return;
+  ACCT.gisLater = 1;
+  const go = () => setTimeout(gisLoad, 4000);
+  if (document.readyState === "complete") go();
+  else addEventListener("load", go, { once: true });
 }
 async function gisToken(idToken) {
   const A = ACCT.auth,
@@ -311,7 +333,9 @@ export function acctRender() {
   }
   const b = document.querySelector('.pbtn[data-id="secAcct"]');
   if (b) b.classList.toggle("signed", acctNamed());
-  if (ACCT.on && !acctNamed()) gisLoad(); // (ready before the tap, so the sheet comes up at once)
+  // (Google's script, 105 KB, is fetched ahead of the tap so the sheet comes up at once: at once while the account
+  // panel shows, otherwise a few seconds after the page has loaded, so it never slows the first screen)
+  if (ACCT.on && !acctNamed()) el && el.offsetParent ? gisLoad() : gisLater();
   const w = $("#acctWrap");
   if (w) {
     w.classList.toggle("signed", acctNamed());

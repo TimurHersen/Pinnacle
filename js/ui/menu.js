@@ -38,6 +38,7 @@ export function openMenu() {
   el.querySelectorAll("[data-sim]").forEach(
     b => (b.onclick = () => setSim(b.dataset.sim === "off" ? null : +b.dataset.sim))
   );
+  el.querySelectorAll("[data-stand]").forEach(b => (b.onclick = () => standIn(+b.dataset.stand)));
   $("#menuX").onclick = $("#menuBack").onclick = closeMenu;
   $("#menuInvite").onclick = invite;
   $("#menuLeave").onclick = goLobby;
@@ -52,9 +53,21 @@ export function openMenu() {
 export const SIM = "sim",
   SIM_RATES = [25, 50, 75, 100];
 export const simOf = t => (t && t.members && t.members[SIM] && t.members[SIM].sim != null ? t.members[SIM] : null);
+// a partner who has been away this long can have a stand-in take their place, so the climber left on the rope isn't
+// stuck: the rope can't climb without both, and nobody else could ever take the seat. They take it back by joining
+// the team again (js/ui/lobby.js hands a returning climber the stand-in's place)
+const AWAY_MS = 5 * 60000;
+export const awayPartner = t => {
+  const id = memberIds(t).find(id => id !== S.uid && id !== SIM);
+  return id && !S.online.has(id) && S.awaySince?.[id] && Date.now() - S.awaySince[id] > AWAY_MS ? id : null;
+};
 function simHtml(t) {
   const sm = simOf(t),
-    n = memberIds(t).length;
+    n = memberIds(t).length,
+    away = !sm && n > 1 && t.members[S.uid] ? awayPartner(t) : null;
+  if (!TV() && away)
+    return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${tt("{name} has been away for a while. A stand-in can climb in their place until they're back. How often should it be right?", { name: esc(t.members[away].name || tt("Your partner")) })}</p>
+    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ghost" data-stand="${r}">${r}%</button>`).join("")}</div></section>`;
   if (TV() || (!sm && n > 1)) return "";
   return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm ? tt("A stand-in is on the rope with you. It answers right this often:") : tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
     <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ${sm && sm.sim === r ? "rope" : "ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm ? `<button class="btn ghost" data-sim="off">${tt("Remove")}</button>` : ""}</div></section>`;
@@ -87,6 +100,32 @@ function setSim(rate) {
     toast(
       rate == null ? tt("Simulated partner removed") : tt("Simulated partner: right {rate}% of the time", { rate })
     );
+  });
+}
+// the stand-in takes the away partner's place on the rope: their height, their vote and their turn to lead
+function standIn(rate) {
+  guarded(t => {
+    const id = awayPartner(t);
+    if (!id || simOf(t)) return null;
+    const name = t.members[id].name || tt("Partner");
+    delete t.members[id];
+    t.members[SIM] = { name: tt("Sim climber"), joined: Date.now(), sim: rate };
+    if (t.exp.up && t.exp.up[id] != null) {
+      t.exp.up[SIM] = t.exp.up[id];
+      delete t.exp.up[id];
+    }
+    if (t.round.votes?.[id]) {
+      t.round.votes[SIM] = t.round.votes[id];
+      delete t.round.votes[id];
+    }
+    if (t.round.leader === id) t.round.leader = SIM;
+    t.log = t.log.slice(-39);
+    t.log.push(logLine("A stand-in took {name}'s place while they're away.", { name }));
+    return t;
+  }).then(() => {
+    closeMenu();
+    setTimeout(updateOnline, 600);
+    toast(tt("A stand-in is on the rope. Your partner can join again to take their place back."));
   });
 }
 // (run from the tick, by the one real climber: the stand-in's answer a few seconds into the question, and its votes)

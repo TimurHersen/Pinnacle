@@ -28,6 +28,29 @@
 .wpop {
   padding: 20px 20px 18px !important;
 }
+/* (the flag's red, deepened on the cream stock so its small labels read: the bright red is 3.1:1 there, this 5.2:1;
+   on the dark question panel the bright red stays) */
+.panel,
+.card,
+.wpop,
+.coach,
+.toast,
+.wlplate,
+.tvqr,
+.msheet,
+.wplate,
+.wnplate,
+.wcamp,
+.cs-tile,
+.hud {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+body.ph-answer #main .panel,
+body.ph-reveal #main .panel {
+  --gold: #e8584a;
+  --pcRed: #e8584a;
+}
 h3,
 .clabel,
 .qhead,

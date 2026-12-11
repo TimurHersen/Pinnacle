@@ -328,8 +328,10 @@ body.home .acctwrap {
   white-space: nowrap;
   padding: 6px 9px;
   border-radius: 7px;
-  background: var(--cream, #f4ead2);
-  color: #1a1208;
+  /* (the postcard cream: --cream itself became the navy ink when the postcard look came in, which left this bubble's
+     dark letters on navy) */
+  background: var(--pc, #f7efdc);
+  color: var(--pcInk, #2b3474);
   font: 400 10px/1 var(--head);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -350,7 +352,7 @@ body.home .acctwrap {
   margin-top: -7px;
   border: 7px solid transparent;
   border-right: 0;
-  border-left-color: var(--cream, #f4ead2);
+  border-left-color: var(--pc, #f7efdc);
 }
 .acctwrap.signed .acctbub,
 body:not(.home) .acctbub {

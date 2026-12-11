@@ -5,6 +5,7 @@ import { climbOn } from "../rules/actions.js";
 import { qrHtml, renderLobby, setMode } from "../ui/lobby.js";
 import { SIM, closeMenu, simOf } from "../ui/menu.js";
 import { joinSeen } from "../ui/join-notice.js";
+import { authId, seatFor } from "./account.js";
 import { render, renderBar } from "../ui/render.js";
 import { renderWorld } from "../ui/map-panel.js";
 import { charScreen } from "../ui/climber-select.js";
@@ -124,6 +125,12 @@ export function updateOnline() {
       .map(([k]) => k)
   );
   if (simOf(S.team)) S.online.add(SIM);
+  // (since when each climber has been away, for the stand-in offer in the team menu, js/ui/menu.js)
+  S.awaySince = S.awaySince || {};
+  for (const id of memberIds(S.team || {})) {
+    if (S.online.has(id)) delete S.awaySince[id];
+    else S.awaySince[id] = S.awaySince[id] || Date.now();
+  }
   if (S.team) renderBar();
 }
 export function openTeam(code) {
@@ -145,11 +152,18 @@ export function openTeam(code) {
     const t = fixTeam(raw);
     if (!t || !t.members[S.uid]) {
       if (first || S.team) {
-        toast(t ? tt("You're not on this rope team.") : tt("That rope team doesn't exist."));
+        toast(
+          t
+            ? simOf(t)
+              ? tt("A stand-in is climbing in your place. Join the team again with its code to take it back.")
+              : tt("You're not on this rope team.")
+            : tt("That rope team doesn't exist.")
+        );
         goLobby();
       }
       return;
     }
+    claimSeat(code, t);
     joinSeen(S.team, t);
     first = false;
     S.team = t;
@@ -226,4 +240,14 @@ function subAnswers(rid) {
     S.answers = a || {};
     if (S.team) render();
   });
+}
+
+// a climber's device takes its seat in the team's auth (teams made before the seats existed, or a climber who joined
+// from an older version, take theirs the first time they open the team), so the rules let it write
+function claimSeat(code, t) {
+  const k = seatFor(t, S.uid),
+    u = authId();
+  if (!k || (t.auth?.[k]?.u === u && t.auth[k].p === S.uid) || S.claimed === code + u) return;
+  S.claimed = code + u;
+  fb.patch(`teams/${code}/auth/${k}`, { u, p: S.uid }).catch(() => (S.claimed = null));
 }

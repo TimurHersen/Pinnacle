@@ -46,6 +46,10 @@ export function artFrame(t) {
     const n = CLIP_N.climb,
       still = this.isStill();
     this.cycSync(still);
+    // (the jolt itself: the fall clip's first frame, tipped back off the rock with the arms out, held while the body
+    // snaps down and springs back; the blend eases it onto the grip after. Played as the climb clip it ran the reach
+    // backwards, which read as a glitch. Its strength is unchanged: see the worklog's decisions)
+    if (this.joltT != null && FX.time - this.joltT < 0.3 && this.L.art?.clips?.fall) return ["fall", 1];
     const f = climbPhase(this.cy(), still).f;
     // (a shake-out or a fist pump, from the still grip, played through once)
     if (

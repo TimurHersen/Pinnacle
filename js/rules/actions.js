@@ -44,7 +44,8 @@ export async function guarded(fn) {
     }
   } catch (e) {
     console.error(e);
-    toast(tt("Couldn't save that move. Check your connection and try again."));
+    // (the big screen isn't a climber: the rules don't let it write, and the climbers' own devices make the move)
+    if (!TV()) toast(tt("Couldn't save that move. Check your connection and try again."));
   } finally {
     S.acting = false;
   }

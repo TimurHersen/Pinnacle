@@ -89,7 +89,11 @@
   border: 2px solid var(--cream);
   padding: 10px 14px;
   box-shadow: var(--frame);
-  white-space: nowrap;
+  /* (wraps on a narrow screen: one line ran off both edges of a phone, the rope jerk's reason with it) */
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  text-wrap: balance;
   animation: cap 2.8s linear forwards;
 }
 @keyframes cap {
@@ -152,4 +156,3 @@
   text-transform: uppercase;
   z-index: 20;
 }
-

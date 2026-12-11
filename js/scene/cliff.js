@@ -217,6 +217,7 @@ export function* paintChunkGen(ci) {
     w = FX.wallW + FACE[2] - x0 + LEDGE_D,
     [c, g] = mk(w + CHK_X0, CHK);
   c.x0 = x0;
+  c.key = chunkKey();
   if (yTop + CHK < TOPY - 40) return c;
   const id = g.createImageData(w + CHK_X0, CHK),
     d = id.data,
@@ -405,8 +406,16 @@ function* wallFeatures(g, ci, yTop, x0, w) {
     }
   }
 }
+// what a painted chunk depends on: a chunk painted while any of it was still changing (the mountain's snow line not
+// set yet, the map's rock half loaded, its summit not in) is painted again, not kept: one once showed a pale, snowy
+// block with straight edges low on Greenvale's wall
+export const chunkKey = () => [FX.chunkGen, FX.snow, FX.theme, FX.summit, ART.zonesV, !!FX.wallTile].join("|");
 export function chunk(ci) {
   let c = FX.chunks.get(ci);
+  if (c && c.key !== chunkKey()) {
+    FX.chunks.delete(ci);
+    c = null;
+  }
   if (c) {
     FX.chunks.delete(ci);
     FX.chunks.set(ci, c);

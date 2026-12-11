@@ -1,7 +1,7 @@
 import { tt } from "../core/i18n.js";
 import { MAPS } from "../data/content.js";
 import { QR } from "./qr.js";
-import { acctRender, acctSaveTeams } from "../net/account.js";
+import { acctRender, acctSaveTeams, authId, seatFor } from "../net/account.js";
 import { LS } from "../core/store.js";
 import { $, S, esc, fb } from "../core/base.js";
 import { MAX_GAP, fixTeam, newExp } from "../rules/route.js";
@@ -106,7 +106,7 @@ export function renderLobby(invite) {
         <li>${tt("<b>The rope.</b> You're tied together and can be at most {n} pitches apart. Get further ahead and the rope jerks and holds you until your partner catches up, so help each other.", { n: MAX_GAP })}</li>
         <li>${tt("<b>Hooks.</b> During a question, clip a hook into the wall where you hang. It stays there: a fall, yours or your partner's, stops at the highest hook below. With no hook below, you fall back to the last camp (the rope catches you {n} pitches below your partner).", { n: MAX_GAP })}</li>
         <li>${tt("<b>Gear.</b> Chalk wipes out two wrong answers. A hint gives you a clue.")}</li>
-        <li>${tt("<b>Maps.</b> {maps}: six mountains each, along a trail. Climb one to open the next step, sometimes one mountain, sometimes a choice of two. Climb a map's summit to collect it and open the next. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.", { maps: MAPS.map(M => esc(M.name)).join(", ") })}</li>
+        <li>${tt("<b>Maps.</b> {maps}: six mountains each, along one road. Climb one to open the next. Climb a map's summit to collect it and open the next map. The further you go, the harder the questions, the less time you get and the fewer hooks you carry.", { maps: MAPS.map(M => esc(M.name)).join(", ") })}</li>
         <li>${tt("<b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.")}</li>
         <li>${tt("<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.")}</li></ul></div>
     <div class="card" id="secProf"><h3>${tt("Climber profile")}</h3><div id="profBody">${typeof profileHtml === "function" ? profileHtml() : ""}</div></div>
@@ -253,6 +253,7 @@ async function createTeam() {
     createdAt: Date.now(),
     createdBy: S.uid,
     members: { [S.uid]: { name: me, joined: Date.now() } },
+    ...seatOf(),
     exp: newExp(1),
     round: { id: 0, phase: "map", votes: {} },
     log: [{ at: Date.now(), text: `${name} roped up and opened the map.` }],
@@ -266,6 +267,13 @@ async function createTeam() {
     err.textContent = tt("Couldn't create the team. Check your connection and try again.");
     btn.disabled = false;
   }
+}
+// a new team's first seat: this device's sign-in (the rules check it, database.rules.json)
+const seatOf = () => (authId() ? { auth: { a: { u: authId(), p: S.uid } } } : {});
+// this device takes its seat in team t (joining, or taking its own place back on a device with the same sign-in)
+function sitIn(t) {
+  const k = seatFor(t, S.uid);
+  if (k) t.auth = { ...(t.auth || {}), [k]: { u: authId(), p: S.uid } };
 }
 async function joinTeam() {
   const code = ($("#jcode").value || "").trim().toUpperCase();
@@ -293,6 +301,7 @@ async function joinTeam() {
         createdAt: Date.now(),
         createdBy: S.uid,
         members: { [S.uid]: { name: me, joined: Date.now() } },
+        ...seatOf(),
         exp: newExp(1),
         round: { id: 0, phase: "map", votes: {} },
         log: [{ at: Date.now(), text: `${me} roped up and opened the map.` }],
@@ -332,13 +341,14 @@ async function joinTeam() {
         "This rope team already has two climbers. Playing on a new device? Take over your own place:"
       );
       $("#seats").innerHTML =
-        `<div class="actions" style="margin-top:8px">${ids.map(id => `<button class="btn ghost" data-id="${esc(id)}">I'm ${esc(t.members[id].name || "this climber")}</button>`).join("")}</div>`;
+        `<div class="actions" style="margin-top:8px">${ids.map(id => `<button class="btn ghost" data-id="${esc(id)}">${tt("I'm {name}", { name: esc(t.members[id].name || tt("this climber")) })}</button>`).join("")}</div>`;
       $("#seats")
         .querySelectorAll("button")
         .forEach(b => (b.onclick = () => takeSeat(code, b.dataset.id)));
       return;
     }
     t.members[S.uid] = { name: me, joined: Date.now() };
+    sitIn(t);
     t.log = t.log.slice(-39);
     t.log.push({ at: Date.now(), text: `${me} clipped into the rope.` });
     if (!(await fb.put("teams/" + code, t, etag))) {
@@ -369,6 +379,7 @@ async function takeSeat(code, old) {
       t.round.votes[S.uid] = t.round.votes[old];
       delete t.round.votes[old];
     }
+    sitIn(t);
     if (!(await fb.put("teams/" + code, t, etag))) {
       err.textContent = tt("The team just changed. Try again.");
       return;
@@ -376,6 +387,7 @@ async function takeSeat(code, old) {
     rememberTeam(code, t.name);
     openTeam(code);
   } catch (e) {
-    err.textContent = tt("Couldn't take over that place. Try again.");
+    // (only the climber's own sign-in may take their place: a guest on a new device can't, an account can)
+    err.textContent = tt("Couldn't take over that place. To move to a new device, sign in to your account on both.");
   }
 }
