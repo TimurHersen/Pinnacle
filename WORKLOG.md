@@ -82,6 +82,18 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-11 — the climb in step: even frame timing, a little brisker (code=194; session 2)
+Owner: the climbing looked a little out of sync. Measured in a climb (scratchpad pace/log.js): the climb clip's frame
+is picked by height, a frame every 2 px, eight to a hold; at 650 ms a hold a frame lasted 81 ms, which no whole number
+of 60 Hz refreshes makes, so frames showed for 67, 83 or 100 ms in turn. The camera was smooth (a dead zone, then an
+eased follow) and the 6 px sprite steps on the pull are by design (gripping hands stay on the rock).
+- HOLD_MS 650 -> 533 (js/scene/moves.js): each frame exactly four refreshes (66.7 ms); a run's first and last moves
+  at x1.25 (five refreshes). Measured after: frames 67 ms but for a few around hitches (the game's own frame drops,
+  e.g. a wall chunk painting; an empty page refreshes evenly).
+- Pacing as measured, both right: lock-in to the next question 15.2 s -> 13.4 s (beat 1.4 s, climb 9.0 -> 7.9 s, then
+  about 4 s to read the result: tick.js nextAfterMs, n x HOLD_MS + 3.5 s).
+- Checked: play.js seed 3 phone and seed 7 desktop: no errors, no wall jumps; rules tests.
+
 ### 2026-12-11 — a word filter, an update prompt, and the cache cleaned (code=193; session 2)
 Launch items from the audit (SEC-9, NET-5, NET-8).
 - **Word filter** (js/rules/words.js, `isRude`, `cleanText`): English and Turkish lists; Turkish letters folded,

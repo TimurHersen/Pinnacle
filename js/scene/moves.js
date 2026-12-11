@@ -18,7 +18,10 @@ import { caption, confetti, title } from "./overlays.js";
 // mode, so each reach, step and pull reads, and a climber never hurries
 // (and on the ground and on ledges, a brisk walk)
 export const WALK = 46;
-export const HOLD_MS = 650,
+// (a move from one hold to the next: the climb clip's frames go by every 2 px of it, eight to a hold, so at 533 ms a hold
+// each frame stays exactly four screen refreshes at 60 Hz (eight at 120). At 650 ms a frame lasted 81 ms, which no
+// whole number of refreshes makes: frames showed for 67, 83 or 100 ms in turn and the climb looked out of step.)
+export const HOLD_MS = 533,
   stepMsFor = () => HOLD_MS;
 export function place(r, i) {
   const rs = r.rest(i);
@@ -209,9 +212,9 @@ export async function climbRig(r, to, ms, id, ch = "main") {
   // (onto a ledge the last move is the pull over its tip, not a move up to the ledge level, which lies back by the wall)
   const last = r.rest(to) ? to - 1 : to;
   // (a run of moves has a rhythm: the first is a little slower, as they commit to it, the middle ones flow, the last
-  // eases into the stance; about the same time in all)
+  // eases into the stance. The slower ones take five refreshes a frame, so they stay even too.)
   for (let k = 0, n = Math.max(0, last - r.hi); r.hi < last; k++) {
-    const f = n < 3 ? 1 : k === 0 ? 1.16 : k === n - 1 ? 1.1 : 0.93,
+    const f = n < 3 ? 1 : k === 0 || k === n - 1 ? 1.25 : 1,
       d = ms * f;
     r.stepUp(d / 1000);
     if (!(await wait(d, ch))) return false;
