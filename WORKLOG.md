@@ -82,6 +82,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-12 — the shaded strip beside the route is gone (code=196; session 2)
+Owner (phone screenshot): the extra bit left of the line looked weird. The near-side rock band added with the
+climbing-contact fix (code 186, toned down in 192) is removed from cliff.js; the climbers' hands and boots stay on
+the rock through their own placement (climbAt). Decision: no band behind the climbing lane.
+
 ### 2026-12-11 — the privacy page says what is really stored and shown (session 2)
 Audit SEC-8. privacy.html now says: a team's record (names, player ids, climbers, clothes, online, the round's
 answers, progress) is readable by anyone with its team code; rope-radio messages are stored with the answers and
