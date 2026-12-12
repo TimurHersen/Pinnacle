@@ -12,8 +12,9 @@ export const FORKS = [
 ];
 export const ALT = { base: 1800, c1: 2600, c2: 3400, top: 4100 };
 /* ============================== THE MOUNTAINS ==============================
-   The mountains come on maps: six painted regions of six mountains each, played in order. Each map is one road with
-   six stops in a fixed order (order): the team's jeep drives it from the camp, one stop at a time. A team can climb
+   The mountains come on maps: six painted regions of six mountains each (Greenvale five: its first camp sits where
+   Mossback was), played in order. Each map is one road with a stop per mountain in a fixed order (order): the team's
+   jeep drives it from the camp, one stop at a time. A team can climb
    the stop after the furthest one it has climbed, and any stop behind it; the last stop is the map's own summit, and
    climbing it completes the map (it joins the team's collection) and opens the next. js/rules/progress.js reads this
    order; where the stops and the road lie on each painting is js/data/roads.js.
@@ -28,9 +29,9 @@ export const MAPS = [
     name: "Greenvale",
     label: "Easy",
     blurb: "Forested foothills and green summits: the place to learn the ropes.",
-    order: ["moss", "fernhill", "pineknoll", "stonehorn", "bramble", "greycrown"],
+    // (Mossback, the green hill by the first camp, is where the jeep starts, not a climb: owner, 2026-12-12)
+    order: ["fernhill", "pineknoll", "stonehorn", "bramble", "greycrown"],
     names: {
-      moss: "Mossback",
       fernhill: "Fernhill",
       pineknoll: "Pine Knoll",
       stonehorn: "Stonehorn",
@@ -38,8 +39,7 @@ export const MAPS = [
       greycrown: "Greycrown"
     },
     desc: {
-      moss: "A green, rounded hill above the forest. Gentle questions and plenty of time.",
-      fernhill: "A low peak of ferns and slabs, a short step up.",
+      fernhill: "A low peak of ferns and slabs above the camp. Gentle questions and plenty of time.",
       pineknoll: "A brown pyramid above the pines.",
       stonehorn: "A dark horn of rock, steep near the top.",
       bramble: "A rocky shoulder above the lake.",
@@ -248,11 +248,13 @@ for (const M of MAPS) {
   for (const k in M.desc) M.desc[k] = tt(M.desc[k]);
 }
 // each mountain's numbers, from how far along the maps it is (d: 0 at the first mountain of the first map, 11 at the
-// last one of the last map, in even steps between)
+// last one of the last map, in even steps between; counted along every map's order, whatever its length)
 export const MOUNTAINS = {};
+const ALL_N = MAPS.reduce((a, M) => a + M.order.length, 0);
+let gi = 0;
 MAPS.forEach((M, mi) =>
   M.order.forEach((id, si) => {
-    const d = ((mi * M.order.length + si) * 11) / (MAPS.length * M.order.length - 1);
+    const d = (gi++ * 11) / (ALL_N - 1);
     MOUNTAINS[id] = {
       id,
       name: M.names[id],

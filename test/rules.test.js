@@ -69,9 +69,9 @@ test("the summit: scored, counted and kept as the team's best and the mountain's
 
 test("the first maps' climbs are shorter, growing to full length by Frostreach",()=>{
   const n=m=>{const e=Object.assign(g.newExp(1),{m,choice:["A","A"]});return g.total(e);};
-  assert.ok(n("moss")<n("mistgate")&&n("mistgate")<n("redbutte")&&n("redbutte")<n("snowcap"));
-  assert.ok(n("moss")>=8&&n("moss")<=11,"Greenvale: "+n("moss"));
-  const e=Object.assign(g.newExp(1),{m:"moss",choice:["A","A"]});
+  assert.ok(n("fernhill")<n("mistgate")&&n("mistgate")<n("redbutte")&&n("redbutte")<n("snowcap"));
+  assert.ok(n("fernhill")>=8&&n("fernhill")<=11,"Greenvale: "+n("fernhill"));
+  const e=Object.assign(g.newExp(1),{m:"fernhill",choice:["A","A"]});
   for(let p=0;p<g.total(e);p++)assert.ok(g.tierAt(e,p)>=1);});
 test("star goals: top, no falls, no hooks; each one won stays won",()=>{
   const t=team({choice:["A","A"],m:"frostfang"});t.exp.pitch=g.total(t.exp)-1;t.exp.run={falls:1,hu:0};
@@ -130,7 +130,7 @@ test("judging only counts real picks",()=>{
 
 test("each mountain shifts the difficulty a tier, within 1 to 4",()=>{
   const e=m=>Object.assign(g.newExp(1),{m});
-  assert.equal(g.tierAt(e("moss"),0),1);assert.equal(g.tierAt(e("sunspire"),0),1);assert.equal(g.tierAt(e("sunspire"),4),3);
+  assert.equal(g.tierAt(e("fernhill"),0),1);assert.equal(g.tierAt(e("sunspire"),0),1);assert.equal(g.tierAt(e("sunspire"),4),3);
   assert.equal(g.tierAt(e("frostfang"),4),4);});
 
 test("a map's theme: about half its questions come from its category",()=>{
@@ -182,12 +182,12 @@ test("every tier has enough questions for three climbs of any mountain without a
     for(const k in n)most[k]=Math.max(most[k]||0,n[k]);}
   for(const k in most){const have=QUIZ.filter(q=>q.tier===+k).length;assert.ok(have>=3*most[k],`tier ${k}: ${have} questions, a climb can ask ${most[k]}`);}});
 
-test("the maps: six mountains each on one road, opened stop by stop, and the next map once the summit is climbed",()=>{
-  const {MAPS}=g,O=MAPS[0].order,first=MAPS[1].order[0],second=MAPS[1].order[1],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
-  assert.ok(MAPS.length>=3);for(const M of MAPS){assert.equal(M.order.length,6);assert.equal(new Set(M.order).size,6);}
+test("the maps: five or six mountains each on one road (Greenvale five), opened stop by stop, and the next map once the summit is climbed",()=>{
+  const {MAPS}=g,O=MAPS[0].order,L=O.length,first=MAPS[1].order[0],second=MAPS[1].order[1],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
+  assert.ok(MAPS.length>=3);assert.equal(L,5,"Greenvale: Mossback is its camp");for(const M of MAPS.slice(1)){assert.equal(M.order.length,6);}for(const M of MAPS)assert.equal(new Set(M.order).size,M.order.length);
   assert.ok(g.isOpen(t,O[0]));assert.ok(!g.isOpen(t,O[1]));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
-  for(let i=0;i<5;i++){done(O[i]);assert.ok(g.isOpen(t,O[i+1]),O[i+1]+" opens");if(i<4)assert.ok(!g.isOpen(t,O[i+2]),O[i+2]+" stays locked");assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));}
-  done(O[5]);assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
+  for(let i=0;i<L-1;i++){done(O[i]);assert.ok(g.isOpen(t,O[i+1]),O[i+1]+" opens");if(i<L-2)assert.ok(!g.isOpen(t,O[i+2]),O[i+2]+" stays locked");assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));}
+  done(O[L-1]);assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
 
 test("progress: one place on the road, from the climbs alone; the next stop is the one after it, never one climbed or locked",()=>{
   const t=team(),O=g.MAPS[0].order,done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};},P=()=>g.progress(t,0);
@@ -198,9 +198,9 @@ test("progress: one place on the road, from the climbs alone; the next stop is t
   done(O[2]);assert.equal(P().at,O[2]);assert.equal(P().next,O[3]);assert.equal(g.stopState(t,O[1]),"open");assert.equal(g.stopState(t,O[4]),"locked");
   // (climbing a stop behind again doesn't move the team back)
   done(O[1]);assert.equal(P().at,O[2]);
-  done(O[5]);assert.ok(P().done);assert.equal(P().next,null);for(const k of O)assert.ok(g.isOpen(t,k),k+" open on a done map");
+  done(O[O.length-1]);assert.ok(P().done);assert.equal(P().next,null);for(const k of O)assert.ok(g.isOpen(t,k),k+" open on a done map");
   // (the next stop is never one climbed, and never two ahead, in any state of a map)
-  for(let m=0;m<64;m++){const u=team();O.forEach((k,i)=>{if(m>>i&1)u.stats.peaks={...(u.stats.peaks||{}),[k]:{n:1,pts:50}};});
+  for(let m=0;m<1<<O.length;m++){const u=team();O.forEach((k,i)=>{if(m>>i&1)u.stats.peaks={...(u.stats.peaks||{}),[k]:{n:1,pts:50}};});
     const p=g.progress(u,0);if(p.next){assert.ok(!(u.stats.peaks||{})[p.next]);assert.equal(O.indexOf(p.next),p.pos+1);}
     assert.equal(O.filter(k=>g.stopState(u,k)==="next").length,p.next?1:0);}
   // (a map not reached has no next stop, and every stop on it is locked)
@@ -213,7 +213,7 @@ test("every road: one leg per stop in the map's order, joined end to end, inside
     const bad=g.checkRoad(mi,sh,A.w,A.h);assert.equal(bad.length,0,M.id+" "+sh+": "+bad.join("; "));
     const r=g.roadOf(mi,sh);assert.equal(r.legs.map(l=>l.to).join(),M.order.join());
     // (the jeep's drive between any two stops is the same points the legs are drawn with, end to end)
-    for(let a=-1;a<6;a++)for(let b=a+1;b<6;b++){const d=g.drive(r,a,b),end=r.at[M.order[b]],start=a<0?r.camp:r.at[M.order[a]];
+    const N=M.order.length;for(let a=-1;a<N;a++)for(let b=a+1;b<N;b++){const d=g.drive(r,a,b),end=r.at[M.order[b]],start=a<0?r.camp:r.at[M.order[a]];
       assert.equal(JSON.stringify(d[d.length-1]),JSON.stringify(end));assert.ok(Math.hypot(d[0][0]-start[0],d[0][1]-start[1])<0.01);}}
   // (and the check does catch a stop parked on top of another, or a stop missing)
   const {ROAD_PATHS}=g,R=ROAD_PATHS["green|wide"],keep=JSON.stringify(R);
@@ -233,8 +233,8 @@ test("every mountain on a map is harder than the one before it on the trail, and
     prev=m;}});
 
 test("a summit climbed moves the team along the road, with nothing else stored",()=>{
-  const u=team({m:"moss",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);
-  assert.equal(g.progress(n,0).at,"moss");assert.equal(n.stats.trail,undefined);});
+  const u=team({m:"fernhill",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);
+  assert.equal(g.progress(n,0).at,"fernhill");assert.equal(n.stats.trail,undefined);});
 
 // ---------- the summit prize (js/rules/wardrobe.js) ----------
 const seq=xs=>{let i=0;return()=>xs[i++%xs.length];};   // a fixed run of "random" numbers

@@ -5,7 +5,7 @@ import { GOALS, fmtDur, goalsWon, starsOf } from "../rules/route.js";
 import { climbed, currentMap, isOpen, mapOpen, progress } from "../rules/progress.js";
 import { roadOf } from "../rules/road.js";
 import { pinsHtml } from "./map-pins.js";
-import { roadBusy } from "./map-road.js";
+import { roadBusy, roadGo } from "./map-road.js";
 import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
@@ -270,7 +270,9 @@ export function renderWorld(t) {
       b =>
         (b.onclick = e => {
           e.stopPropagation();
-          openPop(b.dataset.mtn);
+          // (the next mountain's card sends the jeep there first; it opens when the jeep has parked)
+          const k = b.dataset.mtn;
+          if (S.mapPop === k || TV() || !roadGo(k, () => S.liveMap?.isConnected && openPop(k))) openPop(k);
         })
     );
     {

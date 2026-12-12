@@ -1,5 +1,5 @@
 import { tt } from "../core/i18n.js";
-import { MAPS } from "../data/content.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
 import { ACCT, acctNamed, acctRender } from "../net/account.js";
 import { LS } from "../core/store.js";
 import { asset, esc, fb } from "../core/base.js";
@@ -129,7 +129,9 @@ export function profNumbers(p) {
     falls: sum("falls")
   };
 }
-export const profStars = p => Object.values(p.peaks).reduce((a, v) => a + popc(v.g || 0), 0);
+// (stars of the mountains there are now: an old Mossback climb, now the first camp, no longer counts)
+export const profStars = p =>
+  Object.entries(p.peaks).reduce((a, [k, v]) => a + (MOUNTAINS[k] ? popc(v.g || 0) : 0), 0);
 
 // the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
 export function progressHtml(p) {

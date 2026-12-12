@@ -29,11 +29,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   (no session branch). Report that it is live.
 - Rules tests: `node test/rules.test.js` (all pass). Raise `window.V` in `index.html` for any change in `css/` or
   `js/`, and `window.AV` (and the boot image's `?art=`) for any changed picture under `assets/`.
-- QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Each map is one road of six stops: the order in
+- QA tools live in `tools/qa/` (see `.claude/skills/pinnacle-qa`). Each map is one road of six stops (Greenvale five): the order in
   `js/data/content.js`, the roads traced along the paintings' own paths (`art/maps/road-knots.json` → `art/tools/roadtrace.py` → `js/data/road-paths.js`; see `.claude/skills/pinnacle-map-roads`).
 
 ## Decisions (keep these unless the owner says otherwise)
 
+- **The jeep rests where the team last was (owner, 2026-12-12)**: by the camp on a map not climbed yet, then at the
+  last mountain cleared; a tap on the next mountain's card drives it there. Mossback is Greenvale's starting camp, not a
+  climb (Greenvale has five stops).
 - **Real progression, locks on (owner, 2026-12-05)**: each map is one road of six stops in a fixed order, no forks. A
   team can climb its next stop and any stop behind it; further stops and later maps are locked. test.html's "Open
   every map" switch opens everything for testing (`setAllOpen` in `js/rules/progress.js`).
@@ -81,6 +84,22 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-12 — Mossback is the starting camp; the jeep waits until you tap the next mountain (code=198, art=55; session 2)
+Owner: "I still don't see Mossback as an actual mountain … you see the Jeep by a camp … press that card and the Jeep
+will drive there … you will always be by the mountain that you actually cleared, and then you will drive to the next
+one." Asked: Mossback becomes the starting camp.
+- Greenvale's order is fernhill, pineknoll, stonehorn, bramble, greycrown (five). Mossback's summit, pins, road legs,
+  texts and the `MT` fallback are gone; difficulty `d` now spreads over all 35 stops; profile stars count only live
+  mountains (an old Mossback climb no longer counts). Tests follow the map's own length.
+- Roads retraced: green tall starts at the painted camp up the left (the "Camp" label moved there), green wide's first
+  leg goes to Fernhill (44 px of green-wide.png repainted). The other tall maps got `lift` (552; ember 568, aurora
+  562) so the waiting jeep sits above the phone's controls (Ember's and Aurora's first drives are short: their first
+  mountains are low on the painting).
+- js/ui/map-road.js: the jeep rests at the last stop cleared (the camp before any), or at the next one if it already
+  drove there on this device. `roadGo` (a tap on the next card in map-panel.js) drives it there and opens the card on
+  arrival; the card stays shown during that drive. Progress made elsewhere (partner, TV) is still caught up on the next
+  look. Checked at 390x844 and 1180x930 on all six maps, camp → Fernhill and Fernhill → Pine Knoll drives.
 
 ### 2026-12-12 — a shorter wait after a climb; Ash's pieces for Ember players only (code=197; session 2)
 Owner's answers:

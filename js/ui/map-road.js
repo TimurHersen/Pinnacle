@@ -8,11 +8,12 @@ import { sfx } from "../audio/sfx.js";
    The road is the one painted in the picture (js/rules/road.js follows it, from js/data/road-paths.js), so nothing
    is drawn over it: only the jeep and the dust it throws up. The jeep (assets/maps/jeep.png, made with PixelLab in
    the paintings' own high three-quarter view: 8 rows, one per facing, south first and on clockwise; 9 frames each,
-   the first parked, the rest a drive cycle) is the team's one "you are here": it waits at the foot of the mountain
-   the team climbs next (on a finished map, at its summit). So a fresh map opens with the jeep driving from the camp
-   to the first mountain, and each climb sends it on to the next one, the next time the map is opened on this device:
-   it pulls away, holds a steady speed along the road whatever its bends, leans into them and bounces over the ground,
-   slows to a stop in a puff of dust, and only then does the next stop's card appear. */
+   the first parked, the rest a drive cycle) is the team's one "you are here". It rests where the team last was: by
+   the camp on a map not climbed yet, then at the foot of the last mountain the team cleared (owner, 2026-12-12). A tap
+   on the next mountain's card sends it there (roadGo), and the card opens once it has parked; so every map's first
+   drive is from its camp to its first mountain, and after that from mountain to mountain. If the team moved on from
+   another device, the jeep catches up the next time the map is opened here. It pulls away, holds a steady speed along
+   the road whatever its bends, leans into them and bounces over the ground, and slows to a stop in a puff of dust. */
 let J = null;
 const SPEED = 38; // (painting pixels a second at cruising speed)
 const CELL = 40; // (one frame of the sheet: art/tools/jeepsmall.py scales PixelLab's 64px frames down, as the
@@ -28,10 +29,14 @@ const sheet = () => {
   }
   return SHEET;
 };
-// where on the road the jeep belongs (an index in the map's order): below the next stop, or the summit once all done
-const target = P => (P.next ? P.pos + 1 : P.pos);
+/* where on the road the jeep rests (an index in the map's order, -1 the camp): at the last stop cleared, or one on,
+   at the next stop, if it drove there on this device for a climb not cleared yet */
+function restAt(P, road, seen) {
+  const si = stopIndex(road, seen);
+  return seen != null && P.next && si === P.pos + 1 && road.order[si] === P.next ? si : P.pos;
+}
 /* the road and the jeep for map mi on this shape's painting; called each time the map is drawn afresh. If where the
-   jeep belongs has moved since this device last saw this map, it drives there (just the last leg if where it was
+   jeep rests has moved on since this device last saw this map, it drives there (just the last leg if where it was
    isn't known, or is ahead: a reset), unless motion is turned down */
 export function roadSet(t, mi, shape, T, calm) {
   const road = roadOf(mi, shape),
@@ -40,12 +45,13 @@ export function roadSet(t, mi, shape, T, calm) {
   sheet();
   if (!J || J.k !== k) J = { k, dust: [], hx: 0, hy: 1, lean: 0, ang: null, drive: null, settle: -9 };
   const key = "mapseen." + S.code + "." + mi;
-  Object.assign(J, { t, mi, shape, road, P, key });
+  Object.assign(J, { t, mi, shape, road, P, key, calm });
   // (while it drives, a further move waits: the jeep goes on from where it stops, see roadDraw)
   if (!P.open || J.drive) return;
-  const to = target(P),
-    seen = LS.get(key, null),
-    here = road.order[to];
+  const seen = LS.get(key, null),
+    to = restAt(P, road, seen),
+    here = to >= 0 ? road.order[to] : "camp";
+  J.at = to;
   if (seen !== here && to >= 0 && !calm) {
     let from = stopIndex(road, seen);
     if (seen == null || (seen !== "camp" && from < 0) || from >= to) from = to - 1;
@@ -54,15 +60,35 @@ export function roadSet(t, mi, shape, T, calm) {
     for (let i = 1; i < pts.length; i++)
       cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const len = cum[cum.length - 1];
-    if (len > 4) {
-      J.drive = { pts, cum, len, here, t0: null, ...profile(len) };
-      const [hx, hy] = heading(pts, 0);
-      Object.assign(J, { hx, hy, ang: null });
-      // (where it is going is only marked as seen when it gets there, so a closed map drives it again next time)
-      return;
-    }
+    // (where it is going is only marked as seen when it gets there, so a closed map drives it again next time)
+    if (setOff(from, to, here)) return;
   }
   LS.set(key, here);
+}
+// starts a drive from stop index from to stop index to (-1 the camp); false if they are the same place
+function setOff(from, to, here, go = null) {
+  const pts = drive(J.road, from, to),
+    cum = [0];
+  for (let i = 1; i < pts.length; i++)
+    cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const len = cum[cum.length - 1];
+  if (len <= 4) return false;
+  J.drive = { pts, cum, len, here, t0: null, go, ...profile(len) };
+  const [hx, hy] = heading(pts, 0);
+  Object.assign(J, { hx, hy, ang: null, keep: false });
+  return true;
+}
+/* a tap on stop k's card: if k is the team's next stop and the jeep isn't there yet, the jeep drives there and then()
+   runs once it has parked (the card opens). Gives back true if the tap is taken care of (a drive, or one on its way
+   there), false if the card should simply open. */
+export function roadGo(k, then) {
+  if (!J || !J.P.open) return false;
+  if (J.drive) return J.drive.here === k;
+  const to = stopIndex(J.road, k);
+  if (J.calm || k !== J.P.next || to <= J.at) return false;
+  if (!setOff(J.at, to, k, then)) return false;
+  J.drive.quick = true;
+  return true;
 }
 /* how a drive of len pixels goes: it eases up to its cruising speed, holds it (the same speed on a bend as on a
    straight, as the road is measured along its length), and eases to a stop. A long drive (catching up several stops)
@@ -101,8 +127,9 @@ function covered(D, s) {
 export function roadStop() {
   J = null;
 }
-// (while the jeep is on its way, the next stop's card waits hidden; it pops up when the jeep stops)
-export const roadBusy = () => !!(J && J.drive);
+// (while the jeep catches up with where the team is, the next stop's card waits hidden; it pops up when the jeep stops.
+// Driving to the next stop after a tap on its card, the card stays: it is where the jeep is going)
+export const roadBusy = () => !!(J && J.drive && !J.drive.go);
 // (the point at distance d along a drive, between the traced points, and the index of the one after it)
 function along(D, d) {
   let lo = 0,
@@ -166,7 +193,7 @@ function jeep(g, x, y, row, frame, lean, lift) {
    locked */
 export function roadDraw(g, dt, T, calm) {
   if (!J || !J.P.open) return null;
-  const { road, P } = J,
+  const { road } = J,
     D = J.drive;
   let x,
     y,
@@ -174,7 +201,8 @@ export function roadDraw(g, dt, T, calm) {
     dist = 0;
   if (D) {
     // (it sets off a moment after the map is in view: not while the climber choice or the climb still covers it)
-    if (D.t0 == null && uncovered(g.canvas)) D.t0 = T + 0.7;
+    // (after a tap on a card, at once)
+    if (D.t0 == null && (D.quick || uncovered(g.canvas))) D.t0 = T + (D.quick ? 0.05 : 0.7);
     const s = D.t0 == null ? -1 : T - D.t0;
     [dist, speed] = covered(D, s);
     const p = along(D, dist);
@@ -208,13 +236,15 @@ export function roadDraw(g, dt, T, calm) {
       y = D.pts[D.pts.length - 1][1];
       puff(x, y, 10, 14);
       sfx("pin");
-      // (it has arrived; if the team moved on again meanwhile, it sets off for there; else the next stop's card shows)
+      // (it has arrived; if the team moved on again meanwhile, it sets off for there; else the next stop's card shows,
+      // or, after a tap on it, opens)
       LS.set(J.key, D.here);
       roadSet(J.t, J.mi, J.shape, T, calm);
       if (!J.drive) document.querySelector("#world .wpin.nx.wait")?.classList.replace("wait", "arrive");
+      if (D.go) D.go();
     }
   } else {
-    const to = target(P),
+    const to = J.at,
       at = to >= 0 ? road.at[road.order[to]] : road.camp;
     x = at[0];
     y = at[1];
