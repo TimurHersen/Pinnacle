@@ -260,6 +260,12 @@ test("prize: taken into a profile once per summit, counted, and merged across de
   assert.deepEqual({...p.wardrobe},{cone:2});
   const m=g.mergeWardrobe({wardrobe:{cone:2},prized:{"T:1":"cone"}},{wardrobe:{cone:1,cape:1},prized:{"U:3":"cape"}});
   assert.deepEqual({...m.wardrobe},{cone:2,cape:1});assert.equal(Object.keys(m.prized).length,2);});
+test("prize: Ash's pieces only come to a climber playing Ember",()=>{
+  const all=g.ITEMS.filter(i=>!i.soon&&i.id!=="nemes").map(i=>i.id);let got=0;
+  for(let x=0;x<1;x+=0.01){const p=g.drawPrize(g.oddsFor(3,false),all,seq([x,0.5,0.3]),"lumberjack");assert.notEqual(p.id,"nemes");}
+  for(let x=0;x<1;x+=0.01){const p=g.drawPrize(g.oddsFor(3,false),all,seq([x,0.5,0.3]),"redcat");if(p.id==="nemes")got++;}
+  assert.ok(got>0,"an Ember player can win it");
+  const P=g.drawPrizes(["a"],{a:{got:all,char:"woman"}},3,false,seq([0.5,0.5]));assert.notEqual(P.a.id,"nemes");});
 test("prize: worn pieces are owned, one per slot, a costume taking two",()=>{
   const own=["cone","party","chicken","cape","beard"];
   assert.deepEqual([...g.fitWear(["cone","party","cape"],own)],["party","cape"],"two hats: the later one");

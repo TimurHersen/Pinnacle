@@ -58,10 +58,11 @@ function card(it, copies, worn, fresh) {
   const got = copies.length > 0,
     mine = copies.some(x => worn[x.id] === W.who),
     others = [...new Set(copies.map(x => worn[x.id]).filter(c => c && c !== W.who))],
-    label = got ? tt(it.name) : tt("Not found yet");
+    // (a piece for Ash only comes from summits climbed as Ember: the card says so until it's found)
+    label = got ? tt(it.name) : it.pet ? tt("Climb as Ember to win it") : tt("Not found yet");
   return `<button class="wd-item${got ? "" : " locked"}${mine ? " on" : ""}${W.sel === it.id ? " sel" : ""}" role="listitem" data-id="${it.id}" style="--rc:${RARITY_COLOR[it.rarity]}" ${got ? "" : "disabled"} aria-label="${esc(label)}, ${tt(RARITY_NAME[it.rarity])}${copies.length > 1 ? ", " + tt("{n} copies", { n: copies.length }) : ""}${mine ? ", " + tt("Worn") : ""}">
     <img src="${icon(it.id)}" alt="">${copies.length > 1 ? `<i class="n">×${copies.length}</i>` : ""}${fresh ? `<i class="new">${tt("New")}</i>` : ""}
-    <span>${got ? esc(tt(it.name)) : "?"}</span><small>${tt(RARITY_NAME[it.rarity])}</small>
+    <span>${got ? esc(tt(it.name)) : it.pet ? tt("Ash's: climb as Ember") : "?"}</span><small>${tt(RARITY_NAME[it.rarity])}</small>
     ${others.length ? `<em>${it.pet ? tt("Ash") : others.map(c => esc(nameOfChar(c))).join(", ")}</em>` : ""}</button>`;
 }
 // the card of the item picked: what it is, and each copy owned with what it can do

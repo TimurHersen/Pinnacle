@@ -876,5 +876,7 @@ I18N.tr={
  "Please pick another team name.":"Lütfen başka bir takım adı seç.",
  "A new version of Pinnacle is ready.":"Pinnacle'ın yeni bir sürümü hazır.",
  "Reload":"Yenile",
- "Later":"Sonra"
+ "Later":"Sonra",
+ "Climb as Ember to win it":"Kazanmak için Ember olarak tırman",
+ "Ash's: climb as Ember":"Ash'in: Ember olarak tırman"
 };

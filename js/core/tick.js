@@ -21,7 +21,8 @@ function nextAfterMs(t) {
   if (typeof idxOf === "function")
     for (const x of Object.values(o.pl || {})) n = Math.max(n, Math.abs(idxOf(e, x.to) - idxOf(e, x.from)));
   const hold = typeof HOLD_MS === "number" ? HOLD_MS : 650;
-  return Math.max(7000, SUSPENSE_MS + 900 + n * hold + 3500);
+  // (2 s to read how it went once the climb is over: owner, 2026-12-12, was 3.5 s)
+  return Math.max(7000, SUSPENSE_MS + 900 + n * hold + 2000);
 } // (long enough for the slower climb to finish and the result to be read)
 function autoNext(t) {
   const r = t.round,

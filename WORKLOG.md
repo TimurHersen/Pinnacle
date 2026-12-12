@@ -82,6 +82,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-12 — a shorter wait after a climb; Ash's pieces for Ember players only (code=197; session 2)
+Owner's answers:
+- The wait before the next question gives 2 s (was 3.5 s) to read the result once the climb is over
+  (js/core/tick.js nextAfterMs; the 7 s minimum for rounds with no climb, wrong answers, stays). Measured, both right:
+  lock-in to the next question 13.4 s -> 12.3 s (15.2 s on 2026-12-11 before the frame-timing fix).
+- Ash's pieces (the nemes) are only in the summit draw for a climber playing Ember (`drawPrize` takes the climber,
+  members[id].char; companion pieces filtered by `fits`). The wardrobe's locked card says "Ash's: climb as Ember".
+- No external presentation is planned any more: the demo rehearsal is dropped.
+
 ### 2026-12-12 — the shaded strip beside the route is gone (code=196; session 2)
 Owner (phone screenshot): the extra bit left of the line looked weird. The near-side rock band added with the
 climbing-contact fix (code 186, toned down in 192) is removed from cliff.js; the climbers' hands and boots stay on

@@ -3,7 +3,7 @@
 // reload or the other player's device shows the same ones and nothing is drawn twice; each player's profile keeps
 // what they won (p.wardrobe) and, by the summit's key, that this summit's prize was taken (p.prized), so it's only
 // ever added once. No DOM here: tested in test/rules.test.js.
-import { PRIZE_ITEMS, ODDS, RARITIES, itemById } from "../data/wardrobe.js";
+import { PRIZE_ITEMS, ODDS, RARITIES, fits, itemById } from "../data/wardrobe.js";
 import { S, memberIds } from "../core/base.js";
 import { ascentStars } from "./route.js";
 
@@ -28,8 +28,10 @@ export function oddsFor(stars, mapDone) {
 
 // One prize from the odds, for a player who owns `got`: a piece they don't have yet if there is one of the drawn
 // rarity, else one of the next rarity down or up that has one; only when they own everything is it a duplicate.
-// `rnd` is a function giving numbers in [0, 1).
-export function drawPrize(odds, got, rnd) {
+// `rnd` is a function giving numbers in [0, 1). `climber`: who they climb as; a companion's piece (Ash's) is only in
+// the draw for a climber who has that companion (owner, 2026-12-12: Ash's pieces go to Ember players only).
+export function drawPrize(odds, got, rnd, climber) {
+  const ITEMS = PRIZE_ITEMS.filter(it => !it.pet || fits(it, climber));
   const total = RARITIES.reduce((a, r) => a + Math.max(0, odds[r] || 0), 0);
   let x = rnd() * total,
     rarity = RARITIES[0];
@@ -49,10 +51,10 @@ export function drawPrize(odds, got, rnd) {
       .sort((a, b) => a[1] - b[1])
       .map(([r]) => r);
   for (const r of tryOrder) {
-    const fresh = PRIZE_ITEMS.filter(it => it.rarity === r && !have.has(it.id));
+    const fresh = ITEMS.filter(it => it.rarity === r && !have.has(it.id));
     if (fresh.length) return { id: fresh[Math.floor(rnd() * fresh.length)].id, rarity: r };
   }
-  const pool = PRIZE_ITEMS.filter(it => it.rarity === rarity);
+  const pool = ITEMS.filter(it => it.rarity === rarity);
   return { id: pool[Math.floor(rnd() * pool.length)].id, rarity, dup: 1 };
 }
 
@@ -60,7 +62,7 @@ export function drawPrize(odds, got, rnd) {
 export function drawPrizes(ids, members, stars, mapDone, rnd = Math.random) {
   const odds = oddsFor(stars, mapDone),
     out = {};
-  for (const id of ids) out[id] = drawPrize(odds, members?.[id]?.got, rnd);
+  for (const id of ids) out[id] = drawPrize(odds, members?.[id]?.got, rnd, members?.[id]?.char);
   return out;
 }
 
