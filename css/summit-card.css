@@ -2,9 +2,39 @@
    the big screen. Postcard stock and navy ink like every card; the mountain's own picture on top; one row of numbers;
    the stars and goals; one button. Loaded last, so it wins over the older card rules (map-full.css, postcard*.css). */
 
+/* rounded corners (the owner, 2026-12-13), and after it arrives it floats: a slow bob of a few pixels, as if it hung
+   in the air over the map. Its shadow stays put and softens as it rises, so it reads as lifting off the map. */
 .wpop.summit {
   padding: 12px !important;
   gap: 0;
+  border-radius: 16px !important;
+  animation:
+    m-card var(--t-base) var(--ease-out) both,
+    sc-float 3.6s ease-in-out var(--t-base) infinite;
+}
+@keyframes sc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow:
+      inset 0 0 0 7px var(--pc),
+      inset 0 0 0 9px var(--pcInk),
+      0 6px 0 rgba(30, 36, 90, 0.28),
+      0 14px 28px rgba(30, 36, 90, 0.18);
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow:
+      inset 0 0 0 7px var(--pc),
+      inset 0 0 0 9px var(--pcInk),
+      0 11px 0 rgba(30, 36, 90, 0.16),
+      0 22px 34px rgba(30, 36, 90, 0.14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpop.summit {
+    animation: none;
+  }
 }
 .sc {
   display: grid;
@@ -22,6 +52,7 @@
   box-shadow: inset 0 0 0 2px var(--pcInk);
   outline: 2px solid var(--pcInk);
   outline-offset: -2px;
+  border-radius: 10px;
 }
 .sc-locked .scart {
   filter: grayscale(1) brightness(0.72) contrast(0.9);
@@ -37,6 +68,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  border-radius: 6px;
 }
 .scbadge {
   left: 6px;
@@ -85,6 +117,7 @@
   padding: 0;
   background: var(--pc);
   border: 2px solid var(--pcInk);
+  border-radius: 8px;
   box-shadow: 0 2px 0 rgba(10, 13, 23, 0.35);
 }
 .sc .wpx .px {
@@ -110,6 +143,7 @@
   border: 2px solid var(--pcInk);
   color: var(--pcInk);
   font: 400 13px/1 var(--head);
+  border-radius: 8px;
   cursor: pointer;
 }
 .scarr:disabled {
@@ -129,6 +163,7 @@
   background: var(--pc);
   cursor: pointer;
   position: relative;
+  border-radius: 4px;
 }
 /* (a bigger tap area than the mark) */
 .scpip::before {
@@ -149,6 +184,7 @@
 }
 .scpip.fin {
   transform: rotate(45deg);
+  border-radius: 2px;
 }
 .scpip.on {
   outline: 2px solid var(--pcInk);
@@ -279,6 +315,7 @@
 .sc .btn {
   width: 100%;
   margin-top: 2px;
+  border-radius: 10px !important;
 }
 .sc .note {
   margin: 0 !important;
@@ -292,6 +329,7 @@
   margin: 2px 0 0;
   padding: 10px 12px;
   border: 2px dashed var(--pcInk);
+  border-radius: 10px;
   font: 600 14px/1.3 var(--body);
 }
 .scunlock .px {
@@ -316,7 +354,7 @@
   margin: 0;
 }
 .sc .sctabs button {
-  border-radius: 0;
+  border-radius: 8px;
   border: 2px solid var(--pcInk);
   color: var(--pcInk);
   background: transparent;

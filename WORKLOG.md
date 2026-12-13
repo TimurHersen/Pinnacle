@@ -85,6 +85,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-13 — the summit card floats, with rounder corners (code=200; session 2)
+Owner: "some kind of animation where it looks like its floating. Also make it a bit rounder". Once it has arrived the
+card bobs 5 px on a 3.6 s loop, its drop shadow lengthening and softening as it rises (off with reduced motion).
+Corners rounded: the card 16 px, picture and button 10, badges, arrows, pips and tabs a little. css/summit-card.css.
+
 ### 2026-12-13 — the summit card, redesigned (code=199; session 2)
 Owner: summit cards "visually unclear, overly crowded"; wants each mountain to feel like a destination, clarity
 first. One card everywhere a mountain is chosen: js/ui/summit-card.js (`summitCard`), css/summit-card.css.
