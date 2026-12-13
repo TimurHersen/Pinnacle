@@ -85,6 +85,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-13 — design audit: the before/after video and its recorder (session 2)
+- tools/qa/beforeafter.js records the screens the audit changed (wardrobe and merge on a phone and desktop, title
+  bar, map tools, team menu, desktop top bar, summit card), each played the same way, as video + marks + stills:
+  `node tools/qa/beforeafter.js qa-ba/before`, change, then `qa-ba/after`. Listed in the pinnacle-qa skill.
+- The owner's before/after TikTok (91 s, 1080x1920, nine fixes each as BEFORE then AFTER) was cut from its footage
+  recorded before part 1 and after part 2. The codebase skill now maps the wardrobe files and css/controls.css.
+
 ### 2026-12-13 — design audit, part 2: one set of controls, corners, labels and motion (code=202; session 2)
 The rest of the audit's plan (see part 1 below for the findings' letters):
 - **C1, one close button and one tab style**: `.xbtn` (css/controls.css) on the map's tool cards (kit.js), the summit
