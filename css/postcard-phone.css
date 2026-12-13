@@ -137,9 +137,6 @@ button.back {
   max-width: calc(100vw - 24px);
   box-sizing: border-box;
 }
-.wpfacts {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-}
 .ptabs button {
   background: transparent !important;
   color: var(--pcInk) !important;
@@ -181,10 +178,6 @@ button.back {
 .pf-wrap .gs-eyebrow {
   color: var(--pcRed) !important;
   text-shadow: none !important;
-}
-.wpfacts span,
-.wpfacts b {
-  color: var(--pcInk);
 }
 /* ("Pinnacle Head" draws 1.8x its size: buttons set in it are sized for that) */
 .btn {

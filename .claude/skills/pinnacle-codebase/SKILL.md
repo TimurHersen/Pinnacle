@@ -38,7 +38,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
-- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), `map-road.js` (the
+- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
+  the phone steering the TV; `mayGo`, `cardState`; css/summit-card.css), `map-road.js` (the
   PixelLab jeep driving the painted road), `map-fx.js` (`MAPFX`: clouds and weather, calls map-road), `map-ground.js` (the little climbers' frames, reading
   the painting), `map-fit.js`
   (`fitWorld`, `placePins`, drag).

@@ -85,6 +85,18 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-13 — the summit card, redesigned (code=199; session 2)
+Owner: summit cards "visually unclear, overly crowded"; wants each mountain to feel like a destination, clarity
+first. One card everywhere a mountain is chosen: js/ui/summit-card.js (`summitCard`), css/summit-card.css.
+- Top to bottom: the mountain's picture (cut from the map's own wide painting around its peak, so each looks like
+  itself), "Stop 2 of 5" or "Summit", a state tag (Next stop / Climbed / Locked); the road's stops as marks with ◀ ▶
+  to step through them; the name large; map and height; the description; one row of numbers with pixel icons (time,
+  hooks, questions, difficulty); stars won and the three goals; one button (Set off / Climb again / Choose {m}).
+  Fastest and the week's records moved behind a "Fastest climbs" link.
+- Locked stops now open a card too (grey picture, padlock, "Climb {m} to unlock" / "Complete {map} to unlock", no
+  button). The phone steering the big screen shows the same card compact. A phone on its side gets two columns, so
+  the button never scrolls away. Old .wpfacts/.mfacts/.rmeta rules removed. New icons: clock, ask, lock.
+
 ### 2026-12-12 — Mossback is the starting camp; the jeep waits until you tap the next mountain (code=198, art=55; session 2)
 Owner: "I still don't see Mossback as an actual mountain … you see the Jeep by a camp … press that card and the Jeep
 will drive there … you will always be by the mountain that you actually cleared, and then you will drive to the next

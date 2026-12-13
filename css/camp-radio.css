@@ -12,13 +12,6 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.route .rmeta {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 14px;
-  color: var(--cream);
-}
 /* the summit: a grade in stars and the numbers behind it */
 .grade {
   display: flex;

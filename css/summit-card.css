@@ -1,0 +1,421 @@
+/* The summit card (js/ui/summit-card.js): one mountain as a destination, on the map's card and on the phone steering
+   the big screen. Postcard stock and navy ink like every card; the mountain's own picture on top; one row of numbers;
+   the stars and goals; one button. Loaded last, so it wins over the older card rules (map-full.css, postcard*.css). */
+
+.wpop.summit {
+  padding: 12px !important;
+  gap: 0;
+}
+.sc {
+  display: grid;
+  gap: 8px;
+  color: var(--pcInk);
+}
+
+/* the picture: the map's painting around the peak, at its own pixels, framed in ink */
+.scart {
+  position: relative;
+  display: block;
+  aspect-ratio: 132 / 60;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 2px var(--pcInk);
+  outline: 2px solid var(--pcInk);
+  outline-offset: -2px;
+}
+.sc-locked .scart {
+  filter: grayscale(1) brightness(0.72) contrast(0.9);
+}
+.scbadge,
+.sctag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 2px;
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scbadge {
+  left: 6px;
+  top: 6px;
+  background: var(--pcInk);
+  color: var(--pc);
+}
+.scbadge .px,
+.sctag .px {
+  width: 11px;
+  height: 11px;
+}
+.sctag {
+  left: 6px;
+  bottom: 6px;
+  color: var(--pc);
+  box-shadow: 0 2px 0 rgba(10, 13, 23, 0.35);
+}
+.sctag.nx {
+  background: var(--pcRed);
+}
+.sctag.dn {
+  background: #b5741c;
+}
+.sctag.lk {
+  background: #4b5163;
+}
+.sclockbig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.sclockbig .px {
+  width: 32px;
+  height: 36px;
+}
+.sc .wpx {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--pc);
+  border: 2px solid var(--pcInk);
+  box-shadow: 0 2px 0 rgba(10, 13, 23, 0.35);
+}
+.sc .wpx .px {
+  width: 12px;
+  height: 12px;
+}
+.sc .wpx rect {
+  fill: var(--pcInk);
+}
+
+/* the road's stops: a mark each (gold climbed, red ring next, grey locked), this one raised; arrows either side */
+.scnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.scarr {
+  width: 36px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--pcInk);
+  color: var(--pcInk);
+  font: 400 13px/1 var(--head);
+  cursor: pointer;
+}
+.scarr:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.scpips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scpip {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--pcInk);
+  background: var(--pc);
+  cursor: pointer;
+  position: relative;
+}
+/* (a bigger tap area than the mark) */
+.scpip::before {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
+}
+.scpip.done {
+  background: var(--gold, #e8584a);
+  background: #f2b233;
+}
+.scpip.next {
+  background: var(--pcRed);
+}
+.scpip.locked {
+  background: #9a9fae;
+  border-color: #6b7080;
+}
+.scpip.fin {
+  transform: rotate(45deg);
+}
+.scpip.on {
+  outline: 2px solid var(--pcInk);
+  outline-offset: 2px;
+}
+
+/* the name and where it is */
+.scid {
+  display: grid;
+  gap: 3px;
+}
+/* (over the postcard's rule that prints every h3 as a small red label) */
+.scid h3 {
+  margin: 0;
+  font: 400 28px/1 var(--head) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase;
+  color: var(--pcInk) !important;
+}
+.scid small {
+  font: 600 12px/1.2 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pcRed);
+}
+.scdesc {
+  margin: 0 !important;
+  font: 500 14px/1.35 var(--body) !important;
+  color: var(--pcInk) !important;
+}
+
+/* the climb's numbers: one row, an icon and a value each, the word small under it */
+.scstats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 7px 0;
+  list-style: none;
+  border-top: 2px solid var(--pcInk);
+  border-bottom: 2px solid var(--pcInk);
+}
+.scstats li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 5px;
+  row-gap: 2px;
+  padding: 0 6px;
+  min-width: 0;
+}
+.scstats li + li {
+  border-left: 2px dotted rgba(43, 52, 116, 0.35);
+}
+.scstats .px {
+  width: 15px;
+  height: 15px;
+}
+.scstats b {
+  font: 400 16px/1 var(--head);
+  white-space: nowrap;
+}
+.scstats small {
+  grid-column: 1 / -1;
+  font: 600 10px/1.1 var(--body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scstats .scdiff {
+  grid-template-columns: 1fr;
+}
+.scstats .tier {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--pcRed);
+  white-space: nowrap;
+}
+.scstats .tier i {
+  color: rgba(43, 52, 116, 0.3);
+}
+
+/* the stars won, and the three goals behind them */
+.scprog {
+  display: grid;
+  gap: 5px;
+}
+.scstars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scstars .srow .px {
+  width: 18px;
+  height: 18px;
+}
+.scstars b {
+  font: 400 16px/1 var(--head);
+}
+.scstars small {
+  font: 600 12px/1.2 var(--body);
+  color: var(--muted);
+}
+.scgoals {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scgoals li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px/1.25 var(--body);
+  color: var(--muted);
+}
+.scgoals li.on {
+  color: var(--pcInk);
+}
+.scgoals .px {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* the one action, and what opens a locked mountain in its place */
+.sc .btn {
+  width: 100%;
+  margin-top: 2px;
+}
+.sc .note {
+  margin: 0 !important;
+  font: 500 13px/1.3 var(--body);
+  color: var(--muted);
+}
+.scunlock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 0;
+  padding: 10px 12px;
+  border: 2px dashed var(--pcInk);
+  font: 600 14px/1.3 var(--body);
+}
+.scunlock .px {
+  width: 16px;
+  height: 18px;
+  flex: none;
+}
+.sclink {
+  justify-self: center;
+  padding: 6px 10px;
+  background: none;
+  border: 0;
+  color: var(--pcInk);
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sc .sctabs {
+  margin: 0;
+}
+.sc .sctabs button {
+  border-radius: 0;
+  border: 2px solid var(--pcInk);
+  color: var(--pcInk);
+  background: transparent;
+}
+.sc .sctabs button.on {
+  background: var(--pcInk);
+  color: var(--pc);
+}
+@media (hover: hover) {
+  .scarr:not(:disabled):hover,
+  .sclink:hover {
+    background: rgba(43, 52, 116, 0.08);
+  }
+}
+
+/* short screens (a phone on its side): two columns, so it all shows and the button stays in reach: the picture, the
+   road and the goals on the left; the name, numbers, stars and button on the right (js/ui/map-panel.js placePop
+   makes the card wider there) */
+@media (max-height: 520px) {
+  .wpop.summit .sc {
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    column-gap: 14px;
+    align-content: start;
+  }
+  .wpop.summit .sc > *,
+  .wpop.summit .scprog > * {
+    grid-column: 2;
+  }
+  .wpop.summit .scart,
+  .wpop.summit .scnav,
+  .wpop.summit .scgoals,
+  .wpop.summit .scunlock {
+    grid-column: 1;
+  }
+  .wpop.summit .scprog {
+    display: contents;
+  }
+  /* (the picture beside both the name and the numbers, so neither row stretches to its height) */
+  .wpop.summit .scart {
+    grid-row: span 2;
+  }
+  .wpop.summit .scid {
+    align-self: end;
+  }
+  .wpop.summit .scdesc {
+    display: none;
+  }
+  .wpop.summit .scid h3 {
+    font-size: 24px !important;
+  }
+}
+
+/* the compact card, in the phone's list when it steers the big screen: picture on the left, name and numbers */
+.route.mcard:has(.sc-pad) {
+  padding: 8px !important;
+}
+.sc-pad {
+  grid-template-columns: 96px 1fr;
+  grid-template-areas: "art id" "art st";
+  gap: 4px 10px;
+  text-align: left;
+}
+.sc-pad .scart {
+  grid-area: art;
+  aspect-ratio: auto;
+  min-height: 72px;
+}
+.sc-pad .sctag {
+  left: 3px;
+  bottom: 3px;
+  font-size: 10px;
+}
+.sc-pad .scid {
+  grid-area: id;
+}
+.sc-pad .scid b {
+  font: 400 20px/1 var(--head);
+  text-transform: uppercase;
+}
+.sc-pad .scstats {
+  grid-area: st;
+  padding: 4px 0;
+  border-width: 1px 0 0;
+  border-bottom: 0;
+}
+.sc-pad .scstats small {
+  display: none;
+}
+.routes.mts:has(.sc-pad) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.route.mcard .sc-pad {
+  width: 100%;
+}
+.sc-pad .scstats li {
+  padding: 0 4px;
+  column-gap: 3px;
+}
+.sc-pad .scstats b {
+  font-size: 14px;
+}

@@ -193,10 +193,6 @@
 .mcard .tier {
   letter-spacing: 1px;
 }
-.mfacts {
-  font-size: 13px;
-  color: var(--muted);
-}
 .mrec {
   display: flex;
   gap: 4px;
@@ -248,7 +244,6 @@
   .mcard {
     padding: 6px 8px !important;
   }
-  .mfacts,
   .mrec {
     font-size: 12px;
   }

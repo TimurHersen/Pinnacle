@@ -11,7 +11,8 @@ import { ptag } from "./render.js";
    the jeep. Only the next stop has a full card: its name, "Next stop" (or the summit), a bobbing marker; it's the
    loudest thing on the map. A stop climbed is a small flag with its stars, its name shown on hover or when picked.
    A stop behind the team that it never climbed (a team from the old forked trails) is the same, without the flag's
-   colour. A stop further on is a small grey lock with no name. Every card the team may climb opens its details. */
+   colour. A stop further on is a small grey lock with no name. Every stop opens its summit card (js/ui/summit-card.js):
+   a locked one says what opens it. */
 export function pinsHtml(t, mi, shape) {
   const road = roadOf(mi, shape),
     A = MAPS[mi].art[shape],
@@ -51,7 +52,7 @@ export function pinsHtml(t, mi, shape) {
         s === "locked"
           ? ""
           : `<span class="wplate"><b lang="en">${esc(m.name)}</b>${label ? `<small>${label}</small>` : ""}${s === "done" ? starRow(starsOf(t, k)) : ""}${tags ? `<span class="wtags">${tags}</span>` : ""}</span>`;
-      return `<button class="wpin d${m.diff} ${cls} ${sel ? "sel" : ""} ${here ? "here" : ""} ${m.final ? "fin" : ""} ${y < A.h * 0.3 ? "low" : ""}" data-mtn="${k}" style="left:${(100 * x) / A.w}%;top:${(100 * y) / A.h}%" ${open && !TV() ? "" : "disabled"} aria-label="${esc(aria)}"><span class="wflag" aria-hidden="true"></span>${plate}</button>`;
+      return `<button class="wpin d${m.diff} ${cls} ${sel ? "sel" : ""} ${here ? "here" : ""} ${m.final ? "fin" : ""} ${y < A.h * 0.3 ? "low" : ""}" data-mtn="${k}" style="left:${(100 * x) / A.w}%;top:${(100 * y) / A.h}%" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="wflag" aria-hidden="true"></span>${plate}</button>`;
     })
     .join("");
 }

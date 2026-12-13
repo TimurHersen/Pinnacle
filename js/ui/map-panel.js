@@ -1,17 +1,17 @@
-import { tn, tt } from "../core/i18n.js";
+import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
-import { $, S, asset, esc, fmt, memberIds, nameOf, partnerId } from "../core/base.js";
-import { GOALS, fmtDur, goalsWon, starsOf } from "../rules/route.js";
-import { climbed, currentMap, isOpen, mapOpen, progress } from "../rules/progress.js";
+import { $, S, asset, esc, memberIds } from "../core/base.js";
+import { starsOf } from "../rules/route.js";
+import { climbed, currentMap, mapOpen, progress } from "../rules/progress.js";
 import { roadOf } from "../rules/road.js";
 import { pinsHtml } from "./map-pins.js";
 import { roadBusy, roadGo } from "./map-road.js";
 import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
-import { ICON, starRow } from "./icons.js";
-import { SIM } from "./menu.js";
-import { leaderOf, renderPanel, tierMarks } from "./render.js";
+import { mayGo, summitCard } from "./summit-card.js";
+import { ICON } from "./icons.js";
+import { renderPanel } from "./render.js";
 import { frameQ } from "./panels.js";
 import { MAPFX } from "./map-fx.js";
 import { fitWorld, mapShape } from "./map-fit.js";
@@ -61,11 +61,8 @@ export function mapView(t) {
     pick = mapPick(t),
     m = pick && MOUNTAINS[pick],
     can = m && mayGo(t, pick);
-  const card = k => {
-    const x = MOUNTAINS[k];
-    return `<button class="route mcard ${mine === k ? "sel" : ""}" data-mtn="${k}"><h4 lang="en">${esc(x.name)}</h4>
-    <span class="rmeta">${x.final ? `${ICON.flag} ${tt("Summit")}` : tt("Stop {i} of {n}", { i: x.step + 1, n: M.order.length })}</span><span class="mfacts">${fmt(x.alt.top)} m · ${x.secs} s · ${tn(x.hooks, "{n} hook", "{n} hooks")}</span></button>`;
-  };
+  const card = k =>
+    `<button class="route mcard ${mine === k ? "sel" : ""}" data-mtn="${k}">${summitCard(t, k, { pad: true })}</button>`;
   return frameQ(
     t,
     `<div class="qhead"><span>${esc(M.name)} · ${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })}</span></div>
@@ -74,14 +71,6 @@ export function mapView(t) {
    ${can ? `<button class="btn rope" id="setOffBtn">${tt("Set off for {m}", { m: esc(m.name) })}</button>` : m ? `<p class="note">${tt("Waiting for your partner to choose {m} too.", { m: esc(m.name) })}</p>` : ""}
    ${(t.stats?.daily || {})[dayOf()] ? "" : `<button class="btn" id="padDaily">${tt("Daily climb: {m}", { m: esc(MOUNTAINS[dailyMtn(dayOf())].name) })}</button>`}`
   );
-}
-// may this climber set off for k now (alone, leading this choice, or both chose it)?
-function mayGo(t, k) {
-  const ids = memberIds(t),
-    v = t.round.votes || {},
-    solo = ids.length < 2,
-    lead = solo || leaderOf(t) === S.uid || leaderOf(t) === SIM;
-  return isOpen(t, k) && (lead || ids.every(i => i === S.uid || v[i]?.mtn === k));
 }
 /* the map itself, while the team chooses: one painting filling the whole screen (the part of it the question box
    leaves, when that is a column down the side), a pin on each mountain (its name, its difficulty, who picked it, a
@@ -290,7 +279,7 @@ export function renderWorld(t) {
 // the confirm card on a banner: the mountain, its numbers and what it is, and the way to set off (or to choose it, if
 // the partner leads this choice); a tap anywhere else on the map closes it
 function openPop(k) {
-  if (!S.team || !isOpen(S.team, k) || TV()) return;
+  if (!S.team || TV()) return;
   sfx("pin");
   S.mapPop = S.mapPop === k ? null : k;
   S.worldKey = null;
@@ -311,40 +300,14 @@ function renderPop(t, mi, shape) {
     return;
   }
   el.classList.remove("tool");
-  if (!m || m.map !== mi || !isOpen(t, k)) {
+  if (!m || m.map !== mi) {
     el.hidden = true;
+    el.classList.remove("summit");
     return;
   }
-  const ids = memberIds(t),
-    votes = t.round.votes || {},
-    mine = votes[S.uid]?.mtn === k,
-    go = mayGo(t, k),
-    pid = partnerId(t),
-    theirs = pid && votes[pid]?.mtn;
-  el.innerHTML = `<div class="wphead"><b lang="en">${esc(m.name)}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-    <small>${m.final ? `${ICON.flag} ${tt("Summit of {map}", { map: esc(MAPS[mi].name) })}` : tt("Stop {i} of {n}", { i: m.step + 1, n: MAPS[mi].order.length })} · ${fmt(m.alt.top)} m</small>
-    <p>${esc(m.desc)}</p>
-    <div class="wpfacts"><span><b>${m.secs} s</b>${tt("to answer")}</span><span><b>${m.hooks}</b>${tt("hooks a stage")}</span><span>${tierMarks(Math.max(1, Math.min(4, 2 + m.tier)))}<i>${tt("questions")}</i></span></div>
-    <div class="ptabs" role="tablist">${[
-      ["stars", tt("Stars")],
-      ["all", tt("Fastest")],
-      ["week", tt("Week")]
-    ]
-      .map(
-        ([id, n]) =>
-          `<button role="tab" data-tab="${id}" class="${(S.popTab || "stars") === id ? "on" : ""}" aria-selected="${(S.popTab || "stars") === id}">${n}</button>`
-      )
-      .join("")}</div>
-    ${
-      (S.popTab || "stars") === "stars"
-        ? `<div class="goals">${GOALS.map(G => {
-            const w = goalsWon(t, k) & G.b;
-            return `<span class="${w ? "on" : ""}">${w ? ICON.star : ICON.starOff}${G.name}</span>`;
-          }).join("")}</div>
-    ${climbed(t, k) ? `<p class="note">${tt("Climbed {n}×", { n: t.stats.peaks[k].n })}${t.stats.peaks[k].ms ? ` · ${tt("best {t}", { t: fmtDur(t.stats.peaks[k].ms) })}` : ""}</p>` : ""}`
-        : `<div class="lbbox" id="lbMtn"></div><p class="note">${tt("Fastest three-star ascents (no falls, no hooks), by rope team.")}</p>`
-    }
-    ${go ? `<button class="btn rope" id="popGo">${tt("Set off")}</button>` : mine ? `<p class="note">${tt("Waiting for {name} to choose it too.", { name: esc(nameOf(pid)) })}</p>` : `<button class="btn rope" id="popPick">${tt("Choose {m}", { m: esc(m.name) })}</button>${theirs && theirs !== k ? `<p class="note">${tt("{name} chose {m}.", { name: esc(nameOf(pid)), m: esc(MOUNTAINS[theirs].name) })}</p>` : ""}`}`;
+  const tab = S.popTab === "all" || S.popTab === "week" ? S.popTab : null;
+  el.innerHTML = summitCard(t, k, { tab });
+  el.classList.add("summit");
   el.hidden = false;
   el.querySelector(".wpx").onclick = () => popAway();
   el.querySelector("#popGo")?.addEventListener("click", () => {
@@ -355,17 +318,30 @@ function renderPop(t, mi, shape) {
   el.querySelector("#popPick")?.addEventListener("click", () => {
     pickMountain(k);
   });
-  el.querySelectorAll(".ptabs button").forEach(
+  // (the records view and back, and the road's other stops: the same card, moved to that mountain)
+  const again = () => {
+    S.worldKey = null;
+    renderWorld(S.team);
+  };
+  el.querySelectorAll("[data-tab]").forEach(
     b =>
       (b.onclick = e => {
         e.stopPropagation();
         S.popTab = b.dataset.tab;
-        S.worldKey = null;
-        renderWorld(S.team);
+        again();
       })
   );
-  const tab = S.popTab || "stars";
-  if (tab !== "stars" && typeof lbFill === "function")
+  el.querySelectorAll("[data-go]").forEach(
+    b =>
+      (b.onclick = e => {
+        e.stopPropagation();
+        sfx("page");
+        S.mapPop = b.dataset.go;
+        S.popTab = null;
+        again();
+      })
+  );
+  if (tab && typeof lbFill === "function")
     lbFill(
       el.querySelector("#lbMtn"),
       tab === "week" ? `lbw/${weekOf()}/${k}` : `lb/${k}`,
@@ -399,7 +375,11 @@ export function placePop() {
   if (!el || el.hidden || !b) return;
   const W = $("#world").getBoundingClientRect(),
     r = b.getBoundingClientRect(),
-    w = Math.min(300, W.width - 24);
+    // (the summit card is a column on a phone, two columns side by side on a short screen: a phone on its side)
+    w = Math.min(
+      el.classList.contains("summit") ? (matchMedia("(max-height: 520px)").matches ? 600 : 328) : 300,
+      W.width - 24
+    );
   el.style.width = w + "px";
   // (never taller than the map below the top bar: on a short screen, a phone on its side, it scrolls inside instead of
   // running off the bottom with its button out of reach)

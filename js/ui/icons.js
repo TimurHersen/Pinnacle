@@ -142,6 +142,30 @@ export const ICON = {
     "kSSSSSSSSk",
     "kkkkkkkkkk"
   ]),
+  // a pocket watch (the time to answer), a question card and a padlock, for the summit cards
+  clock: pix(["..kkkkk..", ".kcckcck.", "kccckccck", "kccckccck", "kccckkkck", "kccccccck", ".kccccck.", "..kkkkk.."]),
+  ask: pix([
+    "kkkkkkkkk",
+    "kcckkkcck",
+    "kckccckck",
+    "kccccckck",
+    "kccckkcck",
+    "kccckccck",
+    "kccccccck",
+    "kccckccck",
+    "kkkkkkkkk"
+  ]),
+  lock: pix([
+    "..kkkk..",
+    ".k....k.",
+    ".k....k.",
+    "kkkkkkkk",
+    "kGGGGGGk",
+    "kGGGkGGk",
+    "kGGGkGGk",
+    "kGGGGGGk",
+    "kkkkkkkk"
+  ]),
   x: pix(["c.....c", ".c...c.", "..c.c..", "...c...", "..c.c..", ".c...c.", "c.....c"]),
   star: pix([
     "....y....",
