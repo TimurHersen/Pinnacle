@@ -1,0 +1,66 @@
+/* The game's shared controls, one look each wherever they appear (the owner's design audit, 2026-12-13: the close
+   button had three looks and tabs four). Printed in the postcard's ink like every card (css/postcard.css): square
+   ink, a 4 px corner, no glow. Loaded after the screens' own files, so these win.
+   .xbtn  a close button: the pixel X (ICON.x) in a cream square ruled in ink.
+   .seg   a row of tabs: ruled in ink, the one chosen printed solid. */
+
+.xbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+  background: var(--pc) !important;
+  border: 2px solid var(--pcInk) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 3px 0 rgba(30, 36, 90, 0.3) !important;
+  cursor: pointer;
+}
+.xbtn .px {
+  width: 12px;
+  height: 12px;
+}
+.xbtn .px rect {
+  fill: var(--pcInk);
+}
+.xbtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(30, 36, 90, 0.3) !important;
+}
+
+.seg {
+  display: flex;
+  gap: 0;
+  border: 2px solid var(--pcInk);
+  border-radius: 4px;
+  background: var(--pc);
+  overflow: hidden;
+}
+.seg > button {
+  flex: 1 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pcInk);
+  font: 400 14px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.seg > button + button {
+  border-left: 2px solid var(--pcInk);
+}
+.seg > button[aria-selected="true"],
+.seg > button.on {
+  background: var(--pcInk);
+  color: var(--pc);
+}
+@media (hover: hover) {
+  .seg > button:not([aria-selected="true"]):not(.on):hover {
+    background: rgba(43, 52, 116, 0.08);
+  }
+}

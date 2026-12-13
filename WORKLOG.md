@@ -85,6 +85,36 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-13 — design audit, part 1: the wardrobe as a fitting room (code=201; session 2)
+Owner asked for an honest design audit ("what makes it look AI-generated"), then "Lets start, remember to document
+everything", with a before/after video to follow. The audit's findings (W = wardrobe, V visual, U usability, A motion,
+C consistency) and what was done about each:
+- **W1, the wardrobe was another app's style** (dark gaming panel, yellow pill tabs, green tag, rarity glows, seven
+  corner radii, a typed ✕). Now two postcard cards on the climber-choice sky: cream stock, the navy rule inside the
+  edge, navy ink, red labels, 4-6 px corners. css/wardrobe.css, wardrobe-grid.css, wardrobe-merge.css rewritten.
+- **W2, the climber scrolled away as you picked** (the try-on card sat under the long list). The stage card is now
+  pinned at the top on a phone (beside the shelves on desktop), and the fitting card (`fitHtml` in
+  js/ui/wardrobe-grid.js) sits beside the climber: pick, see it on, "Wear it" right there.
+- **W3, three rows of controls for 14 pieces** (shelves, five state chips, a sort). Now one row of shelves, wrapping
+  onto a second line instead of hiding off the edge; a fixed order (found first, rarest first, then by name) that never
+  makes a tile jump.
+- **W4, every piece said "New"**. `unseen` (js/ui/wardrobe-state.js): nothing is new before the wardrobe was ever
+  opened (the reward card already showed each prize); after, only what was won since it was last closed. A small red
+  corner, no pulsing pill.
+- **W5, tiles crowded**. Corrected on measuring: the icons were already fitted by their longer side (the audit's "not
+  one scale" was wrong; what differs is pixel density, which needs art). Tiles now show the piece, its name, rarity as
+  the colour of the bottom edge (`.r-<rarity>`, deepened to read on cream), ×n only for copies, a tick when worn.
+- **W6, unfinished empty state**. Only worn pieces show as chips (tap to take off); pieces still to win are pale
+  shapes saying "Win at a summit" / "Climb as Ember".
+- **W7, the merge tab explained before it showed**. js/ui/merge-panel.js: one line ("3 spares of one rarity make 1
+  new piece") and fine print, the spares, then three square slots, the odds, and the Merge button only once three are
+  in; the confirmation scrolls into view on a phone. The merge itself is unchanged (checked end to end).
+- **W8, desktop wasted the screen**: the stage column 360 px with a 300 px stage, tiles at 112 px, names under the
+  portraits.
+- New css/controls.css: one close button (`.xbtn`, the pixel X) and one tab style (`.seg`) for the whole game (C1;
+  the rest of the game moves onto them in part 2).
+Before/after footage: scratchpad tk2/rec.js records both from one script (`node rec.js before|after`).
+
 ### 2026-12-13 — the summit card floats, with rounder corners (code=200; session 2)
 Owner: "some kind of animation where it looks like its floating. Also make it a bit rounder". Once it has arrived the
 card bobs 5 px on a 3.6 s loop, its drop shadow lengthening and softening as it rises (off with reduced motion).

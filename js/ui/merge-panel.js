@@ -1,10 +1,11 @@
-// The wardrobe's merge bench (js/ui/wardrobe-panel.js): spare pieces of one rarity go into the sockets, the chances
+// The wardrobe's merge bench (js/ui/wardrobe-panel.js): the spare pieces first, then the bench: spare pieces of one
+// rarity go into its three slots, the chances
 // of each outcome are shown as the merge will roll them (js/rules/merge.js, js/data/wardrobe.js MERGE), and only
 // after a second, explicit yes are the pieces used up. The merge is saved before its animation plays, so closing the
 // wardrobe halfway loses nothing and a second tap can't merge twice. The animation can be cut short with a tap.
 import { tt } from "../core/i18n.js";
 import { S, esc } from "../core/base.js";
-import { MERGE, RARITIES, RARITY_COLOR, itemById } from "../data/wardrobe.js";
+import { MERGE, RARITIES, itemById } from "../data/wardrobe.js";
 import { inventory, ownedDefs } from "../rules/inventory.js";
 import { doMerge, mergeCheck, mergeOdds, spares } from "../rules/merge.js";
 import { profile, profSave } from "../rules/profile.js";
@@ -41,12 +42,19 @@ export function fillMerge(body, p, inv) {
     rarity = c?.rarity,
     defs = Object.keys(sp).sort((a, b) => RARITIES.indexOf(itemById(a).rarity) - RARITIES.indexOf(itemById(b).rarity)),
     sockets = Array.from({ length: MERGE.need }, (_, i) => picked[i]);
-  const rule = tt(
-    "Put in {n} spare pieces of the same rarity. Spare means a copy nobody is wearing: your last copy of a piece is always kept, and legendary pieces can't be merged.",
-    { n: MERGE.need }
-  );
+  // (one line says what merging does; the fine print under it says what can go in. Redone in the owner's design
+  // audit, 2026-12-13: it opened on a three-line paragraph, three empty circles and a grey "0 of 3 in" button)
+  const rule = tt("{n} spares of one rarity make 1 new piece.", { n: MERGE.need }),
+    fine = tt("A spare is a copy nobody wears: your last copy is always kept, and legendary pieces can't go in.");
+  const slots = sockets
+    .map(id =>
+      id
+        ? `<button class="mg-socket on r-${rarity}" data-out="${id}" aria-label="${esc(tt("Take out {item}", { item: tt(itemById(inv.get(id).d).name) }))}"><img src="${icon(inv.get(id).d)}" alt=""></button>`
+        : `<i class="mg-socket"></i>`
+    )
+    .join("");
   if (!defs.length) {
-    body.innerHTML = `<div class="mg-empty"><div class="mg-sockets">${sockets.map(() => `<i class="mg-socket"></i>`).join("")}</div><h3>${tt("No spare pieces yet")}</h3><p>${rule}</p><p>${tt("Duplicates come once you've found every piece of a rarity, so keep climbing.")}</p></div>`;
+    body.innerHTML = `<div class="mg-empty"><p class="mg-rule">${rule}</p><div class="mg-sockets">${slots}</div><h3>${tt("No spare pieces yet")}</h3><p>${tt("Duplicates come once you've found every piece of a rarity, so keep climbing.")}</p><p class="mg-fine">${fine}</p></div>`;
     return;
   }
   const odds = rarity
@@ -57,14 +65,16 @@ export function fillMerge(body, p, inv) {
         )
       : null,
     nextR = rarity && RARITIES[RARITIES.indexOf(rarity) + 1];
-  body.innerHTML = `<p class="mg-rule">${rule}</p>
-    <div class="mg-sockets">${sockets
-      .map(id =>
-        id
-          ? `<button class="mg-socket on" data-out="${id}" style="--rc:${RARITY_COLOR[rarity]}" aria-label="${esc(tt("Take out {item}", { item: tt(itemById(inv.get(id).d).name) }))}"><img src="${icon(inv.get(id).d)}" alt=""></button>`
-          : `<i class="mg-socket"></i>`
-      )
+  body.innerHTML = `<p class="mg-rule">${rule}</p><p class="mg-fine">${fine}</p>
+    <div class="mg-spares" role="list">${defs
+      .map(d => {
+        const it = itemById(d),
+          left = sp[d].filter(x => !picked.includes(x.id)).length,
+          off = !left || (rarity && it.rarity !== rarity) || picked.length >= MERGE.need;
+        return `<button class="wd-item r-${it.rarity}" role="listitem" data-in="${d}" ${off ? "disabled" : ""} aria-label="${esc(tt(it.name))}, ${tt("{n} spare", { n: left })}"><span class="wd-pic"><img src="${icon(d)}" alt=""></span><i class="n">×${left}</i><span class="wd-nm">${esc(tt(it.name))}</span></button>`;
+      })
       .join("")}</div>
+    <div class="mg-bench"><div class="mg-sockets">${slots}</div>
     ${
       odds
         ? `<ul class="mg-odds">${odds
@@ -73,23 +83,17 @@ export function fillMerge(body, p, inv) {
                 `<li class="${o.k}"><b>${o.p}%</b><span>${OUTCOME[o.k](o.k === "up" ? nextR : rarity, o.fresh)}</span><i style="--k:${o.p / 100}"></i></li>`
             )
             .join("")}</ul>`
-        : `<p class="mg-hint">${tt("Pick {n} spare pieces below.", { n: MERGE.need })}</p>`
+        : `<p class="mg-hint">${picked.length ? tt("{n} of {all} in", { n: picked.length, all: MERGE.need }) : tt("Tap a spare piece to put it in.")}</p>`
     }
     ${
       BENCH.confirm && c?.ok
         ? `<div class="mg-confirm" role="alertdialog" aria-label="${tt("Merge these pieces?")}"><h3>${tt("Merge these pieces?")}</h3>
           <p>${tt("These {n} pieces are used up for good, whatever comes out. There's a {p}% chance of getting nothing. This can't be undone.", { n: MERGE.need, p: MERGE.outcomes.find(o => o.k === "none")?.p || 0 })}</p>
           <div class="actions"><button class="btn" data-keep>${tt("Keep them")}</button><button class="btn rope" data-go>${tt("Merge for real")}</button></div></div>`
-        : `<button class="btn rope mg-btn" data-merge ${c?.ok ? "" : "disabled"}>${c?.ok ? tt("Merge") : tt("{n} of {all} in", { n: picked.length, all: MERGE.need })}</button>`
-    }
-    <div class="mg-spares" role="list">${defs
-      .map(d => {
-        const it = itemById(d),
-          left = sp[d].filter(x => !picked.includes(x.id)).length,
-          off = !left || (rarity && it.rarity !== rarity) || picked.length >= MERGE.need;
-        return `<button class="wd-item" role="listitem" data-in="${d}" style="--rc:${RARITY_COLOR[it.rarity]}" ${off ? "disabled" : ""} aria-label="${esc(tt(it.name))}, ${tt("{n} spare", { n: left })}"><img src="${icon(d)}" alt=""><i class="n">×${left}</i><span>${esc(tt(it.name))}</span><small>${tt(RARITY_NAME[it.rarity])}</small></button>`;
-      })
-      .join("")}</div>`;
+        : c?.ok
+          ? `<button class="btn rope mg-btn" data-merge>${tt("Merge")}</button>`
+          : ""
+    }</div>`;
 }
 
 export function wireMerge(el) {
@@ -133,7 +137,9 @@ export function wireMerge(el) {
     if (q("[data-merge]")) {
       sfx("lock");
       BENCH.confirm = true;
-      return ACT.fill();
+      ACT.fill();
+      // (on a phone the climber's card is pinned above: bring the question into view)
+      return el.querySelector(".mg-confirm")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     if (q("[data-keep]")) {
       sfx("back");
@@ -181,7 +187,7 @@ function showResult(body) {
     return;
   }
   body.innerHTML = it
-    ? `<div class="mg-run done good" style="--rc:${RARITY_COLOR[it.rarity]}" aria-live="polite"><div class="mg-fuse"><i class="mg-rays"></i><img class="mg-new" src="${icon(it.id)}" alt=""></div>
+    ? `<div class="mg-run done good r-${it.rarity}" aria-live="polite"><div class="mg-fuse"><i class="mg-rays"></i><img class="mg-new" src="${icon(it.id)}" alt=""></div>
         <h3>${esc(tt(it.name))}</h3><p><em>${tt(RARITY_NAME[it.rarity])}</em> · ${R.r === "up" ? tt("A rarity up!") : tt("A new piece")}</p>
         <div class="actions"><button class="btn" data-done>${tt("Back to the bench")}</button><button class="btn rope" data-wear="${B.piece}">${tt("Wear it")}</button></div></div>`
     : `<div class="mg-run done bad" aria-live="polite"><div class="mg-fuse"><i class="mg-dust"></i></div><h3>${tt("Nothing this time")}</h3><p>${tt("The pieces crumbled to dust.")}</p>

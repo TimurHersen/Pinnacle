@@ -1,5 +1,8 @@
-// The wardrobe: the climbers on a stage, each in their own outfit, and the player's collection of summit prizes to
-// dress them in (js/ui/wardrobe-grid.js), with a merge bench for spare pieces (js/ui/merge-panel.js). Each piece the
+// The wardrobe: a fitting room. The climber being dressed stands on a card that stays in view (pinned at the top on a
+// phone, beside the shelves on a wide screen) with the climbers to switch between, what they wear, and the fitting
+// card of the piece picked (js/ui/wardrobe-grid.js fitHtml), so trying a piece on and wearing it happen next to the
+// climber; below, the collection to dress them from (wardrobe-grid.js), or the merge bench (js/ui/merge-panel.js).
+// Printed like every card in the game (css/wardrobe.css): the owner's design audit, 2026-12-13. Each piece the
 // player owns is one thing (js/rules/inventory.js): one climber at a time wears it, so putting it on one takes it off
 // another, and a second copy can dress a second climber. What the climber being played wears goes to the team
 // (js/ui/reward.js), so the partner sees it.
@@ -16,7 +19,8 @@ import { gsClose, gsOpen } from "./climber-select.js";
 import { ACT, W, climbers, icon, nameOfChar } from "./wardrobe-state.js";
 import { myChar } from "./profile-panel.js";
 import { wardrobeCheck } from "./reward.js";
-import { fillGrid, wireGrid } from "./wardrobe-grid.js";
+import { fillGrid, fitHtml, wireGrid } from "./wardrobe-grid.js";
+import { ICON } from "./icons.js";
 import { fillMerge, wireMerge } from "./merge-panel.js";
 
 function markSeen() {
@@ -50,14 +54,15 @@ export function openWardrobe(tab) {
   el.setAttribute("aria-label", tt("Wardrobe"));
   el.innerHTML = `<div class="gs-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wd-wrap">
-      <header class="wd-top"><div class="gs-eyebrow">${tt("Wardrobe")}</div>
-        <div class="wd-tabs" role="tablist"><button role="tab" data-tab="coll">${tt("Collection")}</button><button role="tab" data-tab="merge">${tt("Merge")}</button></div>
-        <button class="wd-x" id="wdDone" aria-label="${tt("Done")}">✕</button></header>
+      <header class="wd-top"><h2 class="wd-title">${tt("Wardrobe")}</h2>
+        <div class="wd-tabs seg" role="tablist"><button role="tab" data-tab="coll">${tt("Collection")}</button><button role="tab" data-tab="merge">${tt("Merge")}</button></div>
+        <button class="xbtn wd-x" id="wdDone" aria-label="${tt("Done")}">${ICON.x}</button></header>
       <section class="wd-stage">
         <div class="wd-who" role="tablist" aria-label="${tt("Climbers")}"></div>
-        <div class="wd-hero"><div class="cs-glow" aria-hidden="true"></div><div class="cs-ped" aria-hidden="true"></div><canvas class="wd-fig"></canvas><div class="wd-prev" aria-live="polite"></div></div>
-        <div class="wd-name"></div>
-        <div class="wd-slots" aria-label="${tt("Worn")}"></div>
+        <div class="wd-room">
+          <div class="wd-hero"><canvas class="wd-fig"></canvas><div class="wd-prev" aria-live="polite"></div></div>
+          <div class="wd-side"><div class="wd-name"></div><div class="wd-slots" aria-label="${tt("Worn")}"></div><div class="wd-fit" aria-live="polite"></div></div>
+        </div>
       </section>
       <section class="wd-body"></section>
     </div>`;
@@ -174,6 +179,7 @@ export function fill() {
   const worn = (O[W.who] || []).map(id => inv.get(id));
   el.querySelector(".wd-name").innerHTML =
     `<b>${esc(nameOfChar(W.who))}</b><span>${worn.length ? tt("{n} worn", { n: worn.length }) : tt("Nothing worn yet")}</span>`;
+  // (only what's worn, as a chip each: tap one to take it off. No row of empty boxes for every slot.)
   el.querySelector(".wd-slots").innerHTML = SHELVES.filter(sh => sh.slot !== "pet" || COMPANIONS[W.who])
     .map(sh => {
       const it = worn.find(x => {
@@ -181,10 +187,11 @@ export function fill() {
         return d.slot === sh.slot || d.also === sh.slot;
       });
       return it
-        ? `<button class="wd-slot on" data-piece="${it.id}" title="${esc(tt(itemById(it.d).name))}" aria-label="${esc(tt("Take off {item}", { item: tt(itemById(it.d).name) }))}"><img src="${icon(it.d)}" alt=""><span>${tt(sh.name)}</span></button>`
-        : `<div class="wd-slot"><i></i><span>${tt(sh.name)}</span></div>`;
+        ? `<button class="wd-slot" data-piece="${it.id}" title="${esc(tt(itemById(it.d).name))}" aria-label="${esc(tt("Take off {item}", { item: tt(itemById(it.d).name) }))}"><img src="${icon(it.d)}" alt=""><i aria-hidden="true">✕</i></button>`
+        : "";
     })
     .join("");
+  el.querySelector(".wd-fit").innerHTML = W.tab === "coll" ? fitHtml(p, inv, O) : "";
   // (a piece picked and not worn yet is only tried on: the stage says so)
   const pv = el.querySelector(".wd-prev"),
     trying = W.tab === "coll" && W.sel && fits(itemById(W.sel), W.who) && !worn.some(x => x.d === W.sel);

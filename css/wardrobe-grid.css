@@ -1,273 +1,243 @@
-/* The wardrobe's collection (js/ui/wardrobe-grid.js): the count, shelves, filters and sort, the cards, and the
-   card of the piece picked with each copy owned. */
-/* ---------- the collection ---------- */
-.wd-body {
-  grid-area: body;
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-}
+/* The wardrobe's collection (js/ui/wardrobe-grid.js): the count, one row of shelves, the tiles, and the fitting
+   card of the piece picked (beside the climber, css/wardrobe.css). A tile is the piece on paler stock, its name, and
+   its rarity as the colour of its bottom edge; pieces still to win are pale shapes on no stock at all. */
 .wd-prog {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 10px;
-  color: #e8eef6;
-  font-size: 14px;
+}
+.wd-prog b {
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pcRed);
 }
 .wd-prog i {
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #f2b233 calc(var(--k) * 100%), rgba(255, 255, 255, 0.12) 0);
+  height: 6px;
+  border: 2px solid var(--pcInk);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--pcInk) calc(var(--k) * 100%), transparent 0);
 }
+/* (the shelves: the game's tabs, wrapping onto a second line rather than hiding off the edge, so every shelf shows) */
 .wd-shelves {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.wd-shelves button {
-  flex: none;
-  padding: 8px 12px;
-  border-radius: 9px;
-  font-size: 13px;
-  background: rgba(6, 12, 20, 0.5);
-}
-.wd-shelves button[aria-selected="true"] {
-  background: #e8eef6;
-  color: #10202f;
-}
-.wd-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-}
-.wd-filters {
-  display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
-.wd-filters button {
-  padding: 6px 10px;
-  border-radius: 14px;
-  font-size: 12px;
-  border: 1px solid rgba(159, 182, 207, 0.35);
+.wd-shelves > button {
+  flex: 1 0 auto;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 2px solid var(--pcInk);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--pcInk);
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
-.wd-filters button[aria-pressed="true"] {
-  background: rgba(60, 130, 220, 0.35);
-  border-color: #3c82dc;
-  color: #fff;
+.wd-shelves > button[aria-selected="true"] {
+  background: var(--pcInk);
+  color: var(--pc);
 }
-.wd-sort {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  color: #9fb6cf;
-  font-size: 12px;
-}
-.wd-sort select {
-  font: inherit;
-  font-size: 13px;
-  padding: 5px 6px;
-  border-radius: 8px;
-  background: #0e1a28;
-  color: #e8eef6;
-  border: 1px solid rgba(159, 182, 207, 0.35);
-}
+
 .wd-grid,
 .mg-spares {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 8px;
 }
 .wd-item {
   position: relative;
   display: grid;
+  grid-template-rows: auto 1fr;
   justify-items: center;
-  gap: 1px;
-  padding: 10px 4px 7px;
-  border-radius: 12px;
-  border: 2px solid color-mix(in srgb, var(--rc) 50%, transparent);
-  background: linear-gradient(color-mix(in srgb, var(--rc) 12%, rgba(10, 20, 34, 0.85)), rgba(10, 20, 34, 0.85));
-  color: #e8eef6;
-  font: inherit;
-  font-size: 12px;
+  gap: 4px;
+  padding: 8px 4px 9px;
+  border: 2px solid var(--pcInk);
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow:
+    inset 0 -5px 0 var(--rc),
+    0 3px 0 rgba(30, 36, 90, 0.18);
+  color: var(--pcInk);
   cursor: pointer;
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
-}
-.wd-item:hover:not(:disabled) {
-  transform: translateY(-2px);
 }
 .wd-item:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(2px);
+  box-shadow: inset 0 -5px 0 var(--rc);
 }
-.wd-item img {
-  width: 56px;
-  height: 56px;
+.wd-pic {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+}
+.wd-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   image-rendering: pixelated;
 }
-.wd-item small {
-  color: var(--rc);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.wd-nm {
+  font: 600 12px/1.2 var(--body);
+  text-align: center;
+  align-self: start;
 }
 .wd-item em {
+  font: 600 10px/1 var(--body);
   font-style: normal;
-  font-size: 10px;
-  color: #9fb6cf;
+  color: var(--muted);
 }
-.wd-item.on {
-  border-color: var(--rc);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rc) 45%, transparent);
-}
-.wd-item.on::after {
-  content: "✓";
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  color: var(--rc);
-  font-weight: 700;
-}
-.wd-item.sel {
-  outline: 3px solid #fff;
-  outline-offset: 1px;
-}
+/* (the corner marks: copies, new, worn) */
 .wd-item i {
   position: absolute;
-  top: 4px;
   font-style: normal;
-  font-size: 11px;
 }
 .wd-item i.n {
-  left: 6px;
-  opacity: 0.85;
+  top: 4px;
+  left: 5px;
+  font: 400 12px/1 var(--head);
 }
 .wd-item i.new {
-  right: 6px;
-  padding: 1px 5px;
-  border-radius: 7px;
-  background: #e8584a;
-  color: #fff;
-  font-size: 10px;
-  animation: wdnew 1.4s ease-in-out infinite;
+  top: -2px;
+  right: -2px;
+  width: 0;
+  height: 0;
+  border-top: 14px solid var(--pcRed);
+  border-left: 14px solid transparent;
 }
-.wd-item.on i.new {
-  display: none;
+.wd-item i.tick {
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--pcInk);
+  color: var(--pc);
+  font: 700 11px/1 var(--body);
 }
-@keyframes wdnew {
-  50% {
-    transform: scale(1.12);
-  }
+.wd-item.on {
+  background: #f3e6c4;
 }
-/* (a legendary piece found shimmers) */
-.wd-item:not(.locked)[style*="#f0b428"] {
-  background:
-    linear-gradient(115deg, transparent 40%, rgba(255, 230, 150, 0.22) 50%, transparent 60%) 0 0 / 250% 100%,
-    linear-gradient(color-mix(in srgb, var(--rc) 14%, rgba(10, 20, 34, 0.85)), rgba(10, 20, 34, 0.85));
-  animation: wdshine 3.5s linear infinite;
+.wd-item.sel {
+  outline: 3px solid var(--pcRed);
+  outline-offset: 2px;
 }
-@keyframes wdshine {
-  to {
-    background-position:
-      -250% 0,
-      0 0;
-  }
-}
+/* (a piece still to win: its shape, faint, and where it comes from) */
 .wd-item.locked {
   cursor: default;
-  opacity: 0.7;
+  background: transparent;
+  border: 2px dashed rgba(43, 52, 116, 0.35);
+  box-shadow: none;
 }
 .wd-item.locked img {
-  filter: brightness(0) opacity(0.45);
+  filter: brightness(0) opacity(0.16);
+}
+.wd-item.locked .wd-nm {
+  font-size: 11px;
+  color: var(--muted);
 }
 .wd-empty,
 .wd-hint {
-  color: #9fb6cf;
-  font-size: 13px;
-  text-align: center;
-  margin: 4px 0;
+  margin: 0;
+  font: 500 13px/1.35 var(--body);
+  color: var(--muted);
 }
-.wd-detail {
-  scroll-margin: 12px;
-}
+
+/* ---------- the fitting card, beside the climber ---------- */
 .wd-card {
   display: grid;
-  grid-template-columns: 72px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 2px solid var(--rc);
-  background: color-mix(in srgb, var(--rc) 14%, #0b1624);
-  animation: wdcard 0.22s ease-out;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
 }
-@keyframes wdcard {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-}
-.wd-card img {
-  width: 72px;
-  height: 72px;
-  image-rendering: pixelated;
+.wd-card .wd-pic {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--pcInk);
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow: inset 0 -4px 0 var(--rc);
+  padding: 4px 4px 6px;
 }
 .wd-card h3 {
-  margin: 0 0 4px;
-  font: 400 14px/1.3 var(--head);
-  color: #fff;
+  margin: 0 0 2px;
+  font: 400 17px/1.05 var(--head) !important;
+  letter-spacing: 0.02em !important;
+  color: var(--pcInk) !important;
 }
 .wd-card p {
   margin: 0;
-  color: #b9cbe0;
-  font-size: 13px;
+  font: 600 11px/1.3 var(--body);
+  color: var(--muted);
 }
 .wd-card em {
-  color: var(--rc);
   font-style: normal;
+  color: var(--rc);
 }
-.wd-close {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 0;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  cursor: pointer;
+.wd-card .xbtn {
+  width: 30px;
+  height: 30px;
+}
+.wd-card .xbtn .px {
+  width: 10px;
+  height: 10px;
+}
+.wd-src {
+  margin-top: 2px !important;
 }
 .wd-note {
-  margin: 8px 2px 0;
-  color: #f2b233;
-  font-size: 13px;
+  margin: 0;
+  font: 600 12px/1.3 var(--body);
+  color: var(--pcRed);
 }
 .wd-copies {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 6px;
 }
 .wd-copies li {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: center;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(6, 12, 20, 0.55);
-  color: #e8eef6;
-  font-size: 13px;
+  gap: 4px;
+  padding: 6px 0 0;
+  border-top: 2px dotted rgba(43, 52, 116, 0.3);
+  font: 600 12px/1.25 var(--body);
 }
 .wd-copies li span {
-  color: #9fb6cf;
+  color: var(--muted);
+  font-size: 11px;
 }
-.wd-copies .btn {
-  min-height: 40px;
-  padding: 0 12px;
-  font-size: 12px;
+.wardrobe .wd-copies .btn {
+  font-size: 13px !important;
+  padding: 8px 10px !important;
+}
+@media (min-width: 860px) {
+  .wd-grid,
+  .mg-spares {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px;
+  }
+  .wd-pic {
+    width: 64px;
+    height: 64px;
+  }
+  .wd-nm {
+    font-size: 13px;
+  }
+  .wd-card {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+  }
+  .wd-card .wd-pic {
+    width: 56px;
+    height: 56px;
+  }
 }

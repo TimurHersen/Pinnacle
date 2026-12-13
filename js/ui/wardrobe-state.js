@@ -6,14 +6,12 @@ import { LS } from "../core/store.js";
 import { PRIZE_ITEMS } from "../data/wardrobe.js";
 import { CHARS } from "./climber-select.js";
 
-// who is being dressed, the tab, the shelf, filter and sort, the item picked (shown on the climber before it's put
-// on), and the pieces on the merge bench
+// who is being dressed, the tab, the shelf, the item picked (shown on the climber before it's put on), and the pieces
+// on the merge bench
 export const W = {
   who: "",
   tab: "coll",
   shelf: "all",
-  filter: "all",
-  sort: "rarity",
   sel: null,
   msel: [],
   timer: 0,
@@ -24,6 +22,11 @@ export const ACT = {};
 export const icon = d => asset(`assets/clothes/icons/${d}.png`);
 export const climbers = () => CHARS.filter(c => !c.soon);
 export const nameOfChar = id => climbers().find(c => c.id === id)?.name || id;
-// the pieces the player hasn't looked at yet (kept on this device only)
-export const unseen = id => !(LS.get("wseen", null) || {})[id];
+// the pieces won since the wardrobe was last closed on this device. Before it was ever opened nothing is new: the
+// reward card has already shown each prize, and a first look at a wardrobe of nine "New" tags told nothing (the
+// owner's design audit, 2026-12-13)
+export const unseen = id => {
+  const seen = LS.get("wseen", null);
+  return !!seen && !seen[id];
+};
 export const foundCount = inv => PRIZE_ITEMS.filter(it => inv.byDef[it.id]).length;
