@@ -45,7 +45,7 @@ export function renderRadio(t) {
   S.radioKey = key;
   el.classList.toggle("solo", solo);
   el.classList.toggle("open", !!S.radioOpen);
-  el.innerHTML = `<div class="rhead"><span>${tt("Rope radio")}</span><span id="rstate"></span><button class="ibtn rclose" id="rclose" type="button" aria-label="${tt("Close the radio")}">${ICON.x}</button></div>
+  el.innerHTML = `<div class="rhead"><span>${tt("Rope radio")}</span><span id="rstate"></span><button class="ibtn rclose xbtn" id="rclose" type="button" aria-label="${tt("Close the radio")}">${ICON.x}</button></div>
    <div class="rlog" id="rlog"></div>
    ${
      solo

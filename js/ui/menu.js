@@ -19,7 +19,7 @@ export function openMenu() {
     two = memberIds(t).length > 1;
   const row = (k, v) => `<div class="line"><span class="who">${k}</span><span class="what">${v}</span></div>`;
   el.innerHTML = `<div class="panel msheet" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
-    <div class="mhead"><div><div class="clabel">${tt("Rope team")} · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn" id="menuX" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+    <div class="mhead"><div><div class="clabel">${tt("Rope team")} · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn xbtn" id="menuX" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
     <div class="mbody">
       <section>${mapHtml(t)}</section>
       <section><h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"), st.summits || 0)}${b ? row(tt("Best ascent"), `${stars(b)} ${tt("{r}/{q} right", { r: b.right, q: b.q })}${b.ms ? ` · ${fmtDur(b.ms)}` : ""}`) : ""}${row(tt("Questions"), st.rounds || 0)}${two ? row(tt("In sync"), st.synced || 0) : ""}${row(tt("Falls"), st.falls || 0)}</div></section>

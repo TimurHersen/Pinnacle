@@ -85,6 +85,24 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-13 — design audit, part 2: one set of controls, corners, labels and motion (code=202; session 2)
+The rest of the audit's plan (see part 1 below for the findings' letters):
+- **C1, one close button and one tab style**: `.xbtn` (css/controls.css) on the map's tool cards (kit.js), the summit
+  card, the team menu, the profile and the radio; the summit card's records tabs are `.seg`, as the wardrobe's are.
+  Checked and kept: the gold ring on "Let's climb" / "Back to the climb" in the audit's screenshots is the keyboard
+  focus ring (the test focused them), not a second button style.
+- **C2, corners**: the owner's call was open; the audit's recommendation is taken: every postcard card 6 px, a button
+  or box on one 4 px (css/postcard.css, postcard-map.css, postcard-phone.css), fields stay underlines. The summit card
+  keeps the 16 px the owner asked for, as the one "destination" card.
+- **V1, title top bar on a phone**: the "Sign in to save progress" bubble ran over the profile chip's points; under
+  520 px it's a red dot on the account button instead (css/map-cards.css).
+- **U1, the map's tools on a phone**: labels small under the icons instead of hidden (Daily climb, Kit, Climber).
+- **V2, corrected**: the team's name, code and players were already one card; what read as clutter was the three tool
+  cards beside it. They are now one strip with rules between (css/controls.css), the open one printed solid.
+- **A1, whole-pixel motion**: the summit card bobs in 1 px steps (`steps(5)`); cards rise in without the 0.985 scale
+  that blurred pixel edges on the way in (css/motion.css `m-card`).
+- **U2, corrected**: the team menu's three actions are already pinned in its footer; no change.
+
 ### 2026-12-13 — design audit, part 1: the wardrobe as a fitting room (code=201; session 2)
 Owner asked for an honest design audit ("what makes it look AI-generated"), then "Lets start, remember to document
 everything", with a before/after video to follow. The audit's findings (W = wardrobe, V visual, U usability, A motion,

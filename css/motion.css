@@ -42,10 +42,12 @@
     opacity: 0;
   }
 }
+/* (a card arrives by rising, without the slight scale it had: scaling a card of pixel art by a fraction of a percent
+   blurred every pixel edge while it came in. The owner's design audit, 2026-12-13) */
 @keyframes m-card {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.985);
+    transform: translateY(12px);
   }
 }
 @keyframes m-leave {
@@ -310,4 +312,3 @@
 .wlock:not([hidden]) .wlplate {
   animation: m-card var(--t-panel) var(--ease-out) both;
 }
-

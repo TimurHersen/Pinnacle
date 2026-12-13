@@ -141,7 +141,7 @@ button.back {
   background: transparent !important;
   color: var(--pcInk) !important;
   border: 2px solid var(--pcInk) !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
 }
 .ptabs button.on {
   background: var(--pcInk) !important;

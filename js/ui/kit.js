@@ -83,7 +83,7 @@ export function toolPopHtml(t, k) {
     const lead = ids.length < 2 || leaderOf(t) === S.uid || leaderOf(t) === SIM || (pid && v[pid]?.mtn === "@daily"),
       mine = v[S.uid]?.mtn === "@daily";
     const e = Object.assign(newExp(1), { m: dailyMtn(day), daily: day, choice: DAILY.route.slice() });
-    return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+    return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
       <small>${new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · ${esc(m.name)}</small>
       <p>${tt("One short route, the same for every team today: {n} pitches, the same questions in the same order. The fastest to the top leads.", { n: total(e) })}</p>
       ${
@@ -109,7 +109,7 @@ export function toolPopHtml(t, k) {
           return `<button class="kitsw ${x.id === cur.id ? "on" : ""}" data-part="${part}" data-id="${x.id}" ${ok ? "" : "disabled"} title="${esc(x.name)}${ok ? "" : " · " + need(x)}" aria-label="${esc(x.name)}${ok ? "" : ", " + need(x)}"><i style="background:${col(x)}"></i>${ok ? "" : ICON.lock || ""}</button>`;
         })
         .join("");
-    return `<div class="wphead"><b>${tt("Kit")}</b><button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+    return `<div class="wphead"><b>${tt("Kit")}</b><button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
       <small>${maps} of ${MAPS.length} maps · ${stars} stars</small>
       <div class="clabel">${tt("Rope")} · ${esc(rp.name)}</div><div class="kitrow">${sw(
         ROPES,

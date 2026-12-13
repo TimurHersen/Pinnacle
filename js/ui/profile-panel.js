@@ -68,7 +68,7 @@ export function openProfile() {
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", tt("Your profile"));
   el.innerHTML = `<div class="gs-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <div class="pf-wrap"><button class="ibtn pf-x" type="button" aria-label="${tt("Close")}">${ICON.x}</button>
+   <div class="pf-wrap"><button class="ibtn pf-x xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button>
     <div class="gs-eyebrow">${named ? tt("Your profile") : tt("Guest climber")}</div>
     <div class="pf-head"><div class="pf-av"><div class="cs-glow" aria-hidden="true"></div><img src="${avatarSrc(avatarOf())}" alt="${tt("Your avatar")}">${named ? `<i class="pf-dot" title="${tt("Signed in")}"></i>` : ""}</div>
       <div class="pf-id"><div class="pf-name">${esc(S.myName || (u && u.displayName) || tt("Climber"))}</div>

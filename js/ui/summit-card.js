@@ -73,7 +73,7 @@ function progressHtml(t, k) {
 
 // the fastest climbs, all time and this week (filled in by js/net/leaderboards.js once the card is shown)
 function recordsHtml(tab) {
-  return `<div class="ptabs sctabs" role="tablist">${[
+  return `<div class="sctabs seg" role="tablist">${[
     ["all", tt("Fastest")],
     ["week", tt("Week")]
   ]
@@ -133,7 +133,7 @@ export function summitCard(t, k, o = {}) {
   const tab = o.tab === "all" || o.tab === "week" ? o.tab : null;
   return `<div class="${cls}">
     <div class="scart" style="${artStyle(m)}"><span class="scbadge">${where(m)}</span>${TAG[st]()}${st === "locked" ? `<span class="sclockbig">${ICON.lock}</span>` : ""}
-      <button class="ibtn wpx" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+      <button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
     ${roadNav(t, k)}
     <div class="scid"><h3 lang="en">${esc(m.name)}</h3><small>${m.final ? tt("Summit of {map}", { map: esc(M.name) }) : esc(M.name)} · ${fmt(m.alt.top)} m</small></div>
     ${tab ? "" : `<p class="scdesc">${esc(m.desc)}</p>`}

@@ -1,4 +1,6 @@
 /* ======================= THE SUMMIT POSTCARD =======================
+   (Corners: a card 6 px, a button or box on it 4 px, a field's underline none: the owner's design audit, 2026-12-13,
+   chose one slight rounding everywhere over square cards beside the rounded summit card.)
    Everything but the title screen is a card sent home from the mountain: flat cream stock with a navy rule just
    inside its edge, navy ink, labels in the flag's red set in wide-spaced capitals, buttons printed solid navy,
    answers as dashed ticket stubs (the chosen one printed solid). Cards tilt a hair, like one laid on a table. */
@@ -21,7 +23,7 @@
     0 6px 0 rgba(30, 36, 90, 0.28),
     0 14px 28px rgba(30, 36, 90, 0.18) !important;
   clip-path: none !important;
-  border-radius: 0 !important;
+  border-radius: 6px !important;
 }
 .panel,
 .card,
@@ -104,7 +106,7 @@ h3,
     inset 0 0 0 2px var(--pcInk),
     0 4px 0 rgba(30, 36, 90, 0.3) !important;
   clip-path: none !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
 }
 .linkbtn {
   box-shadow: none !important;
@@ -147,7 +149,7 @@ input:focus {
   color: var(--pc) !important;
   border: 0 !important;
   border-image: none !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
   clip-path: none !important;
   filter: none !important;
   box-shadow: 0 4px 0 rgba(30, 36, 90, 0.35) !important;
@@ -215,7 +217,7 @@ input:focus {
   border: 2px dashed var(--pcInk) !important;
   box-shadow: none !important;
   clip-path: none !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
 }
 .qopt b {
   background: none !important;

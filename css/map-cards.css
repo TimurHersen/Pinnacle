@@ -142,12 +142,25 @@
   border-radius: 50%;
   background: var(--gold, #f2b233);
 }
+/* (on a phone, the label small under the icon rather than hidden: three bare icons left a new player guessing what
+   the flag, the hook and the face were. The owner's design audit, 2026-12-13) */
 @media (max-width: 420px) {
-  .wtool span {
-    display: none;
-  }
   .wtool {
-    padding: 0 11px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    height: 50px;
+    padding: 4px 8px 3px;
+  }
+  .wtool span {
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+  }
+  .wtool .wtface {
+    width: 22px;
+    height: 22px;
   }
 }
 .wpop.tool {
@@ -357,6 +370,24 @@ body.home .acctwrap {
 .acctwrap.signed .acctbub,
 body:not(.home) .acctbub {
   display: none;
+}
+/* (on a phone the bubble ran over the profile chip's points: there, a red dot on the button says the same, and the
+   button's own label says what it is. The owner's design audit, 2026-12-13) */
+@media (max-width: 520px) {
+  .acctbub {
+    display: none !important;
+  }
+  body.home .acctwrap:not(.signed) #acctBtn::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--pcRed, #e8584a);
+    box-shadow: 0 0 0 2px var(--pc, #f7efdc);
+  }
 }
 body.home:has(#main:not([hidden])) .acctbub {
   display: none;

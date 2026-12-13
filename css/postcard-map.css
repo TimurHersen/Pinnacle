@@ -176,7 +176,7 @@
     inset 0 0 0 7px var(--pc),
     inset 0 0 0 9px var(--pcInk),
     0 8px 0 rgba(30, 36, 90, 0.3) !important;
-  border-radius: 0 !important;
+  border-radius: 6px !important;
   transform: rotate(-0.6deg);
 }
 .gscreen.in .pf-wrap {
@@ -186,5 +186,5 @@
   background: #c9d6f2 !important;
   border: 2px solid var(--pcInk) !important;
   box-shadow: none !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
 }

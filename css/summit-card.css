@@ -3,14 +3,14 @@
    the stars and goals; one button. Loaded last, so it wins over the older card rules (map-full.css, postcard*.css). */
 
 /* rounded corners (the owner, 2026-12-13), and after it arrives it floats: a slow bob of a few pixels, as if it hung
-   in the air over the map. Its shadow stays put and softens as it rises, so it reads as lifting off the map. */
+   in the air over the map, a whole pixel at a time (steps), as sprites move, so its pixel art never blurs between two. Its shadow stays put and softens as it rises, so it reads as lifting off the map. */
 .wpop.summit {
   padding: 12px !important;
   gap: 0;
   border-radius: 16px !important;
   animation:
     m-card var(--t-base) var(--ease-out) both,
-    sc-float 3.6s ease-in-out var(--t-base) infinite;
+    sc-float 3.6s steps(5) var(--t-base) infinite;
 }
 @keyframes sc-float {
   0%,
@@ -352,16 +352,6 @@
 }
 .sc .sctabs {
   margin: 0;
-}
-.sc .sctabs button {
-  border-radius: 8px;
-  border: 2px solid var(--pcInk);
-  color: var(--pcInk);
-  background: transparent;
-}
-.sc .sctabs button.on {
-  background: var(--pcInk);
-  color: var(--pc);
 }
 @media (hover: hover) {
   .scarr:not(:disabled):hover,
