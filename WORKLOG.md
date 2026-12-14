@@ -87,6 +87,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the "what's new" TikTok (session 2)
+The owner asked for a video of everything changed, without before footage: 90 s, 1080x1920, 12 changes each as a
+caption over real gameplay (the climbing screen, pick and lock in, Correct!, the rugged wall, camp with the cheer and
+Skip, Missed!, the keyboard on desktop, the summit's eagle and untie, the prize card, the summit card, the Cozy
+Basecamp wardrobe on a phone and desktop). Footage recorded through test.html with the P1 screen cropped out, the
+wardrobe by tools/qa/beforeafter.js. No code changed.
+
 ### 2026-12-14 — prize card on parchment, climbers cheer, Skip at camp, rugged wall kept (code=209; session 2)
 Owner: "Let's go ahead with these, I like the new wall".
 - The prize card over the scene (js/ui/reward-card.js) on the parchment with the snowy peak, the rarity's colour as a
