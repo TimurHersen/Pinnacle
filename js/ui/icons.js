@@ -166,6 +166,79 @@ export const ICON = {
     "kGGGGGGk",
     "kkkkkkkk"
   ]),
+  // the wardrobe: a hanger (all the pieces, how many found) and one mark per shelf, drawn in one ink (css sets it)
+  hanger: pix([
+    "....kk....",
+    "...k..k...",
+    "......k...",
+    ".....k....",
+    "....kk....",
+    "...k..k...",
+    "..k....k..",
+    ".k......k.",
+    "kkkkkkkkkk"
+  ]),
+  catHat: pix([
+    "..........",
+    "...kkkk...",
+    "..kkkkkk..",
+    ".kkkkkkkk.",
+    ".kkkkkkkk.",
+    "kkkkkkkkkk",
+    "kkkkkkkkkk",
+    ".........."
+  ]),
+  catFace: pix([
+    "..........",
+    "..........",
+    "kkkkkkkkkk",
+    ".kkk..kkk.",
+    ".kkk..kkk.",
+    "..k....k..",
+    "..........",
+    ".........."
+  ]),
+  catTop: pix([
+    "..kk..kk..",
+    ".kkkkkkkk.",
+    "kkkkkkkkkk",
+    "kk.kkkk.kk",
+    "...kkkk...",
+    "...kkkk...",
+    "...kkkk...",
+    "...kkkk..."
+  ]),
+  catBack: pix([
+    "...kkkk...",
+    "..k....k..",
+    ".kkkkkkkk.",
+    ".kk....kk.",
+    ".kkkkkkkk.",
+    ".kk.kk.kk.",
+    ".kkkkkkkk.",
+    ".kkkkkkkk."
+  ]),
+  catWaist: pix([
+    "..........",
+    "..kkkkkk..",
+    ".kk....kk.",
+    "kk......kk",
+    "kk......kk",
+    ".kk....kk.",
+    "..kkkkkk..",
+    ".........."
+  ]),
+  catShoes: pix([
+    "..kkk.....",
+    "..kkk.....",
+    "..kkk.....",
+    "..kkk.....",
+    "..kkkkk...",
+    ".kkkkkkkk.",
+    ".kkkkkkkkk",
+    ".........."
+  ]),
+  catPet: pix([".k.k.k.", ".k.k.k.", "k.....k", "..kkk..", ".kkkkk.", ".kkkkk.", "..k.k.."]),
   x: pix(["c.....c", ".c...c.", "..c.c..", "...c...", "..c.c..", ".c...c.", "c.....c"]),
   star: pix([
     "....y....",

@@ -19,26 +19,110 @@ export const RARITY_COLOR = { common: "#e8e8ee", rare: "#3c82dc", epic: "#9a46d2
 // outline, a hat over everything.
 export const SLOTS = ["back", "top", "shoes", "waist", "face", "head", "pet"];
 
+// (desc: one line on the piece, shown when it is picked in the wardrobe)
 export const ITEMS = [
-  { id: "cone", name: "Traffic cone hat", slot: "head", rarity: "common" },
-  { id: "explorer", name: "Explorer hat", slot: "head", rarity: "common" },
-  { id: "party", name: "Party hat", slot: "head", rarity: "common" },
-  { id: "slippers", name: "Penguin slippers", slot: "shoes", rarity: "common", soft: true },
-  { id: "disguise", name: "Disguise glasses", slot: "face", rarity: "common" },
-  { id: "earmuffs", name: "Woolly earmuffs", slot: "head", rarity: "common" },
-  { id: "viking", name: "Viking helmet", slot: "head", rarity: "rare" },
-  { id: "propeller", name: "Propeller cap", slot: "head", rarity: "rare" },
-  { id: "flamingo", name: "Flamingo ring", slot: "waist", rarity: "rare", soft: true },
-  { id: "beard", name: "Giant frozen beard", slot: "face", rarity: "rare", soon: true },
-  { id: "disco", name: "Disco backpack", slot: "back", rarity: "epic", soft: true },
-  { id: "puffer", name: "Golden puffer", slot: "top", rarity: "epic", soft: true },
-  { id: "cape", name: "Royal cape", slot: "back", rarity: "epic", soft: true },
-  { id: "banana", name: "Banana hat", slot: "head", rarity: "legendary" },
+  {
+    id: "cone",
+    name: "Traffic cone hat",
+    desc: "Found on a road far below. Now it guards your head.",
+    slot: "head",
+    rarity: "common"
+  },
+  {
+    id: "explorer",
+    name: "Explorer hat",
+    desc: "Wide brim, stiff crown, ready for any map.",
+    slot: "head",
+    rarity: "common"
+  },
+  {
+    id: "party",
+    name: "Party hat",
+    desc: "For every summit worth celebrating. That's all of them.",
+    slot: "head",
+    rarity: "common"
+  },
+  {
+    id: "slippers",
+    name: "Penguin slippers",
+    desc: "Warm, soft and waddly. Not made for ice.",
+    slot: "shoes",
+    rarity: "common",
+    soft: true
+  },
+  { id: "disguise", name: "Disguise glasses", desc: "Nobody will ever know it's you.", slot: "face", rarity: "common" },
+  {
+    id: "earmuffs",
+    name: "Woolly earmuffs",
+    desc: "Keeps the wind out and the quiet in.",
+    slot: "head",
+    rarity: "common"
+  },
+  { id: "viking", name: "Viking helmet", desc: "Horns up for the steepest pitches.", slot: "head", rarity: "rare" },
+  { id: "propeller", name: "Propeller cap", desc: "It won't lift you, but it will try.", slot: "head", rarity: "rare" },
+  {
+    id: "flamingo",
+    name: "Flamingo ring",
+    desc: "A pool float that thinks it's a climber.",
+    slot: "waist",
+    rarity: "rare",
+    soft: true
+  },
+  {
+    id: "beard",
+    name: "Giant frozen beard",
+    desc: "Grown on the coldest ridge in the range.",
+    slot: "face",
+    rarity: "rare",
+    soon: true
+  },
+  {
+    id: "disco",
+    name: "Disco backpack",
+    desc: "Every camp becomes a dance floor.",
+    slot: "back",
+    rarity: "epic",
+    soft: true
+  },
+  {
+    id: "puffer",
+    name: "Golden puffer",
+    desc: "Shines brighter than the summit sun.",
+    slot: "top",
+    rarity: "epic",
+    soft: true
+  },
+  {
+    id: "cape",
+    name: "Royal cape",
+    desc: "For the climber who arrives in style.",
+    slot: "back",
+    rarity: "epic",
+    soft: true
+  },
+  { id: "banana", name: "Banana hat", desc: "The rarest peel on the mountain.", slot: "head", rarity: "legendary" },
   // The costume is a hood and a suit drawn as one piece: it takes the head and top slots together.
-  { id: "chicken", name: "Chicken costume", slot: "top", also: "head", rarity: "legendary", soft: true, soon: true },
+  {
+    id: "chicken",
+    name: "Chicken costume",
+    desc: "Bravery, in feather form.",
+    slot: "top",
+    also: "head",
+    rarity: "legendary",
+    soft: true,
+    soon: true
+  },
   // A companion's piece is worn by the companion, not the climber: only a climber who has that companion can put it
   // on (COMPANIONS). Drawn on Ash's head by js/scene/ash.js; at: where her head point goes on its picture.
-  { id: "nemes", name: "Princess nemes", slot: "pet", pet: "ash", rarity: "epic", at: [6, 7] }
+  {
+    id: "nemes",
+    name: "Princess nemes",
+    desc: "A royal headdress, sized for a cat.",
+    slot: "pet",
+    pet: "ash",
+    rarity: "epic",
+    at: [6, 7]
+  }
 ];
 // Which climbers carry a companion, and who: Ember has Ash, her cat, on her shoulder.
 export const COMPANIONS = { redcat: "ash" };

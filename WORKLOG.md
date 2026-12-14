@@ -85,6 +85,29 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the wardrobe becomes the Cozy Basecamp (code=203, art=56; session 2)
+Owner's full redesign from their reference picture: the wardrobe as a cozy mountain cabin, the climber on a rug before
+a window onto the peaks, the equipment board on the right, the piece's card with TRY ON and EQUIP.
+- Art (PixelLab, 25 generations; prompts and how in art/wardrobe/README.md): `assets/wardrobe/cabin.png` (458x256,
+  the reference picture as a reference image), `sign.png` (a blank hanging signboard), `floor.png` (its floorboards).
+- js/ui/wardrobe-panel.js: the cabin painting with the climber drawn on its rug at the painting's own pixel scale
+  (`CABIN.foot`, the 96 px frame's feet), three lantern glows flickering in steps (`CABIN.lamps`), the sign, the
+  climbers as framed portraits, the pieces found (hanger, 9 / 14), close. `place` lays it out: wide, the painting
+  covers the screen raised so the floor line is at 80% (its floorboards carried on below), the board on the right, the
+  card on the floor; tall (phone, tablet upright), the cabin a window at the top, the board below, the card at the
+  foot; short wide (a phone on its side), the card under the board (`data-compact`).
+- js/ui/wardrobe-grid.js: the shelves as drawn marks (new icons in icons.js: hanger, hat, glasses, shirt, backpack,
+  ring, boot, paw), tiles (rarity foot, ×n, tick, new corner, padlock on the ones still to win), and `infoHtml`: the
+  piece, its line (new `desc` for every piece in js/data/wardrobe.js, with Turkish), its rarity, where its copies
+  are, TRY ON (only the picture changes: `W.try`) and EQUIP (TAKE OFF / TAKE FROM {name} as before); nothing picked:
+  the climber and their worn pieces (tap to take off). Picking a tile no longer puts it on the climber by itself:
+  TRY ON does.
+- css: wardrobe.css (cabin), wardrobe-grid.css (board), new wardrobe-card.css and wardrobe-layout.css.
+- Kept: outfits per climber, copies, taking from another climber, Ash's piece only on Ember, "New", the merge bench
+  (on the board), collection count, close/Escape. Tested end to end at 390x844, 1440x900, 844x390 and 768x1024
+  (80 checks: pick, try on and off, equip, take off by chip, take from another climber, shelves, a full merge,
+  close; no sideways overflow; the climber never under a panel; the card's buttons fully on screen).
+
 ### 2026-12-13 — design audit: the before/after video and its recorder (session 2)
 - tools/qa/beforeafter.js records the screens the audit changed (wardrobe and merge on a phone and desktop, title
   bar, map tools, team menu, desktop top bar, summit card), each played the same way, as video + marks + stills:

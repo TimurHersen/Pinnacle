@@ -1,17 +1,28 @@
-/* The wardrobe (js/ui/wardrobe-panel.js, wardrobe-grid.js, merge-panel.js): a fitting room on the night sky the
-   climber choice stands on. Two cards printed like every card in the game (cream stock, a rule of navy ink just inside
-   the edge, navy ink, red labels): the stage, with the climber being dressed, the climbers to switch between, what
-   they wear and the fitting card of the piece picked; and the shelves (or the merge bench). On a phone the stage is
-   pinned at the top while the shelves scroll under it, so a piece shows on the climber as it's picked; on a wide
-   screen the stage stands on the left and the shelves beside it.
-   (Redone in the owner's design audit, 2026-12-13: it was a dark gaming panel with pill tabs and rarity glows, in no
-   other screen's style, and on a phone the climber scrolled away as you picked.) */
-.wardrobe {
-  place-items: start center;
-  padding: 10px 10px 24px;
+/* The wardrobe: the Cozy Basecamp (js/ui/wardrobe-panel.js). A log cabin painted in pixels (assets/wardrobe/cabin.png)
+   with the climber on its rug and its lanterns flickering; a hanging wooden sign, the climbers to dress, the pieces
+   found and close over it; the equipment board (css/wardrobe-grid.css) and the piece's card. Two layouts, chosen by
+   the panel (data-mode): wide, the cabin covering the screen with the board standing on the right and the card on
+   the floor; tall (a phone), the cabin a window at the top and the board below it, the card at the foot.
+   The owner's design, 2026-12-13, from their reference picture. */
+.wardrobe.cabin {
+  --wood: #8a4a26;
+  --woodD: #3b1c16;
+  --woodL: #c0733a;
+  --parch: #f4e4c1;
+  --parchD: #e6cf9f;
+  --ink: #2b3474;
+  --gold: #f2b233;
   --rc: #8b91a6;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: #2c1418;
+  color: var(--ink);
 }
-/* (each rarity's colour, deep enough to read on the cream stock: the edge of its tiles, its name on the cards) */
+.wardrobe.cabin::after {
+  display: none;
+}
+/* (each rarity's colour, deep enough to read on parchment) */
 .r-common {
   --rc: #8b91a6;
 }
@@ -24,204 +35,115 @@
 .r-legendary {
   --rc: #d99a12;
 }
-.wd-wrap {
-  position: relative;
-  z-index: 1;
-  width: min(1100px, 100%);
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  grid-template-areas: "top" "stage" "body";
-  transform: translateY(14px);
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-.gscreen.in .wd-wrap {
-  transform: none;
-}
-
-/* ---------- the top: the name, the two tabs, close ---------- */
-.wd-top {
-  grid-area: top;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.wd-title {
-  margin: 0 auto 0 0;
-  font: 400 24px/1 var(--head);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 3px 0 rgba(10, 13, 23, 0.55);
-}
-.wd-tabs {
-  flex: none;
-}
-
-/* ---------- the two cards: postcard stock ---------- */
-.wd-stage,
-.wd-body {
-  background: var(--pc);
-  color: var(--pcInk);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 0 0 5px var(--pc),
-    inset 0 0 0 7px var(--pcInk),
-    0 6px 0 rgba(10, 13, 23, 0.35);
-}
-
-/* ---------- the stage ---------- */
-.wd-stage {
-  grid-area: stage;
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: grid;
-  gap: 8px;
-  padding: 14px 14px 12px;
-}
-.wd-who {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-.wd-who button {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 4px 2px 5px;
-  border: 2px solid var(--pcInk);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--pcInk);
-  font: 400 13px/1 var(--head);
-  cursor: pointer;
-  min-width: 0;
-}
-.wd-who button b {
-  max-width: 100%;
-  font-weight: 400;
+.wardrobe .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.wd-who button img {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  image-rendering: pixelated;
-  border-radius: 2px;
-  background: #e6d9b8;
-}
-.wd-who button[aria-selected="true"] {
-  background: var(--pcInk);
-  color: var(--pc);
-}
-.wd-who button:active {
-  transform: translateY(2px);
-}
-/* (the climber being played: a red corner; another's count of pieces worn) */
-.wd-who em,
-.wd-who i {
-  position: absolute;
-  top: -7px;
-  right: -4px;
-  padding: 2px 4px 1px;
-  font: 400 10px/1 var(--head);
-  font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-radius: 2px;
-  background: var(--pcRed);
-  color: #fff;
-}
-.wd-who i {
-  background: var(--pcInk);
-  color: var(--pc);
-  border: 1px solid var(--pc);
-}
-/* (on a phone, only the portraits: the name is under the climber; and no title, so the tabs and close fit) */
-@media (max-width: 520px) {
-  .wd-who button {
-    padding: 3px;
-  }
-  .wd-who button b {
-    display: none;
-  }
-  .wd-title {
-    display: none;
-  }
-  .wd-tabs {
-    flex: 1;
-  }
-  .wd-who em {
-    font-size: 0;
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    top: -4px;
-    right: -4px;
-    border: 2px solid var(--pc);
-  }
-}
 
-.wd-room {
-  display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-.wd-hero {
-  position: relative;
-  height: 160px;
-  display: grid;
-  place-items: end center;
-  border-radius: 4px;
-  /* (a floor under the climber, ruled like the stock, and the night behind, as on the climber choice) */
-  background:
-    linear-gradient(transparent 82%, #d9cba8 82%, #d9cba8 84%, #e9dfc6 84%),
-    linear-gradient(#3b4685, #6f6fae 70%, #a79bc4);
-  box-shadow: inset 0 0 0 2px var(--pcInk);
+/* ---------- the cabin ---------- */
+.cb-room {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+  /* (the floor's own planks continue below the painting on a tall screen) */
+  background: repeating-linear-gradient(180deg, #4a1f22 0 10px, #3a171c 10px 12px), #3a171c;
+}
+.cb-scene {
+  position: absolute;
+  aspect-ratio: 458 / 256;
+}
+.cb-floor {
+  position: absolute;
+  bottom: 0;
+  background-repeat: repeat-y;
+  image-rendering: pixelated;
+  filter: brightness(0.82);
+}
+.cb-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* (the lanterns' light: a warm glow over each, flickering in steps, as a flame does) */
+.cb-glow {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 130, 0.42) 0,
+    rgba(255, 170, 80, 0.18) 38%,
+    rgba(255, 150, 60, 0.06) 58%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: cbflick 2.6s steps(1) infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+@keyframes cbflick {
+  0% {
+    opacity: 0.85;
+  }
+  14% {
+    opacity: 0.62;
+  }
+  29% {
+    opacity: 0.95;
+  }
+  43% {
+    opacity: 0.74;
+  }
+  57% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0.68;
+  }
+  86% {
+    opacity: 0.9;
+  }
 }
 .wd-fig {
-  position: relative;
-  height: 100%;
+  position: absolute;
   aspect-ratio: 1;
   image-rendering: pixelated;
-  margin-bottom: -6px;
 }
-/* (a new climber on the stage steps in) */
-.wd-hero.swap .wd-fig {
+/* (another climber steps onto the rug) */
+.wd-fig.swap {
   animation: wdswap 0.24s steps(4) both;
 }
 @keyframes wdswap {
   0% {
-    transform: translateY(12px);
+    transform: translateY(8%);
     opacity: 0.2;
   }
 }
-/* "Trying on: …" and "Wearing it": a red label on the stage's corner */
+/* "Trying on: …" and "Wearing it", over the climber's head */
 .wd-prev {
   position: absolute;
-  top: 6px;
-  left: 6px;
-  right: 6px;
-  padding: 4px 6px 3px;
-  border-radius: 2px;
-  background: var(--pcRed);
+  transform: translate(-50%, -100%);
+  padding: 5px 8px 4px;
+  border-radius: 3px;
+  background: var(--ink);
   color: #fff;
-  font: 400 11px/1.1 var(--head);
-  letter-spacing: 0.04em;
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(10, 6, 8, 0.5);
   opacity: 0;
   pointer-events: none;
 }
 .wd-prev.keep {
   opacity: 1;
+  background: #d9463b;
 }
 .wd-prev.go {
   animation: wdflash 1.6s steps(1) both;
@@ -236,126 +158,138 @@
   }
 }
 
-.wd-side {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  align-content: start;
-}
-.wd-name {
+/* ---------- the sign, the pieces found, close ---------- */
+.cb-top {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  align-items: baseline;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
 }
-.wd-name b {
-  font: 400 24px/1 var(--head);
-  text-transform: uppercase;
+.cb-top > * {
+  pointer-events: auto;
 }
-.wd-name span {
-  font: 600 12px/1.2 var(--body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pcRed);
-}
-/* what's worn: a chip each, tap to take it off */
-.wd-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.wd-slots:empty {
-  display: none;
-}
-.wd-slot {
+.cb-sign {
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 2px solid var(--pcInk);
-  border-radius: 4px;
-  background: #fffaf0;
-  cursor: pointer;
+  height: 72px;
+  aspect-ratio: 116 / 48;
+  margin: -12px auto 0 0;
+  padding-top: 12px;
+  filter: drop-shadow(0 4px 0 rgba(10, 6, 8, 0.45));
 }
-.wd-slot img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
+.cb-sign img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
-.wd-slot i {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 16px;
-  height: 16px;
-  display: grid;
-  place-items: center;
-  border-radius: 2px;
-  background: var(--pcInk);
-  color: var(--pc);
-  font: 700 9px/1 var(--body);
-  font-style: normal;
+.cb-sign h2 {
+  position: relative;
 }
-
-/* ---------- the shelves (or the bench) ---------- */
-.wd-body {
-  grid-area: body;
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-  padding: 16px 16px 18px;
+.cb-sign h2 {
+  margin: 0;
+  font: 400 26px/1 var(--head) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  color: #fff3dc !important;
+  text-shadow:
+    0 2px 0 var(--woodD),
+    2px 0 0 var(--woodD),
+    -2px 0 0 var(--woodD),
+    0 -2px 0 var(--woodD);
 }
-
-/* ---------- wide screens: the stage on the left, taller, the shelves beside it ---------- */
-@media (min-width: 860px) {
-  .wardrobe {
-    padding: 24px 24px 32px;
-  }
-  .wd-wrap {
-    grid-template-columns: 360px minmax(0, 1fr);
-    grid-template-areas: "top top" "stage body";
-    align-items: start;
-    gap: 14px 18px;
-  }
-  .wd-stage {
-    top: 0;
-    padding: 18px;
-    gap: 12px;
-  }
-  .wd-room {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .wd-hero {
-    height: 300px;
-  }
-  .wd-title {
-    font-size: 30px;
-  }
-}
-
-/* (inside the wardrobe: the postcard's own buttons, at a size for the cards) */
-.wardrobe .actions {
+.cb-prog {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: rgba(36, 18, 20, 0.88);
+  box-shadow:
+    inset 0 0 0 2px var(--woodL),
+    0 3px 0 rgba(10, 6, 8, 0.5);
+  color: #fff3dc;
+  font: 400 18px/1 var(--head);
+  letter-spacing: 0.06em;
 }
-.wardrobe .wd-fit .btn,
-.wardrobe .wd-body .btn {
-  width: 100%;
-  font-size: 15px !important;
-  padding: 11px 12px !important;
-  border-radius: 4px !important;
+.cb-prog .px {
+  width: 22px;
+  height: 20px;
 }
-.wardrobe .actions .btn {
-  width: auto;
-  flex: 1;
+.cb-prog .px rect {
+  fill: #fff3dc;
 }
+.cb-x {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* ---------- the climbers to dress: framed portraits on the wall ---------- */
+.cb-who {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+.cb-who button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--parch);
+  box-shadow:
+    inset 0 0 0 2px var(--woodD),
+    0 3px 0 rgba(10, 6, 8, 0.45);
+  cursor: pointer;
+}
+.cb-who img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  border-radius: 2px;
+  background: #d9c294;
+}
+.cb-who b {
+  font: 400 11px/1 var(--head);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.cb-who button[aria-selected="true"] {
+  background: var(--gold);
+  box-shadow:
+    inset 0 0 0 2px var(--woodD),
+    0 0 0 2px #fff3dc,
+    0 3px 0 rgba(10, 6, 8, 0.45);
+}
+.cb-who button:active {
+  transform: translateY(2px);
+}
+/* (the climber being played: a red corner) */
+.cb-who em {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #d9463b;
+  box-shadow: 0 0 0 2px var(--parch);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wd-hero.swap .wd-fig,
+  .cb-glow,
+  .wd-fig.swap,
   .wd-prev.go {
     animation: none;
   }

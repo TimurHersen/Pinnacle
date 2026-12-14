@@ -6,18 +6,19 @@ import { LS } from "../core/store.js";
 import { PRIZE_ITEMS } from "../data/wardrobe.js";
 import { CHARS } from "./climber-select.js";
 
-// who is being dressed, the tab, the shelf, the item picked (shown on the climber before it's put on), and the pieces
-// on the merge bench
+// who is being dressed, the tab, the shelf, the item picked (its card shows), the one being tried on (shown on the
+// climber, not put on), and the pieces on the merge bench
 export const W = {
   who: "",
   tab: "coll",
   shelf: "all",
   sel: null,
+  try: null,
   msel: [],
   timer: 0,
   fr: 0
 };
-// the panel's actions: fill (draw it all again), paintFig, putOn(piece), takeOff(piece)
+// the panel's actions: fill (draw it all again), paintFig, putOn(piece), takeOff(piece), tryOn(item)
 export const ACT = {};
 export const icon = d => asset(`assets/clothes/icons/${d}.png`);
 export const climbers = () => CHARS.filter(c => !c.soon);

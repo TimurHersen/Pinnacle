@@ -38,8 +38,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderHud`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
-- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), wardrobe: `wardrobe-panel.js` (`openWardrobe`, the stage, `putOn`/`takeOff`),
-  `wardrobe-grid.js` (shelves, tiles, `fitHtml` the fitting card), `merge-panel.js` (the merge bench), `wardrobe-state.js`, `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
+- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), wardrobe (the Cozy Basecamp cabin): `wardrobe-panel.js` (`openWardrobe`, `CABIN` the
+  painting's measures, `place` the layout, `putOn`/`takeOff`/`tryOn`), `wardrobe-grid.js` (shelf marks, tiles, `infoHtml`
+  the piece's card), `merge-panel.js` (the merge bench), `wardrobe-state.js` (art: art/wardrobe/README.md), `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
   the phone steering the TV; `mayGo`, `cardState`; css/summit-card.css), `map-road.js` (the
   PixelLab jeep driving the painted road), `map-fx.js` (`MAPFX`: clouds and weather, calls map-road), `map-ground.js` (the little climbers' frames, reading
   the painting), `map-fit.js`
@@ -77,8 +78,9 @@ bar), `panels` (play column, HUD, panels, buttons, timer), `reveal-camp` (reveal
 `phone` (narrow layout), `climb`, `camp-radio`, `map`, `menu-phone`, `title`, `touch`, `tv`, `maps`, `map-full`
 (full-screen map, plate), `map-cards` (account, goals, events, leaderboards, kit, profile cards), `select` (climber
 select), `profile`, `title-look`, `sheets`, `postcard`, `postcard-map`, `postcard-phone`, `altimeter`, `motion`,
-`motion-quiz` (question, toasts, reduced motion), `bigscreen`, `reward`, `wardrobe` (the fitting room: stage, cards),
-`wardrobe-grid` (shelves, tiles, fitting card), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`,
+`motion-quiz` (question, toasts, reduced motion), `bigscreen`, `reward`, `wardrobe` (the cabin, sign, climbers),
+`wardrobe-grid` (the board, shelf marks, tiles), `wardrobe-card` (the piece's card, buttons), `wardrobe-layout` (wide and
+tall), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`,
 `controls` (last: the shared `.xbtn` close button, `.seg` tabs and the map's tool strip). Corners: a card 6 px, what
 sits on it 4 px (css/postcard.css). A rule goes in the file of its screen;
 mind that a later file may override it. The list in `index.html` is the order.

@@ -1,243 +1,271 @@
-/* The wardrobe's collection (js/ui/wardrobe-grid.js): the count, one row of shelves, the tiles, and the fitting
-   card of the piece picked (beside the climber, css/wardrobe.css). A tile is the piece on paler stock, its name, and
-   its rarity as the colour of its bottom edge; pieces still to win are pale shapes on no stock at all. */
-.wd-prog {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 10px;
+/* The Cozy Basecamp's equipment board (js/ui/wardrobe-grid.js): parchment in a wooden frame, the shelves as drawn
+   marks, the pieces as tiles on darker parchment, the picked one in a gold frame. The piece's card:
+   css/wardrobe-card.css. */
+.cb-board,
+.cb-info .cb-card {
+  background: var(--parch);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px var(--woodD),
+    inset 0 0 0 7px var(--wood),
+    inset 0 0 0 9px var(--woodD),
+    0 6px 0 rgba(10, 6, 8, 0.45);
 }
-.wd-prog b {
-  font: 400 15px/1 var(--head);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pcRed);
-}
-.wd-prog i {
-  height: 6px;
-  border: 2px solid var(--pcInk);
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--pcInk) calc(var(--k) * 100%), transparent 0);
-}
-/* (the shelves: the game's tabs, wrapping onto a second line rather than hiding off the edge, so every shelf shows) */
-.wd-shelves {
+.cb-board {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-direction: column;
+  padding: 14px;
+  min-height: 0;
 }
-.wd-shelves > button {
-  flex: 1 0 auto;
-  min-height: 32px;
-  padding: 0 8px;
-  border: 2px solid var(--pcInk);
+/* (Collection | Merge: two tabs at the top of the board) */
+.cb-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cb-tabs button {
+  flex: 1;
+  height: 36px;
+  border: 0;
   border-radius: 4px;
-  background: transparent;
-  color: var(--pcInk);
-  font: 400 13px/1 var(--head);
-  letter-spacing: 0.05em;
+  background: var(--parchD);
+  box-shadow: inset 0 0 0 2px var(--woodD);
+  color: var(--woodD);
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
 }
-.wd-shelves > button[aria-selected="true"] {
-  background: var(--pcInk);
-  color: var(--pc);
+.cb-tabs button[aria-selected="true"] {
+  background: var(--wood);
+  color: #fff3dc;
+  box-shadow:
+    inset 0 0 0 2px var(--woodD),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+.cb-board .wd-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 2px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wood) transparent;
 }
 
-.wd-grid,
-.mg-spares {
+/* ---------- the shelves: one row of drawn marks ---------- */
+.cb-cats {
+  position: sticky;
+  top: -2px;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 8px;
-}
-.wd-item {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  justify-items: center;
+  grid-template-columns: 1.6fr repeat(7, minmax(0, 1fr));
   gap: 4px;
-  padding: 8px 4px 9px;
-  border: 2px solid var(--pcInk);
+  padding: 2px 0 6px;
+  background: var(--parch);
+}
+.cb-cats button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 4px;
-  background: #fffaf0;
-  box-shadow:
-    inset 0 -5px 0 var(--rc),
-    0 3px 0 rgba(30, 36, 90, 0.18);
-  color: var(--pcInk);
+  background: var(--parchD);
+  box-shadow: inset 0 0 0 2px #b98d5c;
+  color: var(--woodD);
   cursor: pointer;
 }
-.wd-item:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: inset 0 -5px 0 var(--rc);
+.cb-cats .px {
+  width: 18px;
+  height: 16px;
 }
-.wd-pic {
+.cb-cats .px rect {
+  fill: currentColor;
+}
+.cb-cats b {
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cb-cats button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff3dc;
+  box-shadow:
+    inset 0 0 0 2px #1b2154,
+    inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+}
+@media (hover: hover) {
+  .cb-cats button:not([aria-selected="true"]):hover {
+    box-shadow: inset 0 0 0 2px var(--woodD);
+  }
+}
+
+/* ---------- the tiles ---------- */
+.cabin .wd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 8px;
+}
+.cabin .wd-grid .wd-item {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  aspect-ratio: 1;
+  padding: 14%;
+  border: 0;
+  border-radius: 5px;
+  background: var(--parchD);
+  box-shadow:
+    inset 0 0 0 2px #b98d5c,
+    inset 0 -6px 0 var(--rc);
+  cursor: pointer;
 }
-.wd-pic img {
-  max-width: 100%;
-  max-height: 100%;
+.cabin .wd-grid .wd-item img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   image-rendering: pixelated;
 }
-.wd-nm {
-  font: 600 12px/1.2 var(--body);
-  text-align: center;
-  align-self: start;
+@media (hover: hover) {
+  .cabin .wd-grid .wd-item:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 2px var(--woodD),
+      inset 0 -6px 0 var(--rc),
+      0 3px 0 rgba(59, 28, 22, 0.35);
+  }
 }
-.wd-item em {
-  font: 600 10px/1 var(--body);
-  font-style: normal;
-  color: var(--muted);
+.cabin .wd-grid .wd-item:active:not(:disabled) {
+  transform: translateY(1px);
 }
-/* (the corner marks: copies, new, worn) */
-.wd-item i {
+.cabin .wd-item.on {
+  background: #f8edd2;
+}
+/* (the piece picked: a gold frame that glints, in steps) */
+.cabin .wd-grid .wd-item.sel {
+  box-shadow:
+    inset 0 0 0 3px var(--gold),
+    inset 0 0 0 5px #fff3dc,
+    inset 0 -6px 0 var(--rc),
+    0 0 0 2px var(--woodD);
+  animation: cbsel 1.4s steps(1) infinite;
+}
+@keyframes cbsel {
+  50% {
+    box-shadow:
+      inset 0 0 0 3px #ffd56a,
+      inset 0 0 0 5px #fff3dc,
+      inset 0 -6px 0 var(--rc),
+      0 0 0 2px var(--woodD);
+  }
+}
+.cabin .wd-item i {
   position: absolute;
   font-style: normal;
 }
-.wd-item i.n {
+.cabin .wd-item i.n {
   top: 4px;
-  left: 5px;
-  font: 400 12px/1 var(--head);
+  left: 6px;
+  font: 400 13px/1 var(--head);
+  color: var(--woodD);
 }
-.wd-item i.new {
-  top: -2px;
-  right: -2px;
+.cabin .wd-item i.new {
+  top: 0;
+  right: 0;
   width: 0;
   height: 0;
-  border-top: 14px solid var(--pcRed);
+  border-top: 14px solid #d9463b;
   border-left: 14px solid transparent;
+  border-top-right-radius: 5px;
 }
-.wd-item i.tick {
+.cabin .wd-item i.tick {
   top: 4px;
   right: 4px;
   width: 18px;
   height: 18px;
   display: grid;
   place-items: center;
-  border-radius: 2px;
-  background: var(--pcInk);
-  color: var(--pc);
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff3dc;
   font: 700 11px/1 var(--body);
 }
-.wd-item.on {
-  background: #f3e6c4;
-}
-.wd-item.sel {
-  outline: 3px solid var(--pcRed);
-  outline-offset: 2px;
-}
-/* (a piece still to win: its shape, faint, and where it comes from) */
-.wd-item.locked {
+/* (a piece still to win: its shadow and a padlock) */
+.cabin .wd-grid .wd-item.locked {
   cursor: default;
-  background: transparent;
-  border: 2px dashed rgba(43, 52, 116, 0.35);
-  box-shadow: none;
+  background: #dcc597;
+  box-shadow: inset 0 0 0 2px #c2a172;
 }
-.wd-item.locked img {
-  filter: brightness(0) opacity(0.16);
+.cabin .wd-item.locked img {
+  filter: brightness(0) opacity(0.2);
 }
-.wd-item.locked .wd-nm {
-  font-size: 11px;
-  color: var(--muted);
+.cabin .wd-item i.lock {
+  right: 5px;
+  bottom: 5px;
 }
-.wd-empty,
-.wd-hint {
-  margin: 0;
+.cabin .wd-item i.lock .px {
+  width: 14px;
+  height: 16px;
+}
+.cabin .wd-empty {
+  margin: 8px 0;
   font: 500 13px/1.35 var(--body);
-  color: var(--muted);
+  color: #7a5a3a;
 }
 
-/* ---------- the fitting card, beside the climber ---------- */
-.wd-card {
+/* ---------- the merge bench on the board (css/wardrobe-merge.css), its spares as small tiles ---------- */
+.cabin .mg-spares {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 8px;
-  align-items: start;
 }
-.wd-card .wd-pic {
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--pcInk);
-  border-radius: 4px;
-  background: #fffaf0;
-  box-shadow: inset 0 -4px 0 var(--rc);
-  padding: 4px 4px 6px;
-}
-.wd-card h3 {
-  margin: 0 0 2px;
-  font: 400 17px/1.05 var(--head) !important;
-  letter-spacing: 0.02em !important;
-  color: var(--pcInk) !important;
-}
-.wd-card p {
-  margin: 0;
-  font: 600 11px/1.3 var(--body);
-  color: var(--muted);
-}
-.wd-card em {
-  font-style: normal;
-  color: var(--rc);
-}
-.wd-card .xbtn {
-  width: 30px;
-  height: 30px;
-}
-.wd-card .xbtn .px {
-  width: 10px;
-  height: 10px;
-}
-.wd-src {
-  margin-top: 2px !important;
-}
-.wd-note {
-  margin: 0;
-  font: 600 12px/1.3 var(--body);
-  color: var(--pcRed);
-}
-.wd-copies {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.cabin .mg-spares .wd-item {
+  position: relative;
   display: grid;
-  gap: 6px;
-}
-.wd-copies li {
-  display: grid;
+  justify-items: center;
   gap: 4px;
-  padding: 6px 0 0;
-  border-top: 2px dotted rgba(43, 52, 116, 0.3);
-  font: 600 12px/1.25 var(--body);
+  padding: 8px 4px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--parchD);
+  box-shadow:
+    inset 0 0 0 2px #b98d5c,
+    inset 0 -6px 0 var(--rc);
+  color: var(--ink);
+  cursor: pointer;
 }
-.wd-copies li span {
-  color: var(--muted);
-  font-size: 11px;
+.cabin .mg-spares .wd-item i.n {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 400 13px/1 var(--head);
+  font-style: normal;
 }
-.wardrobe .wd-copies .btn {
-  font-size: 13px !important;
-  padding: 8px 10px !important;
+.cabin .mg-spares .wd-pic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
 }
-@media (min-width: 860px) {
-  .wd-grid,
-  .mg-spares {
-    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-    gap: 10px;
-  }
-  .wd-pic {
-    width: 64px;
-    height: 64px;
-  }
-  .wd-nm {
-    font-size: 13px;
-  }
-  .wd-card {
-    grid-template-columns: 56px minmax(0, 1fr) auto;
-  }
-  .wd-card .wd-pic {
-    width: 56px;
-    height: 56px;
+.cabin .mg-spares .wd-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.cabin .mg-spares .wd-nm {
+  font: 600 11px/1.2 var(--body);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin .wd-grid .wd-item.sel {
+    animation: none;
   }
 }
