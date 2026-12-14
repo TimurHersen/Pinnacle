@@ -926,5 +926,6 @@ I18N.tr={
  "Time left:":"Kalan süre:",
  "Skip":"Geç",
  "Climb on with your gear restocked, no extra piece":"Ekipman yenilenmiş olarak, fazladan parça almadan devam et",
- "Rested at {camp}. Gear restocked.":"Mola: {camp}. Ekipman yenilendi."
+ "Rested at {camp}. Gear restocked.":"Mola: {camp}. Ekipman yenilendi.",
+ "{n}s":"{n} sn"
 };

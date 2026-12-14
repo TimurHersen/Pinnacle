@@ -1,0 +1,151 @@
+/* The climb's paper look, continued (css/climb-paper.css holds the sheet, the peak, the answers and the buttons):
+   the result banners as inked strips, and the camp, summit and prize cards' lettering in the book face. */
+/* ---------- the result banners: inked strips on the paper, the book face ---------- */
+body.ph-reveal #main .result {
+  clip-path: none !important;
+  margin: 10px 0 4px !important;
+  border-radius: 9px !important;
+  background: var(--pp-grain), #2c231f !important;
+  box-shadow:
+    inset 0 0 0 2.5px #120b07,
+    inset 0 0 0 4.5px #4a3d35,
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result.good {
+  background: var(--pp-grain), #3f7a3a !important;
+  box-shadow:
+    inset 0 0 0 2.5px #173516,
+    inset 0 0 0 4.5px rgba(200, 240, 190, 0.35),
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result.bad {
+  background: var(--pp-grain), #9a3324 !important;
+  box-shadow:
+    inset 0 0 0 2.5px #3e0f08,
+    inset 0 0 0 4.5px rgba(255, 190, 170, 0.35),
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result.warn {
+  background: var(--pp-grain), #c08a2a !important;
+  box-shadow:
+    inset 0 0 0 2.5px #4f310a,
+    inset 0 0 0 4.5px rgba(255, 233, 173, 0.4),
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result.good::after {
+  display: none;
+}
+body.ph-reveal #main .result b {
+  font: 800 20px/1.15 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #fff4dc !important;
+}
+body.ph-reveal #main .result span {
+  font: 700 14px/1.3 var(--cu-serif) !important;
+  color: rgba(255, 244, 220, 0.9) !important;
+}
+body.ph-reveal #main .qsum {
+  background: none !important;
+}
+body.ph-reveal #main .ptsgain {
+  font: 800 18px/1.2 var(--cu-serif) !important;
+  color: #8a4f12 !important;
+}
+body.ph-reveal #main .fact {
+  font: italic 600 15px/1.35 var(--cu-serif) !important;
+  color: #3a2414 !important;
+  border-left-color: rgba(58, 36, 20, 0.35) !important;
+}
+body.ph-reveal #main .qwhy,
+body.ph-reveal #main #nextBtn {
+  background: var(--pp-grain), #2c231f !important;
+  box-shadow:
+    inset 0 0 0 2.5px #120b07,
+    inset 0 0 0 4.5px #4a3d35 !important;
+  border-radius: 8px !important;
+  font: 800 16px/1 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: #f6e8c8 !important;
+}
+/* ---------- the camp and summit cards' lettering ---------- */
+body:is(.ph-camp, .ph-summit) #main .qtitle {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #1f1309 !important;
+}
+body.ph-camp #main .qsub,
+body.ph-camp #main .note {
+  font: 600 15px/1.35 var(--cu-serif) !important;
+  color: #4a2e18 !important;
+}
+body.ph-camp #main .clabel {
+  font: italic 700 15px/1.2 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: #7a4522 !important;
+}
+body.ph-camp #main .routes.bonus .route h4 {
+  font: 800 18px/1.1 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #1f1309 !important;
+}
+body.ph-camp #main .routes.bonus .route > span:not(.votes) {
+  font: 600 14px/1.25 var(--cu-serif) !important;
+  color: #4a2e18 !important;
+}
+body.ph-reveal #main .result.wait {
+  background: var(--pp-grain), #2c231f !important;
+  box-shadow:
+    inset 0 0 0 2.5px #120b07,
+    inset 0 0 0 4.5px #4a3d35,
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result,
+body.ph-reveal #main .result * {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+body.ph-reveal #main .result:is(.good, .bad, .warn, .wait) b {
+  color: #fff4dc !important;
+}
+.rcard .rc-top {
+  font: italic 700 15px/1.2 var(--cu-serif);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #7a4522;
+}
+.rcard .rc-btns .btn {
+  font: 800 18px/1 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+.rcard .rc-btns .btn.rc-bag {
+  color: #1f1309 !important;
+}
+body.ph-summit #main .goals span {
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--pp-grain), var(--pp-plaque);
+  box-shadow: inset 0 0 0 1.5px rgba(58, 36, 20, 0.55);
+  font: 700 14px/1.2 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* ---------- the notes on the card (a hint, a hook clipped, the weather): written on a slip of paper ---------- */
+body:is(.ph-answer, .ph-reveal) #main :is(.hint, .hooked, .wev) {
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: var(--pp-grain), #f6e9c9 !important;
+  box-shadow: inset 0 0 0 1.5px rgba(58, 36, 20, 0.5) !important;
+  color: #2a1a10 !important;
+  font: 600 15px/1.3 var(--cu-serif) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main :is(.hint, .hooked, .wev) b {
+  color: #8a2a1c !important;
+  font: italic 800 15px/1.3 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}

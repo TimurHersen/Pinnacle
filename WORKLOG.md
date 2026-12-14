@@ -87,6 +87,17 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the climb's cards as old paper, closer to the reference (code=210; session 2)
+Owner, comparing a frame of the video with the reference: "that almost looks like a piece of paper or a scroll ...
+what you built is more modern and 3D". New css/climb-paper.css + climb-paper-text.css, loaded last, over the question,
+result, camp, summit and prize cards: the sheet is drawn on the card's ::before (mottled grain and blotches as SVG noise,
+burnt edges, a thin ink line, torn a little by the #paperEdge SVG filter added to index.html) with a rivet in each
+corner (::after); the peak stands on a tab of the same paper; answers, Lock in, Skip, the clock and the result banners
+are flat plaques with an ink outline (no gradients or bevels); the lettering is the book face (Alegreya) throughout,
+larger, as in the picture. The clock reads "Time left: 50s" under a minute (`{n}s`, Turkish "{n} sn").
+CSS only apart from that clock text; checked answer, locked, right, wrong, split, camp, prize and summit at phone and
+desktop.
+
 ### 2026-12-14 — the "what's new" TikTok (session 2)
 The owner asked for a video of everything changed, without before footage: 90 s, 1080x1920, 12 changes each as a
 caption over real gameplay (the climbing screen, pick and lock in, Correct!, the rugged wall, camp with the cheer and

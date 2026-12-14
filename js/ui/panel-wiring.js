@@ -151,7 +151,8 @@ export function updateDynamic(t) {
   if (typeof MUSIC !== "undefined") MUSIC.tension(rem > 0 && rem <= 10 && !memberIds(t).every(i => S.answers[i]));
   if (bar) bar.style.width = Math.max(0, Math.min(100, (100 * rem) / r.dur)) + "%";
   if (txt) {
-    txt.textContent = clock(rem);
+    // (seconds as the reference shows them, "12s", under a minute; minutes and seconds above)
+    txt.textContent = rem < 60 ? tt("{n}s", { n: Math.max(0, Math.ceil(rem)) }) : clock(rem);
     txt.classList.toggle("low", rem <= 10);
   }
   if (rem > 0 && rem <= 10 && !S.answers[S.uid] && !TV()) say(tt("Ten seconds left."), "low" + r.id);
