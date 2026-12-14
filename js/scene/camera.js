@@ -26,6 +26,8 @@ function zoomPx(s) {
     kmin = Math.round(FX.pxBase * FX.dpr) - FX.zoomMax;
   return Math.max(kmin, k - s) / FX.dpr;
 }
+// the fastest the view is carried along to keep both climbers in it, px a second (a fall is about 450 at most)
+const CARRY = 1100;
 function setZoom(s, pairX) {
   const p0 = FX.px;
   FX.zoom = s;
@@ -238,6 +240,9 @@ export function updateCam(dt) {
       // (just after they were too far apart for one view, the partner is brought back in over a moment, not in a jump)
       let k = clamp(c.y, lo, hi);
       if (FX.time - (FX.apartAt ?? -9) < 1.5) k = c.y + clamp(k - c.y, -500 * dt, 500 * dt);
+      // (and never faster than a quick pan: the view carried along by a fall used to jump 50-110 px in a frame;
+      // ANIMATION_BIBLE.md "Camera")
+      else k = c.y + clamp(k - c.y, -CARRY * dt, CARRY * dt);
       if (k !== c.y) {
         c.y = k;
         c.v = 0;
@@ -247,7 +252,7 @@ export function updateCam(dt) {
         h2 = r.N.y - HEAD + (c.my - ay),
         l2 = r.N.y + FEET - (ay + ah - c.my);
       if (l2 <= h2) {
-        const k = clamp(c.y, l2, h2);
+        const k = c.y + clamp(clamp(c.y, l2, h2) - c.y, -CARRY * dt, CARRY * dt);
         if (k !== c.y) {
           c.y = k;
           c.v = 0;

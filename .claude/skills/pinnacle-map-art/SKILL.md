@@ -84,3 +84,5 @@ in front of the climbers. `?wall=classic` shows the wall without it, to compare.
 - Inpainting a rectangle repaints only lightly; blank the area first when it must change.
 - `create_image_pro_from_style` with the texture itself as style reproduces its layout almost exactly (good for a
   recolour, useless for variety).
+
+Anything in the map art that moves (weather, water, plants, parallax layers): follow the `pinnacle-animation-standard` skill and ANIMATION_BIBLE.md (§7 parallax shares, §8 environment).

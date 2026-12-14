@@ -27,6 +27,7 @@ import {
   tieOf
 } from "./climber-art.js";
 import { FX } from "./state.js";
+import { WALK_FPS } from "./moves.js";
 import { dressed, mirrorFig, wearOf } from "./dress.js";
 import { ashFrame, drawAsh } from "./ash.js";
 import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
@@ -39,6 +40,16 @@ import { LEG, POSES, SPR, pixelSprite } from "./climber-pose.js";
 // pulling and the feet stepping up) while the body slides to the next hold, and the next move runs the other half
 // with the other hand, so a run of moves loops the whole clip smoothly. Hanging still holds the frame the last
 // move ended on (a shake-out flicks to the next one); a fall flails through the arms-up frames.
+// a looping clip's frame counted from the moment the clip began (the animation standard, ANIMATION_BIBLE.md: an
+// action starts on its first frame, never part-way through a cycle picked by the clock); the same count serves the
+// drawing and the clip's sounds (rig-update.js), so a footstep falls on the frame its foot lands
+export function clipF(key, fps, n, t) {
+  if (this.clipK !== key) {
+    this.clipK = key;
+    this.clipT0 = t;
+  }
+  return Math.floor((t - this.clipT0) * fps) % n;
+}
 export function artFrame(t) {
   // jolted on the wall (the rope jerked): snapped back off the rock, arms out, for a moment before grabbing on again
   // (while a move off a ledge or a fall waits to start, the body keeps the frame it had, so it never dips first)
@@ -50,6 +61,16 @@ export function artFrame(t) {
     // snaps down and springs back; the blend eases it onto the grip after. Played as the climb clip it ran the reach
     // backwards, which read as a glitch. Its strength is unchanged: see the worklog's decisions)
     if (this.joltT != null && FX.time - this.joltT < 0.3 && this.L.art?.clips?.fall) return ["fall", 1];
+    // (carried mostly sideways across the rock, the reach back to a face further along after a fall: the climbing
+    // frames follow height and would freeze, so they hang on the rope and swing across in the dangle frames,
+    // ANIMATION_BIBLE.md §4 "On the wall")
+    const m = this.mv;
+    if (m && !this.mantling && this.L.art?.dangle) {
+      const dx = m.x1 - m.x0,
+        dy = m.y1 - m.y0;
+      if (Math.abs(dx) > 24 && Math.abs(dx) > 2 * Math.abs(dy))
+        return ["fall", CLIP_N.fall + (Math.floor(FX.time * 7) % REST_N)];
+    }
     const f = climbPhase(this.cy(), still).f;
     // (a shake-out or a fist pump, from the still grip, played through once)
     if (
@@ -105,15 +126,15 @@ export function artFrame(t) {
   ) {
     const o = FX.A && (this === FX.A.me ? FX.A.mate : FX.A.me);
     if (o && (o.mode === "climb" || o.mode === "fall") && o.N.y < this.N.y - 30)
-      return ["belay", Math.floor(t * 5 + this.ph) % CLIP_N.belay];
+      return ["belay", this.clipF("belay", 5, CLIP_N.belay, t)];
   }
-  if (this.mode === "walk") return ["walk", Math.floor(t * 13 + this.ph) % CLIP_N.walk];
+  if (this.mode === "walk") return ["walk", this.clipF("walk", this.walkFps || WALK_FPS, CLIP_N.walk, t)];
   if (this.mode === "work") {
     const k = this.workClip || "work",
       e = t - (this.workT0 ?? t);
     if (k === "raise") return ["raise", Math.min(CLIP_N.raise - 1, Math.floor(e * 7))];
     if (k === "kneel") return ["kneel", Math.floor(e * 5) % CLIP_N.kneel];
-    return ["work", Math.floor(t * 7 + this.ph) % CLIP_N.work];
+    return ["work", this.clipF("work", 7, CLIP_N.work, t)];
   }
   // a quiet moment on their feet (a look up the wall, a drink), or getting up after landing hard
   if (this.clip && this.L.art.stand) {
@@ -133,7 +154,7 @@ export function artFrame(t) {
   }
   const m = ART_POSE[this.pose];
   if (m) return m;
-  if (this.pose.startsWith("cheer")) return ["cheer", Math.floor(t * 12 + this.ph) % CLIP_N.cheer];
+  if (this.pose.startsWith("cheer")) return ["cheer", this.clipF("cheer", 12, CLIP_N.cheer, t)];
   return ["idle", Math.floor(t * 4 + this.ph) % CLIP_N.idle];
 }
 // the sprite is placed by a different point on the wall (where the climb puts the frame), in a fall and on a ledge

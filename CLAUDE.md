@@ -6,8 +6,12 @@ A two-player pixel-art quiz climb (see README.md). Before any work:
 2. Use the project skills in `.claude/skills/` instead of re-deriving things:
    `pinnacle-codebase` (where things are), `pinnacle-qa` (ready-made visual and glitch checks),
    `pinnacle-release` (commit checklist), `pinnacle-map-roads` (map progression and roads), `pinnacle-climber` (making or fixing a
-   climber with PixelLab), `pinnacle-big-review` (the full code audit) and
+   climber with PixelLab), `pinnacle-animation-standard` (how everything that moves is made and checked),
+   `pinnacle-big-review` (the full code audit) and
    `pinnacle-gameplay-review` (is the game clear and fun), both only when the owner asks.
+   **Anything that moves** (a character or clip, a bird or animal, an object, the rope, the camera, parallax, weather,
+   an effect, a reward, animated UI): load `pinnacle-animation-standard` first and follow `ANIMATION_BIBLE.md`; the owner
+   should never have to explain animation quality, pixel consistency or timing again.
 3. After committing, add a short entry to the top of the worklog's Log.
 4. The game speaks English and Turkish. Every word a player reads goes through `tt("English phrase",{slots})`
    (never `t`: much of the code calls the team `t`), and each new phrase gets its Turkish in `js/lang/tr.js`.

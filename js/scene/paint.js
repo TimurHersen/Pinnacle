@@ -5,7 +5,7 @@ import { PF } from "../ui/title.js";
 import { CHK, FX, HS, IDX_C1, IDX_C2, IDX_TOP, INK, RM, TOPY } from "./state.js";
 import { C, R0, clamp, dot, hash, pdisc, rect, smooth, sprites } from "./pixels.js";
 import { drawCloud, drawSky } from "./backdrop.js";
-import { ART, TENT_UP, drawValley } from "./art.js";
+import { ART, PAR, TENT_UP, drawValley, parX } from "./art.js";
 import { CHK_X0, LEDGE_TIP, campDX, chunk, chunkKey, chunkRange, paintChunkGen, rockEdge, uOf } from "./cliff.js";
 import { holdXY, idxOf } from "./route.js";
 import { ropeTones } from "./rope.js";
@@ -352,8 +352,10 @@ export function paintView(t, c, ox0, w, h, pane) {
   // drifting clouds stay in the open sky (over the backdrop, only above its peaks)
   const cloudMax = h * 0.7;
   for (let k = 0; k < 6; k++) {
-    const cx = R0(((hash(k, 1) * w * 1.6 + t * (1.2 + hash(k, 3) * 1.5)) % (w * 1.6)) - w * 0.3),
-      cy = R0(h * (0.08 + hash(k, 4) * 0.3) + climb * 0.03);
+    const span = w * 1.6,
+      at = hash(k, 1) * span + t * (1.2 + hash(k, 3) * 1.5) + parX(PAR.clouds),
+      cx = R0((((at % span) + span) % span) - w * 0.3),
+      cy = R0(h * (0.08 + hash(k, 4) * 0.3) + climb * 0.08);
     if (cy < cloudMax) drawCloud(g, cx, cy, 0.8 + hash(k, 2) * 0.6, k);
   }
   if (!art)

@@ -35,3 +35,5 @@ In a game frame: `FX` (scene state: `FX.A.me/mate` rigs, `FX.rope`, `FX.pins`, `
 state, `S.team`), `DIR` (sequence queue). `test.html` controls: `#goPitch`, `[data-force=both|jerkL|jerkB|wrong|time]`,
 `#withHook`, `[data-size=phone]`, `[data-view=p1]`, and the scene lab `[data-lab=".25"|pause]`, `#labStep`.
 Set `S.tipsOff=true` and click `.cskip` so first-climb tips don't cover the scene.
+
+Judging an animation: the checklist is ANIMATION_BIBLE.md §12 (skill `pinnacle-animation-standard`); sprite frames: `python3 tools/anim/frames.py <frames> --loop [--ground] [--ref <comparable>]`. Jump flags now also say which move was under way (`mv dx,dy in Ns`).

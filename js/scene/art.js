@@ -338,12 +338,22 @@ function valleyY(h, climb) {
     span = -TOPY + 80;
   return R0(Math.min(0, foot - V + (clamp(climb, 0, span) / span) * (V - foot)));
 }
+// the scene's depth, as shares of the camera's movement across (ANIMATION_BIBLE.md "Parallax"): the far valley
+// painting slides a quarter as far as the wall, the clouds in front of its peaks a little more, the wall and the
+// climbers the whole way. (Until 2026-12-14 the valley slid as far as the wall and the clouds not at all, so a pan
+// along the cliff moved the distant mountains with the rock.) Measured from where the view first stood, so the
+// painting keeps its place in the picture.
+export const PAR = { valley: 0.25, clouds: 0.35 };
+export function parX(k) {
+  if (FX.oxRef == null) FX.oxRef = FX.ox;
+  return FX.oxRef + (FX.ox - FX.oxRef) * k;
+}
 // the backdrop sinks slowly as the team climbs, with its own sky colour above it and mirrored copies either side
 // when the view is wider than the picture; the lake sits in the open air left of the cliff
 export function drawValley(g, w, h, climb) {
   const V = ART.valley,
     y = valleyY(h, climb),
-    x0 = R0(FX.ox - V.width * 0.6);
+    x0 = R0(parX(PAR.valley) - V.width * 0.6);
   rect(g, 0, 0, w, Math.max(0, y), ART.sky);
   if (y + V.height < h) rect(g, 0, y + V.height, w, h - y - V.height, ART.valleyFoot);
   // (as many copies as cover the whole view, however wide: on the big screen the view is far wider than five copies

@@ -81,3 +81,5 @@ A whole climber: about 80-90 generations once the reference is approved.
 `art/tools/climber-skeleton.py` (the run), `art/tools/climber-check.py` (the check), `art/tools/px.py` (PixelLab MCP
 client: `call`, `skeleton`, `images`, `durl`; the key comes from the network proxy, never in files),
 `art/reference/` (approved references).
+
+Animation quality (frame counts, timing, placement, checks): follow the `pinnacle-animation-standard` skill and ANIMATION_BIBLE.md; check new frames with `python3 tools/anim/frames.py <frames> --loop --ground --ref assets/climbers/<base>/<clip>`.

@@ -1,5 +1,5 @@
 import { update } from "./rig-update.js";
-import { artFrame, blit, draw } from "./rig-draw.js";
+import { artFrame, blit, clipF, draw } from "./rig-draw.js";
 import { FX } from "./state.js";
 import {
   CYC_H,
@@ -13,7 +13,7 @@ import {
   climbPhase
 } from "./climber-art.js";
 import { HANG, LEG, POSES } from "./climber-pose.js";
-import { WALK } from "./moves.js";
+import { WALK, WALK_STEP } from "./moves.js";
 export class Rig {
   constructor(L, hold, rest) {
     this.L = L;
@@ -303,6 +303,7 @@ export class Rig {
   // (sitting down to wait, they get to their feet first: the walk starts once they're up, and the time returned
   // covers both)
   walkTo(x, speed = WALK) {
+    this.walkFps = speed / WALK_STEP;
     const d = Math.abs(x - this.N.x) / speed;
     if (d < 0.05) {
       if (this.mode !== "walk") this.mode = "stand";
@@ -408,5 +409,5 @@ export class Rig {
   }
 }
 // Rig's methods that live in their own files (rig-update.js, rig-draw.js), put on the prototype as the class's own would be
-for (const f of [update, artFrame, blit, draw])
+for (const f of [update, artFrame, blit, clipF, draw])
   Object.defineProperty(Rig.prototype, f.name, { value: f, writable: true, configurable: true });

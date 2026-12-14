@@ -17,7 +17,13 @@ import { caption, title } from "./overlays.js";
 // the time for each move up or down the wall (one hold): one steady pace for every climb, however long, in every
 // mode, so each reach, step and pull reads, and a climber never hurries
 // (and on the ground and on ledges, a brisk walk)
-export const WALK = 46;
+// walking on a ledge: the pace and the walk clip's frame rate go together, so a planted boot stays put on the
+// ground (its six frames carry the body about 6 px a frame: 9 frames a second is 54 px a second; it was 13 at 46,
+// and the feet slid forward under the body). A slower walk (40, 48) plays the clip slower in proportion (Rig.walkTo
+// sets walkFps). See ANIMATION_BIBLE.md, "Locomotion".
+export const WALK = 54,
+  WALK_STEP = 6, // (ground the walk clip covers per frame, measured on its six frames)
+  WALK_FPS = WALK / WALK_STEP;
 // (a move from one hold to the next: the climb clip's frames go by every 2 px of it, eight to a hold, so at 533 ms a hold
 // each frame stays exactly four screen refreshes at 60 Hz (eight at 120). At 650 ms a frame lasted 81 ms, which no
 // whole number of refreshes makes: frames showed for 67, 83 or 100 ms in turn and the climb looked out of step.)
@@ -453,6 +459,9 @@ export async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
       )
         return false;
       if (!(await wait(160, ch))) return false;
+      // (and the swing itself brings them to the rock before they reach for it: a reach started while still out on
+      // the rope glided the body up to 120 px sideways in a climbing pose, ANIMATION_BIBLE.md "Anticipation")
+      for (let i = 0; i < 30 && Math.abs(r.N.x - F.wall) > 10; i++) if (!(await wait(40, ch))) return false;
     }
   }
   // (the reach back to the holds takes as long as the distance asks, at about a climber's own pace: a fixed time
@@ -460,7 +469,7 @@ export async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
   {
     const i = clamp(Math.round(-(r.N.y + HANG[1]) / HS), 2, IDX_TOP - 1),
       p = r.hangAt(i),
-      d = clamp(Math.hypot(p.x - r.N.x, p.y - r.N.y) / 70, 0.42, 0.9);
+      d = clamp(Math.hypot(p.x - r.N.x, p.y - r.N.y) / 70, 0.42, 1.4);
     r.reachFrom(i, d);
     if (!(await wait(d * 1000 + (hook ? 40 : 220), ch))) return false;
   }

@@ -87,6 +87,27 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the animation standard: audit, ANIMATION_BIBLE.md, the pinnacle-animation-standard skill, fixes (code=213; session 2)
+Owner's brief "global animation system, animation redesign & reusable AI skill".
+- **Audit** (ANIMATION_BIBLE.md §13), measured with tools/qa (play.js monitor over seeded runs at phone and desktop,
+  capture.js sheets, per-frame camera logs) and the sprite sets. Found: the walk slid its feet (13 fps at 46 px/s);
+  walk/work/belay/cheer started mid-cycle (frame from the shared clock); the reach back after a fall past a camp slid
+  ~125 px sideways in a frozen climbing frame; the camera's keep-in-view carry jumped 50-110 px a frame in falls; the
+  valley slid across as fast as the wall (no depth) while clouds didn't move across at all.
+- **Fixed**: WALK 54 px/s with the clip at speed ÷ 6 px a frame (walkFps per walk); `Rig.clipF` starts action clips on
+  frame 0 (draw and sounds); a mostly-sideways move on the wall shows the dangle frames (swinging across on the rope),
+  long traverses up to 1.4 s, and the reach waits for a swing toward the rock; camera carry ≤ `CARRY` 1100 px/s;
+  parallax across `PAR` (valley 0.25, clouds 0.35, art.js `parX`), clouds a little more depth up/down.
+- **The standard**: ANIMATION_BIBLE.md (principles, tempo bands, pixel rules, characters, rope, camera, parallax,
+  environment, effects, UI motion, the PixelLab workflow, the QC checklist, the audit); the project skill
+  `.claude/skills/pinnacle-animation-standard` (procedure, numbers, never-list); CLAUDE.md now sends any work on
+  something that moves to it; pinnacle-climber, pinnacle-map-art and pinnacle-qa point to it.
+- **Tools**: tools/anim/frames.py checks a clip's frames (canvas, hard edges, ground drift, duplicates, loop seam,
+  colours, and against a comparable clip: size, density, palette, outline); the frame monitor's jump flags now say
+  which move was under way.
+- Left as known (bible §13): camp kneel/work/raise middle shifts (would need new in-between frames for every
+  climber), the strong rope jerk (decision), zoom steps (crisp pixels, eased by a CSS scale).
+
 ### 2026-12-14 — no "SUMMIT!" title over the middle any more (code=212; session 2)
 Watching the summit in a recording, the old centre title "SUMMIT!" with its height (moves.js arrive) still came up
 over the new banner. At the summit arrive() now only plays its sound and the cheer; the golden banner (runSummit) is

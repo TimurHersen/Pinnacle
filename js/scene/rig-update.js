@@ -2,7 +2,7 @@ import { FX, RM } from "./state.js";
 import { sfx } from "../audio/sfx.js";
 import { grit, pebbles, puff } from "./effects.js";
 import { LEG } from "./climber-pose.js";
-import { caught } from "./moves.js";
+import { WALK_FPS, caught } from "./moves.js";
 import { clamp, lerp } from "./pixels.js";
 import { CLIP_N, REST_MS, SIT_AFTER, SIT_DOWN, SIT_UP, STAND_MS, climbGrip, climbPhase } from "./climber-art.js";
 /* Rig.update: a climber's physics each frame (`this` is the rig; js/scene/rig.js puts it on the class): the move
@@ -119,7 +119,7 @@ export function update(dt) {
     let f = -1,
       k = "";
     if (this.mode === "walk") {
-      f = Math.floor(t * 13 + this.ph) % CLIP_N.walk;
+      f = this.clipF("walk", this.walkFps || WALK_FPS, CLIP_N.walk, t);
       k = f === 0 || f === 3 ? "step" : "";
     } else if (this.mode === "climb" && !this.mantling) {
       // (the cycle is lined up with the hold before its phase is read, as the drawing does, so the first sound of a
@@ -129,7 +129,7 @@ export function update(dt) {
       f = climbPhase(this.cy(), still).f;
       k = f % 6 === 3 ? "scuff" : f % 6 === 1 ? "grab" : "";
     } else if (this.mode === "work" && (this.workClip || "work") === "work") {
-      f = Math.floor(t * 7 + this.ph) % CLIP_N.work;
+      f = this.clipF("work", 7, CLIP_N.work, t);
       k = f === 3 ? "hammer" : "";
     }
     if (f !== this.sndF) {
