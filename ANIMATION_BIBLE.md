@@ -258,6 +258,10 @@ Found and fixed:
    across at all. Now valley 0.25, clouds 0.35, matching the depth they already had up and down. (js/scene/art.js,
    paint.js)
 
+Measured after the fixes (the same four seeded play.js runs, phone and desktop): jump flags on the wall 16 → 0;
+the largest camera move in a frame 110 → 55 px (now the speed limit over the slow frames of a headless browser);
+all flags other than "off screen" 130 → 102, the rest being the known camp transitions below; no errors.
+
 Known and left (with the reason):
 - Kneel / work / raise at camp are placed by the body's middle (they have no standing boots), so the monitor flags
   20-28 px middle shifts as a climber kneels or rises; on screen the body crouches and the blend eases it. A smoother
