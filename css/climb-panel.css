@@ -1,0 +1,378 @@
+/* The climb's question and result card (js/ui/panels.js answerView, revealView), the owner's climbing UI redesign,
+   2026-12-14: a parchment card you act on, over the scene (which stays as it is: no fade over it any more), its
+   keyline gold; the question in navy ink, the answers as tactile parchment buttons with a lettered badge, the one
+   chosen in gold; the clock a small navy chip; the gear in a row of slots; Lock in printed solid. After the answers,
+   a banner: green "right", red "wrong", amber when the rope or a hook decides it, dropping in. Overrides the older
+   look in css/altimeter.css (white lettering on a dark fade), so it is loaded after it. Tokens: css/climb-hud.css. */
+body:is(.ph-answer, .ph-reveal) #main.game2 {
+  background: none !important;
+  padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:is(.ph-answer, .ph-reveal) #main.game2 {
+    width: min(470px, 40vw);
+    padding: 16px 18px 18px 0 !important;
+    gap: 12px;
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main.game2 > .panel {
+  position: relative;
+  padding: 14px 16px 14px !important;
+  border-radius: 8px !important;
+  background: var(--cu-parch) !important;
+  color: var(--cu-ink) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-goldD),
+    inset 0 0 0 5px var(--cu-parch),
+    inset 0 0 0 6px rgba(181, 116, 28, 0.45),
+    0 5px 0 rgba(8, 10, 24, 0.45),
+    0 12px 24px rgba(8, 10, 24, 0.3) !important;
+}
+/* (the small picture of the mountain in the card's corner: not on the parchment, the scene shows it) */
+body:is(.ph-answer, .ph-reveal) #main.game2 .qart {
+  display: none !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a33a2e !important;
+  font: 400 11px/1.2 var(--head) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+body:is(.ph-answer, .ph-reveal) #main .qhead .role {
+  border-color: rgba(43, 52, 116, 0.4) !important;
+  color: var(--cu-ink) !important;
+}
+/* the clock: a navy chip with an hourglass, red in the last ten seconds */
+body.ph-answer #main .qtime {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 3px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  font: 400 14px/1 var(--head) !important;
+  letter-spacing: 0.06em !important;
+}
+body.ph-answer #main .qtime:not(:empty)::before {
+  content: "";
+  width: 8px;
+  height: 11px;
+  background: var(--cu-gold);
+  clip-path: polygon(0 0, 100% 0, 100% 12%, 62% 50%, 100% 88%, 100% 100%, 0 100%, 0 88%, 38% 50%, 0 12%);
+}
+body.ph-answer #main .qtime.low {
+  background: var(--cu-red) !important;
+  animation: cqlow 1s steps(1) infinite;
+}
+@keyframes cqlow {
+  50% {
+    background: #a32c24;
+  }
+}
+body.ph-answer #main .timer {
+  height: 4px !important;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: rgba(43, 52, 116, 0.15) !important;
+  overflow: hidden;
+}
+body.ph-answer #main .timer i {
+  background: var(--cu-gold) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qtext {
+  margin: 6px 0 10px;
+  color: var(--cu-ink) !important;
+  text-shadow: none !important;
+  font-weight: 700;
+}
+
+/* ---------- the answers: tactile parchment buttons ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qopts {
+  gap: 7px;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt {
+  position: relative;
+  min-height: 42px;
+  padding: 5px 10px 6px 6px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #fbf3df !important;
+  color: var(--cu-ink) !important;
+  box-shadow:
+    inset 0 0 0 2px #b98d5c,
+    inset 0 -4px 0 rgba(185, 141, 92, 0.35),
+    0 3px 0 rgba(59, 28, 22, 0.22) !important;
+  text-align: left;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt b {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  /* (in the body font: the head font's B reads as a 3 this small) */
+  font: 800 14px/1 var(--body);
+}
+@media (hover: hover) {
+  body.ph-answer #main .qopt:not(:disabled):not(.sel):hover {
+    background: #fff8e8 !important;
+    box-shadow:
+      inset 0 0 0 2px var(--cu-goldD),
+      inset 0 -4px 0 rgba(185, 141, 92, 0.35),
+      0 3px 0 rgba(59, 28, 22, 0.22) !important;
+  }
+}
+body.ph-answer #main .qopt:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 2px #b98d5c,
+    0 1px 0 rgba(59, 28, 22, 0.22) !important;
+}
+/* (the one chosen: gold, its badge dark, a little pop) */
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
+  background: var(--cu-gold) !important;
+  color: #2a1a04 !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-goldD),
+    inset 0 -4px 0 rgba(120, 70, 10, 0.35),
+    0 3px 0 rgba(59, 28, 22, 0.3) !important;
+  animation: cqsel 0.18s steps(3) both;
+}
+@keyframes cqsel {
+  0% {
+    transform: scale(0.97);
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel b {
+  background: #2a1a04 !important;
+  color: var(--cu-gold) !important;
+}
+/* (locked in: the others fade back, the chosen one stays) */
+body.ph-answer #main .qopt:disabled:not(.sel) {
+  opacity: 0.55;
+}
+body.ph-answer #main .qopt.cut {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+body.ph-reveal #main .qopt.right {
+  background: #d9f0d6 !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-green),
+    inset 0 -4px 0 rgba(63, 158, 90, 0.35) !important;
+}
+body.ph-reveal #main .qopt.right b {
+  background: var(--cu-green) !important;
+}
+body.ph-reveal #main .qopt.wrong {
+  background: #f6dcd6 !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-red),
+    inset 0 -4px 0 rgba(217, 70, 59, 0.3) !important;
+}
+body.ph-reveal #main .qopt.wrong b {
+  background: var(--cu-red) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt em {
+  margin-left: auto;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  border-radius: 3px;
+}
+
+/* ---------- the gear, Lock in, the partner ---------- */
+body.ph-answer #main .qfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+body.ph-answer #main .gbtn {
+  color: var(--cu-ink) !important;
+  border-radius: 5px !important;
+}
+body.ph-answer #main .gbtn span {
+  color: var(--cu-ink) !important;
+}
+body.ph-answer #main .gbtn:disabled {
+  opacity: 0.45;
+}
+body.ph-answer #main #lockBtn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 6px !important;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 3px 0 rgba(8, 10, 24, 0.35) !important;
+  font: 400 17px/1 var(--head) !important;
+  letter-spacing: 0.14em !important;
+}
+body.ph-answer #main #lockBtn:not(:disabled) {
+  background: var(--cu-red) !important;
+}
+body.ph-answer #main #lockBtn:disabled {
+  background: rgba(43, 52, 116, 0.25) !important;
+  color: rgba(43, 52, 116, 0.6) !important;
+}
+body.ph-answer #main .wait {
+  flex: 1;
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--cu-gold) !important;
+  color: #2a1a04 !important;
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.ph-answer #main #partnerTxt {
+  flex-basis: 100%;
+  margin: 0;
+  color: #6a4a2a !important;
+  font: 600 12px/1.3 var(--body);
+}
+body:is(.ph-answer, .ph-reveal) #main .hint,
+body:is(.ph-answer, .ph-reveal) #main .hooked,
+body:is(.ph-answer, .ph-reveal) #main .wev {
+  background: #fbf3df !important;
+  border-left: 3px solid var(--cu-goldD) !important;
+  color: var(--cu-ink) !important;
+  border-radius: 3px;
+}
+body:is(.ph-answer, .ph-reveal) #main .note,
+body:is(.ph-answer, .ph-reveal) #main .qsub {
+  color: #6a4a2a !important;
+}
+
+/* ---------- the count before the clock ---------- */
+body.ph-answer #main .getready .qtitle {
+  color: var(--cu-ink) !important;
+}
+body.ph-answer #main .getready .count {
+  color: var(--cu-red) !important;
+}
+
+/* ---------- after the answers: a banner ---------- */
+body.ph-reveal #main .result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px -4px 4px;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 4px;
+  color: #fff !important;
+  background: var(--cu-ink) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%);
+  animation: cqbanner 0.32s steps(4) both;
+}
+@keyframes cqbanner {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+body.ph-reveal #main .result.good {
+  background: linear-gradient(var(--cu-green), #2f7e46) !important;
+}
+body.ph-reveal #main .result.bad {
+  background: linear-gradient(var(--cu-red), #a8342b) !important;
+  animation:
+    cqbanner 0.32s steps(4) both,
+    chshake 0.36s steps(6) 0.32s both;
+}
+body.ph-reveal #main .result.warn {
+  background: linear-gradient(var(--cu-gold), var(--cu-goldD)) !important;
+}
+body.ph-reveal #main .result.wait {
+  background: var(--cu-ink) !important;
+}
+body.ph-reveal #main .result .px {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+body.ph-reveal #main .result b {
+  display: block;
+  color: #fff !important;
+  font: 400 19px/1.1 var(--head) !important;
+  letter-spacing: 0.04em;
+}
+body.ph-reveal #main .result span {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font: 600 12px/1.3 var(--body);
+}
+/* (a right answer: a glint runs across the banner, once) */
+body.ph-reveal #main .result.good::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 240, 180, 0.55) 50%, transparent 65%) -100% 0 / 200%
+    100% no-repeat;
+  animation: cqglint 0.7s steps(7) 0.3s both;
+}
+@keyframes cqglint {
+  to {
+    background-position: 200% 0;
+  }
+}
+body.ph-reveal #main .ptsgain {
+  color: var(--cu-goldD) !important;
+  font: 400 15px/1.2 var(--head);
+}
+body.ph-reveal #main .fact {
+  color: #4a3a5a !important;
+  border-left: 3px solid rgba(43, 52, 116, 0.3) !important;
+}
+body.ph-reveal #main .qsum {
+  background: #fbf3df !important;
+  border-radius: 5px;
+  color: var(--cu-ink) !important;
+}
+body.ph-reveal #main .qsum * {
+  color: var(--cu-ink);
+}
+body.ph-reveal #main .qsum em.good {
+  background: var(--cu-green) !important;
+  color: #fff !important;
+}
+body.ph-reveal #main .qsum em.bad {
+  background: var(--cu-red) !important;
+  color: #fff !important;
+}
+body.ph-reveal #main .qwhy {
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  border-radius: 4px !important;
+}
+body.ph-reveal #main .qwhy * {
+  color: var(--cu-cream) !important;
+}
+body.ph-reveal #main .autonext {
+  color: #6a4a2a;
+}
+body.ph-reveal #main .actions .btn {
+  border-radius: 6px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.ph-answer, .ph-reveal) #main * {
+    animation: none !important;
+  }
+}

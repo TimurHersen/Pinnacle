@@ -1,6 +1,6 @@
 import { LANG, tt, upper } from "../core/i18n.js";
 import { ALT, FORKS, MAPS } from "../data/content.js";
-import { S, esc, fmt, memberIds, nameOf, toast } from "../core/base.js";
+import { S, asset, esc, fmt, memberIds, nameOf, toast } from "../core/base.js";
 import { GOALS, MT, ascentStars, fmtDur, goalsOf, mAlt, needsChoice, stageTiers } from "../rules/route.js";
 import { BONUS } from "../rules/actions.js";
 import { TV } from "./lobby.js";
@@ -32,7 +32,7 @@ export function campView(t) {
       .map(i => esc(nameOf(i)))
       .join(", ") || "&nbsp;";
   const bonus = k =>
-    `<button class="route ${my.bonus === k ? "sel" : ""}" data-part="bonus" data-k="${k}"><h4>${BONUS[k].name}</h4><span>${BONUS[k].desc}</span><span class="votes">${who("bonus", k)}</span></button>`;
+    `<button class="route ${my.bonus === k ? "sel" : ""}" data-part="bonus" data-k="${k}"><i class="gslot"><img class="gimg" src="${asset(`assets/ui/gear-${k === "scout" ? "hint" : k}.png`)}" alt=""></i><h4>${BONUS[k].name}</h4><span>${BONUS[k].desc}</span><span class="votes">${who("bonus", k)}</span></button>`;
   const ready = !!my.bonus,
     n = stageTiers(t.exp, s + 1, "A").length;
   return frameQ(

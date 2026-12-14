@@ -8,6 +8,8 @@ import { TV } from "./lobby.js";
 import { ICON } from "./icons.js";
 import { panelArt, pitchLabel, ptag, tierMarks } from "./render.js";
 import { reportHtml } from "./report.js";
+import { teamStatusHtml } from "./climb-hud.js";
+import { showFeedback } from "./climb-feedback.js";
 import { LS } from "../core/store.js";
 import { roundPts, summitPts } from "../rules/points.js";
 import { RM } from "../scene/state.js";
@@ -162,11 +164,12 @@ export function answerView(t, mine) {
       : "";
   return frameQ(
     t,
-    `<div class="qhead"><span>${pitchLabel(e, pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}<span class="qtime" id="qtime"></span></div>
+    `<div class="qhead"><span>${pitchLabel(e, pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}</div>
    <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>
+   <div class="cq-time"><span>${tt("Time left:")}</span> <span class="qtime" id="qtime"></span></div>
    ${ev}${hint}${hooked}${tight}
    <div class="qfoot">${gear}${mine ? `<div class="wait">${tt("Locked in:")} <strong>${mine.choice == null ? tt("no answer") : LETTERS[mine.choice]}</strong></div>` : `<button class="btn rope" id="lockBtn" ${sel == null ? "disabled" : ""}>${tt("Lock in")}</button>`}<span class="note" id="partnerTxt"></span></div>
-   <div class="timer"><i id="timerBar"></i></div>`
+   <div class="timer"><i id="timerBar"></i></div><div class="cq-team" id="cqTeam">${teamStatusHtml(t)}</div>`
   );
 }
 // how a round went for one climber, in words: [tone, icon, headline, detail]
@@ -314,6 +317,7 @@ export function revealView(t) {
       "reveal" + r.id,
       true
     );
+  if (!sus) showFeedback(r.id, oc, mine);
   // (a phone's folded strip: your pick if it was wrong, the right answer, and the button that opens the whole card)
   const my = picks[S.uid],
     ri = o.right,
@@ -328,6 +332,7 @@ export function revealView(t) {
    ${other ? `<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${them(other[2])}</p>` : ""}
    ${q.x ? `<p class="fact">${esc(q.x)}</p>` : ""}
    ${reportHtml(r.qid)}
+   <div class="cq-team">${teamStatusHtml(t)}</div>
    <div class="actions">${atCamp ? `<button class="btn rope" id="nextBtn">${tt("Make camp")}</button>` : atTop ? `<button class="btn rope" id="nextBtn">${tt("Stand on top")}</button>` : `<span class="autonext">${tt("Next question")}<span id="nextIn"></span></span>${canAnchor ? `<button class="btn ghost" id="anchorBtn" title="${tt("A fall without a hook will drop you no lower than this")}">${tt("Place anchor ({n} left)", { n: e.anchors })}</button>` : ""}`}</div>`
   );
 }

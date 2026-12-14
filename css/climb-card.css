@@ -1,0 +1,405 @@
+/* The question card laid out like the owner's reference pictures (2026-12-14), over css/climb-panel.css's parchment:
+   a snowy peak standing up out of the card's top edge, the question large and centred in a book face over a thin rule,
+   the answers one under another as plain parchment plaques with their words centred (the letter stays for screen
+   readers and the keys, out of sight), the chosen one gold with a ▶ pointing at it, the clock a dark bar "⧗ Time left:
+   0:12" under them; under the card the two climbers' status cards ("✓ Answered!", "⏱ Waiting…") and on a desktop
+   the keys bar along the bottom (js/ui/climb-keys.js). */
+:root {
+  --cu-serif: "Alegreya", Georgia, "Times New Roman", serif;
+  /* (the peak: rock with a snow cap, outlined dark, drawn in pixels) */
+  --cu-peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22' shape-rendering='crispEdges'%3E%3Cpath d='M0 22 18 0 36 22Z' fill='%232a1a10'/%3E%3Cpath d='M3 20.5 18 3 33 20.5Z' fill='%236b6380'/%3E%3Cpath d='M18 3 33 20.5H18Z' fill='%234a4260'/%3E%3Cpath d='M18 3 12 10 14.5 9 16.5 11.5 18.5 9 20.5 11 24 10.5Z' fill='%23f6f2ea'/%3E%3Cpath d='M18 3 24 10.5 20.5 11 18.5 9Z' fill='%23cfd2e6'/%3E%3C/svg%3E");
+}
+body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2 > .panel {
+  box-shadow:
+    inset 0 0 0 3px #5a3a1e,
+    inset 0 0 0 6px var(--cu-parch),
+    inset 0 0 0 7px rgba(138, 90, 38, 0.45),
+    0 5px 0 rgba(8, 10, 24, 0.45),
+    0 12px 24px rgba(8, 10, 24, 0.3) !important;
+  background:
+    radial-gradient(ellipse at 50% 0, #fbf0d4, transparent 70%), linear-gradient(var(--cu-parch), #ead6a8) !important;
+  padding-top: 26px !important;
+}
+/* ---------- the peak: the card's first neighbour in #main, pulled down over its top edge (in the card itself it
+   would be clipped, as a desktop card scrolls) ---------- */
+body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2::before {
+  content: "";
+  position: relative;
+  z-index: 3;
+  flex: none;
+  align-self: center;
+  width: 72px;
+  height: 44px;
+  margin: 0 auto -24px;
+  background: var(--cu-peak) center / contain no-repeat;
+  filter: drop-shadow(0 3px 0 rgba(8, 10, 24, 0.35));
+}
+body.qfold #main.game2::before {
+  display: none;
+}
+body:is(.ph-answer, .ph-reveal) #main .qhead {
+  justify-content: center;
+  text-align: center;
+}
+/* ---------- the question: large, centred, in a book face, a thin rule under it ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qtext {
+  margin: 6px 0 12px !important;
+  padding: 0 6px 12px !important;
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid rgba(138, 90, 38, 0.25) !important;
+  text-align: center;
+  color: #2a1a10 !important;
+  font: 800 24px/1.2 var(--cu-serif) !important;
+}
+/* ---------- the answers: plaques, words centred, the chosen one gold with a pointer ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qopts {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+  padding: 0 4px 0 22px;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt {
+  justify-content: center;
+  min-height: 44px !important;
+  padding: 6px 14px 7px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(#fbf1dc, #f1e0bb) !important;
+  color: #2a1a10 !important;
+  box-shadow:
+    inset 0 0 0 2px #6b4a2a,
+    inset 0 0 0 4px #fdf6e6,
+    inset 0 -6px 0 rgba(150, 105, 55, 0.25),
+    0 3px 0 rgba(59, 28, 22, 0.35) !important;
+  text-align: center;
+  font: 700 19px/1.15 var(--cu-serif) !important;
+}
+/* (the letter: kept for the keys and screen readers, out of sight) */
+body:is(.ph-answer, .ph-reveal) #main .qopt > b {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt > span {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* (who picked it, after the answers: tags on the plaque's right) */
+body.ph-reveal #main .qopt em {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+body.ph-reveal #main .qopt em + em {
+  right: 42px;
+}
+@media (hover: hover) {
+  body.ph-answer #main .qopt:not(:disabled):not(.sel):hover {
+    background: linear-gradient(#fff7e6, #f6e8c8) !important;
+    box-shadow:
+      inset 0 0 0 2px #8a5a26,
+      inset 0 0 0 4px #fffaf0,
+      inset 0 -6px 0 rgba(150, 105, 55, 0.25),
+      0 3px 0 rgba(59, 28, 22, 0.35) !important;
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
+  background: linear-gradient(#ffe39a, #f6bf4a) !important;
+  color: #2a1a04 !important;
+  box-shadow:
+    inset 0 0 0 2px #a8641a,
+    inset 0 0 0 4px #fff0c2,
+    inset 0 -6px 0 rgba(168, 100, 26, 0.35),
+    0 3px 0 rgba(59, 28, 22, 0.35),
+    0 0 10px rgba(255, 200, 80, 0.55) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  width: 14px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: linear-gradient(#ffd770, #e89a26);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(1px 1px 0 #5a3a1e);
+  animation: cqpoint 0.8s steps(2) infinite;
+}
+@keyframes cqpoint {
+  50% {
+    transform: translate(3px, -50%);
+  }
+}
+body.ph-reveal #main .qopt.right {
+  background: linear-gradient(#e3f4dc, #c4e6b8) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-green),
+    inset 0 0 0 4px #f0faec,
+    0 3px 0 rgba(59, 28, 22, 0.3) !important;
+}
+body.ph-reveal #main .qopt.wrong {
+  background: linear-gradient(#f8e0da, #ecc4bb) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-red),
+    inset 0 0 0 4px #fcefeb,
+    0 3px 0 rgba(59, 28, 22, 0.3) !important;
+}
+/* ---------- the clock: a dark bar under the answers ---------- */
+body:is(.ph-answer, .ph-reveal) #main .cq-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 4px 0 22px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: linear-gradient(#3a2e2a, #241a18);
+  box-shadow:
+    inset 0 0 0 2px #120c0a,
+    inset 0 1px 0 3px rgba(255, 255, 255, 0.06),
+    0 3px 0 rgba(8, 10, 24, 0.35);
+  color: #fbf1dc;
+  font: 700 18px/1 var(--cu-serif);
+}
+body.ph-reveal #main .cq-time {
+  display: none;
+}
+body.ph-answer #main .cq-time::before {
+  content: "";
+  width: 14px;
+  height: 20px;
+  background: linear-gradient(#f6f2ea 0 18%, #e8b44a 18% 45%, #f6f2ea 45% 55%, #e8b44a 55% 82%, #f6f2ea 82%);
+  clip-path: polygon(0 0, 100% 0, 100% 12%, 62% 50%, 100% 88%, 100% 100%, 0 100%, 0 88%, 38% 50%, 0 12%);
+}
+body.ph-answer #main .cq-time .qtime {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  animation: none !important;
+}
+body.ph-answer #main .cq-time:has(.qtime.low) {
+  background: linear-gradient(#b8352b, #7e2019);
+  animation: cqlow 1s steps(1) infinite;
+}
+body.ph-answer #main .cq-time:has(.qtime:empty) {
+  display: none;
+}
+/* (the result's buttons stay pinned to the card's foot as it scrolls: on the parchment, so the text under them
+   doesn't show through) */
+body.ph-reveal #main .actions {
+  background: linear-gradient(rgba(234, 214, 168, 0), #ead6a8 10px) !important;
+}
+/* (the thin line the clock used to be: the bar says it now) */
+body.ph-answer #main .timer {
+  display: none !important;
+}
+/* ---------- the two climbers under the question ---------- */
+body:is(.ph-answer, .ph-reveal) #main .cq-team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px -4px 0;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-team:empty {
+  display: none;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: linear-gradient(#2b3270, #1a1f4c);
+  box-shadow:
+    inset 0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px rgba(242, 178, 51, 0.35),
+    0 3px 0 rgba(8, 10, 24, 0.35);
+  color: var(--cu-cream);
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl .port {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background: #4479c6;
+  box-shadow: 0 0 0 2px var(--cu-gold);
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl > div {
+  min-width: 0;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl b {
+  display: block;
+  overflow: hidden;
+  color: var(--cu-cream) !important;
+  font: 400 14px/1.1 var(--head);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: rgba(255, 243, 220, 0.75) !important;
+  font: 700 12px/1.1 var(--body);
+  white-space: nowrap;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl span i {
+  font-style: normal;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-locked, .st-right) span {
+  color: #8ee39f !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
+  color: #ff9a8c !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl.st-think span i {
+  display: inline-block;
+  animation: cqturn 1.6s steps(4) infinite;
+}
+@keyframes cqturn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* (on a desktop, after the answers, the HUD's cards and the ribbon say how each climber did: the card keeps its room
+   for the result) */
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (and while answering too: the card is tall with the clock bar, and the HUD's cards top left say the same) */
+  body:is(.ph-answer, .ph-reveal) #main .cq-team {
+    display: none;
+  }
+  /* (one line each: the card is tall already, the rope radio under it) */
+  body.ph-answer #main .cq-pl {
+    padding: 4px 8px;
+  }
+  body.ph-answer #main .cq-pl .port {
+    width: 24px;
+    height: 24px;
+  }
+  body.ph-answer #main .cq-pl > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  body.ph-answer #main .cq-pl span {
+    margin: 0;
+  }
+  body.ph-answer #main .timer {
+    margin-top: 6px;
+  }
+}
+/* the partner line the cards now say: kept for screen readers only */
+body.ph-answer #main:has(.cq-team:not(:empty)) #partnerTxt {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2::before {
+    width: 56px;
+    height: 34px;
+    margin-bottom: -18px;
+  }
+  body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2 > .panel {
+    padding-top: 20px !important;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .qtext {
+    margin: 2px 0 8px !important;
+    padding-bottom: 8px !important;
+    font-size: 20px !important;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .qopts {
+    gap: 6px !important;
+    padding-left: 20px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .qopt {
+    min-height: 38px !important;
+    padding: 4px 12px 5px !important;
+    font-size: 17px !important;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-time {
+    margin: 8px 4px 0 20px;
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-team {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl {
+    padding: 4px 6px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl .port {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.ph-answer, .ph-reveal) #main .qopt.sel::before,
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl span i,
+  body.ph-answer #main .cq-time {
+    animation: none !important;
+  }
+}
+
+/* ---------- the keys bar (js/ui/climb-keys.js): a dark strip along the bottom, on a desktop with a mouse only ---------- */
+#ckeys {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 521px) {
+  body:is(.ph-answer, .ph-reveal) #ckeys:not(:empty) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    padding: 7px 16px 8px;
+    background: linear-gradient(#20265a, #12163a);
+    box-shadow:
+      0 -2px 0 var(--cu-navyS),
+      0 -4px 0 rgba(242, 178, 51, 0.35);
+    color: var(--cu-cream);
+    font: 700 13px/1 var(--body);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  #ckeys span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #ckeys kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: var(--cu-parch);
+    color: var(--cu-ink);
+    box-shadow:
+      inset 0 -3px 0 var(--cu-parchD),
+      0 0 0 2px var(--cu-navyS);
+    font: 400 12px/1 var(--head);
+  }
+  /* (room for it under the card and the scene's bottom tools) */
+  body:is(.ph-answer, .ph-reveal):has(#ckeys:not(:empty)) #main.game2 {
+    padding-bottom: 54px !important;
+  }
+}

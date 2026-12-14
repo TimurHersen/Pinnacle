@@ -1,0 +1,459 @@
+/* The climb's heads-up display (js/ui/climb-hud.js), after the owner's reference pictures: the rope team's cards
+   (navy, gold-framed portrait, name, a row of hearts), the expedition route as a thick gold trail with round nodes and
+   a gold mountain where this climber is, the level on a parchment tag. Parchment cards are what you act on
+   (css/climb-panel.css); gold for progress, green right, red wrong. Loaded last. The owner's climbing UI
+   redesign, 2026-12-14. */
+:root {
+  --cu-navy: rgba(22, 26, 60, 0.9);
+  --cu-navyS: #0d1030;
+  --cu-parch: #f4e6c6;
+  --cu-parchD: #e3cf9f;
+  --cu-ink: #2b3474;
+  --cu-gold: #f2b233;
+  --cu-goldD: #b5741c;
+  --cu-red: #d9463b;
+  --cu-green: #3f9e5a;
+  --cu-cream: #fff3dc;
+}
+.hud {
+  display: grid !important;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+}
+
+/* ---------- the rope team: side by side, a framed portrait, the name, a row of hearts (the team's hooks) ---------- */
+.ch-team {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ch-p {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 9px;
+  min-width: 150px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 8px;
+  background: linear-gradient(#2b3270, #1a1f4c);
+  box-shadow:
+    inset 0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 4px var(--cu-goldD),
+    inset 0 0 0 5px rgba(255, 220, 140, 0.5),
+    0 4px 0 rgba(8, 10, 24, 0.5);
+  color: var(--cu-cream);
+}
+.ch-p .port {
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+  background: #4479c6;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    0 0 0 4px var(--cu-gold);
+}
+.ch-id b {
+  display: block;
+  font: 400 16px/1.1 var(--head);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 0 var(--cu-navyS);
+}
+.ch-id b em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--cu-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* (a pixel heart each: red while the hook is there, a dark outline once it is used) */
+.ch-life {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+}
+.ch-life i {
+  width: 14px;
+  height: 13px;
+  background: #3a2440;
+  clip-path: polygon(0 15%, 15% 0, 38% 0, 50% 15%, 62% 0, 85% 0, 100% 15%, 100% 50%, 50% 100%, 0 50%);
+}
+.ch-life i.on {
+  background: radial-gradient(circle at 30% 30%, #ff9d8a 0 18%, transparent 20%), linear-gradient(#ff4a3d, #b8241c);
+}
+/* how the climber's answer stands: a small tag hung on the card's bottom edge */
+.ch-st {
+  position: absolute;
+  right: 8px;
+  bottom: -10px;
+  padding: 3px 7px 2px;
+  border-radius: 4px;
+  font: 400 11px/1 var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #3a3f6e;
+  color: var(--cu-cream);
+  box-shadow: 0 0 0 2px var(--cu-navyS);
+}
+.st-locked .ch-st {
+  background: var(--cu-gold);
+  color: #2a1a04;
+}
+.st-right .ch-st {
+  background: var(--cu-green);
+}
+.st-wrong .ch-st,
+.st-none .ch-st {
+  background: var(--cu-red);
+}
+.st-ready .ch-st {
+  background: #3a3f6e;
+}
+/* (thinking: three dots that fill in turn) */
+.st-think .ch-st::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+  animation: chdots 1.2s steps(4) infinite;
+}
+@keyframes chdots {
+  0% {
+    width: 0;
+  }
+}
+.st-think .ch-st {
+  overflow: hidden;
+}
+/* (the one the round waits on: their card's frame glows, in steps) */
+.ch-p.waited {
+  animation: chwait 1.6s steps(1) infinite;
+}
+@keyframes chwait {
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--cu-navyS),
+      inset 0 0 0 4px var(--cu-gold),
+      inset 0 0 0 5px #fff1c2,
+      0 4px 0 rgba(8, 10, 24, 0.5),
+      0 0 12px rgba(242, 178, 51, 0.7);
+  }
+}
+.st-right {
+  animation: chpop 0.3s steps(3) both;
+}
+.st-wrong,
+.st-none {
+  animation: chshake 0.36s steps(6) both;
+}
+@keyframes chpop {
+  0% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes chshake {
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ---------- the expedition route: a thick gold trail over the scene, round nodes, a mountain where you are ---------- */
+.ch-route {
+  align-self: center;
+  padding: 26px 20px 12px;
+  max-width: 640px;
+  width: 100%;
+  justify-self: center;
+}
+.ch-rail {
+  position: relative;
+  height: 8px;
+  margin: 0 22px 0 6px;
+  border-radius: 4px;
+  background: linear-gradient(#a7a1a8, #6e6874);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    0 3px 0 rgba(8, 10, 24, 0.45);
+}
+.ch-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: linear-gradient(#ffd770, var(--cu-gold) 50%, var(--cu-goldD));
+  transition: width 0.5s steps(6);
+}
+.ch-n {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.ch-n.pitch {
+  width: 12px;
+  height: 12px;
+  background: #d8d4dc;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #7c7684;
+}
+.ch-n.base {
+  width: 14px;
+  height: 14px;
+  background: var(--cu-gold);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #fff1c2;
+}
+.ch-n.pitch.on {
+  background: #fff1c2;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px var(--cu-gold);
+}
+/* (the summit: a big snowy peak standing on the trail's end, css/climb-card.css --cu-peak) */
+.ch-n.top {
+  top: auto;
+  bottom: -6px;
+  width: 46px;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: var(--cu-peak) center / contain no-repeat !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 0 rgba(8, 10, 24, 0.4));
+}
+.ch-n.top .px {
+  display: none;
+}
+.ch-n.camp {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: #3a3f6e;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #8f7444;
+}
+.ch-n.camp.on {
+  background: #3a3f6e;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px var(--cu-gold);
+}
+.ch-n .px {
+  width: 14px;
+  height: 14px;
+}
+/* (where each climber is: this one a big gold mountain standing on the trail, the partner a small portrait under it) */
+.ch-pin {
+  position: absolute;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.ch-pin.me img {
+  display: none;
+}
+.ch-mk {
+  display: block;
+  width: 30px;
+  height: 24px;
+  background: linear-gradient(#fff1c2 0 26%, var(--cu-gold) 27% 70%, var(--cu-goldD) 71%);
+  clip-path: polygon(50% 0, 64% 22%, 72% 14%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 2px 0 var(--cu-navyS));
+}
+.ch-pin.me::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--cu-gold);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #fff1c2;
+}
+.ch-pin.mate {
+  bottom: auto;
+  top: 9px;
+}
+.ch-pin.mate img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  border-radius: 50%;
+  background: #4479c6;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    0 0 0 3px var(--cu-cream);
+}
+.ch-pin.up {
+  animation: chhop 0.5s steps(5) both;
+}
+@keyframes chhop {
+  0% {
+    transform: translate(-50%, 0);
+  }
+  40% {
+    transform: translate(-50%, -8px);
+  }
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- the level tag: a parchment label ---------- */
+.ch-plate {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 9px 16px 8px;
+  border-radius: 6px;
+  background: linear-gradient(#fbf0d4, var(--cu-parch) 60%, var(--cu-parchD));
+  box-shadow:
+    inset 0 0 0 2px #8a5a26,
+    inset 0 0 0 4px var(--cu-parch),
+    inset 0 0 0 5px rgba(138, 90, 38, 0.4),
+    0 4px 0 rgba(8, 10, 24, 0.45);
+  color: #4a2c14;
+}
+.ch-plate b {
+  font:
+    800 18px/1 "Alegreya",
+    Georgia,
+    serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ch-plate small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.05em;
+  color: #7a5a3a;
+}
+.ch-plate .px {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- a phone: the two cards smaller, side by side, the trail under them ---------- */
+@media (max-width: 899px), (max-height: 520px) {
+  .hud,
+  body:has(#main.game2) .hud {
+    right: var(--edgeR) !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  /* (side by side, leaving the radio, menu and sound buttons their corner) */
+  .ch-team {
+    flex-direction: row;
+    gap: 6px;
+    max-width: calc(100% - 172px);
+  }
+  .ch-p {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 7px;
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: 170px;
+    padding: 5px 8px 5px 5px;
+  }
+  .ch-p .port {
+    width: 32px;
+    height: 32px;
+    box-shadow:
+      0 0 0 2px var(--cu-navyS),
+      0 0 0 3px var(--cu-gold);
+  }
+  .ch-id b {
+    font-size: 13px;
+  }
+  .ch-id b em {
+    display: none;
+  }
+  .ch-life {
+    margin-top: 3px;
+    gap: 2px;
+  }
+  .ch-life i {
+    width: 11px;
+    height: 10px;
+  }
+  .ch-st {
+    font-size: 9px;
+    padding: 2px 5px 1px;
+    right: 6px;
+    bottom: -7px;
+  }
+  .ch-plate {
+    display: none;
+  }
+  .ch-route {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    padding: 24px 10px 12px;
+  }
+  .ch-rail {
+    height: 6px;
+  }
+  .ch-mk {
+    width: 24px;
+    height: 19px;
+  }
+  .ch-pin.mate img {
+    width: 14px;
+    height: 14px;
+  }
+  .ch-pin.mate {
+    top: 7px;
+  }
+  .ch-n.camp {
+    width: 19px;
+    height: 19px;
+  }
+  .ch-n.top {
+    width: 36px;
+    height: 24px;
+  }
+  .ch-n .px {
+    width: 11px;
+    height: 11px;
+  }
+}
+@keyframes chblink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-p,
+  .ch-pin,
+  .ch-fill,
+  .st-think .ch-st::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

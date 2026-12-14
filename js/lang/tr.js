@@ -910,5 +910,18 @@ I18N.tr={
  "Reload":"Yenile",
  "Later":"Sonra",
  "Climb as Ember to win it":"Kazanmak için Ember olarak tırman",
- "Ash's: climb as Ember":"Ash'in: Ember olarak tırman"
+ "Ash's: climb as Ember":"Ash'in: Ember olarak tırman",
+ "Correct!":"Doğru!",
+ "Missed!":"Kaçtı!",
+ "+{n} pitch":"+{n} etap",
+ "Get ready":"Hazırlan",
+ "Thinking…":"Düşünüyor…",
+ "Locked in":"Kilitledi",
+ "Pitch {i} of {n} to the summit":"Zirveye {n} etaptan {i}.",
+ "Stage {s}":"Aşama {s}",
+ "Waiting…":"Bekliyor…",
+ "Answered!":"Cevapladı!",
+ "Right!":"Doğru!",
+ "Select":"Seç",
+ "Time left:":"Kalan süre:"
 };

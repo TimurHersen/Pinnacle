@@ -1,13 +1,14 @@
 import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { LS } from "../core/store.js";
-import { $, S, SUSPENSE_MS, asset, esc, fmt, memberIds, nameOf, now, partnerId } from "../core/base.js";
-import { MAX_GAP, MT, altOf, posOf, stageOf } from "../rules/route.js";
+import { $, S, SUSPENSE_MS, asset, esc, memberIds, nameOf, now, partnerId } from "../core/base.js";
+import { MT, posOf, stageOf } from "../rules/route.js";
 import { currentMap } from "../rules/progress.js";
 import { ROADS } from "../data/roads.js";
 import { PAD, TV } from "./lobby.js";
 import { ICON, pix } from "./icons.js";
-import { portrait } from "./portraits.js";
+import { renderHud } from "./climb-hud.js";
+import { renderKeys } from "./climb-keys.js";
 import { invite } from "./menu.js";
 import { answerView, flipFirst, flipLast, readyView, revealView } from "./panels.js";
 import { mapView, renderWorld, viewMap } from "./map-panel.js";
@@ -119,6 +120,7 @@ export function render() {
   S.seen = { id: r.id, phase: r.phase };
   for (const ph of ["answer", "reveal", "camp", "summit", "map"])
     document.body.classList.toggle("ph-" + ph, r.phase === ph);
+  if (!TV()) renderKeys(r.phase);
   // (on a phone the result folds to a strip while the climbers move, so the camera has the room to keep both in view;
   // the question, the fact and the report fold behind the strip's Why? button)
   document.body.classList.toggle(
@@ -172,41 +174,6 @@ export function leaderOf(t) {
 // player 1 (who made the team) climbs in red, player 2 in yellow
 export const lookOf = (t, id) => (memberIds(t).indexOf(id) > 0 ? LOOK.mate : LOOK.me);
 export const ptag = (t, id) => "P" + (memberIds(t).indexOf(id) + 1);
-function renderHud(t) {
-  const e = t.exp,
-    ids = memberIds(t),
-    me = ids.includes(S.uid) ? S.uid : ids[0],
-    pos = posOf(e, me),
-    alt = altOf(e, pos),
-    so = stageOf(e, pos),
-    pid = ids.find(i => i !== me);
-  const gap = pid ? pos - posOf(e, pid) : 0,
-    top = Math.max(...ids.map(i => posOf(e, i)));
-  // a hook that was spent since the last render cracks away
-  const lost = S.prevRope != null && S.prevRope > e.rope && S.prevN === e.n ? S.prevRope : e.rope;
-  S.prevRope = e.rope;
-  S.prevN = e.n;
-  const n = Math.max(MT(e).hooks, e.rope, lost);
-  // (each climber's own pitch under their name; the one ahead is framed in red)
-  const who = ids
-    .map(id => {
-      const p = posOf(e, id),
-        s2 = stageOf(e, p);
-      return `<div class="who ${pid && p === top && gap !== 0 ? "lead" : ""}"><img class="port" src="${portrait(lookOf(t, id))}" alt=""><div><div class="nm">${ptag(t, id)} ${esc(S.names[id] || nameOf(id))}${id === S.uid ? " " + tt("(you)") : ""}</div>
-    <span class="role belay">${tt("Pitch {i}/{n}", { i: Math.min(s2.i + 1, s2.n), n: s2.n })}</span></div></div>`;
-    })
-    .join("");
-  const hearts = `<div class="hearts ${lost > e.rope ? "spend" : ""}" title="${tt("Hooks left to clip: a fall stops at the highest hook below you.")}" aria-label="${tt("{n} hooks left", { n: e.rope })}">${e.rope ? ICON.hook : ICON.hookUsed}<span class="hlbl">${tt("Hooks")}</span><b>${e.rope}</b></div>`;
-  // (the hooks left show on the hook button with the other gear, not up here)
-  const html = `<div class="hud-l">${who}</div>
-   <div class="hud-r"><div class="stat">${ICON.mtn}<span class="k">${tt("Alt")}</span><span class="v">${fmt(alt)} m</span></div>
-     ${pid ? `<div class="stat">${ICON.rope}<span class="k">${tt("Gap")}</span><span class="v">${Math.abs(gap)}/${MAX_GAP}</span></div>` : ""}
-     <div class="stat">${ICON.flag}<span class="k">${tt("Pitch")}</span><span class="v">${Math.min(so.i + 1, so.n)}/${so.n}</span></div></div>`;
-  if (S.hudHtml !== html) {
-    S.hudHtml = html;
-    $("#hud").innerHTML = html;
-  }
-}
 // seconds left on a question's clock: more than its length during the count before it starts, below zero once it's over
 export function remaining(r) {
   return (r.startedAt + r.dur * 1000 - now()) / 1000;

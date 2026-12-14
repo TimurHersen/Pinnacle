@@ -85,6 +85,30 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the climbing UI redesigned after the owner's reference pictures (code=207; session 2)
+Owner's brief "climbing gameplay UI redesign", then "I want stuff to look like it does in the pictures I sent you".
+Only the UI changed: nothing under js/scene, js/rules, js/net, assets or art (the scene, camera, sprites, questions,
+scoring and sync are untouched; before/after screenshots compared).
+- HUD (js/ui/climb-hud.js, css/climb-hud.css): the team's cards, a framed portrait, name, a row of hearts (the team's
+  hooks left; shared, so both rows match) and how each answer stands (thinking, locked in, right, wrong; the card the
+  round waits on glows); the route as a thick gold trail, grey ahead, round nodes, tents at the camps, a gold peak
+  where you are, a big snowy peak at the summit; a parchment level tag "Stage 1 – Stonehorn". Phone: cards side by
+  side left of the radio/menu/sound buttons, the trail under them.
+- Question card (css/climb-panel.css + css/climb-card.css): parchment with a dark frame, a pixel snowy peak standing
+  up out of its top edge (#main::before: inside the card it would be clipped where a desktop card scrolls), the
+  question large and centred in Alegreya (Google Fonts, has Turkish), the answers one column of plaques with centred
+  words (the letter kept out of sight for screen readers and keys), the chosen one gold with a ▶, a dark clock bar
+  "⧗ Time left: 0:49" (red under ten seconds), the gear and Lock in, and on a phone the two climbers' status cards
+  ("✓ Answered!", "⏱ Waiting…"; #partnerTxt kept for screen readers). On a desktop the HUD cards say it instead.
+- Result: a ribbon over the scene once per round (js/ui/climb-feedback.js): "Correct!" with gold rays and "+1 pitch",
+  "Missed!" with a shake, amber for the rope/hook cases; never takes a tap.
+- Keys (js/ui/climb-keys.js): 1-4 or A-D pick, Enter locks in / goes on, H hook, C chalk, T hint; each only clicks
+  the card's own button. A dark keys bar along the bottom on a desktop with a mouse.
+- Camp card (css/climb-camp.css): the same parchment and peak, the extra gear as rows with their pictures (the hint
+  row's picture is gear-hint.png). No Skip: the camp's pick is part of the rules, left as it is.
+- Checked: rules tests, check.js, i18n 0 missing, play.js seed 3 phone and seed 5 desktop with no errors, keys test,
+  both players / right / wrong / split / camp at phone and desktop.
+
 ### 2026-12-14 — rugged wall, toned down: a broken edge, not boulders (code=206; session 2)
 Owner: the boulders were "way too extreme ... it almost looks like fins sticking out". `bulge` (js/scene/rugged-wall.js)
 is no longer three rows of round boulders up to 50 px out: it is a low broken rock edge, about 7 px out on average

@@ -18,6 +18,7 @@ import {
 import { TV } from "./lobby.js";
 import { invite } from "./menu.js";
 import { clock, ptag, remaining, renderPanel } from "./render.js";
+import { renderHud, teamStatusHtml } from "./climb-hud.js";
 import { renderWorld } from "./map-panel.js";
 import { shareSummit } from "./camp-summit.js";
 import { updateRadio } from "./radio.js";
@@ -172,6 +173,16 @@ export function updateDynamic(t) {
   if (pid && !TV() && S.answers[pid] && S._pl !== r.id) {
     S._pl = r.id;
     sfx("partner");
+  }
+  // (the team's cards above and under the question say live who has locked in)
+  if (!TV()) {
+    renderHud(t);
+    const ct = $("#cqTeam"),
+      h = ct && teamStatusHtml(t);
+    if (ct && ct.dataset.h !== h) {
+      ct.innerHTML = h;
+      ct.dataset.h = h;
+    }
   }
   if (ptx)
     ptx.textContent = TV()
