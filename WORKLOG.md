@@ -85,6 +85,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the summit's cards on the climb's parchment (code=208; session 2)
+The last reference picture, "Level Completed! Your reward": the summit already has its golden eagle bringing a gift,
+so only the cards changed (css/climb-summit.css): the gift, "Untie it together!", "Your prize!" and the summit's
+grade and numbers are on the parchment with the snowy peak on top, the title centred in the book face, the prize
+lines as plaques, the numbers in navy tiles, the main button red. On a desktop the summit column is a grid, so the peak
+sits at the foot of its first row (on the card). CSS only; checked untie, pick and the summit card at phone and desktop.
+
 ### 2026-12-14 — the climbing UI redesigned after the owner's reference pictures (code=207; session 2)
 Owner's brief "climbing gameplay UI redesign", then "I want stuff to look like it does in the pictures I sent you".
 Only the UI changed: nothing under js/scene, js/rules, js/net, assets or art (the scene, camera, sprites, questions,

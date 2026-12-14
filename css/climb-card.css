@@ -9,7 +9,7 @@
   /* (the peak: rock with a snow cap, outlined dark, drawn in pixels) */
   --cu-peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22' shape-rendering='crispEdges'%3E%3Cpath d='M0 22 18 0 36 22Z' fill='%232a1a10'/%3E%3Cpath d='M3 20.5 18 3 33 20.5Z' fill='%236b6380'/%3E%3Cpath d='M18 3 33 20.5H18Z' fill='%234a4260'/%3E%3Cpath d='M18 3 12 10 14.5 9 16.5 11.5 18.5 9 20.5 11 24 10.5Z' fill='%23f6f2ea'/%3E%3Cpath d='M18 3 24 10.5 20.5 11 18.5 9Z' fill='%23cfd2e6'/%3E%3C/svg%3E");
 }
-body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2 > .panel {
+body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel {
   box-shadow:
     inset 0 0 0 3px #5a3a1e,
     inset 0 0 0 6px var(--cu-parch),
@@ -22,7 +22,7 @@ body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2 > .panel {
 }
 /* ---------- the peak: the card's first neighbour in #main, pulled down over its top edge (in the card itself it
    would be clipped, as a desktop card scrolls) ---------- */
-body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2::before {
+body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2::before {
   content: "";
   position: relative;
   z-index: 3;
@@ -308,12 +308,12 @@ body.ph-answer #main:has(.cq-team:not(:empty)) #partnerTxt {
   clip: rect(0 0 0 0);
 }
 @media (max-width: 899px), (max-height: 520px) {
-  body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2::before {
+  body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2::before {
     width: 56px;
     height: 34px;
     margin-bottom: -18px;
   }
-  body:is(.ph-answer, .ph-reveal, .ph-camp) #main.game2 > .panel {
+  body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel {
     padding-top: 20px !important;
   }
   body:is(.ph-answer, .ph-reveal) #main .qtext {

@@ -42,7 +42,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   hooks left, the gold route, the level tag; `answerState`, `teamStatusHtml` the cards under the question),
   `climb-feedback.js` (`showFeedback`: the "Correct!"/"Missed!" ribbon once per round), `climb-keys.js` (`renderKeys`:
   1-4/A-D, Enter, H/C/T, and the desktop keys bar). css: `climb-hud`, `climb-panel` (parchment base, banners),
-  `climb-card` (peak, serif question, plaques, clock bar, status cards, keys bar), `climb-feedback`, `climb-camp`.
+  `climb-card` (peak, serif question, plaques, clock bar, status cards, keys bar), `climb-feedback`, `climb-camp`,
+  `climb-summit` (the gift, prize and summit cards).
 - Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), wardrobe (the Cozy Basecamp cabin): `wardrobe-panel.js` (`openWardrobe`, `CABIN` the
   painting's measures, `place` the layout, `putOn`/`takeOff`/`tryOn`), `wardrobe-grid.js` (shelf marks, tiles, `infoHtml`
   the piece's card), `merge-panel.js` (the merge bench), `wardrobe-state.js` (art: art/wardrobe/README.md), `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
@@ -89,7 +90,7 @@ select), `profile`, `title-look`, `sheets`, `postcard`, `postcard-map`, `postcar
 `wardrobe-grid` (the board, shelf marks, tiles), `wardrobe-card` (the piece's card, buttons), `wardrobe-layout` (wide and
 tall), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`,
 `controls` (the shared `.xbtn` close button, `.seg` tabs and the map's tool strip), then the climb's UI (`climb-hud`,
-`climb-panel`, `climb-card`, `climb-feedback`, `climb-camp`, last). Corners: a card 6 px, what
+`climb-panel`, `climb-card`, `climb-feedback`, `climb-camp`, `climb-summit`, last). Corners: a card 6 px, what
 sits on it 4 px (css/postcard.css). A rule goes in the file of its screen;
 mind that a later file may override it. The list in `index.html` is the order.
 

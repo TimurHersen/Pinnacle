@@ -1,0 +1,128 @@
+/* The summit's cards (js/ui/reward.js rewardView: the eagle's gift, untie it together, your prize; js/ui/camp-summit.js
+   summitView: the grade and the numbers) on the climb's parchment, after the owner's reference "Level Completed! Your
+   reward": the snowy peak on top (css/climb-card.css), the title centred in the book face, the gift's lines as small
+   plaques, the main button red. Tokens: css/climb-hud.css. */
+body.ph-summit #main.game2 {
+  background: none !important;
+}
+/* (on a phone the Less/More grip sits above the card: the peak goes between them) */
+body.ph-summit #main.game2 > .qgrab {
+  order: -2;
+}
+body.ph-summit #main.game2::before {
+  order: -1;
+}
+body.ph-summit #main.game2 > .panel {
+  position: relative;
+  padding: 26px 16px 14px !important;
+  border-radius: 8px !important;
+  color: var(--cu-ink) !important;
+}
+body.ph-summit #main .qart {
+  display: none !important;
+}
+body.ph-summit #main .qhead {
+  justify-content: center;
+  text-align: center;
+  color: #a33a2e !important;
+}
+body.ph-summit #main .qtitle {
+  text-align: center;
+  color: #2a1a10 !important;
+  text-shadow: none !important;
+  font: 800 28px/1.15 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.ph-summit #main .qsub,
+body.ph-summit #main .note {
+  text-align: center;
+  color: #6a4a2a !important;
+  font: 700 15px/1.3 var(--cu-serif) !important;
+}
+/* ---------- the prize lines: small plaques ---------- */
+body.ph-summit #main .qsub.reward .prize {
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(#fbf1dc, #f1e0bb) !important;
+  box-shadow:
+    inset 0 0 0 2px #6b4a2a,
+    inset 0 0 0 4px #fdf6e6,
+    0 3px 0 rgba(59, 28, 22, 0.3) !important;
+  color: #2a1a10 !important;
+  text-align: left;
+}
+body.ph-summit #main .qsub.reward .prize b,
+body.ph-summit #main .qsub.reward .prize span {
+  color: #2a1a10 !important;
+}
+/* ---------- the grade, the goals, the numbers ---------- */
+body.ph-summit #main .grade {
+  justify-content: center;
+}
+body.ph-summit #main .grade b {
+  color: #2a1a10 !important;
+  font: 800 18px/1.2 var(--cu-serif);
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+body.ph-summit #main .goals {
+  justify-content: center;
+}
+body.ph-summit #main .goals span {
+  color: #6a4a2a !important;
+}
+body.ph-summit #main .goals span.on {
+  color: #2a1a10 !important;
+}
+body.ph-summit #main .scell {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(#2b3270, #1a1f4c) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px rgba(242, 178, 51, 0.35) !important;
+}
+body.ph-summit #main .scell b {
+  color: #ffd770 !important;
+}
+body.ph-summit #main .scell span {
+  color: rgba(255, 243, 220, 0.8) !important;
+}
+/* ---------- the buttons: the main one red, the others parchment plaques ---------- */
+body.ph-summit #main .actions {
+  justify-content: center;
+  background: none !important;
+  box-shadow: none !important;
+}
+body.ph-summit #main .actions .btn {
+  min-height: 44px;
+  border-radius: 8px !important;
+  background: linear-gradient(#fbf1dc, #f1e0bb) !important;
+  color: #2a1a10 !important;
+  box-shadow:
+    inset 0 0 0 2px #6b4a2a,
+    inset 0 -4px 0 rgba(150, 105, 55, 0.25),
+    0 3px 0 rgba(59, 28, 22, 0.35) !important;
+}
+body.ph-summit #main .actions .btn.rope {
+  background: linear-gradient(#e55a4c, var(--cu-red)) !important;
+  color: var(--cu-cream) !important;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 3px 0 rgba(8, 10, 24, 0.35) !important;
+}
+/* (a desktop's summit column is a grid whose first row takes the spare height: the peak sits at that row's foot,
+   on the card) */
+@media (min-width: 900px) and (min-height: 521px) {
+  body.ph-summit #main.game2::before {
+    align-self: end;
+    justify-self: center;
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body.ph-summit #main .qtitle {
+    font-size: 23px !important;
+  }
+}
