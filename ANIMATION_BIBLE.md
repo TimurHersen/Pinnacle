@@ -350,11 +350,19 @@ quoted below).
 - *the whole figure 1-2 px off* (every pair had it): `align()` slides each in-between onto the body parts its two
   keys share;
 - *fine detail shimmering* (plaid, straps redrawn each time): `steady()`;
-- *invented things* (a white face on Ember's cheer, breath puffs on every idle): rejected by colour, more than 3% of
-  the pixels foreign to both keys;
+- *things drawn beside the figure* (a white dust streak under every mantle step): `clean()` cuts off any patch that
+  doesn't touch where the keys are;
+- *invented things on the figure* (a white face on Ember's cheer, breath puffs on every idle): rejected by colour,
+  more than 3% of the pixels foreign to both keys;
 - *poses that wander or flip* (the dove's downstroke drew a full upstroke; walk legs going out and back): rejected by
   path, the outline's path through the played in-betweens more than 4 px longer than the step between the keys;
-- a rejected pair holds its first key, which is exactly how the clip played before.
+- a rejected pair holds its first key, which is exactly how the clip played before; a held pair is redrawn with
+  `inbetween.py --seed N --only who/clip/k,...` and installed again (most retried climb pairs then passed; the
+  cheer's big arm swings, pairs 2-5, mostly still wander and stay held).
+
+Result per climber (pairs with in-betweens / pairs): climb 9-11 of 12, walk 5 of 6, cheer 3-8 of 8, mantle 4-8 of 8.
+Footage: a side-by-side before/after recording of the climb, the pull-up and the delivery, made with the scratch
+recorder pattern of tools/qa (test.html, phone size, P1 cropped) from a worktree of the commit before the change.
 
 **Left unchanged on purpose:** the keyframes themselves (the characters look as they did), every clip's timing and
 length, the rope (its ties are keyed to the original frames, in-betweens average their neighbours'), the camera,

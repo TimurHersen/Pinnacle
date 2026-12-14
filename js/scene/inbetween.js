@@ -15,7 +15,7 @@ const PICK = { 1: [1], 3: [0, 1, 2] };
 const N = { climb: 12, walk: 6, idle: 4, cheer: 8, mantle: 9 };
 // clips played once: their in-betweens stop at the last frame (no pair back to the first); the pull-up over a ledge
 // draws them itself (js/scene/rig-draw.js), from how far it is between two of its frames
-const OPEN = {}; // (mantle: 1 once its in-betweens are drawn)
+const OPEN = { mantle: 1 };
 export const INB_CLIPS = [...Object.keys(USE), ...Object.keys(OPEN)];
 
 // how many in-betweens this climber's clip plays per step (0 while they haven't loaded)

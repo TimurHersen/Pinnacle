@@ -87,6 +87,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the pull-up over a ledge gets its in-betweens; held pairs redrawn (code=215, art=59; session 2)
+- Mantle: 8 pairs × 4 climbers drawn (`OPEN` clip: no wrap); the model drew a white dust streak under the figure, now
+  cut off by `clean()` in inbetween-install.py (patches not touching the keys). Played by rig-draw.js's pull-up, all
+  three per step (from how far it is between two frames). 4-8 of 8 pairs per climber pass the checks.
+- 29 held pairs redrawn with `--seed 29 --only …` and a stricter cheer action: climb now 9-11 of 12 pairs per
+  climber, walk 5 of 6, cheer 3-8 of 8 (Ember all 8). ash.json rerun.
+- Before/after footage (phone, side by side, real time and half speed): climb, pull-up, the dove's delivery.
+
 ### 2026-12-14 — the characters' and objects' own animation: drawn in-betweens, the dove's wing beat, the box on a pendulum (code=214, art=58; session 2)
 Owner's brief "complete character, object & game animation redesign": the figures jumped between too few poses
 (camera and parallax were secondary). ANIMATION_BIBLE.md §4 "Pose density"/"In-betweens" and §14 (the audit table).
@@ -102,8 +110,7 @@ Owner's brief "complete character, object & game animation redesign": the figure
 - **Dove**: 8 keys (kept in art/birds/dove-keys) → 27 frames, fps 40 (same beat); worst-limb step 8.7 → 3.8 px.
   The carried box is a damped pendulum from the talons (`swing()`), the dove pitches with its flight (`birdPitch`).
 - Checked: play.js 4 seeded runs (no new jump/tie flags; wall jumps 0), capture sheets of climbing and the delivery.
-- Open: mantle in-betweens (drawn, engine ready in rig-draw.js; `OPEN` in inbetween.js switches them on); then look,
-  raise, sit. climber-art.js is 533 lines (was 511): split it when next touched.
+- Open: look, raise, sit in-betweens (the next biggest steps). climber-art.js is 533 lines (was 511): split it when next touched.
 
 ### 2026-12-14 — the animation standard: audit, ANIMATION_BIBLE.md, the pinnacle-animation-standard skill, fixes (code=213; session 2)
 Owner's brief "global animation system, animation redesign & reusable AI skill".

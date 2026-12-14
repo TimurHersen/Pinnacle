@@ -11,6 +11,7 @@
 # The model redraws the whole figure for every in-between, so its fine detail (plaid, stitching, shading) would
 # shimmer from frame to frame; steady() holds it to the two keyframes: where both keys agree the key's pixel is kept,
 # a pixel close to a key's is that key's, and the rest snap to the keys' own palette.
+# Patches the model adds beside the figure (a dust streak, a puff) are cut off first (clean()).
 # Each pair is judged before it goes in (judge()): rejected when an in-between brings colours its keys don't have
 # (more than 3% of its pixels: a white face, a breath puff, a symbol) or when the poses the game plays wander off
 # the way between the keys (the outline's path through them more than WANDER px longer than the step itself). A
@@ -40,6 +41,40 @@ def anchors(im):
     top = [x for x in range(w) if px[x, bb[1]]] or [bb[0]]
     bot = [x for x in range(w) if px[x, bb[3] - 1]] or [bb[0]]
     return {"head": (sum(top) / len(top), bb[1]), "feet": (sum(bot) / len(bot), bb[3]), "mid": ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)}
+
+
+def clean(im, a, b, grow=6):
+    # the model sometimes adds things beside the figure (a dust streak under a step, a breath puff): keep only the
+    # opaque patches that touch where the two keys are (their silhouettes grown by a few pixels)
+    al = np.array(im)[:, :, 3] > 127
+    near = (np.array(a)[:, :, 3] > 127) | (np.array(b)[:, :, 3] > 127)
+    for _ in range(grow):
+        g = near.copy()
+        g[1:] |= near[:-1]
+        g[:-1] |= near[1:]
+        g[:, 1:] |= near[:, :-1]
+        g[:, :-1] |= near[:, 1:]
+        near = g
+    keep = np.zeros_like(al)
+    seen = np.zeros_like(al)
+    H, W = al.shape
+    for y0, x0 in np.argwhere(al):
+        if seen[y0, x0]:
+            continue
+        patch, todo, seen[y0, x0] = [], [(y0, x0)], True
+        while todo:
+            y, x = todo.pop()
+            patch.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < H and 0 <= xx < W and al[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True
+                    todo.append((yy, xx))
+        if any(near[y, x] for y, x in patch):
+            for y, x in patch:
+                keep[y, x] = True
+    arr = np.array(im)
+    arr[~keep] = 0
+    return Image.fromarray(arr)
 
 
 def align(im, a, b):
@@ -111,7 +146,7 @@ def foreign(im, a, b):
 def judge(clip, raw, ims, a, b):
     if max(foreign(r, a, b) for r in raw) > 0.03:
         return "colours"
-    played = [ims[1]] if USE.get(clip, 1) == 1 else ims
+    played = [ims[1]] if USE.get(clip, 3 if clip in OPEN else 1) == 1 else ims
     ab = step(a, b)
     if any(step(a, x) + step(x, b) - ab > WANDER for x in played):
         return "wanders"
@@ -147,6 +182,7 @@ for who in whos:
                 # (hard edges: the model sometimes leaves a faint fringe; pixel art has none)
                 r, g, bl, al = im.split()
                 im = Image.merge("RGBA", (r, g, bl, al.point(lambda v: 255 if v >= 128 else 0)))
+                im = clean(im, a, b)
                 raw.append(im)
                 ims.append(steady(align(im, a, b), a, b, j / 4))
             why = judge(clip, raw, ims, a, b)
