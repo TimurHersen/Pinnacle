@@ -69,13 +69,48 @@ export function wingFrame(tb, B) {
 }
 // the box: hanging from the talons (an angle to swing by) until it touches, then on the snow with a squash, a hop
 // and a settle; { x, y } is the middle of its top edge
+// the box swinging under the talons as a pendulum: pushed by how the bird speeds up, slows and turns (it trails as
+// the bird gathers speed, swings forward as it brakes into the hover, and settles as it is lowered), with gravity
+// and a little friction in the knot. Stepped at a fixed rate from the prize's start, so both screens agree.
+const SW = { key: "", t: 0, a: 0, w: 0 };
+function swing(tb, dx, gy, bh) {
+  const key = `${dx}|${gy}|${bh}`;
+  if (SW.key !== key || tb < SW.t) Object.assign(SW, { key, t: 0, a: 0, w: 0 });
+  const STEP = 1 / 120,
+    G = 450, // (the scene's gravity, px/s², as a fall has it)
+    Lc = Math.max(8, bh * 0.55), // (the box's weight hangs a little over half its height below the knot)
+    acc = t => {
+      const h = 0.02,
+        p0 = talons(t - h, dx, gy, bh),
+        p1 = talons(t, dx, gy, bh),
+        p2 = talons(t + h, dx, gy, bh);
+      return [(p2[0] - 2 * p1[0] + p0[0]) / (h * h), (p2[1] - 2 * p1[1] + p0[1]) / (h * h)];
+    };
+  while (SW.t + STEP <= Math.min(tb, TOUCH)) {
+    const [ax, ay] = acc(SW.t),
+      // (held lower and lower, the knot is gripped closer: more friction as it nears the snow)
+      fr = SW.t < HOVER ? 2.2 : 2.2 + 6 * smooth((SW.t - HOVER) / (TOUCH - HOVER)),
+      al = (-(G + ay) * Math.sin(SW.a) - ax * Math.cos(SW.a)) / Lc - fr * SW.w;
+    SW.w += al * STEP;
+    SW.a = clamp(SW.a + SW.w * STEP, -0.7, 0.7);
+    SW.t += STEP;
+  }
+  return SW.a;
+}
+// the bird's body: nose down as it comes down, up as it climbs, held more upright while it hovers (its wings
+// working above it), turned about the talons, where the box hangs
+export function birdPitch(tb, dx, gy, bh) {
+  if (RM.matches) return 0;
+  const [vx, vy] = velocity(tb, dx, gy, bh),
+    sp = Math.hypot(vx, vy),
+    fly = clamp(Math.atan2(vy, Math.max(40, Math.abs(vx))) * 0.55, -0.32, 0.3),
+    w = clamp(sp / 160, 0, 1);
+  return -0.14 * (1 - w) + fly * w;
+}
 export function boxPose(tb, dx, gy, bh) {
   if (tb < TOUCH) {
     const p = talons(tb, dx, gy, bh),
-      [vx] = velocity(tb, dx, gy, bh);
-    // (leaning back from its flight, and a swing that dies away as it is lowered)
-    const damp = tb < HOVER ? 1 : 1 - smooth((tb - HOVER) / (TOUCH - HOVER)),
-      ang = RM.matches ? 0 : clamp(-vx * 0.0016, -0.32, 0.32) + Math.sin(tb * 5.2) * 0.13 * damp;
+      ang = RM.matches ? 0 : swing(tb, dx, gy, bh);
     return { x: p[0], y: p[1] + 1, ang, sx: 1, sy: 1, carried: true };
   }
   const k = tb - TOUCH;

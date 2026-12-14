@@ -10,6 +10,10 @@ principles, the tempo bands, the pixel rules, the parallax shares, the camera li
 there with the game's real numbers. This skill is the short form and the procedure; when the two differ, the bible
 wins, and a new rule or number goes into the bible.
 
+**First priority: the characters and objects themselves.** A figure that jumps between a few poses is the main
+failure; camera and parallax polish never make up for it. For anything drawn that moves, measure its pose density
+(bible §4 "Pose density", §14) and add in-betweens where steps are too big, before touching anything around it.
+
 ## The procedure (do not skip steps)
 
 1. **See it in the game first.** Where will the new or changed motion appear? Capture it at phone and desktop size:
@@ -29,6 +33,14 @@ wins, and a new rule or number goes into the bible.
    - motion: `animate_image` with the reference as first AND last frame for a loop, the action described as movement;
      drop the repeated last frame; never duplicate frames to pad a count; characters: the pinnacle-climber skeleton
      method so every frame is the same person.
+4b. **Enough poses?** Measure the outline step between neighbouring frames (bible §14; `step()` in
+   art/tools/inbetween-install.py). A loop on screen for long should average under ~4 px (worst limb). If it
+   doesn't: `python3 art/tools/inbetween.py <scratch-out> <climbers> <clips>` (PixelLab draws 3 in-betweens per
+   pair, keys pinned; add an action text for a new clip, `OPEN` for a clip played once), then
+   `python3 art/tools/inbetween-install.py <scratch-out> <climbers> <clips> --sheet <png>` (aligns, steadies,
+   rejects pairs with foreign colours or wandering poses, writes clothing entries), look at the sheet, set `USE` in
+   js/scene/inbetween.js (1 = middle only, 3 = all), rerun `python3 art/tools/ash.py` for Ember. Never invent
+   in-betweens by blending, warping or duplicating.
 5. **Check the frames**: `python3 tools/anim/frames.py <new frames> --loop [--ground] --ref <comparable>`. Fix every
    FAIL; look at every WARN and say why it's fine if you keep it.
 6. **Wire it with the engine's conventions**:
@@ -61,6 +73,7 @@ wins, and a new rule or number goes into the bible.
 - Gold of rewards #ffcf33 / #fff6c8 / #b5741c; sparkles are four-point stars; rays turn slowly.
 
 ## Never
+- Leave a figure jumping between a few poses because the camera or the timing "looks fine".
 
 - Duplicate or stretch frames to reach a frame count; interpolate by blurring; scale a sprite by a fraction.
 - Start an action clip from the clock's frame; drive a climber sideways on the wall in a frozen pose.

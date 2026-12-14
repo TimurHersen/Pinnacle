@@ -8,13 +8,17 @@ agent applies it; this file is the reference it points to. Written 2026-12-14 fr
 
 Contents: 1 principles · 2 the clock and tempo · 3 pixel art · 4 characters · 5 the rope · 6 the camera ·
 7 parallax and depth · 8 the environment · 9 effects and rewards · 10 UI motion · 11 making a new animated asset ·
-12 quality control · 13 the 2026-12-14 audit
+12 quality control · 13 the 2026-12-14 audit · 14 the character and object redesign
 
 ---
 
 ## 1. Principles
 
 These hold for every animated thing. Frame counts and speeds may differ between things; the quality may not.
+
+**The first priority is the characters and objects themselves**: how many distinct poses a climber, a bird or the
+box goes through, and how close each pose is to the next. A smooth camera or parallax never makes up for a figure
+that jumps between a few poses. Fix the drawn motion first (section 4, "Pose density"), then everything around it.
 
 1. **Fluid.** Movement reads as continuous. Enough real poses (never duplicated frames) for the motion, and
    positions computed every frame from time (eased), never stepped by timers.
@@ -90,6 +94,38 @@ image's `?art=` in index.html.
 pulling, the feet stepping up), idle (4), walk (6), cheer (8), belay (6), work (6), kneel (6), raise (6), fall (6) with
 dangle (9) and tumble (8), rest and yes (9 each, shake-out and fist on the wall), mantle (9, over a ledge), look,
 drink, land, sit, slump. Add a state only when the game has a moment that needs it.
+
+**Pose density.** A step from one frame to the next may move a limb a little, never teleport it. Measure it: the
+share of the figure's pixels that change between neighbouring frames (section 14 has the numbers and the script).
+The working limits for a character: a hand or foot moves at most about 6 px per frame; the silhouette changes by at
+most about 20% of its area per frame for a looping clip that is on screen for long (climb, walk, cheer, the bird's
+wing beat). A clip that breaks that gets more poses, not a different frame rate: playing a few poses slower or
+faster only changes how long each jump is held.
+
+**In-betweens.** More poses are made by drawing in-betweens between the existing keyframes, never by duplicating,
+blending or warping them. The keys stay exactly as drawn (the look of the characters doesn't change), and the game
+plays key, in-between, in-between, in-between, key:
+- `python3 art/tools/inbetween.py <out> <climbers> <clips>` asks PixelLab for three in-betweens per neighbouring pair
+  (`animate_image`, the two keys pinned as first and last frame, `frame_count` 4, the motion described per clip);
+- look at every pair on a contact sheet; reject a clip where the model invents things (breath puffs, symbols, an
+  object in a hand, a different pose: this happened to every idle) or flips a motion (it did on the dove's
+  downstroke), and redraw those pairs with another seed and a stricter action text, or leave that step without
+  in-betweens;
+- `python3 art/tools/inbetween-install.py <out> <climbers> <clips> --sheet <png>` installs them as
+  `assets/climbers/<who>/<clip>x/<k*3+j-1>.png`: cut to the clip's canvas, hard alpha, and *steadied* (the model
+  redraws the whole figure for each in-between, so fine detail like plaid would shimmer; where both keys agree the
+  key's pixel is kept, near-key pixels become the key's, the rest snap to the keys' palette), with clothing layers
+  for every in-between shifted from the nearer key by how far its body part moved;
+- js/scene/inbetween.js plays them: `USE` lists the clips that have them, `artAt` / `climbX` pick the art, the frame
+  rate is multiplied so a cycle keeps its length (the walk's planted feet still follow its speed), and the original
+  frame indices are kept for everything keyed to them (rope ties, sounds, clothing of the keys). A climber whose
+  in-betweens fail to load plays the keys alone.
+- The climbing cycle follows the body's height, so its in-betweens follow it too: `climbPhase(y, still, m)` returns
+  the key `f`, the in-between `s` and an eased rise (0,0,0,0,0,0,0,3,6,9,12,12 px over a half), and `climbAt`
+  interpolates the wall contact between the two keys.
+
+Objects get the same treatment: the dove's 8 drawn wing positions (kept in art/birds/dove-keys) became 27 frames,
+three in-betweens on each slow step and one or none at the bottom of the stroke, where a wing snaps through.
 
 **Placement.** The game places a figure so a change of clip doesn't move it: standing clips by their boots
 (`footKind`, `clipX`), climbing frames by their contact with the wall (`climbAt`, `contactOf`), others by the body's
@@ -202,7 +238,8 @@ Making it with PixelLab (art/tools/px.py; the proxy adds the key):
    (`style_copy`: outline, detail, shading) and any reference picture the owner gave as a labelled reference image.
    Pick from the candidates on a contact sheet; keep the pick in `art/<kind>/` as the reference.
 5. Animate from it: `animate_image` with the reference as both first and last frame for a loop (so it closes),
-   describing the motion, not the look; 8 frames for a cycle. For a character, the pinnacle-climber skill's skeleton
+   describing the motion, not the look; 8 frames for a cycle. Then measure the pose density (section 4) and add
+   in-betweens between the keys where a step is too big (`art/tools/inbetween.py`). For a character, the pinnacle-climber skill's skeleton
    method keeps every frame the same person. Drop the repeated last frame; never pad with duplicates.
 6. `python3 tools/anim/frames.py <frames> --loop [--ground] --ref <comparable>`: fix every FAIL, look at every WARN.
 7. Register it: its frame count and fps (by section 2), its anchor points per frame (where it is held or stands:
@@ -270,3 +307,55 @@ Known and left (with the reason):
 - The rope jerk's snap is deliberately strong (WORKLOG decision).
 - Zoom steps are whole pixel scales eased by a CSS scale; a frame of the canvas is redrawn at the new scale under
   the easing, which is the price of crisp pixels.
+
+---
+
+## 14. The character and object redesign (2026-12-14, second pass)
+
+The owner's brief: the camera and parallax pass (section 13) was not the main problem; the characters and objects
+themselves jumped between too few poses. This pass measured every drawn clip and added real poses where the steps
+were too big.
+
+**How a clip is measured.** For each step from one frame to the next, how far the figure's outline moves: every
+outline pixel's distance to the nearest outline pixel of the next frame, both ways, and the 95th percentile of those
+(the limb that moves most). The PixelLab redraw noise floor is about 2 px; a smooth loop on screen for long should
+average under about 4 px a step. The script is the `step()` of art/tools/inbetween-install.py (the same numbers are
+quoted below).
+
+**Audit (Birch's frames; the other climbers are drawn along the same skeletons and measure within about 1 px):**
+
+| clip | frames | step, mean / max (px) | what was done |
+|---|---|---|---|
+| climb (loop, on screen most of the game) | 12 | 3.9 / 5.4 | 36 in-betweens per climber, all played: 48 poses |
+| walk (loop, camps and summit) | 6 | 7.1 / 9.9 | 18 drawn; the middle one played: 12 poses |
+| cheer (loop, summit and camp wins) | 8 | 4.3 / 9.3 | 24 drawn; the middle one played where the pair passed the checks |
+| mantle (once, over every camp ledge) | 9 | 6.7 / 11.4 | 24 drawn (8 pairs, not looping), all played where they passed |
+| idle (breath) | 4 | 1.6 / 2.0 | drawn and rejected: the model added breath puffs, symbols and other poses |
+| fall | 6 | 9.2 / 16.0 | left: a fall is fast, and the body's own motion carries it |
+| look / raise / sit | 9 / 6 / 9 | 7.0 / 6.6 / 5.8 | next candidates (one-off camp moments) |
+| work / yank / drink / slump / land | 6-9 | 4.0-5.3 | left for now |
+| belay / kneel / rest / yes / dangle / tumble | 6-9 | 1.9-4.0 | dense enough |
+| white dove wing beat | 8 → 27 | 8.7 → 3.8 | three in-betweens on the slow steps, one or none at the snap of the downstroke |
+| gift box while carried | (code) | | a real pendulum hanging from the talons (`swing()`), damped harder while lowered |
+| dove's body | (code) | | pitches with its flight (`birdPitch`): nose down diving in, up as it brakes and hovers |
+
+**What the in-betweens changed (outline step, mean / worst limb, px; four climbers):**
+- climb: 1.0 / 3.9-4.4 → 0.9 / 2.6-3.0, four times the poses; the climb's rise now eases through the half
+  (0,0,0,0,0,0,0,3,6,9,12,12 px) instead of stepping 6 px at a time;
+- walk: 1.7-2.0 / 6.4-7.0 → (middle in-between) 4.9-5.8 worst limb; all three were drawn but wander (the legs go
+  out and back between two keys), so only the middle one is played;
+- dove: 2.8 / 8.7 → 1.5 / 3.8.
+
+**What can go wrong with drawn in-betweens, and the guard for each** (all in art/tools/inbetween-install.py):
+- *the whole figure 1-2 px off* (every pair had it): `align()` slides each in-between onto the body parts its two
+  keys share;
+- *fine detail shimmering* (plaid, straps redrawn each time): `steady()`;
+- *invented things* (a white face on Ember's cheer, breath puffs on every idle): rejected by colour, more than 3% of
+  the pixels foreign to both keys;
+- *poses that wander or flip* (the dove's downstroke drew a full upstroke; walk legs going out and back): rejected by
+  path, the outline's path through the played in-betweens more than 4 px longer than the step between the keys;
+- a rejected pair holds its first key, which is exactly how the clip played before.
+
+**Left unchanged on purpose:** the keyframes themselves (the characters look as they did), every clip's timing and
+length, the rope (its ties are keyed to the original frames, in-betweens average their neighbours'), the camera,
+parallax, split screen, layout and the mountain art; the rope jerk stays strong.

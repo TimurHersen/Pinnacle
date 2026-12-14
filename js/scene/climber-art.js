@@ -1,7 +1,8 @@
 import { S, asset } from "../core/base.js";
 import { PORT } from "../ui/portraits.js";
 import { CHARS } from "../ui/climber-select.js";
-import { clamp, mk } from "./pixels.js";
+import { R0, clamp, mk } from "./pixels.js";
+import { baseOf, between, climbX, loadInb, useOf } from "./inbetween.js";
 import { ART } from "./art.js";
 import { FACE, edgeL, stageAt } from "./cliff.js";
 /* ---------- climbers: side-view explorer sprites ----------
@@ -128,6 +129,14 @@ const TIE_GEO = {
   }
 };
 export const tieOf = (who, k, i) => {
+  // (an in-between: the harness eased between its two frames')
+  const base = baseOf(k);
+  if (base !== k) {
+    const [a, b, u] = between(base, i),
+      p = tieOf(who, base, a),
+      q = tieOf(who, base, b);
+    return [R0(p[0] + (q[0] - p[0]) * u), R0(p[1] + (q[1] - p[1]) * u)];
+  }
   const a = TIE_GEO[who] && TIE_GEO[who][k];
   return a && a.length > i * 2 + 1 ? [a[i * 2], a[i * 2 + 1]] : TIE;
 };
@@ -178,22 +187,29 @@ function contactOf(im) {
     };
   return (im.ct = [far(b.y0, b.y0 + ((h * 0.4) | 0)), far(b.y1 - ((h / 10) | 0), b.y1)]);
 }
-export function climbPhase(y, still) {
+// m: how many in-between poses each step has (js/scene/inbetween.js; 0 = the clip's own twelve frames). Returns the
+// frame f, the in-between s after it (0 = the frame itself) and how far the sprite has risen
+export function climbPhase(y, still, m = 0) {
   const D = -y,
-    h = Math.floor(D / CYC_H),
     odd = k => ((k % 2) + 2) % 2;
   // (hanging still: the full grip nearest to where they are, so the pose holds steady through small drifts; settled
   // on that grip exactly, it is the very frame the climb ended on)
   if (still) {
     const k = Math.round(D / CYC_H);
-    return { f: odd(k - 1) * 6 + 5, rise: k * CYC_H };
+    return { f: odd(k - 1) * 6 + 5, s: 0, rise: k * CYC_H };
   }
   // (on a hold exactly, a climber in motion is at the end of the half just climbed, not the start of the next: the same
   // frame and rise the still grip shows there, so arriving on a hold never flashes the next reach first)
+  // (with in-betweens each frame's stretch of the half is shared with its in-betweens, and the sprite's rise eases
+  // between the frames' rises instead of stepping 6 px at a time)
   const D1 = D - 1e-6,
     h1 = Math.floor(D1 / CYC_H),
-    sub = Math.min(5, Math.max(0, Math.floor((D1 / CYC_H - h1) * 6)));
-  return { f: odd(h1) * 6 + sub, rise: h1 * CYC_H + CYC_RISE[sub] };
+    q = Math.min(6 * (m + 1) - 1, Math.max(0, Math.floor((D1 / CYC_H - h1) * 6 * (m + 1)))),
+    sub = Math.floor(q / (m + 1)),
+    s = q % (m + 1),
+    r0 = CYC_RISE[sub],
+    r1 = sub < 5 ? CYC_RISE[sub + 1] : CYC_H;
+  return { f: odd(h1) * 6 + sub, s, rise: h1 * CYC_H + Math.round(r0 + ((r1 - r0) * s) / (m + 1)) };
 }
 // the sprite's top left on the wall for a climber whose body is at y
 // (the boots meet the face of the stage the climber is on: just above a camp the boots are still below the ledge's
@@ -201,22 +217,26 @@ export function climbPhase(y, still) {
 // in mid-air for their first moves off a camp, then snapped them onto the wall)
 export function climbAt(L, y, still) {
   const g = CLIMB_GEO[L.art?.who || CLIMBER_ART[L.name]],
-    P = climbPhase(y, still),
+    m = useOf(L.art, "climb"),
+    P = climbPhase(y, still, m),
     top = -P.rise - CYC_PELV,
     b = top + CLIMB_BOOT;
+  // (an in-between: its own picture, and the knee line eased between its two frames')
+  const [k, i] = P.s ? ["climbx", climbX(m, P.f, P.s)] : ["climb", P.f],
+    u = P.s ? between("climb", i)[2] : 0,
+    wall = g.wall[P.f] + (g.wall[(P.f + 1) % 12] - g.wall[P.f]) * u;
   const st = FACE[stageAt(Math.min(b, y))],
-    xw = edgeL(b) + st + 1 - g.wall[P.f],
-    im = L.art?.clips?.climb?.[P.f],
+    xw = R0(edgeL(b) + st + 1 - wall),
+    im = L.art?.clips?.[k]?.[i],
     c = im && contactOf(im);
-  if (!c) return { f: P.f, x: xw, xw, y: top };
+  if (!c) return { f: P.f, k, i, im, x: xw, xw, y: top };
   const x = Math.max(...c.map(([lx, ly]) => edgeL(top + ly) + st + 1 - lx));
-  return { f: P.f, x: Math.min(x, xw + KNEE_IN), xw, y: top };
+  return { f: P.f, k, i, im, x: Math.min(x, xw + KNEE_IN), xw, y: top };
 }
 // where a climbing frame's hand and boot touch the rock, in the world: [[x, y] of the hand, [x, y] of the boot]
 export function climbGrip(L, y, still) {
   const P = climbAt(L, y, still),
-    im = L.art?.clips?.climb?.[P.f],
-    c = im && contactOf(im);
+    c = P.im && contactOf(P.im);
   return c ? c.map(([lx, ly]) => [P.x + lx + 1, P.y + ly]) : null;
 }
 export const REST_N = 9,
@@ -411,6 +431,7 @@ function loadClimber(L) {
   for (const [k, n] of Object.entries(CLIP_N))
     A.clips[k] = Array.from({ length: n }, (_, i) => img(asset(`assets/climbers/${who}/${k}/${i}.png`)));
   A.front = img(asset(`assets/climbers/${who}/south.png`));
+  loadInb(A, who, asset); // (the in-between poses, js/scene/inbetween.js)
   if (--left === 0) done();
   // the extra clips ride at the end of the clips whose placement they share: both rests after the climb's frames
   // (hand up as in frame 3, then as in frame 7), the dangle after the fall's

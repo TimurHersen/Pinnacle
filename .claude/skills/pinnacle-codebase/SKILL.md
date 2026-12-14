@@ -64,7 +64,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
   `pixelSprite`), `rig.js` (`class Rig` and its moves),
   `rig-update.js` (`Rig.update`: physics each frame), `rig-draw.js` (`artFrame`, `blit`, `draw`); the last two are
-  plain functions using `this`, put on `Rig.prototype` at the end of rig.js.
+  plain functions using `this`, put on `Rig.prototype` at the end of rig.js. `inbetween.js` (the drawn in-between
+  poses beside the climb, walk, cheer and mantle clips, `assets/climbers/<who>/<clip>x/`: `USE`, `artAt`, `climbX`,
+  `loadInb`; made with art/tools/inbetween.py and inbetween-install.py, ANIMATION_BIBLE.md §4 and §14).
 - `rope.js` (`class Rope`), `effects.js` (particles, pop-up words), `camp-art.js` (tents, signs, summit),
   `loop.js` (`ensureScene`, `sceneArea`), `camera.js` (`updateCam`, zoom), `paint.js` (rope pins, `frame`, `paint`,
   `paintView`), `overlays.js` (title cards, captions), `moves.js` (camp, `climbRig`, `fallRig`), `director.js`

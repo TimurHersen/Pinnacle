@@ -12,19 +12,41 @@ export const BIRDS = {
   // (art/birds/dove-ref.png), its wing beat animated from that picture; it brings the prize on every map for now
   dove: {
     name: "white dove",
-    n: 8,
-    glide: 2,
-    fps: 12,
+    // 8 drawn keys (art/birds/dove-keys) with PixelLab in-betweens between them (ANIMATION_BIBLE.md "In-betweens"):
+    // three on every step of the slow upstroke and glide, one or none at the bottom of the stroke, where a real wing
+    // snaps through; fps keeps the beat the keys had (12 a second over 8 frames)
+    n: 27,
+    glide: 8,
+    fps: 40,
     call: "coo",
     feet: [
       [29, 51],
+      [29, 51],
       [29, 50],
+      [29, 50],
+      [29, 50],
+      [29, 50],
+      [29, 49],
       [29, 48],
+      [29, 48],
+      [29, 48],
+      [29, 48],
+      [29, 47],
       [29, 47],
       [29, 45],
       [29, 46],
+      [29, 46],
+      [29, 46],
+      [29, 47],
       [29, 48],
-      [29, 50]
+      [29, 48],
+      [29, 48],
+      [29, 49],
+      [29, 50],
+      [29, 50],
+      [29, 50],
+      [29, 50],
+      [29, 51]
     ]
   },
   green: {

@@ -87,6 +87,24 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the characters' and objects' own animation: drawn in-betweens, the dove's wing beat, the box on a pendulum (code=214, art=58; session 2)
+Owner's brief "complete character, object & game animation redesign": the figures jumped between too few poses
+(camera and parallax were secondary). ANIMATION_BIBLE.md §4 "Pose density"/"In-betweens" and §14 (the audit table).
+- **Measured** every clip by how far the outline moves per frame (worst limb): walk 7.1 px, mantle 6.7, look 7.0,
+  raise 6.6, cheer 4.3 (max 9.3), climb 3.9, the dove's wing beat 8.7 (max 15).
+- **Drawn in-betweens** (art/tools/inbetween.py: PixelLab `animate_image`, both keys pinned, 3 per pair; ~340 pairs
+  incl. retries) and **installed with checks** (art/tools/inbetween-install.py: align to the keys' shared body, steady
+  the shimmering detail to the keys' pixels and palette, reject a pair with >3% foreign colours or a pose detouring
+  >6 px off the way between its keys; a rejected pair holds its key, as before). Keys untouched, so the characters
+  look the same. Played by js/scene/inbetween.js: climb all three (12 → 48 poses, rise eased through the half), walk
+  and cheer the middle one. Idle in-betweens all rejected (puffs, symbols). Clothing entries for every in-between;
+  ash.json rerun for Ember's cat.
+- **Dove**: 8 keys (kept in art/birds/dove-keys) → 27 frames, fps 40 (same beat); worst-limb step 8.7 → 3.8 px.
+  The carried box is a damped pendulum from the talons (`swing()`), the dove pitches with its flight (`birdPitch`).
+- Checked: play.js 4 seeded runs (no new jump/tie flags; wall jumps 0), capture sheets of climbing and the delivery.
+- Open: mantle in-betweens (drawn, engine ready in rig-draw.js; `OPEN` in inbetween.js switches them on); then look,
+  raise, sit. climber-art.js is 533 lines (was 511): split it when next touched.
+
 ### 2026-12-14 — the animation standard: audit, ANIMATION_BIBLE.md, the pinnacle-animation-standard skill, fixes (code=213; session 2)
 Owner's brief "global animation system, animation redesign & reusable AI skill".
 - **Audit** (ANIMATION_BIBLE.md §13), measured with tools/qa (play.js monitor over seeded runs at phone and desktop,

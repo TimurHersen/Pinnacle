@@ -20,7 +20,18 @@ import { peakTop, summitAt } from "./cliff.js";
 import { SUM, hasSummit } from "./summit.js";
 import { poof } from "./camp-art.js";
 import { BIRDS, birdFrames, birdOf } from "./birds.js";
-import { GONE, LETGO, TOUCH, boxPose, landingFx, speedLines, talons, velocity, wingFrame } from "./delivery-flight.js";
+import {
+  GONE,
+  LETGO,
+  TOUCH,
+  birdPitch,
+  boxPose,
+  landingFx,
+  speedLines,
+  talons,
+  velocity,
+  wingFrame
+} from "./delivery-flight.js";
 
 const BUNDLE = new Image();
 BUNDLE.src = asset("assets/prize/giftbox.png");
@@ -91,7 +102,16 @@ function drawBird(g, tb, dx, gy, bh, Bx, ox, oy) {
     g.drawImage(BUNDLE, -(BUNDLE.width >> 1), 0);
     g.restore();
   }
-  g.drawImage(F[f], R0(p[0]) - fx + ox, R0(p[1]) - fy + bob + oy);
+  // (the body pitched with its flight, turned about the talons)
+  const pa = birdPitch(tb, dx, gy, bh);
+  if (Math.abs(pa) < 0.02) g.drawImage(F[f], R0(p[0]) - fx + ox, R0(p[1]) - fy + bob + oy);
+  else {
+    g.save();
+    g.translate(R0(p[0]) + ox, R0(p[1]) + bob + oy);
+    g.rotate(pa);
+    g.drawImage(F[f], -fx, -fy);
+    g.restore();
+  }
 }
 
 function drawBundle(g, S, t, x, y, sx, sy, ox, oy) {

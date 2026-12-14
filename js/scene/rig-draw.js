@@ -28,6 +28,7 @@ import {
 } from "./climber-art.js";
 import { FX } from "./state.js";
 import { WALK_FPS } from "./moves.js";
+import { artAt, baseOf, climbX, stepsOf, useOf } from "./inbetween.js";
 import { dressed, mirrorFig, wearOf } from "./dress.js";
 import { ashFrame, drawAsh } from "./ash.js";
 import { R0, clamp, lerp, mk, smooth } from "./pixels.js";
@@ -71,7 +72,9 @@ export function artFrame(t) {
       if (Math.abs(dx) > 24 && Math.abs(dx) > 2 * Math.abs(dy))
         return ["fall", CLIP_N.fall + (Math.floor(FX.time * 7) % REST_N)];
     }
-    const f = climbPhase(this.cy(), still).f;
+    const cm = useOf(this.L.art, "climb"),
+      P = climbPhase(this.cy(), still, cm),
+      f = P.f;
     // (a shake-out or a fist pump, from the still grip, played through once)
     if (
       (this.pose === "rest" || this.pose === "yes") &&
@@ -85,7 +88,8 @@ export function artFrame(t) {
         "climb",
         (this.pose === "yes" ? n + REST_N : n) + Math.min(REST_N - 1, Math.floor((this.clip.t / REST_MS) * REST_N))
       ];
-    return ["climb", f];
+    // (between two frames of the cycle: the in-between pose drawn for that stretch, js/scene/inbetween.js)
+    return P.s ? ["climbx", climbX(cm, f, P.s)] : ["climb", f];
   }
   // a fall: tipping back off the wall (two frames), then flailing on a loop; once the rope has caught them, they
   // hang back in the harness
@@ -128,7 +132,12 @@ export function artFrame(t) {
     if (o && (o.mode === "climb" || o.mode === "fall") && o.N.y < this.N.y - 30)
       return ["belay", this.clipF("belay", 5, CLIP_N.belay, t)];
   }
-  if (this.mode === "walk") return ["walk", this.clipF("walk", this.walkFps || WALK_FPS, CLIP_N.walk, t)];
+  if (this.mode === "walk") {
+    // (with its in-betweens the walk plays twice the poses at twice the rate: the same pace, the boots still planted)
+    const A = this.L.art,
+      k = stepsOf(A, "walk") / CLIP_N.walk;
+    return artAt(A, "walk", this.clipF("walk", (this.walkFps || WALK_FPS) * k, stepsOf(A, "walk"), t));
+  }
   if (this.mode === "work") {
     const k = this.workClip || "work",
       e = t - (this.workT0 ?? t);
@@ -154,8 +163,17 @@ export function artFrame(t) {
   }
   const m = ART_POSE[this.pose];
   if (m) return m;
-  if (this.pose.startsWith("cheer")) return ["cheer", this.clipF("cheer", 12, CLIP_N.cheer, t)];
-  return ["idle", Math.floor(t * 4 + this.ph) % CLIP_N.idle];
+  if (this.pose.startsWith("cheer")) {
+    const A = this.L.art,
+      k = stepsOf(A, "cheer") / CLIP_N.cheer;
+    return artAt(A, "cheer", this.clipF("cheer", 12 * k, stepsOf(A, "cheer"), t));
+  }
+  // (the breath: on the shared clock with this climber's own phase, so the two never breathe in step)
+  {
+    const A = this.L.art,
+      k = stepsOf(A, "idle") / CLIP_N.idle;
+    return artAt(A, "idle", Math.floor((t * 4 + this.ph) * k));
+  }
 }
 // the sprite is placed by a different point on the wall (where the climb puts the frame), in a fall and on a ledge
 // (the feet), and its clips are drawn on canvases of different sizes with the figure in different places on them,
@@ -231,7 +249,11 @@ export function draw(g, t, ox, oy) {
       j = Math.min(MANTLE_N - 1, i + 1),
       PF_ = lerp(MANTLE_F[i], MANTLE_F[j], u),
       PP_ = lerp(MANTLE_P[i], MANTLE_P[j], u),
-      SO = lerp(S.sole[i], S.sole[j], u);
+      SO = lerp(S.sole[i], S.sole[j], u),
+      // (the pull-up's in-between poses, when this climber has them: a quarter, half and three quarters of the way
+      // from frame i to the next, js/scene/inbetween.js)
+      xs = A.inb && A.inb.mantle && i < MANTLE_N - 1 ? Math.floor(u * 4) : 0,
+      im = xs ? A.clips.mantlex[i * 3 + xs - 1] : A.mantle[i];
     // (a boot already stepping onto the ledge stands on its surface, never above it: step is the forward boot's sole)
     // (the body's path is continuous: between two frames it moves on toward the next frame's place, so each new pose
     // lands where the body already is rather than all the movement happening in one jump at the frame change)
@@ -240,7 +262,7 @@ export function draw(g, t, ox, oy) {
     // (the first pull-up frame sits a few pixels from where the climbing frame left the body: that gap eases out
     // over a moment, as it does between any two clips, instead of snapping)
     {
-      const a = figOf(A.mantle[i]),
+      const a = figOf(im),
         L = this.lastDraw;
       if (L && L.kind !== "mantle") {
         const dx = L.cx - (X + a.cx),
@@ -262,8 +284,8 @@ export function draw(g, t, ox, oy) {
       this.lastDraw = { kind: "mantle", feet: true, cx: X + a.cx, cy: Y + a.cy, fx: X + a.fx, fy: Y + a.fy };
     }
     if (!FX.dry) {
-      g.drawImage(dressed(A.mantle[i], this.L) || A.mantle[i], X + ox, Y + oy);
-      drawAsh(g, A.mantle[i], X + ox, Y + oy, false, t, this.ph); // (Ember's cat and her loose thread: js/scene/ash.js)
+      g.drawImage(dressed(im, this.L) || im, X + ox, Y + oy);
+      drawAsh(g, im, X + ox, Y + oy, false, t, this.ph); // (Ember's cat and her loose thread: js/scene/ash.js)
     }
     const tp = tieOf(A.who, "mantle", i);
     this.lastArt = ["idle", 0];
@@ -305,7 +327,7 @@ export function draw(g, t, ox, oy) {
     // few pixels into the rock, so the climber is on the face, not beside it)
     // (on the wall: where the climb puts this frame, see climbAt; the rest and fist-pump frames, made from the still
     // grip, sit where it does)
-    if (k === "climb" && this.mode === "climb" && !this.mantling) {
+    if ((k === "climb" || k === "climbx") && this.mode === "climb" && !this.mantling) {
       const P = climbAt(this.L, this.cy(), this.isStill()),
         // (gathering for the next move while the holds are tested: 2 px down into the grip, eased in; the move springs
         // off it, and with no move to make they ease back up)
@@ -314,12 +336,16 @@ export function draw(g, t, ox, oy) {
         gy = R0(2 * gk);
       if (this.gatherT != null && (!this.isStill() || ga > 2)) this.gatherT = null;
       this.blit(g, img, P.x + ox + jx, P.y + R0(FX.sub || 0) + oy + jo + gy, "wall", ox, oy);
-    } else if (k === "climb") {
+    } else if (k === "climb" || k === "climbx") {
       const P = climbAt(this.L, this.cy(), true);
       this.blit(g, img, P.x + ox, P.y + oy, "wall", ox, oy);
     } else {
-      const cx = clipX(A, k);
-      this.blit(g, img, x - R0(flip ? W - 1 - cx : cx), y + LEG - b.y1, "feet:" + k + (flip ? "<" : ">"), ox, oy);
+      // (an in-between stands where its clip stands: the clip's own anchor and first frame, the same placement kind,
+      // so moving between a frame and its in-between never sets off the blend)
+      const kb = baseOf(k),
+        cx = clipX(A, kb),
+        bb = kb === k ? b : boxOf(A.clips[kb][0]);
+      this.blit(g, img, x - R0(flip ? W - 1 - cx : cx), y + LEG - bb.y1, "feet:" + kb + (flip ? "<" : ">"), ox, oy);
     }
     if (!FX.dry) drawAsh(g, fr[i], this.at[0], this.at[1], flip, t, this.ph); // (Ember's cat and her loose thread)
     // (the harness: the front of the belt as drawn on this very frame, mirrored with it)
