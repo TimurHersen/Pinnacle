@@ -85,6 +85,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — rugged wall, toned down: a broken edge, not boulders (code=206; session 2)
+Owner: the boulders were "way too extreme ... it almost looks like fins sticking out". `bulge` (js/scene/rugged-wall.js)
+is no longer three rows of round boulders up to 50 px out: it is a low broken rock edge, about 7 px out on average
+(2 to 18), wandering slowly with smaller breaks, held a few rows then stepping, so it reads as fractured rock. Where
+any rock stands behind the face there is no edge line (cliff.js), so the climbing line never shows as a ruled line.
+The front plants and stones are unchanged. `?wall=classic` still shows the old wall.
+
 ### 2026-12-14 — trial: a rugged wall (code=205; session 2)
 Owner: the climbing wall reads as a straight line; try making it a natural, rugged mountain "without changing the
 climb animation", and keep the old wall so the trial can be reverted.

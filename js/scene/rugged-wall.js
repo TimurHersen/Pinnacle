@@ -1,10 +1,10 @@
 import { LS } from "../core/store.js";
 import { FX, HS, IDX_C1, IDX_C2, TOPY } from "./state.js";
-import { R0, clamp, hash, smooth } from "./pixels.js";
+import { R0, clamp, fbm, hash, smooth } from "./pixels.js";
 /* ---------- the rugged wall: a trial (the owner, 2026-12-14) ----------
    The face the climbers climb is a near-straight line (js/scene/cliff.js rockEdge: the climbing frames are drawn for
    a vertical wall), which read as an artificial wall against the sky. This dresses the mountain around that line
-   without moving it: boulders bulging out behind it, so its silhouette is broken and the climbers climb in front of
+   without moving it: a low broken rock edge standing out behind it, so its silhouette is broken and the climbers climb in front of
    rock instead of beside the sky (bulge, bulgePx, painted into the wall's chunks); and moss, grass, stones and vines
    in front of the climbers where they touch the rock (js/scene/rugged-front.js). (Shelves and hollows drawn onto the
    face were tried and dropped: the maps' rock paintings have their own, and drawn ones looked stuck on.) The climbers, their frames and their positions are untouched.
@@ -25,20 +25,12 @@ export function setRugged(on) {
 
 // (how far a point is from the nearer camp, where the ledges must sit square on the face: no boulders there)
 const nearCamp = y => Math.min(Math.abs(y + IDX_C1 * HS), Math.abs(y + IDX_C2 * HS));
-// one row of boulders down the face: each P pixels tall, some missing, each its own width; squarer on top (it sits
-// on the one below) and rounded underneath
-function lump(wy, P, k, W) {
-  const q = (wy + k * 1013) / P,
-    s = Math.floor(q),
-    t = q - s;
-  if (hash(s, 300 + k) < 0.22) return 0;
-  const w = W * (0.35 + 0.65 * hash(s, 310 + k)),
-    d = Math.abs(t - 0.5) * 2,
-    p = t < 0.5 ? 5 : 2;
-  return d < 1 ? w * Math.sqrt(1 - Math.pow(d, p)) : 0;
-}
-/* how far the rock bulges out left of the climbing line at height wy, in pixels: three rows of boulders of different
-   sizes overlapping, so the outline never repeats; none round the camps, the summit or the foot of the wall */
+/* how far the rock stands out left of the climbing line at height wy, in pixels: a low, broken rock edge, not
+   boulders. A slow wander (a couple of pixels, now and then up to MAX) with smaller breaks on it, held for a few rows at a time and
+   then stepping, so it reads as fractured rock rather than smooth swellings; at most MAX. None round the camps, the
+   summit or the foot of the wall. (The first try was three rows of round boulders up to 50 px out: the owner, 2026-12-14,
+   "way too extreme ... it almost looks like fins sticking out".) */
+const MAX = 18;
 export function bulge(wy) {
   if (!RUG.on || wy > -6 || wy < TOPY + 90) return 0;
   const fade =
@@ -46,8 +38,11 @@ export function bulge(wy) {
     smooth(clamp((wy - TOPY - 90) / 140, 0, 1)) *
     smooth(clamp((-wy - 6) / 50, 0, 1));
   if (!fade) return 0;
-  const b = Math.max(lump(wy, 82, 1, 52), lump(wy, 51, 2, 34), lump(wy, 29, 3, 15));
-  return R0(b * fade + (b > 2 && hash(wy >> 1, 320) < 0.3 ? 1 : 0));
+  // (held for 2 to 5 rows, then a step: the length of each hold from the row band's own hash)
+  const q = Math.floor(wy / 4),
+    y = q * 4 + (hash(q, 321) < 0.5 ? 0 : 2),
+    b = 7 + (fbm(y * 0.011 + 5) - 0.5) * 22 + (fbm(y * 0.045 + 2) - 0.5) * 9 + (hash(q, 322) - 0.5) * 3;
+  return R0(clamp(b, 2, MAX) * fade);
 }
 
 // the map's own plants, by theme: grass (dark, mid, light), whether its heights carry snow, and its kind of ground

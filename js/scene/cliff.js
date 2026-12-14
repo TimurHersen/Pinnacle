@@ -251,12 +251,12 @@ export function* paintChunkGen(ci) {
       }
       // (the face's outer edge: its ink against the sky; where a boulder stands behind it, no edge at all, the rock runs
       // on into the boulder, so the climbing line doesn't show as one straight line through them)
-      if (wx === L && B > 2 && tex) v = wallRGB(wx, wy);
+      if (wx === L && B > 0 && tex) v = wallRGB(wx, wy);
       else if (wx === L) col = FX.wallTile ? FX.wallTile.ink : C.crack;
       // the generated granite: warm and mossy low down, cold and snowy high up, with a dithered seam between
       else if (tex) {
         v = FX.wallTile ? tileCell(wx, wy) : rockCell(wx, wy);
-        if (wx === L + 1 && B <= 2) v = v.map(k => (k + (255 - k) * 0.12) | 0);
+        if (wx === L + 1 && !B) v = v.map(k => (k + (255 - k) * 0.12) | 0);
       } else if (wx <= L + 2)
         col = FX.noSnow
           ? C.rockL
