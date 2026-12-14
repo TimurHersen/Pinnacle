@@ -1,213 +1,723 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pinnacle test mode</title>
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
-<style>
-/* Test mode: both players of one rope team side by side, on a shared in-memory database, with controls to jump
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Pinnacle test mode</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap" />
+    <style>
+      /* Test mode: both players of one rope team side by side, on a shared in-memory database, with controls to jump
    around the climb and force results. Nothing here touches the real Firebase teams. */
-:root{--bg:#0b1322;--panel:#16233d;--line:#2c3d5f;--cream:#f4e6c4;--ink:#c9d3e6;--muted:#8796b3;--gold:#f2c14e;--red:#e05a4a;--green:#7cc36a;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{height:100%;height:100dvh;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.3 "Jersey 15",system-ui,sans-serif;display:flex;flex-direction:column}
-.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:2px solid var(--line)}
-.ctl h1{font:400 20px/1 "Jersey 10",monospace;color:var(--gold);margin:0 6px 0 0}
-.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.grp>span{color:var(--muted);font-size:13px;margin-right:2px}
-button,select,input{font:inherit;color:var(--cream);background:#0f1a2e;border:2px solid var(--line);padding:3px 8px;cursor:pointer}
-button:hover{border-color:var(--cream)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-button.on{background:var(--gold);color:#1b1408;border-color:var(--gold)}
-button.good{border-color:var(--green)}button.bad{border-color:var(--red)}
-input[type=text]{cursor:text;width:13em}
-.status{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
-.status b{color:var(--cream);font-weight:600}
-.status .res{color:var(--gold)}
-.stage{flex:1;display:flex;gap:8px;padding:8px;min-height:0}
-.seat{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-.seat[hidden]{display:none}
-.seat header{display:flex;justify-content:space-between;align-items:center;font:400 16px/1 "Jersey 10",monospace;color:var(--cream);padding:4px 2px 6px}
-.seat header button{font:400 15px/1 "Jersey 15",sans-serif;padding:2px 6px}
-.box{flex:1;position:relative;overflow:hidden;border:2px solid var(--line);background:#000;min-height:0}
-.box iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}
-/* the controls fold away behind a button on a phone (they open as a sheet over the game), so the game gets the
+      :root {
+        --bg: #0b1322;
+        --panel: #16233d;
+        --line: #2c3d5f;
+        --cream: #f4e6c4;
+        --ink: #c9d3e6;
+        --muted: #8796b3;
+        --gold: #f2c14e;
+        --red: #e05a4a;
+        --green: #7cc36a;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        height: 100dvh;
+        margin: 0;
+        overflow: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 18px/1.3 "Jersey 15",
+          system-ui,
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      .ctl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        align-items: center;
+        padding: 8px 12px;
+        background: var(--panel);
+        border-bottom: 2px solid var(--line);
+      }
+      .ctl h1 {
+        font:
+          400 20px/1 "Jersey 10",
+          monospace;
+        color: var(--gold);
+        margin: 0 6px 0 0;
+      }
+      .grp {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+      }
+      .grp > span {
+        color: var(--muted);
+        font-size: 13px;
+        margin-right: 2px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: var(--cream);
+        background: #0f1a2e;
+        border: 2px solid var(--line);
+        padding: 3px 8px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--cream);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 1px;
+      }
+      button.on {
+        background: var(--gold);
+        color: #1b1408;
+        border-color: var(--gold);
+      }
+      button.good {
+        border-color: var(--green);
+      }
+      button.bad {
+        border-color: var(--red);
+      }
+      input[type="text"] {
+        cursor: text;
+        width: 13em;
+      }
+      .status {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .status b {
+        color: var(--cream);
+        font-weight: 600;
+      }
+      .status .res {
+        color: var(--gold);
+      }
+      .stage {
+        flex: 1;
+        display: flex;
+        gap: 8px;
+        padding: 8px;
+        min-height: 0;
+      }
+      .seat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      .seat[hidden] {
+        display: none;
+      }
+      .seat header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font:
+          400 16px/1 "Jersey 10",
+          monospace;
+        color: var(--cream);
+        padding: 4px 2px 6px;
+      }
+      .seat header button {
+        font:
+          400 15px/1 "Jersey 15",
+          sans-serif;
+        padding: 2px 6px;
+      }
+      .box {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--line);
+        background: #000;
+        min-height: 0;
+      }
+      .box iframe {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border: 0;
+        transform-origin: 0 0;
+        background: #000;
+      }
+      /* the controls fold away behind a button on a phone (they open as a sheet over the game), so the game gets the
    screen; the view switch stays in the bar so one phone can play both climbers */
-.more{display:contents}.tog{display:none}
-@media (max-width:760px){
-  .ctl{position:relative;padding:6px 8px calc(6px);gap:6px;flex-wrap:nowrap;padding-top:max(6px,env(safe-area-inset-top))}
-  .ctl h1{font-size:9px;margin:0;white-space:nowrap}.ctl>.grp>span{display:none}
-  .tog{display:block;margin-left:auto;white-space:nowrap}
-  .more{display:none}
-  .ctl.open .more{display:flex;flex-wrap:wrap;gap:10px 12px;position:absolute;z-index:10;left:0;right:0;top:100%;max-height:70dvh;overflow:auto;padding:10px 10px 14px;
-    background:var(--panel);border-bottom:2px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.6)}
-  .ctl.open .more .grp>span{display:inline;min-width:4.5em}
-  .stage{padding:4px;gap:4px}.seat header{padding:2px 2px 4px}
-}
-</style>
-</head>
-<body>
-<div class="ctl">
-  <h1>Pinnacle test</h1>
-  <div class="grp"><span>View</span><button data-view="both" class="on">Both</button><button data-view="p1">P1</button><button data-view="p2">P2</button></div>
-  <button class="tog" id="tog" type="button" aria-expanded="false">Controls ▾</button>
-  <div class="more" id="more">
-  <div class="grp"><span>Screen</span><button data-size="fit">Fit</button><button data-size="desktop" class="on">Desktop</button><button data-size="phone">Phone</button></div>
-  <div class="grp"><span>Players</span><button data-players="2" class="on">Two</button><button data-players="1">Solo</button></div>
-  <div class="grp"><span>Timer</span><button data-secs="0" class="on">45 s</button><button data-secs="15">15 s</button><button data-secs="5">5 s</button></div>
-  <div class="grp"><span>Go to</span><button id="goBase">Base camp</button>
-    <select id="goPitch" aria-label="Go to pitch"><option value="">Pitch…</option></select>
-    <button id="goCamp">Camp I</button><button id="goCamp2">Camp II</button><button id="goTop" title="The last pitch before the summit">Last pitch</button><button id="goSummit">Summit</button>
-    <select id="mtn" aria-label="Mountain the jumps use" title="Mountain the jumps use"><option value="moss">Mossback</option><option value="stonehorn" selected>Stonehorn</option><option value="greycrown">Greycrown</option><option value="snowcap">Snowcap</option><option value="frostfang">Frostfang</option><option value="ashcone">Ashcone</option><option value="emberheart">Emberheart</option></select>
-    <select id="routes" aria-label="Routes the jumps use past Camp I" title="Routes the jumps use past Camp I"><option value="AA">Icefall · Couloir</option><option value="AB">Icefall · North Ridge</option><option value="BA">Shoulder · Couloir</option><option value="BB">Shoulder · North Ridge</option></select></div>
-  <div class="grp"><span>Gear</span>
-    <select id="hearts" aria-label="Hooks"><option value="">Hooks…</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-    <button id="gearFull">Refill</button><button id="gearNone">Empty</button></div>
-  <div class="grp"><span>Scene</span><button data-lab="1" class="on" title="Normal speed">1×</button><button data-lab=".25" title="Quarter speed, to watch the rope and the animation">¼×</button><button data-lab="pause">Pause</button><button id="labStep" title="One frame on (while paused)">Step</button></div>
-  <div class="grp"><span>Answer</span><label><input type="checkbox" id="withHook"> hook</label>
-    <button class="good" data-force="both">Both right</button>
-    <button class="bad" data-force="jerkL" title="P1 right, P2 wrong: P1 climbs, P2 falls">P1 right · P2 wrong</button>
-    <button class="bad" data-force="jerkB" title="P1 wrong, P2 right: P1 falls, P2 climbs">P1 wrong · P2 right</button>
-    <button class="bad" data-force="wrong">Both wrong</button>
-    <button data-force="time">Time out</button></div>
-  <div class="grp"><span>Maps</span><label title="Every map and mountain open, whatever the team has climbed (reloads the players)"><input type="checkbox" id="allMaps"> Open every map</label></div>
-  <div class="grp"><span>Music</span><button id="themeBtn" aria-pressed="false">Preview theme</button></div>
-  <div class="grp"><span>Radio</span><select id="talkAs" aria-label="Talk as"><option value="p1">P1</option><option value="p2" selected>P2</option></select>
-    <input type="text" id="talkText" placeholder="Say something…" maxlength="60" aria-label="Radio message"><button id="talkBtn">Send</button></div>
-  <div class="status" id="status" aria-live="polite"></div>
-  </div>
-</div>
-<div class="stage">
-  <div class="seat" id="seat1"><header><span>P1 · Red</span><button data-reload="1">Reload</button></header><div class="box"><iframe id="f1" title="Player 1"></iframe></div></div>
-  <div class="seat" id="seat2"><header><span>P2 · Yellow</span><button data-reload="2">Reload</button></header><div class="box"><iframe id="f2" title="Player 2"></iframe></div></div>
-</div>
-<script src="js/test/testdb.js"></script>
-<script type="module">
-// the sound engine, for the theme button below (its settings: this device's own, js/core/store.js)
-import { SND, sndStart } from "./js/audio/sfx.js";
-import { MUSIC } from "./js/audio/music.js";
-Object.assign(window, { SND, sndStart, MUSIC });
-</script>
-<script>
-// the shared database both frames play on (js/test/testdb.js), starting with a fresh two-player team at base camp
-const db=window.TESTDB=new TestDB();
-// (on a phone: one climber at a time, the frame filling the screen at its real size)
-const NARROW=matchMedia("(max-width:760px)").matches;
-const UI={view:NARROW?"p1":"both",size:NARROW?"fit":"desktop",players:2};
-const f1=document.getElementById("f1"),f2=document.getElementById("f2");
-const team=()=>JSON.parse(db.get("teams/TEST01"));
-const save=t=>db.put("teams/TEST01",JSON.stringify(t));
-const eng=()=>f1.contentWindow; // the game's own rules, borrowed from player 1's frame
-const v=Math.floor(Date.now()/6e4);
-function load(n){const f=n===1?f1:f2;f.src=`index.html?test&prizes&as=p${n}${document.getElementById("allMaps").checked?"&allmaps":""}&tv=${v}-${Date.now()%1e5}`;}
-// a new team at base camp; round numbers keep counting up so no old answer can land in a new round
-function fresh(){const old=team(),t=testTeam(UI.players===2);t.round.id=(old?.round?.id||0)+1;db.put("answers/TEST01","null");save(t);}
+      .more {
+        display: contents;
+      }
+      .tog {
+        display: none;
+      }
+      @media (max-width: 760px) {
+        .ctl {
+          position: relative;
+          padding: 6px 8px calc(6px);
+          gap: 6px;
+          flex-wrap: nowrap;
+          padding-top: max(6px, env(safe-area-inset-top));
+        }
+        .ctl h1 {
+          font-size: 9px;
+          margin: 0;
+          white-space: nowrap;
+        }
+        .ctl > .grp > span {
+          display: none;
+        }
+        .tog {
+          display: block;
+          margin-left: auto;
+          white-space: nowrap;
+        }
+        .more {
+          display: none;
+        }
+        .ctl.open .more {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px 12px;
+          position: absolute;
+          z-index: 10;
+          left: 0;
+          right: 0;
+          top: 100%;
+          max-height: 70dvh;
+          overflow: auto;
+          padding: 10px 10px 14px;
+          background: var(--panel);
+          border-bottom: 2px solid var(--line);
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+        }
+        .ctl.open .more .grp > span {
+          display: inline;
+          min-width: 4.5em;
+        }
+        .stage {
+          padding: 4px;
+          gap: 4px;
+        }
+        .seat header {
+          padding: 2px 2px 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ctl">
+      <h1>Pinnacle test</h1>
+      <div class="grp">
+        <span>View</span><button data-view="both" class="on">Both</button><button data-view="p1">P1</button
+        ><button data-view="p2">P2</button>
+      </div>
+      <button class="tog" id="tog" type="button" aria-expanded="false">Controls ▾</button>
+      <div class="more" id="more">
+        <div class="grp">
+          <span>Screen</span><button data-size="fit">Fit</button><button data-size="desktop" class="on">Desktop</button
+          ><button data-size="phone">Phone</button>
+        </div>
+        <div class="grp">
+          <span>Players</span><button data-players="2" class="on">Two</button><button data-players="1">Solo</button>
+        </div>
+        <div class="grp">
+          <span>Timer</span><button data-secs="0" class="on">45 s</button><button data-secs="15">15 s</button
+          ><button data-secs="5">5 s</button>
+        </div>
+        <div class="grp">
+          <span>Go to</span><button id="goBase">Base camp</button>
+          <select id="goPitch" aria-label="Go to pitch">
+            <option value="">Pitch…</option>
+          </select>
+          <button id="goCamp">Camp I</button><button id="goCamp2">Camp II</button
+          ><button id="goTop" title="The last pitch before the summit">Last pitch</button
+          ><button id="goSummit">Summit</button>
+          <select id="mtn" aria-label="Mountain the jumps use" title="Mountain the jumps use">
+            <option value="fernhill">Fernhill</option>
+            <option value="stonehorn" selected>Stonehorn</option>
+            <option value="greycrown">Greycrown</option>
+            <option value="snowcap">Snowcap</option>
+            <option value="frostfang">Frostfang</option>
+            <option value="ashcone">Ashcone</option>
+            <option value="emberheart">Emberheart</option>
+          </select>
+          <select id="routes" aria-label="Routes the jumps use past Camp I" title="Routes the jumps use past Camp I">
+            <option value="AA">Icefall · Couloir</option>
+            <option value="AB">Icefall · North Ridge</option>
+            <option value="BA">Shoulder · Couloir</option>
+            <option value="BB">Shoulder · North Ridge</option>
+          </select>
+        </div>
+        <div class="grp">
+          <span>Gear</span>
+          <select id="hearts" aria-label="Hooks">
+            <option value="">Hooks…</option>
+            <option>0</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+          <button id="gearFull">Refill</button><button id="gearNone">Empty</button>
+        </div>
+        <div class="grp">
+          <span>Scene</span><button data-lab="1" class="on" title="Normal speed">1×</button
+          ><button data-lab=".25" title="Quarter speed, to watch the rope and the animation">¼×</button
+          ><button data-lab="pause">Pause</button><button id="labStep" title="One frame on (while paused)">Step</button>
+        </div>
+        <div class="grp">
+          <span>Answer</span><label><input type="checkbox" id="withHook" /> hook</label>
+          <button class="good" data-force="both">Both right</button>
+          <button class="bad" data-force="jerkL" title="P1 right, P2 wrong: P1 climbs, P2 falls">
+            P1 right · P2 wrong
+          </button>
+          <button class="bad" data-force="jerkB" title="P1 wrong, P2 right: P1 falls, P2 climbs">
+            P1 wrong · P2 right
+          </button>
+          <button class="bad" data-force="wrong">Both wrong</button>
+          <button data-force="time">Time out</button>
+        </div>
+        <div class="grp">
+          <span>Maps</span
+          ><label title="Every map and mountain open, whatever the team has climbed (reloads the players)"
+            ><input type="checkbox" id="allMaps" /> Open every map</label
+          >
+        </div>
+        <div class="grp"><span>Music</span><button id="themeBtn" aria-pressed="false">Preview theme</button></div>
+        <div class="grp">
+          <span>Radio</span
+          ><select id="talkAs" aria-label="Talk as">
+            <option value="p1">P1</option>
+            <option value="p2" selected>P2</option>
+          </select>
+          <input
+            type="text"
+            id="talkText"
+            placeholder="Say something…"
+            maxlength="60"
+            aria-label="Radio message"
+          /><button id="talkBtn">Send</button>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="seat" id="seat1">
+        <header><span>P1 · Red</span><button data-reload="1">Reload</button></header>
+        <div class="box"><iframe id="f1" title="Player 1"></iframe></div>
+      </div>
+      <div class="seat" id="seat2">
+        <header><span>P2 · Yellow</span><button data-reload="2">Reload</button></header>
+        <div class="box"><iframe id="f2" title="Player 2"></iframe></div>
+      </div>
+    </div>
+    <script src="js/test/testdb.js"></script>
+    <script type="module">
+      // the sound engine, for the theme button below (its settings: this device's own, js/core/store.js)
+      import { SND, sndStart } from "./js/audio/sfx.js";
+      import { MUSIC } from "./js/audio/music.js";
+      Object.assign(window, { SND, sndStart, MUSIC });
+    </script>
+    <script>
+      // the shared database both frames play on (js/test/testdb.js), starting with a fresh two-player team at base camp
+      const db = (window.TESTDB = new TestDB());
+      // (on a phone: one climber at a time, the frame filling the screen at its real size)
+      const NARROW = matchMedia("(max-width:760px)").matches;
+      const UI = { view: NARROW ? "p1" : "both", size: NARROW ? "fit" : "desktop", players: 2 };
+      const f1 = document.getElementById("f1"),
+        f2 = document.getElementById("f2");
+      const team = () => JSON.parse(db.get("teams/TEST01"));
+      const save = t => db.put("teams/TEST01", JSON.stringify(t));
+      const eng = () => f1.contentWindow; // the game's own rules, borrowed from player 1's frame
+      const v = Math.floor(Date.now() / 6e4);
+      function load(n) {
+        const f = n === 1 ? f1 : f2;
+        f.src = `index.html?test&prizes&as=p${n}${document.getElementById("allMaps").checked ? "&allmaps" : ""}&tv=${v}-${Date.now() % 1e5}`;
+      }
+      // a new team at base camp; round numbers keep counting up so no old answer can land in a new round
+      function fresh() {
+        const old = team(),
+          t = testTeam(UI.players === 2);
+        t.round.id = (old?.round?.id || 0) + 1;
+        db.put("answers/TEST01", "null");
+        save(t);
+      }
 
-/* frames: drawn at a desktop or phone size and scaled down to fit their half of the window */
-function fit(){
-  for(const f of [f1,f2]){const box=f.parentElement,r=box.getBoundingClientRect();if(!r.width)continue;
-    // (fit: the frame is exactly the box, at the screen's own size; otherwise a desktop or phone screen scaled down)
-    const [W,H]=UI.size==="fit"?[Math.floor(r.width),Math.floor(r.height)]:UI.size==="phone"?[390,844]:[1280,800];
-    const k=Math.min(r.width/W,r.height/H,1);f.style.width=W+"px";f.style.height=H+"px";f.style.transform=`scale(${k})`;
-    f.style.left=Math.max(0,(r.width-W*k)/2)+"px";}}
-addEventListener("resize",fit);
-function layout(){
-  document.getElementById("seat1").hidden=UI.view==="p2";
-  document.getElementById("seat2").hidden=UI.view==="p1"||UI.players===1;fit();}
+      /* frames: drawn at a desktop or phone size and scaled down to fit their half of the window */
+      function fit() {
+        for (const f of [f1, f2]) {
+          const box = f.parentElement,
+            r = box.getBoundingClientRect();
+          if (!r.width) continue;
+          // (fit: the frame is exactly the box, at the screen's own size; otherwise a desktop or phone screen scaled down)
+          const [W, H] =
+            UI.size === "fit"
+              ? [Math.floor(r.width), Math.floor(r.height)]
+              : UI.size === "phone"
+                ? [390, 844]
+                : [1280, 800];
+          const k = Math.min(r.width / W, r.height / H, 1);
+          f.style.width = W + "px";
+          f.style.height = H + "px";
+          f.style.transform = `scale(${k})`;
+          f.style.left = Math.max(0, (r.width - W * k) / 2) + "px";
+        }
+      }
+      addEventListener("resize", fit);
+      function layout() {
+        document.getElementById("seat1").hidden = UI.view === "p2";
+        document.getElementById("seat2").hidden = UI.view === "p1" || UI.players === 1;
+        fit();
+      }
 
-/* the controls */
-function pick(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.classList.toggle("on",b.dataset[attr]===String(val)));}
-document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{UI.view=b.dataset.view;pick("view",UI.view);layout();});
-document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{UI.size=b.dataset.size;pick("size",UI.size);fit();});
-document.querySelectorAll("[data-secs]").forEach(b=>b.onclick=()=>{db.config.secs=+b.dataset.secs;pick("secs",db.config.secs);});
-document.getElementById("allMaps").onchange=()=>{load(1);if(UI.players===2)load(2);};
-document.querySelectorAll("[data-reload]").forEach(b=>b.onclick=()=>load(+b.dataset.reload));
-document.querySelectorAll("[data-players]").forEach(b=>b.onclick=()=>{UI.players=+b.dataset.players;pick("players",UI.players);
-  fresh();load(1);if(UI.players===2)load(2);else f2.src="about:blank";layout();});
-// jumps: rebuild the round with the game's own startPitch, so a jump is exactly what the game would do
-function jump(fn){const w=eng(),t=w.fixTeam(team());if(!t)return;fn(t,w);save(t);}
-document.getElementById("goBase").onclick=()=>{fresh();};
-// past Camp I the jumps follow the route plan: A is the short, hard route of a stage, B the long, gentler one
-const plan=()=>document.getElementById("routes").value.split("");
-// where the camps fall on the planned climb (L0: Camp I, L0+L1: Camp II, top: the summit)
-function stops(w){const [a,b]=plan(),L=w.lens({choice:[a,b]});return {a,b,L0:L[0],c2:L[0]+L[1],top:L[0]+L[1]+L[2]};}
-// put the team on the climb at pitch index p, with the planned route chosen for every stage it's in; at a camp the
-// route on isn't chosen yet, so the team picks it there as in the game
-function setPitch(t,w,p,atCamp){const s=stops(w);t.exp.m=document.getElementById("mtn").value;
-  t.exp.choice=[p>s.L0||(p===s.L0&&!atCamp)?s.a:null,p>s.c2||(p===s.c2&&!atCamp)?s.b:null];
-  t.exp.pitch=p;t.exp.anchor=p>=s.c2?s.c2:p>=s.L0?s.L0:0;Object.assign(t,w.startPitch(t));}
-const pitchSel=document.getElementById("goPitch");
-// the pitch list follows the plan: "S2 P3" is the third pitch of stage two
-function pitchOptions(){const w=eng();if(!w.lens)return;const s=stops(w);let html='<option value="">Pitch…</option>';
-  for(let p=0;p<s.top;p++){const st=p<s.L0?[1,p]:p<s.c2?[2,p-s.L0]:[3,p-s.c2];html+=`<option value="${p}">S${st[0]} P${st[1]+1}</option>`;}
-  pitchSel.innerHTML=html;}
-pitchSel.onfocus=pitchSel.onmousedown=pitchOptions;document.getElementById("routes").onchange=pitchOptions;
-pitchSel.onchange=e=>{const v=e.target.value;e.target.value="";if(v==="")return;jump((t,w)=>setPitch(t,w,+v,false));};
-document.getElementById("goCamp").onclick=()=>jump((t,w)=>setPitch(t,w,stops(w).L0,true));
-document.getElementById("goCamp2").onclick=()=>jump((t,w)=>setPitch(t,w,stops(w).c2,true));
-document.getElementById("goTop").onclick=()=>jump((t,w)=>setPitch(t,w,stops(w).top-1,false));
-document.getElementById("goSummit").onclick=()=>jump((t,w)=>setPitch(t,w,stops(w).top,false));
-document.getElementById("hearts").onchange=e=>{const n=e.target.value;e.target.value="";if(n!=="")jump(t=>{t.exp.rope=+n;});};
-document.getElementById("gearFull").onclick=()=>jump(t=>Object.assign(t.exp,{rope:3,chalk:1,scout:1,anchors:1}));
-document.getElementById("gearNone").onclick=()=>jump(t=>Object.assign(t.exp,{rope:0,chalk:0,scout:0,anchors:0}));
+      /* the controls */
+      function pick(attr, val) {
+        document
+          .querySelectorAll(`[data-${attr}]`)
+          .forEach(b => b.classList.toggle("on", b.dataset[attr] === String(val)));
+      }
+      document.querySelectorAll("[data-view]").forEach(
+        b =>
+          (b.onclick = () => {
+            UI.view = b.dataset.view;
+            pick("view", UI.view);
+            layout();
+          })
+      );
+      document.querySelectorAll("[data-size]").forEach(
+        b =>
+          (b.onclick = () => {
+            UI.size = b.dataset.size;
+            pick("size", UI.size);
+            fit();
+          })
+      );
+      document.querySelectorAll("[data-secs]").forEach(
+        b =>
+          (b.onclick = () => {
+            db.config.secs = +b.dataset.secs;
+            pick("secs", db.config.secs);
+          })
+      );
+      document.getElementById("allMaps").onchange = () => {
+        load(1);
+        if (UI.players === 2) load(2);
+      };
+      document.querySelectorAll("[data-reload]").forEach(b => (b.onclick = () => load(+b.dataset.reload)));
+      document.querySelectorAll("[data-players]").forEach(
+        b =>
+          (b.onclick = () => {
+            UI.players = +b.dataset.players;
+            pick("players", UI.players);
+            fresh();
+            load(1);
+            if (UI.players === 2) load(2);
+            else f2.src = "about:blank";
+            layout();
+          })
+      );
+      // jumps: rebuild the round with the game's own startPitch, so a jump is exactly what the game would do
+      function jump(fn) {
+        const w = eng(),
+          t = w.fixTeam(team());
+        if (!t) return;
+        fn(t, w);
+        save(t);
+      }
+      document.getElementById("goBase").onclick = () => {
+        fresh();
+      };
+      // past Camp I the jumps follow the route plan: A is the short, hard route of a stage, B the long, gentler one
+      const plan = () => document.getElementById("routes").value.split("");
+      // where the camps fall on the planned climb (L0: Camp I, L0+L1: Camp II, top: the summit)
+      function stops(w) {
+        const [a, b] = plan(),
+          L = w.lens({ choice: [a, b] });
+        return { a, b, L0: L[0], c2: L[0] + L[1], top: L[0] + L[1] + L[2] };
+      }
+      // put the team on the climb at pitch index p, with the planned route chosen for every stage it's in; at a camp the
+      // route on isn't chosen yet, so the team picks it there as in the game
+      function setPitch(t, w, p, atCamp) {
+        const s = stops(w);
+        t.exp.m = document.getElementById("mtn").value;
+        t.exp.choice = [
+          p > s.L0 || (p === s.L0 && !atCamp) ? s.a : null,
+          p > s.c2 || (p === s.c2 && !atCamp) ? s.b : null
+        ];
+        t.exp.pitch = p;
+        t.exp.anchor = p >= s.c2 ? s.c2 : p >= s.L0 ? s.L0 : 0;
+        Object.assign(t, w.startPitch(t));
+      }
+      const pitchSel = document.getElementById("goPitch");
+      // the pitch list follows the plan: "S2 P3" is the third pitch of stage two
+      function pitchOptions() {
+        const w = eng();
+        if (!w.lens) return;
+        const s = stops(w);
+        let html = '<option value="">Pitch…</option>';
+        for (let p = 0; p < s.top; p++) {
+          const st = p < s.L0 ? [1, p] : p < s.c2 ? [2, p - s.L0] : [3, p - s.c2];
+          html += `<option value="${p}">S${st[0]} P${st[1] + 1}</option>`;
+        }
+        pitchSel.innerHTML = html;
+      }
+      pitchSel.onfocus = pitchSel.onmousedown = pitchOptions;
+      document.getElementById("routes").onchange = pitchOptions;
+      pitchSel.onchange = e => {
+        const v = e.target.value;
+        e.target.value = "";
+        if (v === "") return;
+        jump((t, w) => setPitch(t, w, +v, false));
+      };
+      document.getElementById("goCamp").onclick = () => jump((t, w) => setPitch(t, w, stops(w).L0, true));
+      document.getElementById("goCamp2").onclick = () => jump((t, w) => setPitch(t, w, stops(w).c2, true));
+      document.getElementById("goTop").onclick = () => jump((t, w) => setPitch(t, w, stops(w).top - 1, false));
+      document.getElementById("goSummit").onclick = () => jump((t, w) => setPitch(t, w, stops(w).top, false));
+      document.getElementById("hearts").onchange = e => {
+        const n = e.target.value;
+        e.target.value = "";
+        if (n !== "")
+          jump(t => {
+            t.exp.rope = +n;
+          });
+      };
+      document.getElementById("gearFull").onclick = () =>
+        jump(t => Object.assign(t.exp, { rope: 3, chalk: 1, scout: 1, anchors: 1 }));
+      document.getElementById("gearNone").onclick = () =>
+        jump(t => Object.assign(t.exp, { rope: 0, chalk: 0, scout: 0, anchors: 0 }));
 
-/* forced answers: both players lock in the chosen way (with a hook clipped first, if that's ticked) */
-function forceAnswers(kind){
-  const w=eng();let t=w.fixTeam(team());if(!t)return;const r=t.round;
-  if(r.phase!=="answer"){note("Go to a pitch first: answers can only be forced on a question.");return;}
-  if(document.getElementById("withHook").checked&&t.exp.rope>0){ // (a hook for each climber, where they hang)
-    for(const id of Object.keys(t.members)){const at=w.eval("posOf")(t.exp,id);if(t.exp.rope>0&&at>(t.exp.anchor||0)&&!t.exp.hooks.includes(at)){t.exp.rope--;t.exp.hooks=[...t.exp.hooks,at].sort((a,b)=>a-b);r.hook=true;r.hookBy=id;r.hookAt=at;}}save(t);}
-  const R=t.round;
-  if(kind==="time"){R.startedAt=Date.now()-R.dur*1000-3000;save(t);return;}
-  const right=R.order.indexOf(0),wrong=(right+1)%4,lead="p1",bel=t.members.p2?"p2":null;
-  const pickOf={both:[right,right],jerkL:[right,wrong],jerkB:[wrong,right],wrong:[wrong,wrong]}[kind];
-  const put=(id,c)=>db.put(`answers/TEST01/${R.id}/${id}`,JSON.stringify({roundId:R.id,uid:id,at:Date.now(),choice:c}));
-  put(lead,pickOf[0]);if(bel)put(bel,pickOf[1]);}
-document.querySelectorAll("[data-force]").forEach(b=>b.onclick=()=>forceAnswers(b.dataset.force));
-// the scene's pace in both frames: slowed down, or paused and stepped a frame at a time (to check the rope and the
-// animation frame by frame); kept across reloads of a frame
-const LAB={rate:1,pause:false,step:0};
-// (the scene's state is a top-level const in the frame, not a property of its window: read it in the frame's scope)
-const fxOf=f=>{try{return f.contentWindow.eval("typeof FX==='undefined'?null:FX");}catch(e){return null;}};
-function labApply(){for(const f of [f1,f2]){const X=fxOf(f);if(X)X.lab=LAB.rate===1&&!LAB.pause?null:{rate:LAB.rate,pause:LAB.pause,step:LAB.step};}}
-document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{const v=b.dataset.lab;if(v==="pause")LAB.pause=!LAB.pause;else{LAB.rate=+v;LAB.pause=false;}
-  document.querySelectorAll("[data-lab]").forEach(x=>x.classList.toggle("on",x.dataset.lab==="pause"?LAB.pause:!LAB.pause&&+x.dataset.lab===LAB.rate));LAB.step=0;labApply();});
-document.getElementById("labStep").onclick=()=>{if(!LAB.pause){LAB.pause=true;document.querySelectorAll("[data-lab]").forEach(x=>x.classList.toggle("on",x.dataset.lab==="pause"));}
-  for(const f of [f1,f2]){const X=fxOf(f);if(X){X.lab=X.lab||{rate:1,pause:true,step:0};X.lab.pause=true;X.lab.step++;}}};
-for(const f of [f1,f2])f.addEventListener("load",()=>setTimeout(labApply,1500));
+      /* forced answers: both players lock in the chosen way (with a hook clipped first, if that's ticked) */
+      function forceAnswers(kind) {
+        const w = eng();
+        let t = w.fixTeam(team());
+        if (!t) return;
+        const r = t.round;
+        if (r.phase !== "answer") {
+          note("Go to a pitch first: answers can only be forced on a question.");
+          return;
+        }
+        if (document.getElementById("withHook").checked && t.exp.rope > 0) {
+          // (a hook for each climber, where they hang)
+          for (const id of Object.keys(t.members)) {
+            const at = w.eval("posOf")(t.exp, id);
+            if (t.exp.rope > 0 && at > (t.exp.anchor || 0) && !t.exp.hooks.includes(at)) {
+              t.exp.rope--;
+              t.exp.hooks = [...t.exp.hooks, at].sort((a, b) => a - b);
+              r.hook = true;
+              r.hookBy = id;
+              r.hookAt = at;
+            }
+          }
+          save(t);
+        }
+        const R = t.round;
+        if (kind === "time") {
+          R.startedAt = Date.now() - R.dur * 1000 - 3000;
+          save(t);
+          return;
+        }
+        const right = R.order.indexOf(0),
+          wrong = (right + 1) % 4,
+          lead = "p1",
+          bel = t.members.p2 ? "p2" : null;
+        const pickOf = { both: [right, right], jerkL: [right, wrong], jerkB: [wrong, right], wrong: [wrong, wrong] }[
+          kind
+        ];
+        const put = (id, c) =>
+          db.put(`answers/TEST01/${R.id}/${id}`, JSON.stringify({ roundId: R.id, uid: id, at: Date.now(), choice: c }));
+        put(lead, pickOf[0]);
+        if (bel) put(bel, pickOf[1]);
+      }
+      document.querySelectorAll("[data-force]").forEach(b => (b.onclick = () => forceAnswers(b.dataset.force)));
+      // the scene's pace in both frames: slowed down, or paused and stepped a frame at a time (to check the rope and the
+      // animation frame by frame); kept across reloads of a frame
+      const LAB = { rate: 1, pause: false, step: 0 };
+      // (the scene's state is a top-level const in the frame, not a property of its window: read it in the frame's scope)
+      const fxOf = f => {
+        try {
+          return f.contentWindow.eval("typeof FX==='undefined'?null:FX");
+        } catch (e) {
+          return null;
+        }
+      };
+      function labApply() {
+        for (const f of [f1, f2]) {
+          const X = fxOf(f);
+          if (X) X.lab = LAB.rate === 1 && !LAB.pause ? null : { rate: LAB.rate, pause: LAB.pause, step: LAB.step };
+        }
+      }
+      document.querySelectorAll("[data-lab]").forEach(
+        b =>
+          (b.onclick = () => {
+            const v = b.dataset.lab;
+            if (v === "pause") LAB.pause = !LAB.pause;
+            else {
+              LAB.rate = +v;
+              LAB.pause = false;
+            }
+            document
+              .querySelectorAll("[data-lab]")
+              .forEach(x =>
+                x.classList.toggle(
+                  "on",
+                  x.dataset.lab === "pause" ? LAB.pause : !LAB.pause && +x.dataset.lab === LAB.rate
+                )
+              );
+            LAB.step = 0;
+            labApply();
+          })
+      );
+      document.getElementById("labStep").onclick = () => {
+        if (!LAB.pause) {
+          LAB.pause = true;
+          document.querySelectorAll("[data-lab]").forEach(x => x.classList.toggle("on", x.dataset.lab === "pause"));
+        }
+        for (const f of [f1, f2]) {
+          const X = fxOf(f);
+          if (X) {
+            X.lab = X.lab || { rate: 1, pause: true, step: 0 };
+            X.lab.pause = true;
+            X.lab.step++;
+          }
+        }
+      };
+      for (const f of [f1, f2]) f.addEventListener("load", () => setTimeout(labApply, 1500));
 
-/* the radio, as either player */
-function talk(){const i=document.getElementById("talkText"),text=i.value.trim().slice(0,60),who=document.getElementById("talkAs").value;
-  const t=team();if(!text||!t)return;
-  db.put(`answers/TEST01/${t.round.id}/_talk/${who}_${Date.now()}`,JSON.stringify({uid:who,text,at:Date.now()}));i.value="";}
-document.getElementById("talkBtn").onclick=talk;
-document.getElementById("talkText").onkeydown=e=>{if(e.key==="Enter")talk();};
+      /* the radio, as either player */
+      function talk() {
+        const i = document.getElementById("talkText"),
+          text = i.value.trim().slice(0, 60),
+          who = document.getElementById("talkAs").value;
+        const t = team();
+        if (!text || !t) return;
+        db.put(
+          `answers/TEST01/${t.round.id}/_talk/${who}_${Date.now()}`,
+          JSON.stringify({ uid: who, text, at: Date.now() })
+        );
+        i.value = "";
+      }
+      document.getElementById("talkBtn").onclick = talk;
+      document.getElementById("talkText").onkeydown = e => {
+        if (e.key === "Enter") talk();
+      };
 
-/* the status line: where the team is, live */
-let msg="";function note(s){msg=s;showStatus(team());
-  // (on a phone the controls have just folded away: they open again so the note can be read)
-  if(NARROW)setTimeout(()=>{const c=document.querySelector(".ctl"),b=document.getElementById("tog");c.classList.add("open");b.setAttribute("aria-expanded","true");b.textContent="Close ▴";},0);setTimeout(()=>{if(msg===s){msg="";showStatus(team());}},4000);}
-function showStatus(t){const el=document.getElementById("status");if(!t){el.textContent="No test team.";return;}
-  try{const w=eng();if(w&&w.fixTeam)t=w.fixTeam(t)||t;}catch(e){} // (the phase as the game reads it)
-  const e=t.exp,r=t.round,res=r.result;
-  el.innerHTML=[`Phase <b>${r.phase}</b>`,(()=>{const w=eng(),so=w.stageOf?w.stageOf(e,e.pitch):null;return so?`Stage <b>${so.s+1}</b> · pitch <b>${Math.min(so.i+1,so.n)}/${so.n}</b>`:`Pitch <b>${e.pitch+1}</b>`;})(),(e.choice||[]).some(Boolean)?`Routes <b>${(e.choice||[]).map(c=>c||"–").join(" · ")}</b>`:"",
-    r.leader?`Leader <b>${r.leader.toUpperCase()}</b>`:"",r.qid?`Question <b>${r.qid}</b>`:"",
-    `Hooks <b>${e.rope}</b> · chalk <b>${e.chalk}</b> · scout <b>${e.scout}</b> · anchors <b>${e.anchors}</b>`,
-    res?`<span class="res">Last: ${res.headline}${res.jerk?" + rope jerk":""}</span>`:"",msg?`<span class="res">${msg}</span>`:""].filter(Boolean).join("<span>·</span>");}
-db.listen("teams/TEST01",j=>showStatus(JSON.parse(j)));
+      /* the status line: where the team is, live */
+      let msg = "";
+      function note(s) {
+        msg = s;
+        showStatus(team());
+        // (on a phone the controls have just folded away: they open again so the note can be read)
+        if (NARROW)
+          setTimeout(() => {
+            const c = document.querySelector(".ctl"),
+              b = document.getElementById("tog");
+            c.classList.add("open");
+            b.setAttribute("aria-expanded", "true");
+            b.textContent = "Close ▴";
+          }, 0);
+        setTimeout(() => {
+          if (msg === s) {
+            msg = "";
+            showStatus(team());
+          }
+        }, 4000);
+      }
+      function showStatus(t) {
+        const el = document.getElementById("status");
+        if (!t) {
+          el.textContent = "No test team.";
+          return;
+        }
+        try {
+          const w = eng();
+          if (w && w.fixTeam) t = w.fixTeam(t) || t;
+        } catch (e) {} // (the phase as the game reads it)
+        const e = t.exp,
+          r = t.round,
+          res = r.result;
+        el.innerHTML = [
+          `Phase <b>${r.phase}</b>`,
+          (() => {
+            const w = eng(),
+              so = w.stageOf ? w.stageOf(e, e.pitch) : null;
+            return so
+              ? `Stage <b>${so.s + 1}</b> · pitch <b>${Math.min(so.i + 1, so.n)}/${so.n}</b>`
+              : `Pitch <b>${e.pitch + 1}</b>`;
+          })(),
+          (e.choice || []).some(Boolean) ? `Routes <b>${(e.choice || []).map(c => c || "–").join(" · ")}</b>` : "",
+          r.leader ? `Leader <b>${r.leader.toUpperCase()}</b>` : "",
+          r.qid ? `Question <b>${r.qid}</b>` : "",
+          `Hooks <b>${e.rope}</b> · chalk <b>${e.chalk}</b> · scout <b>${e.scout}</b> · anchors <b>${e.anchors}</b>`,
+          res ? `<span class="res">Last: ${res.headline}${res.jerk ? " + rope jerk" : ""}</span>` : "",
+          msg ? `<span class="res">${msg}</span>` : ""
+        ]
+          .filter(Boolean)
+          .join("<span>·</span>");
+      }
+      db.listen("teams/TEST01", j => showStatus(JSON.parse(j)));
 
-/* the home screen's theme (js/audio/music.js), to listen to without leaving the test page */
-{const b=document.getElementById("themeBtn");let on=false;
-  b.onclick=()=>{sndStart();if(SND.ctx&&SND.ctx.state==="suspended")SND.ctx.resume();on=!on;MUSIC.want(on);
-    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Stop theme":"Preview theme";};}
+      /* the home screen's theme (js/audio/music.js), to listen to without leaving the test page */
+      {
+        const b = document.getElementById("themeBtn");
+        let on = false;
+        b.onclick = () => {
+          sndStart();
+          if (SND.ctx && SND.ctx.state === "suspended") SND.ctx.resume();
+          on = !on;
+          MUSIC.want(on);
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on);
+          b.textContent = on ? "Stop theme" : "Preview theme";
+        };
+      }
 
-{const c=document.querySelector(".ctl"),b=document.getElementById("tog");
-  b.onclick=()=>{const o=c.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Close ▴":"Controls ▾";};
-  // (a control used on a phone folds the sheet away again, so the result can be seen)
-  document.getElementById("more").addEventListener("click",e=>{if(NARROW&&e.target.closest("button")&&!e.target.closest("[data-size],[data-players]")){c.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="Controls ▾";}});}
-pick("view",UI.view);pick("size",UI.size);
-fresh();load(1);load(2);layout();
-</script>
-</body>
+      {
+        const c = document.querySelector(".ctl"),
+          b = document.getElementById("tog");
+        b.onclick = () => {
+          const o = c.classList.toggle("open");
+          b.setAttribute("aria-expanded", o);
+          b.textContent = o ? "Close ▴" : "Controls ▾";
+        };
+        // (a control used on a phone folds the sheet away again, so the result can be seen)
+        document.getElementById("more").addEventListener("click", e => {
+          if (NARROW && e.target.closest("button") && !e.target.closest("[data-size],[data-players]")) {
+            c.classList.remove("open");
+            b.setAttribute("aria-expanded", "false");
+            b.textContent = "Controls ▾";
+          }
+        });
+      }
+      pick("view", UI.view);
+      pick("size", UI.size);
+      fresh();
+      load(1);
+      load(2);
+      layout();
+    </script>
+  </body>
 </html>

@@ -26,6 +26,7 @@ import { stepAmbient } from "./loop.js";
 import { HEAD, updateCam } from "./camera.js";
 import { DIR } from "./director.js";
 import { drawDelivery } from "./delivery.js";
+import { drawWallFront } from "./rugged-front.js";
 // the rope's path for this frame. The climbers are placed first (drawn with nothing painted), so the rope starts from
 // the harness exactly where this frame puts it, never a frame behind. It runs from the second's harness up through
 // the hooks clipped between the two (and one just above a leader who has dropped onto it) to the leader's harness:
@@ -416,6 +417,8 @@ export function paintView(t, c, ox0, w, h, pane) {
   FX.A.mate.draw(g, t, ox, oy);
   FX.A.me.draw(g, t, ox, oy);
   FX.rope.knots(g, ox, oy);
+  // (the rugged wall's trial: moss, grass, stones and vines in front of the climbers where they touch the rock)
+  drawWallFront(g, ox, oy, vy0, vy1);
   drawPoofs(g, ox, oy);
   if (FX.night > 0) drawNight(g, w, h, t, ox, oy);
   if (FX.storm > 0.01) drawStorm(g, w, h, t);

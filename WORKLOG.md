@@ -85,6 +85,27 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — trial: a rugged wall (code=205; session 2)
+Owner: the climbing wall reads as a straight line; try making it a natural, rugged mountain "without changing the
+climb animation", and keep the old wall so the trial can be reverted.
+- **How to go back**: `?wall=classic` in the address (remembered on that device; `?wall=rugged` switches it back), or
+  set `RUG.on`'s default in js/scene/rugged-wall.js to false for everyone. Off, the wall is painted exactly as before.
+- js/scene/rugged-wall.js (new): `bulge(wy)` boulders bulging out left of the climbing line, three overlapping rows of
+  different sizes (squarer on top, rounded under), none round the camps, the summit or the foot; `bulgePx` shades them
+  from the map's own rock painting (as bright as the face where they meet it, darker as they curve away, lit or
+  mossy or snowy tops, dark undersides, the map's ink outline). `VEG`: each map's plants (green/jade grass and moss,
+  canyon and ember dry, frost and aurora snow).
+- js/scene/rugged-front.js (new): `drawWallFront`, after the climbers in paintView: tufts, moss cushions, stones (in
+  the rock's own colours), vines, snow pillows, small and sparse at the climbing line, so they overlap a hand or boot
+  now and then. Cached small pictures, a few per screen.
+- js/scene/cliff.js: the chunk painter starts left of the line by the bulge and paints it; where a boulder stands
+  behind the face there is no edge line (it read as one straight seam); `wallRGB` exported; the classic slab wall's
+  features moved unchanged to js/scene/wall-features.js (cliff.js back under 400 lines). `chunkKey` includes RUG.on.
+- Tried and dropped: shelves and hollows drawn onto the face (the paintings have their own; drawn ones looked stuck
+  on). Snow caps on only half of Aurora's/Frost's boulders (on all, they stacked up like a ladder).
+- Unchanged: the climbers' frames, positions, holds, rope, camera, timing. play.js seed 3 phone: no errors.
+- test.html's mountain list offered Mossback (gone since code=198): now Fernhill.
+
 ### 2026-12-14 — the Basecamp's climber at twice the size (code=204; session 2)
 Owner: "the character is way too small for that cabin". The climber is drawn at two of the painting's pixels to each
 of the sprite's (`SIZE` in js/ui/wardrobe-panel.js; a whole number so the pixels stay square), nearly as tall as the

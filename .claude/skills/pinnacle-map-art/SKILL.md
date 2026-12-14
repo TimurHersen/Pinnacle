@@ -71,6 +71,12 @@ Look at the sheet at full size: seams (straight lines running the whole height o
 script prints it), the climbers readable against the rock, nothing of the old granite left. Show the owner the sheet
 before committing; they judge the look.
 
+## The rugged wall (a trial, 2026-12-14)
+
+Over a map's wall, js/scene/rugged-wall.js paints boulders bulging out behind the climbing line from the map's own
+rock painting, and js/scene/rugged-front.js puts the map's plants (`VEG`, by theme id: add a new map there) and stones
+in front of the climbers. `?wall=classic` shows the wall without it, to compare.
+
 ## Pitfalls seen
 
 - An apparent "patch" of different rock can be the backdrop showing through where no wall is painted: switch the

@@ -52,7 +52,9 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 **js/scene/** the climb on a canvas
 - `state.js` (`FX`, constants), `pixels.js` (palette `C`, `rect`, `pline`, sprites), `backdrop.js` (painted valley),
   `art.js` (`ART`, `THEMES`, `loadArt`: the PixelLab art and map themes),
-  `cliff.js` (rock chunks), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
+  `cliff.js` (rock chunks; `wall-features.js` the slab wall's cracks and ledges), `rugged-wall.js` +
+  `rugged-front.js` (the rugged wall trial: boulders behind the climbing line, plants and stones in front of the
+  climbers; `?wall=classic` turns it off), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
 - Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
   `pixelSprite`), `rig.js` (`class Rig` and its moves),
   `rig-update.js` (`Rig.update`: physics each frame), `rig-draw.js` (`artFrame`, `blit`, `draw`); the last two are
