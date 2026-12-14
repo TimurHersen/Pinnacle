@@ -927,5 +927,8 @@ I18N.tr={
  "Skip":"Geç",
  "Climb on with your gear restocked, no extra piece":"Ekipman yenilenmiş olarak, fazladan parça almadan devam et",
  "Rested at {camp}. Gear restocked.":"Mola: {camp}. Ekipman yenilendi.",
- "{n}s":"{n} sn"
+ "{n}s":"{n} sn",
+ "white dove":"beyaz güvercin",
+ "Level complete!":"Seviye tamam!",
+ "A gift is on its way!":"Bir hediye yolda!"
 };

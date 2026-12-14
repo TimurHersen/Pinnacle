@@ -286,7 +286,7 @@ test("prize delivery: the bird's flight, then both untie, the same on every devi
   P.pick.b={as:"bag",t:(42+C.reveal+4)*1000};const L=42+C.reveal+4;
   assert.equal(at(L+0.5),"leave");assert.equal(at(L+C.leave+0.5),"done");
   delete P.pick.b;assert.equal(at(42+C.reveal+C.choose-1),"choose");assert.equal(at(42+C.reveal+C.choose+0.5),"leave","time up: the rest stays in the bag");
-  assert.equal(g.pickOf({t0:0,items:{a:{}},open:{a:0},pick:{a:{as:"x",t:0}}},"a").t,(C.land+C.reveal)*1000,"a pick never flies before the burst ends");
+  assert.equal(g.pickOf({t0:0,items:{a:{}},open:{a:0},pick:{a:{as:"x",t:0}}},"a").t,Math.round((C.land+C.reveal)*1000),"a pick never flies before the burst ends");
   const Q={t0:0,items:{a:{}},open:{a:1000}};assert.equal(g.prizeStage(Q,(C.land-1)*1000).st,"fly","not before the bundle lands");
   assert.equal(g.prizeStage(Q,(C.land+0.5)*1000).st,"reveal","untied early, it opens as it lands");});
 // ---------- the wardrobe's pieces and merging (js/rules/inventory.js, merge.js) ----------

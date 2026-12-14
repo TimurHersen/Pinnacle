@@ -174,13 +174,14 @@ export function updateCam(dt) {
   }
   // the whole view (always kept: it's what shows when they're together, and drives the wind and the confetti)
   // (on a wide screen the pair is centred across the view, half valley and half wall; on a phone, with less room, the
-  // wall's edge sits a little left of the middle)
+  // wall's edge sits a little left of the middle; at the summit a phone centres the pair too, so the bird bringing the
+  // prize between them is in view: the owner's delivery storyboard, 2026-12-14)
   const pairX = vis.length ? vis.reduce((a, r) => a + r.N.x, 0) / vis.length : me.N.x;
   const oxT = FX.camp
     ? ax + aw / 2 - (ledgeL() + 30 + 2 * campDX(FX.camp.ix)) / 2
     : atBase
       ? ax + aw / 2 + 104
-      : FX.W >= 900
+      : FX.W >= 900 || summit
         ? ax + aw / 2 - pairX - 6
         : ax + aw * 0.38 - (faceOf(me) + faceOf(mt)) / 2;
   if (FX.oxF == null || !FX.cam) {

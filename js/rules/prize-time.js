@@ -7,10 +7,10 @@
 // No DOM here: tested in test/rules.test.js. (Until 2026-12-05 it was a summit cache, and before that a claw machine;
 // their moments, coin and drop, are no longer read.)
 
-// how long each stage lasts, in seconds: the bird's flight until the bundle has landed, the burst of the prizes out
+// how long each stage lasts, in seconds: the bird's flight until the box has landed and settled (js/scene/delivery-flight.js TOUCH, plus its hop), the burst of the prizes out
 // of it, the longest the pair is given to choose what to do with their pieces (whoever hasn't chosen by then keeps
 // theirs in the bag), and the pieces flying to their climbers before the summit's card
-export const PRIZE = { land: 4.2, reveal: 2.4, choose: 25, leave: 1.8 };
+export const PRIZE = { land: 4.9, reveal: 2.4, choose: 25, leave: 1.8 };
 
 // The stage at server time T (ms): { st, t } with t the seconds into it. In order: fly (the bird bringing the bundle),
 // open (waiting for both to untie it), reveal (the burst), choose (waiting for both to pick: wear it or bag it), leave,

@@ -59,8 +59,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `state.js` (`FX`, constants), `pixels.js` (palette `C`, `rect`, `pline`, sprites), `backdrop.js` (painted valley),
   `art.js` (`ART`, `THEMES`, `loadArt`: the PixelLab art and map themes),
   `cliff.js` (rock chunks; `wall-features.js` the slab wall's cracks and ledges), `rugged-wall.js` +
-  `rugged-front.js` (the rugged wall trial: boulders behind the climbing line, plants and stones in front of the
-  climbers; `?wall=classic` turns it off), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
+  `rugged-front.js` (the rugged wall, kept: a broken rock edge behind the climbing line, plants and stones in front
+  of the climbers; `?wall=classic` turns it off), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
 - Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
   `pixelSprite`), `rig.js` (`class Rig` and its moves),
   `rig-update.js` (`Rig.update`: physics each frame), `rig-draw.js` (`artFrame`, `blit`, `draw`); the last two are
@@ -71,6 +71,11 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   (`DIR`, `runEvent`, `runSummit`, `drawTopo`), `summit.js` (`SUMMITS` and `SUMMIT_OF`: each mountain's own summit
   painting, its ground and gaps; how to make one: art/summit/README.md), `summit-draw.js` (the painting, its monuments,
   flames, flag and sign).
+- The summit prize on the scene: `birds.js` (`BIRDS`: the white dove that brings it, the golden eagle kept; `feet`
+  per frame), `delivery-flight.js` (the flight as functions of time: `talons`, `boxPose`, `wingFrame`, arrival /
+  hover / lower / touch / let go; landing sparkles, speed lines), `delivery.js` (`drawDelivery`, the gift box, its lid
+  opening, the cues), `prize-reveal.js` (the prizes out of the box); `banner.js` (`banner`: the summit's golden
+  "Level complete!" ribbon near the top, css/summit-banner.css).
 
 **js/audio/**: effects: `sfx.js` (the audio context, the mix layers music/ambience/effects/ui, `sfx(kind, opts)`,
 `buzz`, `SND`), `sfx-bank.js` (`BANK`: each sound's level, variation, cooldown, priority), `sfx-sprites.js` (made by

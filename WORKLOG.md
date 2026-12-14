@@ -87,6 +87,30 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the bird's delivery and the summit's celebration, after the owner's storyboards (code=211, art=57; session 2)
+Owner's brief "bird delivery & celebration redesign" with two storyboards (arrival, hover, landing, departure; a
+"Level Complete!" golden banner near the top). The item reveal (the prize card, the prizes flying out) is unchanged.
+- The bird is now a white dove as in the storyboard (assets/birds/dove/0-7.png: PixelLab, drawn from a crop of the
+  storyboard in the eagle's style, art/birds/dove-ref.png, its wing beat animated from it; `BIRDS.dove`, birdOf() →
+  "dove"; the golden eagle is kept in BIRDS). The package is a gift box (assets/prize/giftbox.png, PixelLab from the
+  storyboard; the old bundle moved to art/prize/bundle-old.png).
+- js/scene/delivery-flight.js: the flight as continuous movement, all a function of time so both devices agree:
+  arrival on a curve, slowing (0-2.4 s), hover beating fast (to 3.2 s), lowering the box (to 4.4 s, the touch),
+  letting go (4.65 s) and climbing away right on a curve (to 7.3 s); the box hangs under the talons, leaning with
+  the flight and swinging less as it is lowered; on touching: the snow puff, a squash, a hop and a settle, gold rays,
+  sparkles for ~3 s; white speed lines behind the bird. Untying opens at 4.9 s (PRIZE.land 4.2 → 4.9). Opened, the
+  box's lid hops off and lands tilted beside it (delivery.js, LID rows).
+- The celebration: js/scene/banner.js + css/summit-banner.css replace the "TOP OF THE WORLD!" title over the middle:
+  a golden ribbon banner (assets/ui/banner-gold.png, PixelLab from the storyboard) with a gold star
+  (assets/ui/star-gold.png), "Level complete!" and "A gift is on its way!", gold rays and sparkles, confetti; it
+  drops in from the top, the star pops, it holds and lifts away (4.6 s), before the bird comes. Desktop: near the
+  top over the sky; an upright phone: just under the summit's ledge (its sky is too short to fit it above the
+  climbers).
+- Camera: at the summit a phone now centres the pair (as a wide screen does), so the delivery between them is in view
+  (it was at the screen's right edge).
+- Checked: the flight frame by frame at phone and desktop, the banner on arrival, untie and the lid, the prize card;
+  rules tests (one test's expected value rounded: 7300.000000000001), check.js, i18n, play.js seed 3 phone.
+
 ### 2026-12-14 — the climb's cards as old paper, closer to the reference (code=210; session 2)
 Owner, comparing a frame of the video with the reference: "that almost looks like a piece of paper or a scroll ...
 what you built is more modern and 3D". New css/climb-paper.css + climb-paper-text.css, loaded last, over the question,

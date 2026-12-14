@@ -8,6 +8,25 @@
 import { asset } from "../core/base.js";
 
 export const BIRDS = {
+  // the white dove of the owner's storyboard (2026-12-14), drawn with PixelLab from a crop of it in the eagle's style
+  // (art/birds/dove-ref.png), its wing beat animated from that picture; it brings the prize on every map for now
+  dove: {
+    name: "white dove",
+    n: 8,
+    glide: 2,
+    fps: 12,
+    call: "coo",
+    feet: [
+      [29, 51],
+      [29, 50],
+      [29, 48],
+      [29, 47],
+      [29, 45],
+      [29, 46],
+      [29, 48],
+      [29, 50]
+    ]
+  },
   green: {
     name: "golden eagle",
     n: 8,
@@ -26,8 +45,9 @@ export const BIRDS = {
     ]
   }
 };
-// the bird of a map (until a map has its own, the golden eagle flies there)
-export const birdOf = theme => (BIRDS[theme] ? theme : "green");
+// the bird of a map: the white dove everywhere (the owner's storyboard); the golden eagle is kept for a map that
+// wants it back (birdOf would then return "green" for it)
+export const birdOf = () => "dove";
 const IM = {};
 export function birdFrames(id) {
   if (!IM[id])

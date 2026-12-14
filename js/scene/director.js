@@ -17,6 +17,7 @@ import { ROPE } from "./rope.js";
 import { pebbles, pop, puff, sparkle } from "./effects.js";
 import { ensureScene } from "./loop.js";
 import { caption, confetti, title } from "./overlays.js";
+import { banner } from "./banner.js";
 import {
   HOLD_MS,
   arrive,
@@ -212,8 +213,13 @@ async function runSummit(t) {
     if (r.hi < IDX_TOP || r.mode !== "stand") {
       if (!(await climbRig(r, IDX_TOP, HOLD_MS, id))) return;
     }
-  title(tt("TOP OF THE WORLD!"), `${MT(t.exp).name} · ${fmt(mAlt(t.exp, ALT.top))} m`, "camp");
-  confetti(44);
+  // (the celebration: a golden banner near the top, not a title over the middle, so the summit stays in view; the
+  // owner's reference, 2026-12-14)
+  banner(
+    tt("Level complete!"),
+    t.round.prize ? tt("A gift is on its way!") : `${MT(t.exp).name} · ${fmt(mAlt(t.exp, ALT.top))} m`
+  );
+  confetti(34);
   sfx("summit");
   A.me.cheer = 3.2;
   if (!(await wait(400))) return;
