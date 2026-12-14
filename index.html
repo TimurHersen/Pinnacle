@@ -27,12 +27,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" href="assets/fonts/jersey15-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jersey10-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,700&family=Press+Start+2P&display=swap">
 <script>
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=215";
+window.V="code=216";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
 window.AV="art=59";
@@ -49,7 +49,7 @@ window.AV="art=59";
   const C=CanvasRenderingContext2D.prototype,d=C.drawImage;
   C.drawImage=function(im){if(im instanceof HTMLImageElement&&im.complete&&!im.naturalWidth)return;return d.apply(this,arguments);};})();
 // the stylesheets, in order (later ones build on earlier ones): see css/ and CLAUDE.md
-for(const c of ["base","panels","reveal-camp","overlays","phone","climb","camp-radio","map","menu-phone","title","touch","tv","maps","map-full","map-cards","select","profile","title-look","sheets","postcard","postcard-map","postcard-phone","altimeter","motion","motion-quiz","bigscreen","reward","wardrobe","wardrobe-grid","wardrobe-card","wardrobe-layout","wardrobe-merge","additions","feedback","map-stops","summit-card","controls","climb-hud","climb-panel","climb-card","climb-feedback","climb-camp","climb-summit","climb-prize","climb-paper","climb-paper-text","summit-banner"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
+for(const c of ["base","panels","reveal-camp","overlays","phone","climb","camp-radio","map","menu-phone","title","touch","tv","maps","map-full","map-cards","select","profile","title-look","sheets","postcard","postcard-map","postcard-phone","altimeter","motion","motion-quiz","bigscreen","reward","wardrobe","wardrobe-grid","wardrobe-card","wardrobe-layout","wardrobe-merge","additions","feedback","map-stops","summit-card","controls","paper-ui","paper-ui-screens","climb-hud","climb-panel","climb-card","climb-feedback","climb-camp","climb-summit","climb-prize","climb-paper","climb-paper-text","summit-banner"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
 </script>
 <style>
 /* the loading screen: up before anything else is in (so its few styles live here), gone once the first picture

@@ -87,6 +87,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — every screen on the climb's old paper: map, its cards, menus, title panels, wardrobe (code=216; session 2)
+Owner: make the wardrobe and the map consistent with the climb's UI (the latest look). New css/paper-ui.css +
+paper-ui-screens.css, loaded after controls and before the climb's files (so the climb keeps its exact look):
+- the postcard tokens moved to the climb's: `--pc` paper #efdcae, `--pcInk` brown ink #3a2414, a deeper red;
+- cards, popups, menus, title panels, the map's name plate and the wardrobe's board are the climb's sheet (grain,
+  mottling, burnt edge, ink outline, corner rivets) and use its book serif (Alegreya, now also 500 and italic);
+  small labels are the climb's italic line instead of spaced red capitals;
+- buttons are the climb's plaques (main action red like Lock in, others paper), choices and tabs gold when chosen,
+  close buttons and arrows paper plaques, the stop tags and card tags ink like the climb's clock;
+- wardrobe: tabs, shelves, tiles, the piece's card, Try on (paper) and Equip (red), the merge bench; the cabin
+  painting, the wooden sign and portraits unchanged. Rope radio header and calls too.
+Checked with screen sweeps at phone and desktop (title panels, map, Daily climb, Kit, mountain card, team menu,
+wardrobe, merge, prize cards, climb): no errors; the climb's own screens unchanged.
+
 ### 2026-12-14 — the pull-up over a ledge gets its in-betweens; held pairs redrawn (code=215, art=59; session 2)
 - Mantle: 8 pairs × 4 climbers drawn (`OPEN` clip: no wrap); the model drew a white dust streak under the figure, now
   cut off by `clean()` in inbetween-install.py (patches not touching the keys). Played by rig-draw.js's pull-up, all

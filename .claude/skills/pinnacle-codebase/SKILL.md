@@ -96,7 +96,9 @@ select), `profile`, `title-look`, `sheets`, `postcard`, `postcard-map`, `postcar
 `motion-quiz` (question, toasts, reduced motion), `bigscreen`, `reward`, `wardrobe` (the cabin, sign, climbers),
 `wardrobe-grid` (the board, shelf marks, tiles), `wardrobe-card` (the piece's card, buttons), `wardrobe-layout` (wide and
 tall), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`,
-`controls` (the shared `.xbtn` close button, `.seg` tabs and the map's tool strip), then the climb's UI (`climb-hud`,
+`controls` (the shared `.xbtn` close button, `.seg` tabs and the map's tool strip), `paper-ui` + `paper-ui-screens`
+(the climb's old paper carried to every other screen: the postcard's tokens moved to paper and brown ink, sheets,
+plaques, the book serif; then the map plate, mountain card, menu, radio and wardrobe), then the climb's UI (`climb-hud`,
 `climb-panel`, `climb-card`, `climb-feedback`, `climb-camp`, `climb-summit`, `climb-prize`, `climb-paper`, `climb-paper-text`, last). Corners: a card 6 px, what
 sits on it 4 px (css/postcard.css). A rule goes in the file of its screen;
 mind that a later file may override it. The list in `index.html` is the order.
