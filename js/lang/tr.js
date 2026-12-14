@@ -923,5 +923,8 @@ I18N.tr={
  "Answered!":"Cevapladı!",
  "Right!":"Doğru!",
  "Select":"Seç",
- "Time left:":"Kalan süre:"
+ "Time left:":"Kalan süre:",
+ "Skip":"Geç",
+ "Climb on with your gear restocked, no extra piece":"Ekipman yenilenmiş olarak, fazladan parça almadan devam et",
+ "Rested at {camp}. Gear restocked.":"Mola: {camp}. Ekipman yenilendi."
 };

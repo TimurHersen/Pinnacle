@@ -1,14 +1,14 @@
 import { LS } from "../core/store.js";
 import { FX, HS, IDX_C1, IDX_C2, TOPY } from "./state.js";
 import { R0, clamp, fbm, hash, smooth } from "./pixels.js";
-/* ---------- the rugged wall: a trial (the owner, 2026-12-14) ----------
+/* ---------- the rugged wall: tried and kept (the owner, 2026-12-14: "I like the new wall") ----------
    The face the climbers climb is a near-straight line (js/scene/cliff.js rockEdge: the climbing frames are drawn for
    a vertical wall), which read as an artificial wall against the sky. This dresses the mountain around that line
    without moving it: a low broken rock edge standing out behind it, so its silhouette is broken and the climbers climb in front of
    rock instead of beside the sky (bulge, bulgePx, painted into the wall's chunks); and moss, grass, stones and vines
    in front of the climbers where they touch the rock (js/scene/rugged-front.js). (Shelves and hollows drawn onto the
    face were tried and dropped: the maps' rock paintings have their own, and drawn ones looked stuck on.) The climbers, their frames and their positions are untouched.
-   It can be switched off to the wall as it was: ?wall=classic in the address (remembered on this device; ?wall=rugged
+   The classic wall stays as a fallback: ?wall=classic in the address (remembered on this device; ?wall=rugged
    switches it back), or RUG.on's default below. */
 const pick = () => {
   const q = typeof location !== "undefined" && new URLSearchParams(location.search).get("wall");

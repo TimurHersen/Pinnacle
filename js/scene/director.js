@@ -173,9 +173,10 @@ async function runEvent(exp, o, t) {
     wait(k * 700).then(z => z && climbRig(w.r, T.get(w.r), stepMsFor(T.get(w.r) - w.r.hi), id))
   );
   for (const j of [...jobs, ...side]) if (!(await j)) return;
-  // both right, both up: a fist in the air
-  if (who.length > 1 && who.every(w => w.x.ok && w.x.to > w.x.from) && !o.arrived)
-    for (const w of who) {
+  // a right answer that took them up: a fist in the air (the owner's reference, 2026-12-14: the climbers cheer), each
+  // climber who made it, whatever the other did
+  if (!o.arrived)
+    for (const w of who.filter(w => w.x.ok && w.x.to > w.x.from)) {
       const r = w.r;
       if (r.mode === "climb" && r.L.art && r.L.art.yes && climbPhase(r.cy(), true).f === 5) {
         r.play([
@@ -195,7 +196,13 @@ async function runEvent(exp, o, t) {
     arrive(o.arrived, exp, to);
     if (o.arrived !== "summit") sfx("camp"); // (a camp is a small achievement of its own)
     if (o.arrived === "summit") A.mate.cheer = 1.8;
-    else if (campOf(to)) await makeCamp(to);
+    else if (campOf(to)) {
+      // (on the ledge at last: both cheer before they put the tent up)
+      A.me.cheer = 1.1;
+      A.mate.cheer = 1.1;
+      if (!(await wait(1200))) return;
+      await makeCamp(to);
+    }
   }
 }
 async function runSummit(t) {

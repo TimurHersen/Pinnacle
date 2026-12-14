@@ -161,8 +161,9 @@ export function useScout() {
     return { ...t, round: { ...r, scout: true } };
   });
 }
-// at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms);
-// then the next stage, on the one route up from that camp, starts straight away
+// at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms), or
+// the leader skips the extra piece ("skip": restocked, nothing more); then the next stage, on the one route up from
+// that camp, starts straight away
 export const BONUS = {
   hook: { name: tt("Extra hook"), en: "extra hook", desc: tt("One more hook for the next stage.") },
   chalk: { name: tt("Extra chalk"), en: "extra chalk", desc: tt("Wipe out two wrong answers once more.") },
@@ -173,13 +174,18 @@ export function campPick(k) {
     route = "A";
   guarded(t => {
     const s = t.round.stage ?? needsChoice(t.exp);
-    if (t.round.id !== rid || t.round.phase !== "camp" || !BONUS[k] || !FORKS[s]?.[route]?.tiers) return null;
+    if (t.round.id !== rid || t.round.phase !== "camp" || !(BONUS[k] || k === "skip") || !FORKS[s]?.[route]?.tiers)
+      return null;
     Object.assign(t.exp, { rope: MT(t.exp).hooks, chalk: 1, scout: 1, anchors: 1 });
     if (k === "hook") t.exp.rope++;
-    else t.exp[k]++;
+    else if (BONUS[k]) t.exp[k]++;
     t.exp.choice[s] = route;
     t.log = t.log.slice(-39);
-    t.log.push(logLine("Rested at {camp}. Gear restocked, plus {gear}.", { camp: FORKS[s].camp, gear: BONUS[k].en }));
+    t.log.push(
+      BONUS[k]
+        ? logLine("Rested at {camp}. Gear restocked, plus {gear}.", { camp: FORKS[s].camp, gear: BONUS[k].en })
+        : logLine("Rested at {camp}. Gear restocked.", { camp: FORKS[s].camp })
+    );
     return startPitch(t);
   });
 }

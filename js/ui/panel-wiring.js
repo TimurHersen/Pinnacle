@@ -69,6 +69,10 @@ export function wirePanel(t) {
     const v = (t.round.votes || {})[S.uid];
     if (v?.bonus) campPick(v.bonus);
   });
+  P.querySelector("#campSkip")?.addEventListener("click", () => {
+    sfx("pop");
+    campPick("skip");
+  });
   if (r.phase !== "answer") return;
   // (once any gear has been used, the gear row stops bobbing for attention: see answerView)
   P.querySelector("#hookBtn")?.addEventListener("click", () => {

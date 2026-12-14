@@ -41,6 +41,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   team can climb its next stop and any stop behind it; further stops and later maps are locked. test.html's "Open
   every map" switch opens everything for testing (`setAllOpen` in `js/rules/progress.js`).
 
+- **The rugged wall stays** (owner, 2026-12-14: "I like the new wall"). js/scene/rugged-wall.js is on by default; the
+  classic wall remains as a fallback with ?wall=classic.
 - **The rope jerk stays strong.** A climber who answers right but is already MAX_GAP (2 since 2026-11-29, was 3) pitches ahead is held with the full
   jolt, shake (1.8), "ROPE JERK!" pop-up and caption. It is deliberate: it stops climbers getting too far apart.
   Polish around it, never soften it.
@@ -84,6 +86,19 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-14 — prize card on parchment, climbers cheer, Skip at camp, rugged wall kept (code=209; session 2)
+Owner: "Let's go ahead with these, I like the new wall".
+- The prize card over the scene (js/ui/reward-card.js) on the parchment with the snowy peak, the rarity's colour as a
+  keyline and glow, the name in the book face, Wear it red (css/climb-prize.css).
+- Climbers cheer with their existing art (no sprite changed): every climber whose right answer took them up raises a
+  fist on the wall (the "yes" clip; before, only when both were right), and on reaching a camp both cheer on the ledge
+  before putting the tent up (js/scene/director.js).
+- Camp: a Skip button beside "Climb on" (leader only): the gear is restocked and no extra piece is taken
+  (js/rules/actions.js campPick("skip"), log "Rested at {camp}. Gear restocked.").
+- The rugged wall is kept (Decisions); the classic wall stays reachable with ?wall=classic.
+- Checked: Skip on a phone (next pitch starts, gear restocked, no extra), the arrival cheer, the prize card at phone
+  and desktop, rules tests, check.js, i18n, play.js seed 3 phone and seed 5 desktop with no errors.
 
 ### 2026-12-14 — the summit's cards on the climb's parchment (code=208; session 2)
 The last reference picture, "Level Completed! Your reward": the summit already has its golden eagle bringing a gift,

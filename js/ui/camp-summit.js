@@ -41,7 +41,7 @@ export function campView(t) {
    <div class="qtitle">${tt("Rest at {camp}", { camp: tt(F.camp) })}</div>
    <p class="qsub">${tt("Camp is up and your gear is restocked. Pick one extra piece of gear for the {n} pitches to {next}.", { n, next: tt(F.next) })}${solo || TV() ? "" : " " + (lead ? tt("You make the call.") : tt("Your partner makes the call."))}</p>
    <div class="clabel">${tt("Extra gear")}</div><div class="routes bonus">${bonus("hook")}${bonus("chalk")}${bonus("scout")}</div>
-   ${TV() ? `<p class="note">${tt("Choose on your phones.")}</p>` : lead ? `<button class="btn rope" id="campBtn" ${ready ? "" : "disabled"}>${ready ? tt("Climb on to {next}", { next: tt(F.next) }) : tt("Pick a piece of gear")}</button>` : `<p class="note">${tt("Waiting for your partner to decide.")}</p>`}`
+   ${TV() ? `<p class="note">${tt("Choose on your phones.")}</p>` : lead ? `<div class="campacts"><button class="btn rope" id="campBtn" ${ready ? "" : "disabled"}>${ready ? tt("Climb on to {next}", { next: tt(F.next) }) : tt("Pick a piece of gear")}</button><button class="btn" id="campSkip" title="${tt("Climb on with your gear restocked, no extra piece")}">${tt("Skip")}</button></div>` : `<p class="note">${tt("Waiting for your partner to decide.")}</p>`}`
   );
 }
 // the end of the expedition: the summit, how the team climbed (a grade in stars, the numbers behind it), and a way
