@@ -125,10 +125,10 @@
     opacity: 0.2;
   }
 }
-/* "Trying on: …" and "Wearing it", over the climber's head */
+/* "Trying on: …" and "Wearing it", on the rug at the climber's feet (over the head it ran off the top of a phone) */
 .wd-prev {
   position: absolute;
-  transform: translate(-50%, -100%);
+  transform: translateX(-50%);
   padding: 5px 8px 4px;
   border-radius: 3px;
   background: var(--ink);

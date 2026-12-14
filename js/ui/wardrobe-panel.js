@@ -37,9 +37,13 @@ const CABIN = {
     [390, 96, 40]
   ]
 };
-// (a climber's frame, and where in it the feet stand)
+// (a climber's frame, where in it the feet stand, and how big the climber is drawn: two of the painting's pixels to
+// each of the sprite's, so they stand nearly as tall as the window, as in the owner's reference; at the painting's
+// own scale they were "way too small for that cabin". A whole number, so the sprite's pixels stay square.)
 const FRAME = 96,
-  FEET = [42.5, 94];
+  FEET = [42.5, 94],
+  SIZE = 2,
+  HEAD = CABIN.foot[1] - 84 * SIZE; // (the top of the tallest climber's head, in the painting's pixels)
 
 function markSeen() {
   const seen = { ...(LS.get("wseen", null) || {}) };
@@ -75,8 +79,8 @@ export function openWardrobe(tab) {
   el.innerHTML = `<div class="cb-room" aria-hidden="true"><div class="cb-scene">
       <img class="cb-bg" src="${asset("assets/wardrobe/cabin.png")}" alt="">
       ${CABIN.lamps.map(([x, y, r], i) => `<i class="cb-glow" style="left:${pc(x, CABIN.w)};top:${pc(y, CABIN.h)};width:${pc(2 * r, CABIN.w)};--i:${i}"></i>`).join("")}
-      <canvas class="wd-fig" width="${FRAME}" height="${FRAME}" style="left:${pc(fx - FEET[0], CABIN.w)};top:${pc(fy - FEET[1], CABIN.h)};width:${pc(FRAME, CABIN.w)}"></canvas>
-      <div class="wd-prev" style="left:${pc(fx, CABIN.w)};top:${pc(fy - FEET[1] + 4, CABIN.h)}"></div>
+      <canvas class="wd-fig" width="${FRAME}" height="${FRAME}" style="left:${pc(fx - FEET[0] * SIZE, CABIN.w)};top:${pc(fy - FEET[1] * SIZE, CABIN.h)};width:${pc(FRAME * SIZE, CABIN.w)}"></canvas>
+      <div class="wd-prev" style="left:${pc(fx, CABIN.w)};top:${pc(fy + 3, CABIN.h)}"></div>
     </div><div class="cb-floor" style="background-image:url('${asset("assets/wardrobe/floor.png")}')"></div></div>
     <header class="cb-top">
       <div class="cb-sign"><img src="${asset("assets/wardrobe/sign.png")}" alt=""><h2>${tt("Wardrobe")}</h2></div>
@@ -152,17 +156,20 @@ function place(el) {
   el.toggleAttribute("data-compact", tall || vh < 560);
   let w, top, left;
   if (tall) {
-    // (from the beams to just under the rug, the rug a little left of the middle so the gear shelves show)
-    const h = Math.round(Math.min(vh * 0.42, 380)),
-      k = h / 200;
+    // (from above the climber's head to just under the rug, the rug a little left of the middle so the shelves show)
+    const h = Math.round(Math.min(vh * 0.44, 400)),
+      k = h / (246 - (HEAD - 16));
     w = CABIN.w * k;
-    top = h - 244 * k;
+    top = h - 246 * k;
     left = Math.min(0, Math.max(vw - w, vw * 0.4 - CABIN.foot[0] * k));
     el.style.setProperty("--room", h + "px");
   } else {
     w = Math.max(vw, (vh * CABIN.w) / CABIN.h);
     const h = (w * CABIN.h) / CABIN.w;
-    top = Math.min(0, vh * 0.8 - ((CABIN.foot[1] + 4) / CABIN.h) * h);
+    const k = w / CABIN.w;
+    // (the floor line at four fifths of the height, unless that would cut off the climber's head: on a short screen
+    // it sits lower, and the card stands under the board there)
+    top = Math.min(0, Math.max(vh * 0.8 - (CABIN.foot[1] + 4) * k, 30 - HEAD * k));
     // (the climber a third of the way in, with the board on the right)
     left = Math.min(0, Math.max(vw - w, vw * 0.3 - (CABIN.foot[0] / CABIN.w) * w));
   }

@@ -85,6 +85,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — the Basecamp's climber at twice the size (code=204; session 2)
+Owner: "the character is way too small for that cabin". The climber is drawn at two of the painting's pixels to each
+of the sprite's (`SIZE` in js/ui/wardrobe-panel.js; a whole number so the pixels stay square), nearly as tall as the
+window as in the reference. The phone's view of the cabin starts above the tallest climber's head (`HEAD`); on a short
+wide screen the floor sits lower rather than cut the head off. "Trying on" sits on the rug at the feet (over the head
+it ran off the top of a phone). The 80 wardrobe checks pass at all four sizes.
+
 ### 2026-12-14 — the wardrobe becomes the Cozy Basecamp (code=203, art=56; session 2)
 Owner's full redesign from their reference picture: the wardrobe as a cozy mountain cabin, the climber on a rug before
 a window onto the peaks, the equipment board on the right, the piece's card with TRY ON and EQUIP.

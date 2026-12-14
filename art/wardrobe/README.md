@@ -24,5 +24,6 @@ The gear painted on the shelves is scenery, not the player's pieces: those are t
 
 `CABIN` at the top of `js/ui/wardrobe-panel.js` holds its measures in the painting's pixels: `foot` (the middle of the
 rug and the floor line the climber's feet stand on) and `lamps` (each lantern's middle and the radius of its glow).
+The climber is drawn at `SIZE` (2) painting pixels per sprite pixel.
 Measure them on the new picture, raise `window.AV` and the boot image's `?art=`, and look with
 `node tools/qa/beforeafter.js qa-ba/now wdphone,wddesk`.
