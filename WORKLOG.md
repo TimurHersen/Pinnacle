@@ -87,6 +87,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-14 — no "SUMMIT!" title over the middle any more (code=212; session 2)
+Watching the summit in a recording, the old centre title "SUMMIT!" with its height (moves.js arrive) still came up
+over the new banner. At the summit arrive() now only plays its sound and the cheer; the golden banner (runSummit) is
+the celebration, with the confetti. Camps keep their title.
+
 ### 2026-12-14 — the bird's delivery and the summit's celebration, after the owner's storyboards (code=211, art=57; session 2)
 Owner's brief "bird delivery & celebration redesign" with two storyboards (arrival, hover, landing, departure; a
 "Level Complete!" golden banner near the top). The item reveal (the prize card, the prizes flying out) is unchanged.

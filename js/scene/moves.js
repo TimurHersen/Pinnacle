@@ -12,7 +12,7 @@ import { CYC_H, LAND_MS, MANTLE_IN, SIT_UP, climbPhase } from "./climber-art.js"
 import { HANG, LEG } from "./climber-pose.js";
 import { pebbles, pop, puff } from "./effects.js";
 import { campSpots, hookXY } from "./camp-art.js";
-import { caption, confetti, title } from "./overlays.js";
+import { caption, title } from "./overlays.js";
 /* ---------- sequences ---------- */
 // the time for each move up or down the wall (one hold): one steady pace for every climb, however long, in every
 // mode, so each reach, step and pull reads, and a climber never hurries
@@ -474,9 +474,10 @@ export async function fallRig(r, anchor, back, id, ch, hook, hookIdx) {
 export function arrive(name, exp, to) {
   if (typeof buzz === "function") buzz("arrive");
   const top = name === "summit";
-  title(top ? tt("SUMMIT!") : upper(tt(name)), `${fmt(mAlt(exp, (to * HS) / WK + ALT.base))} m`, "camp");
+  // (the summit's celebration is the golden banner near the top, js/scene/banner.js, from the director's runSummit:
+  // no title over the middle of the view, the owner's storyboard of 2026-12-14)
+  if (!top) title(upper(tt(name)), `${fmt(mAlt(exp, (to * HS) / WK + ALT.base))} m`, "camp");
   if (top) {
-    confetti();
     sfx("summit");
     FX.A.me.cheer = 2.6;
   } else sfx("thud");
