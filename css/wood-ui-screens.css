@@ -249,3 +249,30 @@
   font-size: 23px !important;
   image-rendering: pixelated;
 }
+
+/* (short screens, a phone on its side: the sign and the menu tighter, so the whole menu fits under the sign) */
+@media (max-height: 520px) {
+  .tlogo {
+    padding: 8px 18px 7px;
+  }
+  .tlogo::before {
+    top: -26px;
+    width: 50px;
+    height: 32px;
+  }
+  .tlogo::after {
+    font-size: 38px;
+  }
+  .pmenu {
+    gap: 4px;
+    padding: 18px 18px 16px;
+  }
+  .pbtn {
+    padding: 4px 16px 7px;
+    font-size: 16px;
+  }
+  /* (the music hint would sit on the menu; a tap anywhere still starts the music) */
+  .taphint {
+    display: none !important;
+  }
+}
