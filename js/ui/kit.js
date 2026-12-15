@@ -1,6 +1,6 @@
 import { tn, tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
-import { S, esc, fb, memberIds, nameOf, partnerId, toast } from "../core/base.js";
+import { S, esc, fb, fmt, memberIds, nameOf, partnerId, toast } from "../core/base.js";
 import { fmtDur, newExp, starsOf, total } from "../rules/route.js";
 import { DAILY, dailyMtn, dayOf } from "../rules/questions.js";
 import { CHARM_MAPS, campVote, charmOK, chooseDaily, mapsGot } from "../rules/actions.js";
@@ -84,8 +84,12 @@ export function toolPopHtml(t, k) {
       mine = v[S.uid]?.mtn === "@daily";
     const e = Object.assign(newExp(1), { m: dailyMtn(day), daily: day, choice: DAILY.route.slice() });
     return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-      <small>${new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · ${esc(m.name)}</small>
-      <p>${tt("One short route, the same for every team today: {n} pitches, the same questions in the same order. The fastest to the top leads.", { n: total(e) })}</p>
+      <div class="dyhead"><span class="dyday">${ICON.flag}${new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</span></div>
+      <ul class="dytasks">
+        <li>${ICON.mtn}<div><b>${tt("{n} pitches", { n: total(e) })}</b><small lang="en">${esc(m.name)} · ${fmt(m.alt.top)} m</small></div></li>
+        <li>${ICON.ask}<div><b>${tt("Same questions for every team")}</b><small>${tt("In the same order")}</small></div></li>
+        <li class="${done ? "on" : ""}">${ICON.clock}<div><b>${tt("The fastest to the top leads")}</b><span class="dybar"><i style="width:${done ? 100 : 0}%"></i><em>${done ? 1 : 0} / 1</em></span></div><span class="dybox">${done ? ICON.star : ICON.starOff}</span></li>
+      </ul>
       ${
         done
           ? `<div class="result good">${ICON.flag}<div><b>${tt("Climbed today in {t}", { t: fmtDur(done.ms) })}</b><span>${tt("{r}/{q} right. A new route tomorrow.", { r: done.right, q: done.q })}</span></div></div>`
@@ -95,7 +99,7 @@ export function toolPopHtml(t, k) {
               ? `<p class="note">${tt("Waiting for {name} to choose it too.", { name: esc(nameOf(pid)) })}</p>`
               : `<button class="btn rope" id="dailyPick">${tt("Choose the daily climb")}</button>`
       }
-      <div class="clabel">${tt("Today's fastest")}</div><div class="lbbox" id="lbDaily"></div>`;
+      <div class="clabel">${tt("Today's fastest")}</div><div class="lbbox dylb" id="lbDaily"></div>`;
   }
   if (k === "@kit") {
     const maps = mapsGot(t),
@@ -110,7 +114,7 @@ export function toolPopHtml(t, k) {
         })
         .join("");
     return `<div class="wphead"><b>${tt("Kit")}</b><button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-      <small>${maps} of ${MAPS.length} maps · ${stars} stars</small>
+      <small>${tt("{n} of {all} maps · {s} stars", { n: maps, all: MAPS.length, s: stars })}</small>
       <div class="clabel">${tt("Rope")} · ${esc(rp.name)}</div><div class="kitrow">${sw(
         ROPES,
         rp,

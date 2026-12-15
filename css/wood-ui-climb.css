@@ -12,12 +12,10 @@ body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main {
 body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel::before {
   inset: 0 !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-wood) !important;
-  border-radius: 9px !important;
-  background: var(--wk-paper) !important;
-  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45) !important;
+  border-radius: 18px !important;
   filter: none !important;
-  image-rendering: pixelated;
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
 }
 body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel::after {
   display: none !important;
@@ -29,17 +27,17 @@ body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel {
 body:is(.ph-answer, .ph-reveal) #main .qhead,
 body:is(.ph-camp, .ph-summit) #main .qhead {
   color: var(--wk-muted) !important;
-  font: 400 17px/1.2 var(--wk-font) !important;
+  font: 800 15px/1.2 var(--wk-font) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .qtext {
   color: var(--wk-ink) !important;
-  font: 400 25px/1.2 var(--wk-font) !important;
+  font: 800 23px/1.2 var(--wk-font) !important;
   background: linear-gradient(90deg, transparent, #8a6238 15%, #8a6238 85%, transparent) center bottom / 100% 2px
     no-repeat !important;
 }
 body:is(.ph-camp, .ph-summit) #main .qtitle {
   color: var(--wk-ink) !important;
-  font: 400 29px/1.1 var(--wk-font) !important;
+  font: 800 27px/1.1 var(--wk-font) !important;
 }
 body:is(.ph-camp, .ph-summit) #main .note,
 body:is(.ph-answer, .ph-reveal) #main .fact {
@@ -48,14 +46,12 @@ body:is(.ph-answer, .ph-reveal) #main .fact {
 }
 /* ---------- the answers ---------- */
 body:is(.ph-answer, .ph-reveal) #main .qopt {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  border-radius: 10px !important;
   color: var(--wk-ink) !important;
-  font: 400 22px/1.1 var(--wk-font) !important;
-  image-rendering: pixelated;
+  font: 800 20px/1.1 var(--wk-font) !important;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 @media (hover: hover) {
   body.ph-answer #main .qopt:not(:disabled):not(.sel):hover {
@@ -65,102 +61,86 @@ body:is(.ph-answer, .ph-reveal) #main .qopt {
   }
 }
 body.ph-answer #main .qopt:active:not(:disabled) {
-  border-image: var(--wk-plaque-down) !important;
-  box-shadow: none !important;
+  background: var(--wkb-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
-  background: transparent !important;
-  border-image: var(--wk-slot-on) !important;
   color: var(--wk-ink) !important;
-  box-shadow:
-    0 0 0 2px rgba(233, 185, 73, 0.6),
-    0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-reveal #main .qopt.right {
-  background: transparent !important;
-  border-image: var(--wk-green-b) !important;
   color: #f6ffe6 !important;
   text-shadow: 0 2px 0 #2c4a16;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  background: var(--wkb-green) !important;
+  box-shadow: var(--wks-green) !important;
 }
 body.ph-reveal #main .qopt.wrong {
-  background: transparent !important;
-  border-image: var(--wk-red-b) !important;
   color: #fff4e0 !important;
   text-shadow: 0 2px 0 #5a1c13;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  background: var(--wkb-red) !important;
+  box-shadow: var(--wks-red) !important;
 }
 /* ---------- the clock: a wooden track; Lock in, Locked in, the camp's and summit's buttons ---------- */
 body:is(.ph-answer, .ph-reveal) #main .cq-time {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-track) !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
+  border-radius: 10px !important;
   color: #fff0cf !important;
-  font: 400 20px/1 var(--wk-font) !important;
-  image-rendering: pixelated;
+  font: 800 18px/1 var(--wk-font) !important;
+  background: var(--wkb-track) !important;
+  box-shadow: var(--wks-track) !important;
 }
 body.ph-answer #main .cq-time:has(.qtime.low) {
-  border-image: var(--wk-red-down) !important;
+  background: var(--wkb-red-down) !important;
+  box-shadow: var(--wks-red-down) !important;
 }
 body.ph-answer #main #lockBtn,
 body.ph-camp #main #campBtn,
 body.ph-summit #main .actions .btn.rope {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-red-b) !important;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.35) !important;
   color: #fff4e0 !important;
   text-shadow: 0 2px 0 #5a1c13 !important;
-  font: 400 22px/1 var(--wk-font) !important;
-  image-rendering: pixelated;
+  font: 800 20px/1 var(--wk-font) !important;
+  background: var(--wkb-red) !important;
+  box-shadow: var(--wks-red) !important;
 }
 body.ph-answer #main #lockBtn:disabled,
 body.ph-camp #main #campBtn:disabled {
-  border-image: var(--wk-plaque-down) !important;
   color: rgba(51, 32, 15, 0.45) !important;
   text-shadow: none !important;
-  box-shadow: none !important;
+  background: var(--wkb-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
 }
 body.ph-answer #main .wait {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-slot-on) !important;
-  box-shadow: none !important;
   color: var(--wk-ink) !important;
-  font: 400 20px/1 var(--wk-font) !important;
-  image-rendering: pixelated;
+  font: 800 18px/1 var(--wk-font) !important;
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-camp #main #campSkip,
 body.ph-summit #main .actions .btn:not(.rope),
 body.ph-summit #main .qsub.reward .prize,
 body.ph-camp #main .routes.bonus .route {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3) !important;
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 body.ph-camp #main .routes.bonus .route.sel {
-  border-image: var(--wk-slot-on) !important;
-  box-shadow:
-    0 0 0 2px rgba(233, 185, 73, 0.6),
-    0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-camp #main .routes.bonus .route h4 {
   color: var(--wk-ink) !important;
-  font: 400 21px/1.1 var(--wk-font) !important;
+  font: 800 19px/1.1 var(--wk-font) !important;
 }
 body.ph-summit #main .scell {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-cardb) !important;
-  box-shadow: none !important;
   color: var(--wk-ink) !important;
-  image-rendering: pixelated;
+  background: var(--wkb-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
 }
 body.ph-summit #main .scell b,
 body.ph-summit #main .scell span {
@@ -168,29 +148,29 @@ body.ph-summit #main .scell span {
   font-family: var(--wk-font) !important;
 }
 body.ph-summit #main .goals span {
-  border-image: var(--wk-cardb) !important;
   color: var(--wk-ink) !important;
+  background: var(--wkb-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
 }
 body.ph-summit #main .goals span.on {
-  border-image: var(--wk-slot-on) !important;
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
 }
 /* ---------- the climbers' cards under the question ---------- */
 body:is(.ph-answer, .ph-reveal) #main .cq-pl {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-cardb) !important;
-  box-shadow: none !important;
   color: var(--wk-ink) !important;
-  image-rendering: pixelated;
+  background: var(--wkb-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .cq-pl b {
   color: var(--wk-ink) !important;
-  font: 400 18px/1.1 var(--wk-font) !important;
+  font: 800 16px/1.1 var(--wk-font) !important;
   text-shadow: none !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .cq-pl span {
   color: var(--wk-muted) !important;
-  font: 400 15px/1.1 var(--wk-font) !important;
+  font: 800 13px/1.1 var(--wk-font) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-locked, .st-right) span {
   color: #3d6e22 !important;
@@ -200,54 +180,48 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
 }
 /* ---------- the top of the climb: the climbers' cards and the stage's plate as cream plaques ---------- */
 .ch-p {
-  background: transparent;
   border: 0 solid transparent;
-  border-image: var(--wk-plaque);
-  border-radius: 6px;
-  box-shadow: 0 3px 0 rgba(20, 10, 4, 0.45);
+  border-radius: 10px;
   color: var(--wk-ink);
-  image-rendering: pixelated;
+  background: var(--wkb-plaque);
+  box-shadow: var(--wks-plaque);
 }
 .ch-id b {
   color: var(--wk-ink);
-  font: 400 18px/1.1 var(--wk-font);
+  font: 800 16px/1.1 var(--wk-font);
   letter-spacing: 0;
   text-shadow: none;
 }
 .ch-st {
   border: 0 solid transparent;
-  border-image: var(--wk-plaque-down);
-  background: transparent;
-  box-shadow: none;
   color: var(--wk-ink);
-  font: 400 13px/1 var(--wk-font);
+  font: 800 11px/1 var(--wk-font);
   letter-spacing: 0.02em;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque-down);
+  box-shadow: var(--wks-plaque-down);
 }
 .st-locked .ch-st,
 .st-ready .ch-st {
-  border-image: var(--wk-slot-on);
-  background: transparent;
   color: var(--wk-ink);
+  background: var(--wkb-slot-on);
+  box-shadow: var(--wks-slot-on);
 }
 .st-right .ch-st {
-  border-image: var(--wk-green-b);
-  background: transparent;
   color: #f6ffe6;
+  background: var(--wkb-green);
+  box-shadow: var(--wks-green);
 }
 .st-none .ch-st {
-  border-image: var(--wk-red-b);
-  background: transparent;
   color: #fff4e0;
+  background: var(--wkb-red);
+  box-shadow: var(--wks-red);
 }
 .ch-plate {
-  background: transparent;
   border: 0 solid transparent;
-  border-image: var(--wk-plaque);
-  border-radius: 6px;
-  box-shadow: 0 3px 0 rgba(20, 10, 4, 0.45);
+  border-radius: 10px;
   color: var(--wk-ink);
-  image-rendering: pixelated;
+  background: var(--wkb-plaque);
+  box-shadow: var(--wks-plaque);
 }
 .ch-plate b {
   font-family: var(--wk-font);
@@ -259,22 +233,20 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
 }
 /* ---------- the prize card over the scene: a wooden window ---------- */
 .rcard .rc-box {
-  background: var(--wk-paper) !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-wood) !important;
-  border-radius: 9px !important;
-  box-shadow:
-    0 0 28px 6px color-mix(in srgb, var(--rc) 45%, transparent),
-    0 8px 18px rgba(20, 10, 4, 0.45) !important;
-  image-rendering: pixelated;
+  border-radius: 18px !important;
   font-family: var(--wk-font);
   --cu-serif: var(--wk-font);
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
 }
 .rcard .rc-btns .btn.rc-wear {
-  border-image: var(--wk-red-b) !important;
+  background: var(--wkb-red) !important;
+  box-shadow: var(--wks-red) !important;
 }
 .rcard .rc-btns .btn.rc-bag {
-  border-image: var(--wk-plaque) !important;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 /* (the gear under the question: its own pixel icons, the labels in the kit's ink) */
 body.ph-answer #main .gbtn,

@@ -2,13 +2,11 @@
    camp sign on the painting, and the mountain's card (its picture framed, the name on a ribbon, the way up in green). */
 /* ---------- the map: the name plate in a wooden frame, the stop tags cream plaques, the next one gold ---------- */
 .wnplate {
-  background: var(--wk-paper) !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-wood) !important;
-  border-radius: 9px !important;
-  box-shadow: 0 6px 14px rgba(20, 10, 4, 0.45) !important;
+  border-radius: 18px !important;
   padding: 20px 18px 16px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
 }
 /* (phones: the tools sit above the name board, clear of its wooden frame) */
 @media (max-width: 600px) and (orientation: portrait) {
@@ -18,7 +16,7 @@
 }
 .wnplate b {
   color: var(--wk-ink) !important;
-  font: 400 25px/1.05 var(--wk-font) !important;
+  font: 800 23px/1.05 var(--wk-font) !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
 }
@@ -26,17 +24,15 @@
 .wpline,
 .wpline span {
   color: var(--wk-muted) !important;
-  font: 400 16px/1.2 var(--wk-font) !important;
+  font: 800 14px/1.2 var(--wk-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
 .wprog {
   height: 12px !important;
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-track) !important;
-  box-shadow: none !important;
-  image-rendering: pixelated;
+  background: var(--wkb-track) !important;
+  box-shadow: var(--wks-track) !important;
 }
 .wprog i {
   background: linear-gradient(#ffe28a 0 3px, #f2c14e 3px) !important;
@@ -53,53 +49,47 @@
   background: var(--wk-gold) !important;
 }
 .wpin .wplate {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.4) !important;
+  border-radius: 10px !important;
   padding: 5px 10px 8px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 .wpin .wplate b {
   color: var(--wk-ink) !important;
-  font: 400 17px/1.1 var(--wk-font) !important;
+  font: 800 15px/1.1 var(--wk-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   text-shadow: none !important;
 }
 .wpin .wplate small {
   color: var(--pcRed) !important;
-  font: 400 14px/1.1 var(--wk-font) !important;
+  font: 800 12px/1.1 var(--wk-font) !important;
   letter-spacing: 0.02em !important;
   text-shadow: none !important;
 }
 .wpin.nx .wplate,
 .wpin.sel .wplate {
-  border-image: var(--wk-slot-on) !important;
-  box-shadow:
-    0 0 0 2px rgba(233, 185, 73, 0.55),
-    0 3px 0 rgba(43, 23, 12, 0.4) !important;
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
 }
 .wpin.lk .wplate {
   filter: saturate(0.4) brightness(0.92);
 }
 .wcamp {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.4) !important;
+  border-radius: 10px !important;
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
   padding: 4px 8px 6px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 
 /* ---------- the mountain's card: its picture framed, the name on a ribbon, the way up in green ---------- */
 .wpop.summit {
   padding: 26px 24px 22px !important;
-  border-radius: 9px !important;
+  border-radius: 18px !important;
 }
 .wpop.summit .scart {
   border-radius: 4px;
@@ -119,7 +109,7 @@
   border: 0 solid transparent;
   border-image: var(--wk-ribbon);
   color: var(--wk-ink) !important;
-  font: 400 29px/1 var(--wk-font) !important;
+  font: 800 27px/1 var(--wk-font) !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
   image-rendering: pixelated;
@@ -133,21 +123,21 @@
 .scstats small,
 .scstars small {
   color: var(--wk-muted) !important;
-  font: 400 16px/1.2 var(--wk-font) !important;
+  font: 800 14px/1.2 var(--wk-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
 .scdesc {
   text-align: center;
   color: var(--wk-muted) !important;
-  font: 400 18px/1.35 var(--wk-font) !important;
+  font: 800 16px/1.35 var(--wk-font) !important;
 }
 .scstats li {
   border: 0 solid transparent !important;
-  border-image: var(--wk-cardb) !important;
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 8px 6px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
 }
 .scstats li + li {
   border-left: 0 !important;
@@ -155,29 +145,29 @@
 .scstats b,
 .scstars b {
   color: var(--wk-ink) !important;
-  font: 400 21px/1 var(--wk-font) !important;
+  font: 800 19px/1 var(--wk-font) !important;
 }
 .scgoals li {
   color: var(--wk-muted) !important;
-  font: 400 17px/1.25 var(--wk-font) !important;
+  font: 800 15px/1.25 var(--wk-font) !important;
 }
 .scgoals li.on {
   color: var(--wk-ink) !important;
 }
 .sctag {
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  background: transparent !important;
   color: var(--wk-ink) !important;
-  font: 400 15px/1 var(--wk-font) !important;
+  font: 800 13px/1 var(--wk-font) !important;
   letter-spacing: 0.02em !important;
   text-transform: none !important;
   padding: 4px 8px 6px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 .sctag.nx {
-  border-image: var(--wk-red-b) !important;
   color: #fff4e0 !important;
+  background: var(--wkb-red) !important;
+  box-shadow: var(--wks-red) !important;
 }
 .scpip {
   border-color: #2b170c !important;
@@ -189,11 +179,13 @@
   background: var(--wk-gold) !important;
 }
 .sc .btn.rope {
-  border-image: var(--wk-green-b) !important;
   text-shadow: 0 2px 0 #2c4a16 !important;
+  background: var(--wkb-green) !important;
+  box-shadow: var(--wks-green) !important;
 }
 .sc .btn.rope:not(:disabled):active {
-  border-image: var(--wk-green-down) !important;
+  background: var(--wkb-green-down) !important;
+  box-shadow: var(--wks-green-down) !important;
 }
 .sclink {
   font-family: var(--wk-font) !important;

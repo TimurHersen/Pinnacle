@@ -209,6 +209,13 @@ def deco():
     im.alpha_composite(vine, (1, 1))
     im.alpha_composite(flow, (W - flow.width - 3, H - flow.height - 2))
     im.save(os.path.join(OUT, "wood-deco.png"))
+    # (the decorations alone, for the smooth frames of css/wood-ui.css: drawn over the frame as a border image)
+    only = Image.new("RGBA", (W, H))
+    only.alpha_composite(vine, (1, 1))
+    only.alpha_composite(flow, (W - flow.width - 3, H - flow.height - 2))
+    only.save(os.path.join(OUT, "deco.png"))
+    # (the flowers alone, either side of the title's sign)
+    flow.save(os.path.join(OUT, "flowers.png"))
     return im
 
 

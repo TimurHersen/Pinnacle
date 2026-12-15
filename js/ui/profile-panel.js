@@ -2,7 +2,7 @@ import { LANG, tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { ACCT, acctNamed, acctSignOut } from "../net/account.js";
 import { LS } from "../core/store.js";
-import { $, S, esc } from "../core/base.js";
+import { $, S, asset, esc } from "../core/base.js";
 import { fmtDur, popc } from "../rules/route.js";
 import { goLobby } from "../net/session.js";
 import { ICON } from "./icons.js";
@@ -12,7 +12,9 @@ import { CHARS, CS, charScreen, gsClose, gsOpen, openCharTitle, shownChar } from
 import { sfx } from "../audio/sfx.js";
 /* ---------- the profile panel: the account and the climber's numbers ----------
    Opened from the account button in the corner (and Profile in the menu). Same stage as the climber select: the
-   climber they last chose as the avatar, their name and account, and tiles of numbers. A climb played is one whose
+   climber they last chose as the avatar, their name and account, and tiles of numbers. Laid out as the owner's
+   profile reference (css/wood-ui-profile.css): the name on a ribbon, the climber they climb as standing in a framed
+   landscape, the rank and its bar, the numbers as rows with an icon each. A climb played is one whose
    first question came up; a summit is a win; one not (yet) finished counts as unfinished. */
 // (a time as a clock: 5:12, or 1:02:09 past an hour)
 const clockOf = ms => {
@@ -60,8 +62,8 @@ export function openProfile() {
     .sort((a, b) => a[1].ms - b[1].ms)
     .slice(0, 5);
   let tk = 0;
-  const tile = (lab, val, cls = "") =>
-    `<div class="pf-tile ${cls}" style="--k:${tk++}"><b>${val}</b><span>${lab}</span></div>`;
+  const tile = (lab, val, cls = "", icon = "") =>
+    `<div class="pf-tile ${cls}" style="--k:${tk++}">${icon}<span>${lab}</span><b>${val}</b></div>`;
   el = document.createElement("div");
   el.id = "profPanel";
   el.className = "gscreen profpanel";
@@ -70,6 +72,8 @@ export function openProfile() {
   el.innerHTML = `<div class="gs-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="pf-wrap"><button class="ibtn pf-x xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button>
     <div class="gs-eyebrow">${named ? tt("Your profile") : tt("Guest climber")}</div>
+    <div class="pf-name pf-ribbon">${esc(S.myName || (u && u.displayName) || tt("Climber"))}</div>
+    <div class="pf-scene" aria-hidden="true"><img class="pf-fig" src="${asset(`assets/climbers/${ch.id}/idle/0.png`)}" alt=""></div>
     <div class="pf-head"><div class="pf-av"><div class="cs-glow" aria-hidden="true"></div><img src="${avatarSrc(avatarOf())}" alt="${tt("Your avatar")}">${named ? `<i class="pf-dot" title="${tt("Signed in")}"></i>` : ""}</div>
       <div class="pf-id"><div class="pf-name">${esc(S.myName || (u && u.displayName) || tt("Climber"))}</div>
         <div class="pf-meta">${named ? `<span class="pf-in">${via ? tt("Signed in with {via}", { via }) : tt("Signed in")}</span> ${esc(u.email || "")}${since ? " · " + tt("since {d}", { d: esc(since) }) : ""}` : tt("Playing as a guest on this device")}</div>
@@ -79,10 +83,10 @@ export function openProfile() {
     <div class="gs-label">${tt("Avatar")}</div>
     <div class="pf-avs" role="radiogroup" aria-label="${tt("Avatar")}">${AVATARS.map(a => `<button type="button" class="pf-avo ${a.id === avatarOf() ? "on" : ""}" role="radio" aria-checked="${a.id === avatarOf()}" data-av="${a.id}" title="${esc(a.name)}"><img src="${avatarSrc(a.id)}" alt="${esc(a.name)}"></button>`).join("")}</div>
     <div class="pf-grid">
-      ${tile(tt("Climbs played"), N.played)}${tile(tt("Summits"), N.summits, "good")}${tile(tt("Unfinished"), N.unfinished)}
-      ${tile(tt("Summit rate"), N.played ? N.rate + "%" : "–")}${tile(tt("Best score"), N.best != null ? N.best : "–", "gold")}${tile(tt("Fastest summit"), N.fastest ? clockOf(N.fastest) : "–")}
-      ${tile(tt("Stars"), `${N.stars}<small>/${Object.keys(MOUNTAINS).length * 3}</small>`, "gold")}${tile(tt("Maps"), `${N.maps}<small>/${MAPS.length}</small>`)}${tile(tt("Daily climbs"), N.daily)}
-      ${tile(tt("Questions"), N.q)}${tile(tt("Right"), N.acc != null ? N.acc + "%" : "–", "good")}${tile(tt("Falls"), N.falls)}</div>
+      ${tile(tt("Climbs played"), N.played, "", ICON.rope)}${tile(tt("Summits"), N.summits, "good", ICON.flag)}${tile(tt("Unfinished"), N.unfinished, "", ICON.tent)}
+      ${tile(tt("Summit rate"), N.played ? N.rate + "%" : "–", "", ICON.up)}${tile(tt("Best score"), N.best != null ? N.best : "–", "gold", ICON.star)}${tile(tt("Fastest summit"), N.fastest ? clockOf(N.fastest) : "–", "", ICON.clock)}
+      ${tile(tt("Stars"), `${N.stars}<small>/${Object.keys(MOUNTAINS).length * 3}</small>`, "gold", ICON.star)}${tile(tt("Maps"), `${N.maps}<small>/${MAPS.length}</small>`, "", ICON.mtn)}${tile(tt("Daily climbs"), N.daily, "", ICON.flag)}
+      ${tile(tt("Questions"), N.q, "", ICON.ask)}${tile(tt("Right"), N.acc != null ? N.acc + "%" : "–", "good", ICON.heart)}${tile(tt("Falls"), N.falls, "", ICON.anchor)}</div>
     <div class="gs-label">${tt("Best three-star ascents")}</div>
     ${best.length ? `<ol class="lbl">${best.map(([k, v], i) => `<li><i>${i + 1}</i><b>${esc(MOUNTAINS[k].name)}</b><span>${fmtDur(v.ms)}</span></li>`).join("")}</ol>` : `<p class="note">${tt("Climb a mountain with no falls and no hooks to set one.")}</p>`}
     <div class="pf-acts">${named ? `<button class="btn ghost" id="pfOut">${tt("Sign out")}</button>` : `<button class="btn rope" id="pfIn">${tt("Sign in")}</button>`}<button class="btn" id="pfClose">${tt("Close")}</button></div>

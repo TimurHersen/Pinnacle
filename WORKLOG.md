@@ -87,6 +87,21 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-15 **UI made to the owner's reference images** (code=219, art=61). The kit is now smooth materials
+  (`--wkb-*`/`--wks-*` tokens in css/wood-ui.css, Nunito), with vine and flowers (`assets/ui/kit/deco.png`) over the
+  windows. Layouts follow the six references, all with real data, nothing fake. **Phone wardrobe**
+  (css/wood-ui-wardrobe-phone.css): one framed window, a "Wardrobe" plaque across its top, and the cabin framed inside
+  it. Arrow plaques step through the climbers (`pick()` in wardrobe-panel.js; `place()` now measures the room and
+  centres the climber). There are big icon tabs, three pieces to a row, and big plaque buttons. **Summit card**
+  (summit-card.js + css/wood-ui-summit.css): a "Summit card" plaque, a taller picture, the name ribbon over it, then
+  difficulty, the description card, "Rewards" (the three goals as stars) and "Route info" (height, time, hooks,
+  questions), then the button and the road. **Daily climb** (kit.js + css/wood-ui-daily.css): the date plaque on a
+  wood strip, the route as task cards with a gold bar, and the window names as centred plaques. **Profile**
+  (css/wood-ui-profile.css): name ribbon, the climber standing in the green valley, the rank on a gold bar, and the
+  numbers as icon rows. **Title**: a dark wooden sign, a gold serif name, flowers either side and the slogan plaque,
+  plus plaque-style rank chip, sign-in tag and Back. Fixed: the navy Try on button, and the Kit line "maps · stars",
+  which is now translated.
+
 ### 2026-12-15 — the whole UI rebuilt as one cozy wooden pixel-art kit, after the owner's reference images (code=217, art=60; session 2)
 Owner's brief "complete UI visual redesign" with six reference pictures (wooden frames, cream parchment, plaque
 titles, slot inventories, tactile buttons, leafy corners). Built as one kit, then applied to every screen; no

@@ -4,15 +4,22 @@
 
 /* ---------- the title: a wooden sign with the name in gold, the slogan on a ribbon, the menu on a board ---------- */
 .tlogo {
-  padding: 16px 28px 14px;
+  padding: 14px 64px 30px;
   border: 0 solid transparent;
-  border-image: var(--wk-wood);
-  border-radius: 9px;
+  border-radius: 18px;
+  gap: 0;
   background:
-    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px), linear-gradient(#8e5a31, #74461f);
-  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45);
+    url("../assets/ui/kit/flowers.png") left 6px bottom 8px / 60px 32px no-repeat,
+    url("../assets/ui/kit/flowers.png") right 6px bottom 8px / 60px 32px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 20px, rgba(30, 14, 6, 0.28) 20px 22px),
+    linear-gradient(#9a643c, #6a4024);
   image-rendering: pixelated;
-  gap: 6px;
+  box-shadow:
+    inset 0 0 0 2px #2b170c,
+    inset 0 3px 0 2px rgba(255, 214, 160, 0.3),
+    inset 0 -4px 0 2px rgba(30, 14, 6, 0.35),
+    0 0 0 2px #2b170c,
+    0 6px 0 rgba(20, 10, 4, 0.45);
 }
 .tlogo::before {
   content: "";
@@ -28,15 +35,29 @@
 .tlogo canvas {
   display: none !important;
 }
+/* (on a phone the slogan is hidden, so the sign closes up under the name) */
+@media (max-width: 600px) {
+  .tlogo {
+    padding: 12px 54px 16px;
+    background-size:
+      48px 26px,
+      48px 26px,
+      auto,
+      auto;
+  }
+}
+/* (the name in gold, a chunky serif with a dark outline, as on the reference's sign) */
 .tlogo::after {
   content: "PINNACLE";
   order: -1;
-  color: #ffd35c;
+  color: #ffcf4d;
   font:
-    400 clamp(44px, 12vw, 76px)/1 "Pinnacle Head",
-    var(--wk-font);
-  letter-spacing: 0.04em;
+    800 clamp(40px, 11vw, 72px)/1.05 "Alegreya",
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
   text-shadow:
+    0 -2px 0 #fff0a8,
     3px 0 0 #3a1c0a,
     -3px 0 0 #3a1c0a,
     0 3px 0 #3a1c0a,
@@ -47,53 +68,68 @@
     -3px -3px 0 #3a1c0a,
     0 6px 0 #2b170c;
 }
+/* (the slogan on a cream plaque across the sign's foot, a diamond each side) */
 .tslogan {
-  padding: 6px 30px 9px;
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  padding: 7px 18px 9px;
   border: 0 solid transparent;
-  border-image: var(--wk-ribbon);
+  border-radius: 10px;
   color: var(--wk-ink);
   opacity: 1;
   text-shadow: none;
-  font: 700 clamp(11px, 2.6vw, 15px)/1 var(--wk-font);
-  letter-spacing: 0.06em;
-  image-rendering: pixelated;
+  font: 800 clamp(11px, 2.6vw, 15px)/1 var(--wk-font);
+  letter-spacing: 0.04em;
+  background: var(--wkb-plaque);
+  box-shadow:
+    var(--wks-plaque),
+    0 3px 0 rgba(20, 10, 4, 0.35);
+}
+.tslogan::before,
+.tslogan::after {
+  content: "◆";
+  margin: 0 8px;
+  color: #c08a3a;
+  font-size: 0.8em;
 }
 .pmenu {
   justify-items: stretch;
   gap: 8px;
   padding: 30px 26px 30px;
   border: 0 solid transparent;
-  border-image: var(--wk-wood-deco);
-  border-radius: 9px;
-  background: var(--wk-paper);
-  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45);
-  image-rendering: pixelated;
+  border-radius: 18px;
   min-width: min(280px, 74vw);
+  background: var(--wkb-frame);
+  box-shadow: var(--wks-frame);
+  border-image: var(--wk-deco);
 }
 .pbtn {
   padding: 9px 22px 12px;
   border: 0 solid transparent;
-  border-image: var(--wk-plaque);
-  border-radius: 6px;
+  border-radius: 10px;
   color: var(--wk-ink);
   font: 700 clamp(17px, min(3vh, 5vw), 22px)/1.1 var(--wk-font);
   letter-spacing: 0.01em;
   text-shadow: none;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.35);
-  image-rendering: pixelated;
+  background: var(--wkb-plaque);
+  box-shadow: var(--wks-plaque);
 }
 .pbtn:first-child {
-  border-image: var(--wk-red-b);
   color: #fff4e0;
   text-shadow: 0 2px 0 #5a1c13;
+  background: var(--wkb-red);
+  box-shadow: var(--wks-red);
 }
 .pbtn:active {
   transform: translateY(2px);
-  border-image: var(--wk-plaque-down);
-  box-shadow: none;
+  background: var(--wkb-plaque-down);
+  box-shadow: var(--wks-plaque-down);
 }
 .pbtn:first-child:active {
-  border-image: var(--wk-red-down);
+  background: var(--wkb-red-down);
+  box-shadow: var(--wks-red-down);
 }
 .pbtn:focus-visible,
 .pbtn[aria-current="true"] {
@@ -133,17 +169,15 @@
 .brand,
 .chip,
 .cap {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.35) !important;
+  border-radius: 10px !important;
   color: var(--wk-ink) !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 .linkbtn#homeBtn {
   text-decoration: none;
-  font: 400 18px/1 var(--wk-font) !important;
+  font: 800 16px/1 var(--wk-font) !important;
   padding: 8px 12px 10px !important;
 }
 .ibtn .px rect {
@@ -157,7 +191,7 @@
   border-image: var(--wk-ribbon);
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
-  font-weight: 400 !important;
+  font-weight: 800 !important;
   text-shadow: none !important;
   letter-spacing: 0.04em;
   image-rendering: pixelated;
@@ -169,18 +203,17 @@
 .cs-arrow,
 .wnarrow,
 .scarr {
-  background: transparent !important;
   border: 0 solid transparent !important;
-  border-image: var(--wk-plaque) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.35) !important;
+  border-radius: 10px !important;
   color: var(--wk-ink) !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 .cs-arrow:active,
 .wnarrow:active,
 .scarr:active {
-  border-image: var(--wk-plaque-down) !important;
+  background: var(--wkb-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
 }
 .wnarrow:disabled,
 .scarr:disabled {
@@ -194,7 +227,7 @@
   text-transform: none !important;
 }
 .msheet :is(.mstop, .line .who, .setrow) {
-  font-weight: 400 !important;
+  font-weight: 800 !important;
   color: var(--wk-ink) !important;
 }
 .msheet :is(.mstage, .mlegend, .log li, .mopt > b) {
@@ -205,7 +238,7 @@
 }
 .msheet .line > :not(.who) {
   color: var(--wk-ink) !important;
-  font-weight: 400 !important;
+  font-weight: 800 !important;
 }
 .msheet .pit {
   background: #f4e4c2 !important;
@@ -224,17 +257,19 @@
   color: #fff !important;
 }
 :where(.card, .msheet) .setrow {
-  font: 400 19px/1.2 var(--wk-font) !important;
+  font: 800 17px/1.2 var(--wk-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   color: var(--wk-ink) !important;
 }
 .cs-btns .btn:not(.rope) {
-  border-image: var(--wk-plaque) !important;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
 .cs-btns .btn.rope {
-  border-image: var(--wk-green-b) !important;
   text-shadow: 0 2px 0 #2c4a16 !important;
+  background: var(--wkb-green) !important;
+  box-shadow: var(--wks-green) !important;
 }
 
 /* ---------- a window's name on a cream plaque, as on the reference's windows ---------- */
@@ -243,17 +278,21 @@
   display: inline-block;
   padding: 5px 16px 9px !important;
   border: 0 solid transparent;
-  border-image: var(--wk-plaque);
-  border-radius: 6px;
-  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3);
+  border-radius: 10px;
   font-size: 23px !important;
-  image-rendering: pixelated;
+  background: var(--wkb-plaque);
+  box-shadow: var(--wks-plaque);
 }
 
 /* (short screens, a phone on its side: the sign and the menu tighter, so the whole menu fits under the sign) */
 @media (max-height: 520px) {
   .tlogo {
-    padding: 8px 18px 7px;
+    padding: 8px 52px 22px;
+    background-size:
+      44px 24px,
+      44px 24px,
+      auto,
+      auto;
   }
   .tlogo::before {
     top: -26px;
@@ -275,4 +314,54 @@
   .taphint {
     display: none !important;
   }
+}
+
+/* ---------- the title's corner pieces and the Back button: cream plaques like every other button ---------- */
+.rankchip {
+  border-radius: 12px;
+  color: var(--wk-ink);
+  background: var(--wkb-plaque);
+  box-shadow:
+    var(--wks-plaque),
+    0 3px 0 rgba(20, 10, 4, 0.35);
+}
+.rankchip b {
+  font: 900 17px/1 var(--wk-font);
+  letter-spacing: 0;
+}
+.rankchip span {
+  font: 800 12px/1 var(--wk-font);
+}
+.rankchip i {
+  height: 8px;
+  border-radius: 99px;
+  background: #6b4a2e;
+  box-shadow: inset 0 0 0 1px #3a2213;
+  overflow: hidden;
+}
+.rankchip u {
+  border-radius: 99px;
+  background: linear-gradient(#ffe08a, #f0b43a);
+}
+.acctbub {
+  border-radius: 10px;
+  color: var(--wk-ink) !important;
+  font: 800 12px/1 var(--wk-font) !important;
+  letter-spacing: 0.02em !important;
+  background: var(--wkb-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.back,
+#backBtn,
+.linkbtn.back,
+button.back {
+  border-radius: 12px !important;
+  color: var(--wk-ink) !important;
+  font: 800 17px/1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  background: var(--wkb-plaque) !important;
+  box-shadow:
+    var(--wks-plaque),
+    0 3px 0 rgba(20, 10, 4, 0.35) !important;
 }

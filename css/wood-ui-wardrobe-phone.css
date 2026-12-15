@@ -1,0 +1,225 @@
+/* The wardrobe on a phone (data-mode="tall", set by js/ui/wardrobe-panel.js), laid out as the owner's reference:
+   one wooden window over a dim backdrop, its name on a plaque straddling the window's top, the cabin framed inside
+   it with arrow plaques either side of the climber (the next climber along), the shelves as a row of big icon tabs,
+   the pieces three to a row on a parchment panel with a wooden scroll bar, and the piece's card and its buttons at
+   the foot. The wide layout is css/wardrobe-layout.css with css/wood-ui-wardrobe.css. */
+.cb-arr {
+  display: none;
+}
+.cabin[data-mode="tall"] {
+  --wtop: 34px;
+  --rtop: 60px;
+  --side: 22px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(120, 150, 90, 0.35), transparent 70%),
+    linear-gradient(#2c3a26, #2a2a2e 55%, #3a2c3e);
+}
+/* (the window: drawn behind everything, the vine and flowers over its frame) */
+.cabin[data-mode="tall"]::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: var(--wtop);
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+  background: var(--wkb-frame);
+  box-shadow: var(--wks-frame);
+  border-image: var(--wk-deco);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+/* (the cabin: a picture set in the window, its own dark frame drawn over its edge) */
+.cabin[data-mode="tall"] .cb-room {
+  z-index: 1;
+  top: var(--rtop);
+  left: var(--side);
+  right: var(--side);
+  border-radius: 12px;
+}
+.cabin[data-mode="tall"] .cb-room::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px #3a2213,
+    inset 0 0 0 5px #a06a3c,
+    inset 0 0 0 7px #4a2c17,
+    inset 0 0 16px 6px rgba(30, 14, 6, 0.45);
+  pointer-events: none;
+}
+/* (the name on a plaque across the window's top; the pieces found on the left, the close button on the right) */
+.cabin[data-mode="tall"] .cb-top {
+  z-index: 3;
+  top: 6px;
+  left: 14px;
+  right: 14px;
+  justify-content: space-between;
+}
+.cabin[data-mode="tall"] .cb-sign {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  height: auto;
+  margin: 0;
+  padding: 9px 28px 12px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+}
+.cabin[data-mode="tall"] .cb-sign h2 {
+  font: 900 24px/1 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+}
+.cabin[data-mode="tall"] .cb-prog {
+  height: 32px;
+  margin-top: 8px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+.cabin[data-mode="tall"] .cb-x {
+  width: 34px !important;
+  height: 34px !important;
+  margin-top: 7px;
+}
+/* (the climbers: one at a time on a phone, the arrows step through them) */
+.cabin[data-mode="tall"] .cb-who {
+  display: none;
+}
+.cabin[data-mode="tall"] .cb-arr {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--rtop) + var(--room) * 0.5 - 26px);
+  left: calc(var(--side) + 10px);
+  width: 46px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--wkb-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.cabin[data-mode="tall"] .cb-arr.nx {
+  left: auto;
+  right: calc(var(--side) + 10px);
+}
+.cabin[data-mode="tall"] .cb-arr::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border: solid var(--wk-ink);
+  border-width: 0 0 4px 4px;
+  border-radius: 2px;
+  transform: translate(-30%, -50%) rotate(45deg);
+}
+.cabin[data-mode="tall"] .cb-arr.nx::before {
+  transform: translate(-70%, -50%) rotate(-135deg);
+}
+.cabin[data-mode="tall"] .cb-arr:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+/* (the board: no frame of its own, it is the lower part of the window) */
+.cabin[data-mode="tall"] .cb-board {
+  top: calc(var(--rtop) + var(--room) + 10px);
+  left: var(--side);
+  right: var(--side);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  border-image: none;
+}
+.cabin[data-mode="tall"] .cb-tabs {
+  margin-bottom: 8px;
+}
+.cabin[data-mode="tall"] .cb-tabs button {
+  height: 34px;
+  font-size: 16px;
+}
+/* (the pieces on a parchment panel, the shelves a row of big tabs on its top edge) */
+.cabin[data-mode="tall"] .wd-body {
+  padding: 0 10px 86px;
+  border-radius: 12px;
+  background: var(--wkb-slot);
+  box-shadow: var(--wks-slot);
+  scrollbar-width: auto;
+  scrollbar-color: #5a3820 #d7bd8e;
+}
+.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar {
+  width: 12px;
+}
+.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar-track {
+  margin: 10px 0;
+  border-radius: 99px;
+  background: #d7bd8e;
+  box-shadow: inset 0 0 0 2px #b8955f;
+}
+.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar-thumb {
+  border: 2px solid #d7bd8e;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6b4428, #4a2c17);
+}
+.cabin[data-mode="tall"] .cb-cats {
+  top: 0;
+  margin: 0 -10px;
+  padding: 8px 8px 8px;
+  border-radius: 12px 12px 0 0;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  background: #e0c596;
+  box-shadow: inset 0 -2px 0 #c9a873;
+}
+.cabin[data-mode="tall"] .cb-cats button {
+  height: 44px;
+  border-radius: 10px;
+}
+.cabin[data-mode="tall"] .cb-cats .px {
+  width: 24px;
+  height: 21px;
+}
+/* ("All" by its icon alone; the label stays for screen readers) */
+.cabin[data-mode="tall"] .cb-cats b {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cabin[data-mode="tall"] .wd-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 4px;
+}
+.cabin[data-mode="tall"] .wd-grid .wd-item {
+  border-radius: 12px !important;
+  background: #f1e0bf !important;
+  box-shadow:
+    inset 0 0 0 2px #b38c5a,
+    inset 0 -4px 0 #e0c79c,
+    0 2px 0 rgba(90, 56, 32, 0.25) !important;
+}
+.cabin[data-mode="tall"] .wd-grid .wd-item.sel {
+  background: var(--wkb-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+/* (the piece's card and its buttons at the window's foot, the buttons big plaques) */
+.cabin[data-mode="tall"] .cb-info {
+  left: var(--side);
+  right: var(--side);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+}
+.cabin[data-mode="tall"] .cb-btn {
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 22px;
+}

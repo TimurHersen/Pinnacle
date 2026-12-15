@@ -82,6 +82,8 @@ export function openWardrobe(tab) {
       <canvas class="wd-fig" width="${FRAME}" height="${FRAME}" style="left:${pc(fx - FEET[0] * SIZE, CABIN.w)};top:${pc(fy - FEET[1] * SIZE, CABIN.h)};width:${pc(FRAME * SIZE, CABIN.w)}"></canvas>
       <div class="wd-prev" style="left:${pc(fx, CABIN.w)};top:${pc(fy + 3, CABIN.h)}"></div>
     </div><div class="cb-floor" style="background-image:url('${asset("assets/wardrobe/floor.png")}')"></div></div>
+    <button class="cb-arr" data-step="-1" aria-label="${tt("Previous climber")}"></button>
+    <button class="cb-arr nx" data-step="1" aria-label="${tt("Next climber")}"></button>
     <header class="cb-top">
       <div class="cb-sign"><img src="${asset("assets/wardrobe/sign.png")}" alt=""><h2>${tt("Wardrobe")}</h2></div>
       <div class="cb-prog"></div>
@@ -117,18 +119,27 @@ export function openWardrobe(tab) {
     W.msel = [];
     fill();
   });
-  el.querySelector(".cb-who").addEventListener("click", e => {
-    const b = e.target.closest("[data-who]");
-    if (!b || b.dataset.who === W.who) return;
+  // (a climber picked from the portraits, or the next one along by the arrows on a phone)
+  const pick = id => {
+    if (!id || id === W.who) return;
     sfx("nav");
-    W.who = b.dataset.who;
+    W.who = id;
     W.try = null;
     const f = el.querySelector(".wd-fig");
     f.classList.remove("swap");
     void f.offsetWidth;
     f.classList.add("swap");
     fill();
-  });
+  };
+  el.querySelector(".cb-who").addEventListener("click", e => pick(e.target.closest("[data-who]")?.dataset.who));
+  el.querySelectorAll(".cb-arr").forEach(
+    b =>
+      (b.onclick = () => {
+        const ids = climbers().map(c => c.id),
+          i = ids.indexOf(W.who);
+        pick(ids[(i + +b.dataset.step + ids.length) % ids.length]);
+      })
+  );
   wireGrid(el);
   wireMerge(el);
   W.timer = setInterval(() => {
@@ -161,7 +172,9 @@ function place(el) {
       k = h / (246 - (HEAD - 16));
     w = CABIN.w * k;
     top = h - 246 * k;
-    left = Math.min(0, Math.max(vw - w, vw * 0.4 - CABIN.foot[0] * k));
+    // (the room may sit inset in the window's frame: it is measured, and the climber stands in its middle)
+    const rw = r.clientWidth || vw;
+    left = Math.min(0, Math.max(rw - w, rw * 0.5 - CABIN.foot[0] * k));
     el.style.setProperty("--room", h + "px");
   } else {
     w = Math.max(vw, (vh * CABIN.w) / CABIN.h);

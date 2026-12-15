@@ -10,9 +10,10 @@ import { SIM } from "./menu.js";
 /* ---------- the summit card: one mountain as a destination ----------
    The same card wherever a mountain is shown for choosing: the map's card (js/ui/map-panel.js renderPop) and, on a
    phone steering the big screen, the next stops as compact cards. Read top to bottom: its picture (cut from the map's
-   own painting around its peak, so every mountain looks like itself), where it sits on the road, its name, height and
-   what it is, the numbers of the climb in one row (time to answer, hooks, questions, difficulty), the stars won and
-   the three goals, and one action. The fastest climbs and the week's are a second view behind a small link, so the
+   own painting around its peak, so every mountain looks like itself) under a "Summit card" plaque, its name on a
+   ribbon over the picture's foot, how hard it is and where, what it is, its rewards (the three goals, each a star),
+   the route's numbers (height, time to answer, hooks, questions), one action, then the road's other stops. The
+   phone's compact card keeps the numbers in one row. The fastest climbs and the week's are a second view behind a small link, so the
    first look stays simple. Its state shows at once: the next stop (a red tag), climbed (a gold tag and its stars),
    behind the team and never climbed (plain), or locked (grey, a padlock, and what opens it; no button). */
 
@@ -30,7 +31,7 @@ export function mayGo(t, k) {
 
 // the picture: a window on the map's wide painting, w x h painting pixels, with the peak a third of the way down
 const ART_W = 132,
-  ART_H = 60;
+  ART_H = 78;
 function artStyle(m) {
   const M = MAPS[m.map],
     A = M.art.wide,
@@ -62,13 +63,26 @@ function unlockText(t, m) {
   return tt("Climb {m} to unlock", { m: esc(MOUNTAINS[MAPS[m.map].order[m.step - 1]].name) });
 }
 
-// the stars won and the goals behind them, and how often and how fast it was climbed
+// the stars to win (the card's rewards): each goal in its own cell, lit once won, and how often and how fast it was climbed
 function progressHtml(t, k) {
   const won = goalsWon(t, k),
     n = starsOf(t, k),
     pk = climbed(t, k) && t.stats.peaks[k];
-  return `<div class="scprog"><div class="scstars">${starRow(n)}<b>${n}/3</b>${pk ? `<small>${tt("Climbed {n}×", { n: pk.n })}${pk.ms ? ` · ${tt("best {t}", { t: fmtDur(pk.ms) })}` : ""}</small>` : ""}</div>
-    <ul class="scgoals">${GOALS.map(G => `<li class="${won & G.b ? "on" : ""}">${won & G.b ? ICON.star : ICON.starOff}${G.name}</li>`).join("")}</ul></div>`;
+  return `<div class="scprog"><h4 class="schead">${tt("Rewards")} <b>${n}/3</b></h4>
+    <ul class="scgoals">${GOALS.map(G => `<li class="${won & G.b ? "on" : ""}">${won & G.b ? ICON.star : ICON.starOff}<span>${G.name}</span></li>`).join("")}</ul>
+    ${pk ? `<small class="scbest">${tt("Climbed {n}×", { n: pk.n })}${pk.ms ? ` · ${tt("best {t}", { t: fmtDur(pk.ms) })}` : ""}</small>` : ""}</div>`;
+}
+
+// the route's numbers under their heading, two to a row: its height, time to answer, hooks and questions
+function routeHtml(m) {
+  const q = total({ m: m.id, choice: ["A", "A"] }),
+    cell = (icon, v, w) => `<li>${icon}<b>${v}</b><small>${w}</small></li>`;
+  return `<h4 class="schead">${tt("Route info")}</h4><ul class="scroute">${[
+    cell(ICON.mtn, `${fmt(m.alt.top)} m`, tt("summit")),
+    cell(ICON.clock, `${m.secs} s`, tt("to answer")),
+    cell(ICON.hook, m.hooks, tt("hooks a stage")),
+    cell(ICON.ask, q, tt("questions"))
+  ].join("")}</ul>`;
 }
 
 // the fastest climbs, all time and this week (filled in by js/net/leaderboards.js once the card is shown)
@@ -132,14 +146,15 @@ export function summitCard(t, k, o = {}) {
     return `<span class="${cls} sc-pad"><span class="scart" style="${artStyle(m)}">${TAG[st]()}</span><span class="scid"><b lang="en">${esc(m.name)}</b><small>${where(m)} · ${fmt(m.alt.top)} m</small></span>${stats(m)}</span>`;
   const tab = o.tab === "all" || o.tab === "week" ? o.tab : null;
   return `<div class="${cls}">
+    <b class="scplaque">${tt("Summit card")}</b>
     <div class="scart" style="${artStyle(m)}"><span class="scbadge">${where(m)}</span>${TAG[st]()}${st === "locked" ? `<span class="sclockbig">${ICON.lock}</span>` : ""}
       <button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-    ${roadNav(t, k)}
-    <div class="scid"><h3 lang="en">${esc(m.name)}</h3><small>${m.final ? tt("Summit of {map}", { map: esc(M.name) }) : esc(M.name)} · ${fmt(m.alt.top)} m</small></div>
+    <div class="scid"><h3 lang="en">${esc(m.name)}</h3><small>${ICON.mtn}${esc(m.label)} · ${m.final ? tt("Summit of {map}", { map: esc(M.name) }) : esc(M.name)}</small></div>
     ${tab ? "" : `<p class="scdesc">${esc(m.desc)}</p>`}
-    ${stats(m)}
     ${st === "locked" ? "" : tab ? recordsHtml(tab) : progressHtml(t, k)}
+    ${tab ? "" : routeHtml(m)}
     ${actionHtml(t, k, st)}
+    ${roadNav(t, k)}
     ${st === "locked" ? "" : `<button class="sclink" type="button" data-tab="${tab ? "stars" : "all"}">${tab ? `◀ ${tt("Back")}` : `${tt("Fastest climbs")} ▸`}</button>`}
   </div>`;
 }
