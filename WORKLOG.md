@@ -87,6 +87,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-15 **Title menu: honey window, narrower buttons** (code=222, art=64). As on the owner's concept, the menu
+  window's inside is now a darker honey parchment: a radial gradient, lighter in the middle and shaded toward the
+  wood, with see-through pixel specks (`assets/ui/kit3/specks.png`). It sits under a hollow version of the flowered
+  frame (`frame-flowers-hollow.png`, uikit3 `hollow=True`), so the cream buttons stand out. The buttons are 84% of
+  the window's width and a little shorter.
+
 - 2026-12-15 **The title rebuilt as the concept's sign on the menu** (code=221, art=63). A new tool,
   `art/tools/titlesign.py`, draws one sign into `assets/ui/kit3/title.png` (183x82 art pixels):
   - a two-plank nailed board;

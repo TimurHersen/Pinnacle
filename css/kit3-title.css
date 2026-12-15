@@ -60,10 +60,22 @@
   }
 }
 /* (the menu: pixel buttons, an icon at the left of each label) */
+/* (the window's inside a darker honey parchment, lighter in the middle and shaded toward the wood, fine specks over
+   it, so the cream buttons stand out against it as on the concept; the frame is drawn hollow over it) */
 .pmenu {
   gap: 10px;
   padding: 36px 30px 34px;
-  border-image: var(--wki-flowers) !important;
+  justify-items: center !important;
+  border-radius: 10px;
+  border-image: url("../assets/ui/kit3/frame-flowers-hollow.png") 38 / 76px / 16px round !important;
+  background:
+    url("../assets/ui/kit3/specks.png") 0 0 / 64px 64px repeat,
+    radial-gradient(ellipse 75% 60% at 50% 42%, #ecb878 0%, #dea062 55%, #c98648 100%) !important;
+  image-rendering: pixelated;
+}
+/* (the buttons narrower than the window, with honey either side of them, and a little shorter) */
+#home .pmenu .pbtn {
+  width: 84%;
 }
 .pbtn {
   display: flex !important;
@@ -71,8 +83,8 @@
   align-items: center;
   justify-content: center;
   column-gap: 12px;
-  min-height: 52px;
-  padding: 10px 20px 15px !important;
+  min-height: 46px;
+  padding: 8px 18px 13px !important;
   font: 800 clamp(18px, min(3vh, 5.2vw), 23px)/1.05 var(--wk-display) !important;
 }
 /* (the old title's little arrows lived in ::before and ::after: the icon takes ::before, ::after goes) */
@@ -151,7 +163,7 @@
     padding: 32px 26px 30px;
   }
   .pbtn {
-    min-height: 46px;
-    padding: 7px 16px 13px !important;
+    min-height: 42px;
+    padding: 5px 14px 12px !important;
   }
 }

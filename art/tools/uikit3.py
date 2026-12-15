@@ -85,7 +85,7 @@ def beam(length, t, seed, period):
     return out
 
 
-def frame(name, edge=48, beam_t=8, fade=4, margin=0, deco=None, slice_min=0):
+def frame(name, edge=48, beam_t=8, fade=4, margin=0, deco=None, slice_min=0, hollow=False):
     """the wooden window. Layers outside in: outline, beam (beam_t), a dark joint line, then the parchment, darker
     for `fade` pixels next to the wood. Corners: the beams meet at a mitre, held by a nail. `margin` transparent
     pixels round it for leaves to spill into (CSS draws them with border-image-outset)."""
@@ -153,6 +153,17 @@ def frame(name, edge=48, beam_t=8, fade=4, margin=0, deco=None, slice_min=0):
         im.putpixel((nx, ny + sy), hx("#3a2a26"))
         im.putpixel((nx + sx, ny + sy), hx("#2a1c1a"))
         im.putpixel((nx if sx > 0 else nx + sx, ny if sy > 0 else ny + sy), hx("#9a8a80"))
+    if hollow:
+        # (hollow: the parchment left out, so the window's own CSS background shows (the title menu's honey
+        # gradient); the frame's shadow on it kept as a see-through dark band)
+        shade = {PARCH_EDGE[i]: (70, 30, 8, a) for i, a in enumerate((110, 70, 40, 18))}
+        for y in range(m + b, W - m - b):
+            for x in range(m + b, W - m - b):
+                c = im.getpixel((x, y))
+                if c in shade:
+                    im.putpixel((x, y), shade[c])
+                elif c == PARCH or c in PARCH_SPECK:
+                    im.putpixel((x, y), (0, 0, 0, 0))
     if deco:
         deco(im, W, m)
     im.save(os.path.join(OUT, name + ".png"))
@@ -428,6 +439,7 @@ def leafy(corners):
 frame("frame")
 frame("frame-leafy", margin=8, deco=leafy(("tl", "br")), slice_min=38)
 frame("frame-flowers", margin=8, deco=leafy(("tl", "tr", "bl", "br")), slice_min=38)
+frame("frame-flowers-hollow", margin=8, deco=leafy(("tl", "tr", "bl", "br")), slice_min=38, hollow=True)
 card("card")
 card("card-dark", fill="#e8bc82", edge="#b8763e", hi="#f2cc96", lo="#dcae74")
 for k in BTN:
@@ -543,5 +555,22 @@ def artframe():
     print("artframe: 20x20 slice 6")
 
 
+# ---------- honey parchment specks: a see-through tile laid over a window's own gradient ----------
+def specks():
+    n = 32
+    im = img(n, n)
+    rnd = random.Random(17)
+    for y in range(n):
+        for x in range(n):
+            r = rnd.random()
+            if r < 0.05:
+                im.putpixel((x, y), (120, 60, 20, 38))
+            elif r < 0.09:
+                im.putpixel((x, y), (255, 236, 190, 46))
+    im.save(os.path.join(OUT, "specks.png"))
+    print("specks: 32x32")
+
+
+specks()
 artframe()
 icons()
