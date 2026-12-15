@@ -1,0 +1,330 @@
+/* The game's UI kit (the owner's cozy wooden reference, 2026-12-14: "a polished, cozy, handcrafted pixel-art game
+   interface ... wooden frames, cream parchment, rich brown outlines, tactile buttons, pixel typography"). Every
+   window, button, slot and tab outside the climb's canvas is built from the same few pixel-art pieces, drawn by
+   art/tools/uikit.py into assets/ui/kit/ and stretched round each box as a nine-slice border image (drawn at two
+   screen pixels to one art pixel; the box's own border stays 0, so nothing moves):
+     wood        a carved wooden frame round a window, parchment inside
+     plaque      a cream plaque: a title, a second button, a close button (plaque-down pressed)
+     red, green  the button to press (red), the one that sets off up a mountain (green) (-down pressed)
+     slot        an inventory slot (slot-on: the chosen one, in gold); card: a lighter cream card inside a window
+     track       a progress bar's track; ribbon: the band a name sits on
+   The writing is the game's own pixel face (Jersey 15, assets/fonts), one heavy weight: its capitals read cleanly
+   small, where Pixelify Sans closed its C into an O. The screens' own pieces: css/wood-ui-screens.css (title, map, cards,
+   menu), wood-ui-wardrobe.css, wood-ui-climb.css (loaded after the climb's files). */
+:root {
+  --wk-font: "Pinnacle Body", "Trebuchet MS", sans-serif;
+  --wk-paper: #ecd6ad;
+  --wk-card: #f4e4c2;
+  --wk-ink: #33200f;
+  --wk-muted: #6b4a2c;
+  --wk-line: #cfb187;
+  --wk-gold: #e9b949;
+  --wk-red: #b9473a;
+  --wk-green: #6f9d48;
+  --wk-wood: url("../assets/ui/kit/wood.png") 10 / 20px round;
+  /* (the main windows: the same wood with ivy over the top left corner and meadow flowers at the bottom right) */
+  --wk-wood-deco: url("../assets/ui/kit/wood-deco.png") 36 44 24 36 / 72px 88px 48px 72px round;
+  --wk-plaque: url("../assets/ui/kit/plaque.png") 6 fill / 12px stretch;
+  --wk-plaque-down: url("../assets/ui/kit/plaque-down.png") 6 fill / 12px stretch;
+  --wk-red-b: url("../assets/ui/kit/red.png") 6 fill / 12px stretch;
+  --wk-red-down: url("../assets/ui/kit/red-down.png") 6 fill / 12px stretch;
+  --wk-green-b: url("../assets/ui/kit/green.png") 6 fill / 12px stretch;
+  --wk-green-down: url("../assets/ui/kit/green-down.png") 6 fill / 12px stretch;
+  --wk-slot: url("../assets/ui/kit/slot.png") 6 fill / 12px stretch;
+  --wk-slot-on: url("../assets/ui/kit/slot-on.png") 6 fill / 12px stretch;
+  --wk-cardb: url("../assets/ui/kit/card.png") 6 fill / 12px stretch;
+  --wk-track: url("../assets/ui/kit/track.png") 5 fill / 10px stretch;
+  --wk-ribbon: url("../assets/ui/kit/ribbon.png") 3 12 5 12 fill / 6px 24px 10px 24px stretch;
+  /* (the old postcard tokens, which many screens still read, moved to the kit's parchment and brown ink) */
+  --pc: #f4e4c2;
+  --pcInk: #33200f;
+  --pcRed: #a8321f;
+}
+
+/* ---------- windows: a carved wooden frame, parchment inside ---------- */
+.card,
+.wpop,
+#menu .msheet,
+.msheet,
+.tvqr {
+  background: var(--wk-paper) !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-wood) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45) !important;
+  image-rendering: pixelated;
+  padding: 26px 26px 24px !important;
+}
+.panel {
+  border: 0 solid transparent !important;
+  border-image: var(--wk-wood) !important;
+  background: var(--wk-paper) !important;
+  color: var(--wk-ink) !important;
+  border-radius: 9px !important;
+  image-rendering: pixelated;
+}
+/* (the main windows wear the decorated frame; the small ones and the climb's card stay plain) */
+.wpop:not(.summit),
+#menu .msheet,
+.msheet,
+.cb-board {
+  border-image: var(--wk-wood-deco) !important;
+}
+/* (tips and notes: a cream plaque, not a window) */
+.coach,
+.toast,
+.wlplate {
+  background: transparent !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 12px rgba(20, 10, 4, 0.35) !important;
+  image-rendering: pixelated;
+}
+/* (inside: the pixel face throughout) */
+:is(.card, .wpop, .msheet, .coach, .toast, .wlplate, .wnplate, .wtools, .cb-board, .cb-card, .acct, .tvqr, .lobby) {
+  --head: var(--wk-font);
+  --body: var(--wk-font);
+  --cu-serif: var(--wk-font);
+  --gold: var(--pcRed);
+  font-family: var(--wk-font);
+}
+/* section labels: dark ink with a carved line and a diamond each side ("Rewards", "Route info") */
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .k, .gs-eyebrow, .gs-label, .lbl-h) {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  color: var(--wk-ink) !important;
+  font: 400 20px/1.2 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after {
+  content: "";
+  flex: 1;
+  height: 6px;
+  background:
+    linear-gradient(45deg, transparent 2px, #8a6238 2px 4px, transparent 4px) right center / 6px 6px no-repeat,
+    linear-gradient(#8a6238, #8a6238) left center / calc(100% - 7px) 2px no-repeat;
+}
+:where(.card, .wpop, .msheet, .acct, .coach, .lobby) :is(.note, .qsub, .pf-meta, .qrules, .fact, p) {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 400;
+}
+:where(.card, .wpop, .msheet, .acct, .coach) :is(.qtitle, .pf-name, .wphead b) {
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- buttons: cream plaques; the one to press red; pressed sinks in ---------- */
+.btn {
+  background: transparent !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.35) !important;
+  image-rendering: pixelated;
+  min-height: 46px;
+  padding: 8px 18px 11px !important;
+  font: 400 22px/1.1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+.btn.rope {
+  border-image: var(--wk-red-b) !important;
+  color: #fff4e0 !important;
+  text-shadow: 0 2px 0 #5a1c13 !important;
+}
+.btn.rope::after {
+  content: "" !important;
+}
+.btn.google {
+  border-image: none !important;
+  background: #fff !important;
+  box-shadow: inset 0 0 0 2px var(--wk-ink) !important;
+  color: #1f1f1f !important;
+}
+.btn:not(:disabled):active {
+  transform: translateY(2px);
+  border-image: var(--wk-plaque-down) !important;
+  box-shadow: none !important;
+}
+.btn.rope:not(:disabled):active {
+  border-image: var(--wk-red-down) !important;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+}
+.btn:disabled,
+.btn[disabled] {
+  border-image: var(--wk-plaque-down) !important;
+  color: rgba(51, 32, 15, 0.45) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: saturate(0.5);
+}
+.linkbtn {
+  color: var(--pcRed) !important;
+  font-family: var(--wk-font) !important;
+}
+
+/* ---------- choices: lighter cream cards; the chosen one a gold slot ---------- */
+.route,
+.gbtn,
+.scell,
+.pf-tile,
+.cs-tile,
+.kitsw,
+.lbl li,
+.goals span {
+  background: transparent !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-cardb) !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  image-rendering: pixelated;
+}
+.route.sel,
+.gbtn.on,
+.cs-tile.on,
+.kitsw.on,
+.goals span.on,
+.lbl li.me {
+  border-image: var(--wk-slot-on) !important;
+  color: var(--wk-ink) !important;
+  box-shadow: 0 0 0 2px rgba(233, 185, 73, 0.45) !important;
+}
+.route.sel * {
+  color: var(--wk-ink) !important;
+}
+
+/* ---------- close buttons, tabs, the map's tool strip ---------- */
+.xbtn {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.35) !important;
+}
+.xbtn .px rect {
+  fill: var(--wk-ink);
+}
+.xbtn:active {
+  border-image: var(--wk-plaque-down) !important;
+}
+.seg {
+  border: 0;
+  background: transparent;
+  gap: 4px;
+  overflow: visible;
+}
+.seg > button,
+.seg > button + button {
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque-down);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wk-muted);
+  font: 400 19px/1 var(--wk-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.seg > button[aria-selected="true"],
+.seg > button.on {
+  border-image: var(--wk-plaque);
+  background: transparent;
+  color: var(--wk-ink);
+}
+.wtools {
+  background: transparent !important;
+  border: 0 solid transparent;
+  border-image: var(--wk-wood);
+  border-radius: 9px;
+  box-shadow: 0 4px 10px rgba(20, 10, 4, 0.4) !important;
+  padding: 7px;
+  gap: 4px !important;
+  image-rendering: pixelated;
+}
+.wtools .wtool,
+.wtools .wtool + .wtool {
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--wk-ink) !important;
+  font: 400 16px/1.1 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.wtools .wtool.on {
+  border-image: var(--wk-slot-on) !important;
+  color: var(--wk-ink) !important;
+}
+.wtools .wtool.on .px {
+  filter: none;
+}
+
+/* ---------- writing lines, toggles and sliders ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-slot) !important;
+  border-radius: 6px !important;
+  color: var(--wk-ink) !important;
+  padding: 10px 12px !important;
+  font: 400 22px/1.2 var(--wk-font) !important;
+  image-rendering: pixelated;
+}
+input::placeholder {
+  color: rgba(107, 74, 44, 0.6) !important;
+}
+input:focus {
+  border-image: var(--wk-slot-on) !important;
+  outline: none;
+}
+.btn[aria-pressed="true"] {
+  border-image: var(--wk-green-b) !important;
+  color: #f6ffe6 !important;
+  text-shadow: 0 2px 0 #2c4a16 !important;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  background: transparent;
+  border: 0 solid transparent;
+  border-image: var(--wk-track);
+  image-rendering: pixelated;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 26px;
+  border: 2px solid #2b170c;
+  border-radius: 4px;
+  background: linear-gradient(#fff6de 0 3px, #f4e3bf 3px calc(100% - 6px), #cfae7c calc(100% - 6px));
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 26px;
+  border: 2px solid #2b170c;
+  border-radius: 4px;
+  background: #f4e3bf;
+}

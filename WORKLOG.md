@@ -87,6 +87,29 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-15 — the whole UI rebuilt as one cozy wooden pixel-art kit, after the owner's reference images (code=217, art=60; session 2)
+Owner's brief "complete UI visual redesign" with six reference pictures (wooden frames, cream parchment, plaque
+titles, slot inventories, tactile buttons, leafy corners). Built as one kit, then applied to every screen; no
+behaviour, handler, state or animation changed.
+- **Kit art** (art/tools/uikit.py -> assets/ui/kit/): nine-slice pixel pieces drawn from their depth into the shape:
+  carved wood frame, cream plaque (+pressed), red and green buttons (+pressed), slot and gold slot, light card, wooden
+  track, name ribbon; and wood-deco, the frame with an ivy sprig over its top-left corner and a meadow-flower tuft at
+  its bottom right (PixelLab create_image_pro after crops of the owner's picture, cleaned to art/ui/vine.png,
+  flowers.png). Drawn at 2 screen px per art px with border-image (the box's border stays 0, so sizes don't move).
+- **css/wood-ui.css** (tokens, windows, plaques, buttons with pressed states, choices, close, tabs, map tools,
+  inputs, On/Off toggles, sliders), **wood-ui-screens** (title: a wooden sign with the name in gold under the peak, the
+  slogan on a ribbon, the menu on a decorated board with New expedition red; top bar; climber select with the name on a
+  ribbon and Let's climb green; team menu; settings; window names on plaques), **wood-ui-map** (name plate, stop tags as
+  plaques with the next one gold, camp sign, the mountain card with a framed picture, the name on a ribbon, stats on
+  cards and the way up green), **wood-ui-wardrobe** (Wardrobe plaque instead of the painted sign, board, tabs, shelves,
+  slots, portraits, piece card, Try on cream, Equip red, merge bench), **wood-ui-climb** (after the climb's files: the
+  question card a wooden window, answers plaques, chosen gold, right green, wrong red, clock a wooden track, Lock in red,
+  camp gear, summit cells, prize card, climber cards and stage plate as plaques). Replaces css/paper-ui*.
+- Font: the game's own Jersey 15 for everything in the kit (Pixelify Sans was tried: its capital C closes into an O).
+- Not in the game, so not drawn (the references show them): levels/XP, stats (stamina, strength, luck), daily goals
+  with rewards, gems and chests, star currency. Stray files from a mis-run check sit at the container root
+  (/paper, /v-play.json, /v-prize.log); outside the repository.
+
 ### 2026-12-14 — every screen on the climb's old paper: map, its cards, menus, title panels, wardrobe (code=216; session 2)
 Owner: make the wardrobe and the map consistent with the climb's UI (the latest look). New css/paper-ui.css +
 paper-ui-screens.css, loaded after controls and before the climb's files (so the climb keeps its exact look):

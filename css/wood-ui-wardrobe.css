@@ -1,0 +1,284 @@
+/* The Cozy Basecamp in the UI kit (css/wood-ui.css), after the owner's wardrobe reference: the name on a cream plaque
+   instead of the painted sign, the board a wooden window, Collection and Merge as plaque tabs, the shelves a row of
+   tabs (the chosen one raised and lighter), the pieces in inventory slots (the picked one gold), the climbers'
+   portraits in slots, the piece's card on a lighter card, TRY ON a cream plaque and EQUIP the red button. The cabin
+   painting and the climber in it are unchanged. */
+.cabin {
+  --parch: var(--wk-paper);
+  --parchD: var(--wk-card);
+  --ink: var(--wk-ink);
+}
+/* (the name: a plaque, the painted sign behind it put away) */
+.cb-sign {
+  height: auto;
+  aspect-ratio: auto;
+  padding: 8px 22px 11px;
+  margin: 0 auto 0 0;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque);
+  border-radius: 6px;
+  filter: drop-shadow(0 4px 0 rgba(10, 6, 8, 0.45));
+  image-rendering: pixelated;
+}
+.cb-sign img {
+  display: none;
+}
+.cb-sign h2 {
+  color: var(--wk-ink) !important;
+  font: 400 27px/1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none;
+  text-shadow: none;
+}
+.cb-prog {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 0 rgba(10, 6, 8, 0.4) !important;
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  image-rendering: pixelated;
+}
+.cb-prog .px rect {
+  fill: var(--wk-ink);
+}
+.cb-x {
+  border-image: var(--wk-plaque) !important;
+}
+/* (the climbers: their portraits in slots, the one dressing gold) */
+.cb-who button {
+  background: transparent;
+  border: 0 solid transparent;
+  border-image: var(--wk-slot);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(10, 6, 8, 0.4);
+  padding: 5px;
+  image-rendering: pixelated;
+}
+.cb-who button[aria-selected="true"] {
+  border-image: var(--wk-slot-on);
+  box-shadow:
+    0 0 0 2px rgba(233, 185, 73, 0.6),
+    0 2px 0 rgba(10, 6, 8, 0.4);
+}
+.cb-who img {
+  background: transparent;
+}
+.cb-who b {
+  font: 400 14px/1 var(--wk-font);
+  color: var(--wk-ink);
+  letter-spacing: 0;
+}
+/* (the board: a wooden window; the piece's card on the desktop too) */
+.cb-board,
+.cb-info .cb-card {
+  background: var(--wk-paper);
+  border: 0 solid transparent;
+  border-image: var(--wk-wood);
+  border-radius: 9px;
+  box-shadow: 0 8px 18px rgba(10, 6, 8, 0.5);
+  image-rendering: pixelated;
+}
+.cb-board {
+  padding: 24px 22px 20px;
+}
+.cb-info .cb-card {
+  padding: 26px 24px 22px;
+}
+.cb-tabs {
+  gap: 6px;
+}
+.cb-tabs button {
+  height: 40px;
+  background: transparent;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque-down);
+  box-shadow: none;
+  color: var(--wk-muted);
+  font: 400 20px/1 var(--wk-font);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  image-rendering: pixelated;
+}
+.cb-tabs button[aria-selected="true"] {
+  border-image: var(--wk-plaque);
+  color: var(--wk-ink);
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3);
+}
+.cb-cats {
+  background: var(--wk-paper);
+}
+.cb-cats button {
+  background: transparent !important;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque-down);
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+.cb-cats button[aria-selected="true"] {
+  border-image: var(--wk-plaque);
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3);
+}
+.cb-cats .px rect {
+  fill: #7a4a26;
+}
+.cb-cats button[aria-selected="true"] .px rect {
+  fill: var(--wk-ink);
+}
+.cb-cats b {
+  color: var(--wk-ink) !important;
+  font: 400 16px/1 var(--wk-font) !important;
+}
+.cb-board .wd-body {
+  scrollbar-color: #8a5a31 #d7bd8e;
+}
+/* (the pieces: inventory slots, the picked one gold, the worn one ringed in green) */
+.cabin .wd-grid .wd-item,
+.cabin .mg-spares .wd-item {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-slot) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 -5px 0 -2px var(--rc, transparent) !important;
+  image-rendering: pixelated;
+}
+.cabin .wd-grid .wd-item.sel {
+  border-image: var(--wk-slot-on) !important;
+  box-shadow:
+    0 0 0 2px rgba(233, 185, 73, 0.6),
+    inset 0 -5px 0 -2px var(--rc, transparent) !important;
+}
+.cabin .wd-item.on {
+  box-shadow:
+    0 0 0 2px var(--wk-green),
+    inset 0 -5px 0 -2px var(--rc, transparent) !important;
+}
+.cabin .wd-item i.n {
+  font-family: var(--wk-font);
+  color: var(--wk-ink);
+}
+/* (the piece's card: a lighter card on the board) */
+.cb-card {
+  background: transparent;
+}
+.cb-board .cb-card,
+.cabin[data-compact] .cb-card {
+  border: 0 solid transparent;
+  border-image: var(--wk-cardb);
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+.cb-pic {
+  background: transparent;
+  border: 0 solid transparent;
+  border-image: var(--wk-slot);
+  border-radius: 6px;
+  box-shadow: inset 0 -6px 0 -2px var(--rc);
+  image-rendering: pixelated;
+}
+.cb-txt h3 {
+  color: var(--wk-ink) !important;
+  font: 400 25px/1.05 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+}
+.cb-txt p {
+  color: var(--wk-muted);
+  font: 400 17px/1.3 var(--wk-font);
+}
+.cb-tags {
+  color: var(--wk-muted);
+  font: 400 15px/1.2 var(--wk-font);
+  letter-spacing: 0.02em;
+}
+.cb-rar {
+  font: 400 15px/1 var(--wk-font);
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+.cb-btn {
+  background: transparent !important;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque);
+  border-radius: 6px;
+  color: var(--wk-ink);
+  font: 400 22px/1 var(--wk-font);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.35);
+  image-rendering: pixelated;
+}
+.cb-btn .px rect {
+  fill: var(--wk-ink);
+}
+.cb-btn.try.on {
+  border-image: var(--wk-slot-on);
+}
+.cb-btn.eq {
+  border-image: var(--wk-red-b);
+  color: #fff4e0;
+  text-shadow: 0 2px 0 #5a1c13;
+}
+.cb-btn.eq .px rect {
+  fill: #fff4e0;
+}
+.cb-btn.off {
+  border-image: var(--wk-plaque-down);
+  color: var(--wk-muted);
+}
+.cb-btn:active {
+  transform: translateY(2px);
+  border-image: var(--wk-plaque-down);
+  box-shadow: none;
+}
+.cb-btn.eq:active {
+  border-image: var(--wk-red-down);
+}
+.cb-chip {
+  border-color: #8a6238 !important;
+  background: var(--wk-card) !important;
+}
+/* (the merge bench: sockets as slots, the odds on cards, its button red) */
+.mg-socket {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-slot) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+}
+.mg-odds li {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-cardb) !important;
+  border-radius: 6px;
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  image-rendering: pixelated;
+}
+.mg-odds li b {
+  font-family: var(--wk-font) !important;
+}
+.mg-rule,
+.mg-hint,
+.mg-confirm p,
+.mg-empty p,
+.mg-run p {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+}
+.mg-confirm h3,
+.mg-empty h3,
+.mg-run h3 {
+  color: var(--wk-ink) !important;
+  font: 400 23px/1.1 var(--wk-font) !important;
+}
+.mg-btn {
+  border: 0 solid transparent !important;
+  border-image: var(--wk-red-b) !important;
+  background: transparent !important;
+  color: #fff4e0 !important;
+  font: 400 21px/1 var(--wk-font) !important;
+  text-shadow: 0 2px 0 #5a1c13;
+  image-rendering: pixelated;
+}

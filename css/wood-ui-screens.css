@@ -1,0 +1,251 @@
+/* The UI kit (css/wood-ui.css) on the screens' own pieces: the title's wooden sign and menu, the top bar, the
+   climber select, the team menu, the settings, window name plaques. The map: css/wood-ui-map.css.
+   The wardrobe: css/wood-ui-wardrobe.css; the climb's cards: wood-ui-climb.css. */
+
+/* ---------- the title: a wooden sign with the name in gold, the slogan on a ribbon, the menu on a board ---------- */
+.tlogo {
+  padding: 16px 28px 14px;
+  border: 0 solid transparent;
+  border-image: var(--wk-wood);
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px), linear-gradient(#8e5a31, #74461f);
+  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45);
+  image-rendering: pixelated;
+  gap: 6px;
+}
+.tlogo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -38px;
+  width: 72px;
+  height: 46px;
+  transform: translateX(-50%);
+  background: var(--cu-peak) center bottom / contain no-repeat;
+  filter: drop-shadow(0 2px 0 #2b170c);
+}
+.tlogo canvas {
+  display: none !important;
+}
+.tlogo::after {
+  content: "PINNACLE";
+  order: -1;
+  color: #ffd35c;
+  font:
+    400 clamp(44px, 12vw, 76px)/1 "Pinnacle Head",
+    var(--wk-font);
+  letter-spacing: 0.04em;
+  text-shadow:
+    3px 0 0 #3a1c0a,
+    -3px 0 0 #3a1c0a,
+    0 3px 0 #3a1c0a,
+    0 -3px 0 #3a1c0a,
+    3px 3px 0 #3a1c0a,
+    -3px 3px 0 #3a1c0a,
+    3px -3px 0 #3a1c0a,
+    -3px -3px 0 #3a1c0a,
+    0 6px 0 #2b170c;
+}
+.tslogan {
+  padding: 6px 30px 9px;
+  border: 0 solid transparent;
+  border-image: var(--wk-ribbon);
+  color: var(--wk-ink);
+  opacity: 1;
+  text-shadow: none;
+  font: 700 clamp(11px, 2.6vw, 15px)/1 var(--wk-font);
+  letter-spacing: 0.06em;
+  image-rendering: pixelated;
+}
+.pmenu {
+  justify-items: stretch;
+  gap: 8px;
+  padding: 30px 26px 30px;
+  border: 0 solid transparent;
+  border-image: var(--wk-wood-deco);
+  border-radius: 9px;
+  background: var(--wk-paper);
+  box-shadow: 0 8px 18px rgba(20, 10, 4, 0.45);
+  image-rendering: pixelated;
+  min-width: min(280px, 74vw);
+}
+.pbtn {
+  padding: 9px 22px 12px;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque);
+  border-radius: 6px;
+  color: var(--wk-ink);
+  font: 700 clamp(17px, min(3vh, 5vw), 22px)/1.1 var(--wk-font);
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.35);
+  image-rendering: pixelated;
+}
+.pbtn:first-child {
+  border-image: var(--wk-red-b);
+  color: #fff4e0;
+  text-shadow: 0 2px 0 #5a1c13;
+}
+.pbtn:active {
+  transform: translateY(2px);
+  border-image: var(--wk-plaque-down);
+  box-shadow: none;
+}
+.pbtn:first-child:active {
+  border-image: var(--wk-red-down);
+}
+.pbtn:focus-visible,
+.pbtn[aria-current="true"] {
+  color: var(--wk-ink);
+  outline: 3px solid var(--wk-gold);
+  outline-offset: 2px;
+}
+.pbtn:first-child:focus-visible,
+.pbtn:first-child[aria-current="true"] {
+  color: #fff4e0;
+}
+@media (hover: hover) {
+  .pbtn:hover {
+    color: var(--wk-ink);
+    filter: brightness(1.06);
+  }
+  .pbtn:first-child:hover {
+    color: #fff4e0;
+  }
+}
+.pbtn::before,
+.pbtn::after {
+  display: none;
+}
+.pbtn .psub {
+  color: var(--wk-muted);
+  font-family: var(--wk-font);
+}
+.taphint {
+  font-family: var(--wk-font) !important;
+}
+
+/* ---------- the top bar and corner buttons: little cream plaques ---------- */
+.ibtn,
+.linkbtn#homeBtn,
+.bar .team,
+.brand,
+.chip,
+.cap {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.35) !important;
+  color: var(--wk-ink) !important;
+  image-rendering: pixelated;
+}
+.linkbtn#homeBtn {
+  text-decoration: none;
+  font: 400 18px/1 var(--wk-font) !important;
+  padding: 8px 12px 10px !important;
+}
+.ibtn .px rect {
+  fill: var(--wk-ink);
+}
+
+/* ---------- the climber select: the name on a ribbon, cards for the climbers ---------- */
+.cs-name {
+  padding: 6px 34px 12px;
+  border: 0 solid transparent;
+  border-image: var(--wk-ribbon);
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+  image-rendering: pixelated;
+}
+.cs-tile b {
+  font-family: var(--wk-font) !important;
+  color: var(--wk-ink) !important;
+}
+.cs-arrow,
+.wnarrow,
+.scarr {
+  background: transparent !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wk-plaque) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 0 rgba(43, 23, 12, 0.35) !important;
+  color: var(--wk-ink) !important;
+  image-rendering: pixelated;
+}
+.cs-arrow:active,
+.wnarrow:active,
+.scarr:active {
+  border-image: var(--wk-plaque-down) !important;
+}
+.wnarrow:disabled,
+.scarr:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- the team menu's route map and record ---------- */
+.msheet :is(.mstop, .mstage, .mlegend, .line, .line *, .setrow, .log li, .mhead) {
+  font-family: var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.msheet :is(.mstop, .line .who, .setrow) {
+  font-weight: 400 !important;
+  color: var(--wk-ink) !important;
+}
+.msheet :is(.mstage, .mlegend, .log li, .mopt > b) {
+  color: var(--wk-muted) !important;
+}
+.msheet .line {
+  border-color: var(--wk-line) !important;
+}
+.msheet .line > :not(.who) {
+  color: var(--wk-ink) !important;
+  font-weight: 400 !important;
+}
+.msheet .pit {
+  background: #f4e4c2 !important;
+  border: 2px solid #8a6238 !important;
+  border-radius: 3px;
+  color: var(--wk-ink) !important;
+}
+.msheet .pit.done {
+  background: var(--wk-green) !important;
+  border-color: #2f4a1c !important;
+  color: #fff !important;
+}
+.msheet .pit.now {
+  background: var(--wk-red) !important;
+  border-color: #3a140d !important;
+  color: #fff !important;
+}
+:where(.card, .msheet) .setrow {
+  font: 400 19px/1.2 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--wk-ink) !important;
+}
+.cs-btns .btn:not(.rope) {
+  border-image: var(--wk-plaque) !important;
+}
+.cs-btns .btn.rope {
+  border-image: var(--wk-green-b) !important;
+  text-shadow: 0 2px 0 #2c4a16 !important;
+}
+
+/* ---------- a window's name on a cream plaque, as on the reference's windows ---------- */
+.wpop .wphead b,
+.msheet .mhead .qtitle {
+  display: inline-block;
+  padding: 5px 16px 9px !important;
+  border: 0 solid transparent;
+  border-image: var(--wk-plaque);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3);
+  font-size: 23px !important;
+  image-rendering: pixelated;
+}
