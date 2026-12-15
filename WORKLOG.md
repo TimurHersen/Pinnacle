@@ -87,6 +87,18 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-15 **The title rebuilt as the concept's sign on the menu** (code=221, art=63). A new tool,
+  `art/tools/titlesign.py`, draws one sign into `assets/ui/kit3/title.png` (183x82 art pixels):
+  - a two-plank nailed board;
+  - PINNACLE as real pixel lettering (Alegreya Black rasterised without smoothing, then outlined, shadowed and given
+    a gold ramp and bevel; the font is in `art/ui/kit3/fonts`, OFL; the name stays English);
+  - a snowy peak with brown peaks, clouds and pines behind it (PixelLab, styled on the concept's crest:
+    `art/ui/kit3/peaks.png`);
+  - leaves and flowers over both ends.
+  `css/kit3-title.css` shows it at 2x (3x on a big screen) and hangs the menu window right under the board, its top
+  beam tucked behind it, nearly as wide as the sign. A short landscape screen shows the board alone. The slogan is
+  left off the title, as on the concept. The earlier lantern sign is removed.
+
 - 2026-12-15 **Visual Redesign 2.0: the UI is illustrated pixel art** (code=220, art=62). The owner's brief asked
   for the components themselves to be rebuilt, not decorated. `art/tools/uikit3.py` draws every piece pixel by pixel
   into `assets/ui/kit3` (palette sampled from the reference; grain tiles without seams):

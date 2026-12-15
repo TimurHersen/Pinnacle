@@ -545,4 +545,3 @@ def artframe():
 
 artframe()
 icons()
-Image.open(os.path.join(DECO, "sign.png")).save(os.path.join(OUT, "sign.png"))
