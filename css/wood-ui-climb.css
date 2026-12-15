@@ -15,6 +15,7 @@ body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel::befo
   border-radius: 18px !important;
   filter: none !important;
   background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
   box-shadow: var(--wks-frame) !important;
 }
 body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2 > .panel::after {
@@ -51,6 +52,7 @@ body:is(.ph-answer, .ph-reveal) #main .qopt {
   color: var(--wk-ink) !important;
   font: 800 20px/1.1 var(--wk-font) !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 @media (hover: hover) {
@@ -62,23 +64,27 @@ body:is(.ph-answer, .ph-reveal) #main .qopt {
 }
 body.ph-answer #main .qopt:active:not(:disabled) {
   background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
   box-shadow: var(--wks-plaque-down) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
   color: var(--wk-ink) !important;
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-reveal #main .qopt.right {
   color: #f6ffe6 !important;
   text-shadow: 0 2px 0 #2c4a16;
   background: var(--wkb-green) !important;
+  border-image: var(--wki-green) !important;
   box-shadow: var(--wks-green) !important;
 }
 body.ph-reveal #main .qopt.wrong {
   color: #fff4e0 !important;
   text-shadow: 0 2px 0 #5a1c13;
   background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
   box-shadow: var(--wks-red) !important;
 }
 /* ---------- the clock: a wooden track; Lock in, Locked in, the camp's and summit's buttons ---------- */
@@ -88,10 +94,12 @@ body:is(.ph-answer, .ph-reveal) #main .cq-time {
   color: #fff0cf !important;
   font: 800 18px/1 var(--wk-font) !important;
   background: var(--wkb-track) !important;
+  border-image: var(--wki-track) !important;
   box-shadow: var(--wks-track) !important;
 }
 body.ph-answer #main .cq-time:has(.qtime.low) {
   background: var(--wkb-red-down) !important;
+  border-image: var(--wki-red-down) !important;
   box-shadow: var(--wks-red-down) !important;
 }
 body.ph-answer #main #lockBtn,
@@ -102,6 +110,7 @@ body.ph-summit #main .actions .btn.rope {
   text-shadow: 0 2px 0 #5a1c13 !important;
   font: 800 20px/1 var(--wk-font) !important;
   background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
   box-shadow: var(--wks-red) !important;
 }
 body.ph-answer #main #lockBtn:disabled,
@@ -109,6 +118,7 @@ body.ph-camp #main #campBtn:disabled {
   color: rgba(51, 32, 15, 0.45) !important;
   text-shadow: none !important;
   background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
   box-shadow: var(--wks-plaque-down) !important;
 }
 body.ph-answer #main .wait {
@@ -116,6 +126,7 @@ body.ph-answer #main .wait {
   color: var(--wk-ink) !important;
   font: 800 18px/1 var(--wk-font) !important;
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-camp #main #campSkip,
@@ -126,10 +137,12 @@ body.ph-camp #main .routes.bonus .route {
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 body.ph-camp #main .routes.bonus .route.sel {
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 body.ph-camp #main .routes.bonus .route h4 {
@@ -140,6 +153,7 @@ body.ph-summit #main .scell {
   border: 0 solid transparent !important;
   color: var(--wk-ink) !important;
   background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
   box-shadow: var(--wks-cardb) !important;
 }
 body.ph-summit #main .scell b,
@@ -150,10 +164,12 @@ body.ph-summit #main .scell span {
 body.ph-summit #main .goals span {
   color: var(--wk-ink) !important;
   background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
   box-shadow: var(--wks-cardb) !important;
 }
 body.ph-summit #main .goals span.on {
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 /* ---------- the climbers' cards under the question ---------- */
@@ -161,6 +177,7 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl {
   border: 0 solid transparent !important;
   color: var(--wk-ink) !important;
   background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
   box-shadow: var(--wks-cardb) !important;
 }
 body:is(.ph-answer, .ph-reveal) #main .cq-pl b {
@@ -184,6 +201,7 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
   border-radius: 10px;
   color: var(--wk-ink);
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .ch-id b {
@@ -198,22 +216,26 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
   font: 800 11px/1 var(--wk-font);
   letter-spacing: 0.02em;
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .st-locked .ch-st,
 .st-ready .ch-st {
   color: var(--wk-ink);
   background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
   box-shadow: var(--wks-slot-on);
 }
 .st-right .ch-st {
   color: #f6ffe6;
   background: var(--wkb-green);
+  border-image: var(--wki-green);
   box-shadow: var(--wks-green);
 }
 .st-none .ch-st {
   color: #fff4e0;
   background: var(--wkb-red);
+  border-image: var(--wki-red);
   box-shadow: var(--wks-red);
 }
 .ch-plate {
@@ -221,6 +243,7 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
   border-radius: 10px;
   color: var(--wk-ink);
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .ch-plate b {
@@ -238,14 +261,17 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
   font-family: var(--wk-font);
   --cu-serif: var(--wk-font);
   background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
   box-shadow: var(--wks-frame) !important;
 }
 .rcard .rc-btns .btn.rc-wear {
   background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
   box-shadow: var(--wks-red) !important;
 }
 .rcard .rc-btns .btn.rc-bag {
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 /* (the gear under the question: its own pixel icons, the labels in the kit's ink) */

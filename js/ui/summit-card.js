@@ -10,8 +10,8 @@ import { SIM } from "./menu.js";
 /* ---------- the summit card: one mountain as a destination ----------
    The same card wherever a mountain is shown for choosing: the map's card (js/ui/map-panel.js renderPop) and, on a
    phone steering the big screen, the next stops as compact cards. Read top to bottom: its picture (cut from the map's
-   own painting around its peak, so every mountain looks like itself) under a "Summit card" plaque, its name on a
-   ribbon over the picture's foot, how hard it is and where, what it is, its rewards (the three goals, each a star),
+   own painting around its peak, so every mountain looks like itself) under its name on a plaque, how hard it is and
+   where on a ribbon over the picture's foot, what it is, its rewards (the three goals, each a star),
    the route's numbers (height, time to answer, hooks, questions), one action, then the road's other stops. The
    phone's compact card keeps the numbers in one row. The fastest climbs and the week's are a second view behind a small link, so the
    first look stays simple. Its state shows at once: the next stop (a red tag), climbed (a gold tag and its stars),
@@ -146,10 +146,10 @@ export function summitCard(t, k, o = {}) {
     return `<span class="${cls} sc-pad"><span class="scart" style="${artStyle(m)}">${TAG[st]()}</span><span class="scid"><b lang="en">${esc(m.name)}</b><small>${where(m)} · ${fmt(m.alt.top)} m</small></span>${stats(m)}</span>`;
   const tab = o.tab === "all" || o.tab === "week" ? o.tab : null;
   return `<div class="${cls}">
-    <b class="scplaque">${tt("Summit card")}</b>
+    <h3 class="scplaque" lang="en">${esc(m.name)}</h3>
     <div class="scart" style="${artStyle(m)}"><span class="scbadge">${where(m)}</span>${TAG[st]()}${st === "locked" ? `<span class="sclockbig">${ICON.lock}</span>` : ""}
       <button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-    <div class="scid"><h3 lang="en">${esc(m.name)}</h3><small>${ICON.mtn}${esc(m.label)} · ${m.final ? tt("Summit of {map}", { map: esc(M.name) }) : esc(M.name)}</small></div>
+    <div class="scid"><small class="scrib">${ICON.mtn}${esc(m.label)} · ${m.final ? tt("Summit of {map}", { map: esc(M.name) }) : esc(M.name)}</small></div>
     ${tab ? "" : `<p class="scdesc">${esc(m.desc)}</p>`}
     ${st === "locked" ? "" : tab ? recordsHtml(tab) : progressHtml(t, k)}
     ${tab ? "" : routeHtml(m)}

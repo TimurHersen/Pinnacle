@@ -83,6 +83,7 @@
   font: 800 clamp(11px, 2.6vw, 15px)/1 var(--wk-font);
   letter-spacing: 0.04em;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow:
     var(--wks-plaque),
     0 3px 0 rgba(20, 10, 4, 0.35);
@@ -102,6 +103,7 @@
   border-radius: 18px;
   min-width: min(280px, 74vw);
   background: var(--wkb-frame);
+  border-image: var(--wki-frame);
   box-shadow: var(--wks-frame);
   border-image: var(--wk-deco);
 }
@@ -114,21 +116,25 @@
   letter-spacing: 0.01em;
   text-shadow: none;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .pbtn:first-child {
   color: #fff4e0;
   text-shadow: 0 2px 0 #5a1c13;
   background: var(--wkb-red);
+  border-image: var(--wki-red);
   box-shadow: var(--wks-red);
 }
 .pbtn:active {
   transform: translateY(2px);
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .pbtn:first-child:active {
   background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
   box-shadow: var(--wks-red-down);
 }
 .pbtn:focus-visible,
@@ -173,6 +179,7 @@
   border-radius: 10px !important;
   color: var(--wk-ink) !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 .linkbtn#homeBtn {
@@ -207,12 +214,14 @@
   border-radius: 10px !important;
   color: var(--wk-ink) !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 .cs-arrow:active,
 .wnarrow:active,
 .scarr:active {
   background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
   box-shadow: var(--wks-plaque-down) !important;
 }
 .wnarrow:disabled,
@@ -264,11 +273,13 @@
 }
 .cs-btns .btn:not(.rope) {
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 .cs-btns .btn.rope {
   text-shadow: 0 2px 0 #2c4a16 !important;
   background: var(--wkb-green) !important;
+  border-image: var(--wki-green) !important;
   box-shadow: var(--wks-green) !important;
 }
 
@@ -281,6 +292,7 @@
   border-radius: 10px;
   font-size: 23px !important;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 
@@ -321,6 +333,7 @@
   border-radius: 12px;
   color: var(--wk-ink);
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow:
     var(--wks-plaque),
     0 3px 0 rgba(20, 10, 4, 0.35);
@@ -349,6 +362,7 @@
   font: 800 12px/1 var(--wk-font) !important;
   letter-spacing: 0.02em !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 .back,
@@ -361,6 +375,7 @@ button.back {
   letter-spacing: 0.01em !important;
   text-transform: none !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow:
     var(--wks-plaque),
     0 3px 0 rgba(20, 10, 4, 0.35) !important;

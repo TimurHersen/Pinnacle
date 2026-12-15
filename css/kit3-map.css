@@ -1,0 +1,40 @@
+/* The map's small windows in the illustrated kit (css/kit3.css): the daily climb (js/ui/kit.js) with its day on a
+   wooden plank, its route as parchment cards, the race's bar and reward well; the map's plate and tools. */
+.dyhead {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-plank);
+  image-rendering: pixelated;
+}
+.dytasks li {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-cardb);
+  image-rendering: pixelated;
+}
+.dybar em {
+  color: #fff4dc;
+  text-shadow:
+    1px 0 0 #2a1610,
+    -1px 0 0 #2a1610,
+    0 1px 0 #2a1610,
+    0 -1px 0 #2a1610;
+}
+.dybox {
+  border-radius: 0;
+  background: transparent;
+  border-image: var(--wki-slot);
+  image-rendering: pixelated;
+}
+.dytasks li.on .dybox {
+  border-image: var(--wki-slot-worn);
+}
+.dylb {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-cardb);
+  image-rendering: pixelated;
+}

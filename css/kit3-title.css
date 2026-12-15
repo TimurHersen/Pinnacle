@@ -1,0 +1,174 @@
+/* The title in the illustrated kit (css/kit3.css), after the owner's "Visual Redesign 2.0": the PixelLab sign (a
+   snowy peak over a wooden board, lanterns and vines; art/ui/kit3/sign.png) with the name burnt in gold across its
+   board, the slogan on a cream plaque, and the menu a window with leaves at every corner, its pixel buttons each with
+   a PixelLab icon at the left. */
+.tlogo {
+  width: 297px;
+  height: 267px;
+  padding: 0;
+  display: block;
+  border-image: none !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("../assets/ui/kit3/sign.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 rgba(20, 10, 4, 0.35));
+}
+.tlogo::before {
+  display: none;
+}
+/* (the name across the board, in gold with a burnt outline; the board's middle is row 67 of the sign's 89) */
+.tlogo::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 180px;
+  text-align: center;
+  color: #ffcb4c;
+  font:
+    900 35px/1 "Alegreya",
+    Georgia,
+    serif;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 -2px 0 #fff1a6,
+    2px 0 0 #3a120a,
+    -2px 0 0 #3a120a,
+    0 2px 0 #3a120a,
+    0 -2px 0 #3a120a,
+    2px 2px 0 #3a120a,
+    -2px 2px 0 #3a120a,
+    2px -2px 0 #3a120a,
+    -2px -2px 0 #3a120a,
+    0 5px 0 #2a0c06;
+}
+.tslogan {
+  bottom: -16px;
+}
+@media (min-width: 900px) and (min-height: 1000px) {
+  .tlogo {
+    width: 396px;
+    height: 356px;
+  }
+  .tlogo::after {
+    top: 242px;
+    font-size: 46px;
+  }
+}
+/* (a short screen, a phone on its side: only the sign's board, the peak above it left off, so the menu fits) */
+@media (max-height: 520px) {
+  .tlogo {
+    width: 198px;
+    height: 84px;
+    padding: 0;
+    background-size: 198px 178px;
+    background-position: center bottom;
+  }
+  .tlogo::after {
+    top: 28px;
+    font-size: 23px;
+  }
+}
+@media (max-width: 600px) {
+  .tlogo {
+    padding: 0;
+    background-size: 100% 100%;
+  }
+}
+/* (the menu: pixel buttons, an icon at the left of each label) */
+.pmenu {
+  gap: 10px;
+  padding: 36px 30px 34px;
+  border-image: var(--wki-flowers) !important;
+}
+.pbtn {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  min-height: 52px;
+  padding: 10px 20px 15px !important;
+  font: 800 clamp(18px, min(3vh, 5.2vw), 23px)/1.05 var(--wk-display) !important;
+}
+/* (the old title's little arrows lived in ::before and ::after: the icon takes ::before, ::after goes) */
+.pbtn::before,
+.pbtn:hover::before,
+.pbtn:focus-visible::before,
+.pbtn[aria-current="true"]::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  opacity: 1;
+  clip-path: none;
+  filter: none;
+  transform: none;
+  animation: none;
+  background: center / 32px 32px no-repeat;
+  image-rendering: pixelated;
+}
+.pbtn::after,
+#home .pbtn::after {
+  display: none !important;
+}
+.pbtn .psub {
+  flex-basis: 100%;
+  font-family: var(--wk-font);
+}
+.pbtn[data-id="secCont"]::before {
+  background-image: url("../assets/ui/kit3/icons/play.png");
+}
+.pbtn[data-id="secNew"]::before {
+  background-image: url("../assets/ui/kit3/icons/mtn.png");
+}
+.pbtn[data-id="secTv"]::before {
+  background-image: url("../assets/ui/kit3/icons/tv.png");
+}
+.pbtn[data-id="secJoin"]::before {
+  background-image: url("../assets/ui/kit3/icons/rope.png");
+}
+.pbtn[data-id="secHow"]::before {
+  background-image: url("../assets/ui/kit3/icons/book.png");
+}
+.pbtn[data-id="secApp"]::before {
+  background-image: url("../assets/ui/kit3/icons/phone.png");
+}
+.pbtn[data-id="secSet"]::before {
+  background-image: url("../assets/ui/kit3/icons/gear.png");
+}
+@media (max-height: 520px) {
+  .tslogan {
+    display: none;
+  }
+  .pmenu {
+    top: 104px !important;
+    gap: 4px;
+    padding: 26px 24px 24px;
+  }
+  .pbtn {
+    min-height: 32px;
+    padding: 2px 14px 9px !important;
+    font-size: 16px !important;
+  }
+  .pbtn::before {
+    width: 24px;
+    height: 24px;
+    background-size: 24px 24px;
+  }
+}
+
+/* (a phone: the menu a little tighter, so the music hint stays clear under it) */
+@media (max-width: 600px) {
+  .pmenu {
+    gap: 7px;
+    padding: 32px 26px 30px;
+  }
+  .pbtn {
+    min-height: 46px;
+    padding: 7px 16px 13px !important;
+  }
+}

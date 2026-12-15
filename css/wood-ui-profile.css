@@ -13,6 +13,7 @@
   --head: var(--wk-font);
   --body: var(--wk-font);
   background: var(--wkb-frame);
+  border-image: var(--wki-frame);
   box-shadow: var(--wks-frame);
   border-image: var(--wk-deco);
 }
@@ -27,6 +28,7 @@
   letter-spacing: 0 !important;
   text-transform: none !important;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 #profPanel .pf-wrap > .gs-eyebrow::before,
@@ -95,6 +97,7 @@
   border: 0;
   border-radius: 12px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
 #profPanel .pf-av img {
@@ -223,14 +226,17 @@
 #profPanel .pf-badges li i {
   border-radius: 8px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
 }
 #profPanel .pf-avo {
   border-radius: 12px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
 #profPanel .pf-avo.on {
   background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
   box-shadow: var(--wks-slot-on);
 }
 /* (section headings centred between two carved lines, as on the reference) */

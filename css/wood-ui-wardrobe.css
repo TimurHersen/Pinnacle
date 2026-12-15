@@ -18,6 +18,7 @@
   border-radius: 10px;
   filter: drop-shadow(0 4px 0 rgba(10, 6, 8, 0.45));
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cb-sign img {
@@ -36,6 +37,7 @@
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 .cb-prog .px rect {
@@ -43,6 +45,7 @@
 }
 .cb-x {
   background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
 }
 /* (the climbers: their portraits in slots, the one dressing gold) */
@@ -51,10 +54,12 @@
   border-radius: 10px;
   padding: 5px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
 .cb-who button[aria-selected="true"] {
   background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
   box-shadow: var(--wks-slot-on);
 }
 .cb-who img {
@@ -71,6 +76,7 @@
   border: 0 solid transparent;
   border-radius: 18px;
   background: var(--wkb-frame);
+  border-image: var(--wki-frame);
   box-shadow: var(--wks-frame);
 }
 .cb-board {
@@ -90,11 +96,13 @@
   letter-spacing: 0.01em;
   text-transform: none;
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .cb-tabs button[aria-selected="true"] {
   color: var(--wk-ink);
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cb-cats {
@@ -103,10 +111,12 @@
 .cb-cats button {
   border: 0 solid transparent;
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .cb-cats button[aria-selected="true"] {
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cb-cats .px rect {
@@ -128,10 +138,12 @@
   border: 0 solid transparent !important;
   border-radius: 10px !important;
   background: var(--wkb-slot) !important;
+  border-image: var(--wki-slot) !important;
   box-shadow: var(--wks-slot) !important;
 }
 .cabin .wd-grid .wd-item.sel {
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 .cabin .wd-item.on {
@@ -152,12 +164,14 @@
   border: 0 solid transparent;
   border-radius: 10px;
   background: var(--wkb-cardb);
+  border-image: var(--wki-cardb);
   box-shadow: var(--wks-cardb);
 }
 .cb-pic {
   border: 0 solid transparent;
   border-radius: 10px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
 .cb-txt h3 {
@@ -187,6 +201,7 @@
   letter-spacing: 0.01em;
   text-transform: none;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cb-btn .px rect {
@@ -194,16 +209,19 @@
 }
 .cb-btn.try {
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cb-btn.try.on {
   background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
   box-shadow: var(--wks-slot-on);
 }
 .cb-btn.eq {
   color: #fff4e0;
   text-shadow: 0 2px 0 #5a1c13;
   background: var(--wkb-red);
+  border-image: var(--wki-red);
   box-shadow: var(--wks-red);
 }
 .cb-btn.eq .px rect {
@@ -212,15 +230,18 @@
 .cb-btn.off {
   color: var(--wk-muted);
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .cb-btn:active {
   transform: translateY(2px);
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 .cb-btn.eq:active {
   background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
   box-shadow: var(--wks-red-down);
 }
 .cb-chip {
@@ -232,6 +253,7 @@
   border: 0 solid transparent !important;
   border-radius: 10px !important;
   background: var(--wkb-slot) !important;
+  border-image: var(--wki-slot) !important;
   box-shadow: var(--wks-slot) !important;
 }
 .mg-odds li {
@@ -240,6 +262,7 @@
   color: var(--wk-ink) !important;
   font-family: var(--wk-font) !important;
   background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
   box-shadow: var(--wks-cardb) !important;
 }
 .mg-odds li b {
@@ -265,5 +288,6 @@
   font: 800 19px/1 var(--wk-font) !important;
   text-shadow: 0 2px 0 #5a1c13;
   background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
   box-shadow: var(--wks-red) !important;
 }

@@ -77,6 +77,7 @@ export function infoHtml(p, inv, O) {
     const mine = (O[W.who] || []).map(id => inv.get(id)).filter(Boolean);
     return `<div class="cb-card idle"><div class="cb-txt"><h3 lang="en">${esc(nameOfChar(W.who))}</h3>
       <p>${mine.length ? tt("{n} worn", { n: mine.length }) + " · " + tt("Tap a piece to take it off.") : foundCount(inv) ? tt("Pick a piece to try it on.") : tt("Every summit brings a prize. Climb one to win your first piece.")}</p></div>
+      <div class="cb-coll"><span>${tt("Collection progress")}</span><i class="cb-collbar"><u style="width:${Math.round((100 * foundCount(inv)) / PRIZE_ITEMS.length)}%"></u></i><b>${Math.round((100 * foundCount(inv)) / PRIZE_ITEMS.length)}%</b></div>
       <div class="cb-worn">${mine.map(x => `<button class="cb-chip" data-off="${x.id}" title="${esc(tt(itemById(x.d).name))}" aria-label="${esc(tt("Take off {item}", { item: tt(itemById(x.d).name) }))}"><img src="${icon(x.d)}" alt=""><i aria-hidden="true">✕</i></button>`).join("")}</div></div>`;
   }
   // (which copy the buttons use: the one this climber wears, else one in the bag, else one another climber wears)
@@ -90,7 +91,7 @@ export function infoHtml(p, inv, O) {
   const equipBtn = on
     ? `<button class="cb-btn off" data-off="${on.id}">${tt("Take off")}</button>`
     : free
-      ? `<button class="cb-btn eq" data-on="${free.id}">✓ ${tt("Equip")}</button>`
+      ? `<button class="cb-btn eq" data-on="${free.id}">${ICON.hanger}${tt("Equip")}</button>`
       : `<button class="cb-btn eq" data-on="${held.id}">${tt("Take from {name}", { name: who(worn[held.id]) })}</button>`;
   const actions = ok
     ? `<div class="cb-acts">${on ? "" : `<button class="cb-btn try${W.try === it.id ? " on" : ""}" data-try="${it.id}" aria-pressed="${W.try === it.id}">${ICON.hanger}${W.try === it.id ? tt("Trying on") : tt("Try on")}</button>`}${equipBtn}</div>`

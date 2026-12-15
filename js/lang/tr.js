@@ -338,7 +338,7 @@ I18N.tr={
  "Stars":"Yıldızlar",
  "Rewards":"Ödüller",
  "Route info":"Rota bilgisi",
- "Summit card":"Zirve kartı",
+ "Collection progress":"Koleksiyon ilerlemesi",
  "Fastest":"Rekor",
  "Week":"Hafta",
  "Climbed {n}×":"{n}× tırmanıldı",

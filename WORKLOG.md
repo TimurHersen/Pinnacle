@@ -87,6 +87,26 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-15 **Visual Redesign 2.0: the UI is illustrated pixel art** (code=220, art=62). The owner's brief asked
+  for the components themselves to be rebuilt, not decorated. `art/tools/uikit3.py` draws every piece pixel by pixel
+  into `assets/ui/kit3` (palette sampled from the reference; grain tiles without seams):
+  - the wooden window (mitred beams with grain and nails; the parchment shadowed against the wood), plus leafy and
+    flowered variants;
+  - buttons in red (with moss), green, cream and wood, each with a pressed state;
+  - item slots (plain, picked red, worn green, typing gold), tabs, a title plank, a ribbon, cards, a bar track and
+    gold fill, a carved picture frame and the rule's diamond.
+  PixelLab made the corner foliage (styled on the reference), 14 icons (shelves and menu) and the title sign
+  (`art/ui/kit3`); three icons are drawn in uikit3. `css/kit3.css` names each material's picture (`--wki-*`); every
+  wood-ui rule that sets `background: var(--wkb-X)` now also sets `border-image: var(--wki-X)`, so the whole game
+  switched at once. Type is Alegreya Sans (black for titles and buttons), with Alegreya only for the sign.
+  Prototypes, compared with the reference:
+  - title (`css/kit3-title.css`): the sign with the name in gold, the menu buttons with icons, a short-screen form;
+  - summit card (`kit3-screens.css`; the name is now the plaque, the difficulty the ribbon): framed art, starred
+    rewards between dividers;
+  - wardrobe: plank sign, icon tabs, sunk slots, a real "Collection progress" bar, Equip with a hanger.
+  The daily climb (`kit3-map.css`) and the climb's result banners and Why? (`kit3-climb.css`) follow. Nothing in the
+  game logic changed. The old kit (`assets/ui/kit`, uikit.py) is only read by the wardrobe's older art now.
+
 - 2026-12-15 **UI made to the owner's reference images** (code=219, art=61). The kit is now smooth materials
   (`--wkb-*`/`--wks-*` tokens in css/wood-ui.css, Nunito), with vine and flowers (`assets/ui/kit/deco.png`) over the
   windows. Layouts follow the six references, all with real data, nothing fake. **Phone wardrobe**

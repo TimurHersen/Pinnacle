@@ -25,6 +25,7 @@
   bottom: calc(8px + env(safe-area-inset-bottom));
   border-radius: 22px;
   background: var(--wkb-frame);
+  border-image: var(--wki-frame);
   box-shadow: var(--wks-frame);
   border-image: var(--wk-deco);
   border-style: solid;
@@ -102,6 +103,7 @@
   border-radius: 12px;
   cursor: pointer;
   background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
 }
 .cabin[data-mode="tall"] .cb-arr.nx {
@@ -126,6 +128,7 @@
 .cabin[data-mode="tall"] .cb-arr:active {
   transform: translateY(2px);
   background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
   box-shadow: var(--wks-plaque-down);
 }
 /* (the board: no frame of its own, it is the lower part of the window) */
@@ -152,6 +155,7 @@
   padding: 0 10px 86px;
   border-radius: 12px;
   background: var(--wkb-slot);
+  border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
   scrollbar-width: auto;
   scrollbar-color: #5a3820 #d7bd8e;
@@ -210,6 +214,7 @@
 }
 .cabin[data-mode="tall"] .wd-grid .wd-item.sel {
   background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
 /* (the piece's card and its buttons at the window's foot, the buttons big plaques) */
