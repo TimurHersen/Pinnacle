@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-16 **Redesign Phase 2: slim parchment kit, tokens, components** (branch `redesign`, code=224, art=65). The
+  owner's approved redesign moved to a cloud session. `art/tools/uikit4.py` draws the slim parchment kit
+  (`assets/ui/kit4`: thin gold rim, studs, no leaves), same sizes and cuts as kit3, so `css/kit4.css` re-points the
+  material names and every screen changes at once. New `css/tokens.css` (fonts now stored locally: Barlow),
+  `css/components.css` (reusable parts, shown on `docs/redesign/kit.html`), the asset manifest
+  (`docs/redesign/ASSETS.md`) and `tools/qa/climbshot.js` (the climb's open space per size). Not on `main` yet.
+
 - 2026-12-16 **Redesign, phase 2 begins** (branch `redesign`, code=223): the owner's references and decisions in
   `docs/redesign/`. Three usability fixes from the audit: the radio beside the climb is readable again (the old dark-panel
   rules in altimeter.css removed) and so is "you" on the climber's card; a caption about the partner's miss says whose it

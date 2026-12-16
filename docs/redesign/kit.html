@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- The redesign's component page (Phase 2): every part of css/components.css in every state, at desktop width and
+     at an upright phone's width side by side, over a map painting so the parchment is judged against the game's
+     art. Open it from the repository's root server: /docs/redesign/kit.html. Nothing here is wired to the game. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pinnacle UI kit</title>
+    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: var(--pn-body);
+        color: var(--pn-on-dark);
+        background:
+          linear-gradient(rgba(20, 24, 40, 0.55), rgba(20, 24, 40, 0.55)),
+          url("../../assets/maps/green-wide.png") center top / 100% auto repeat-y #1d2436;
+        image-rendering: pixelated;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font: 700 30px var(--pn-display);
+        text-transform: uppercase;
+      }
+      .lead {
+        margin: 0 0 24px;
+        font-weight: 600;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 32px;
+        align-items: start;
+      }
+      .col > h2 {
+        font: 700 18px var(--pn-display);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.8;
+      }
+      .col section {
+        margin-bottom: 40px;
+      }
+      .tag {
+        margin: 0 0 6px;
+        font: 600 13px var(--pn-body);
+        opacity: 0.85;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+      .swatch {
+        display: inline-grid;
+        place-items: end start;
+        width: 64px;
+        height: 40px;
+        padding: 3px;
+        font: 600 10px var(--pn-body);
+        color: var(--pn-ink);
+        border: 2px solid var(--pn-ink);
+      }
+      @media (max-width: 900px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pinnacle UI kit</h1>
+    <p class="lead">Slim parchment, Phase 2. Left: desktop width. Right: an upright phone (390 px).</p>
+    <div class="cols" id="cols"></div>
+    <template id="kit">
+      <section>
+        <p class="tag">Colours (css/tokens.css)</p>
+        <div class="row" id="swatches"></div>
+      </section>
+      <section>
+        <p class="tag">Window with its plaque, a rule, a card and a dialog's buttons</p>
+        <div class="pn-window" style="margin-top: 18px">
+          <span class="pn-plaque">Wardrobe</span>
+          <div class="pn-rule">Selected piece</div>
+          <div class="pn-card pn-item">
+            <img src="../../assets/clothes/icons/explorer.png" alt="" />
+            <div><b>Explorer hat</b><span>Won on Fernhill. Worn by Birch.</span></div>
+          </div>
+          <div class="pn-dialog-actions">
+            <button class="pn-btn">Try on</button>
+            <button class="pn-btn primary"><img src="../../assets/ui/kit3/icons/hanger.png" alt="" />Equip</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Buttons: primary, secondary, selected, ok, disabled, icon</p>
+        <div class="stack" style="max-width: 300px">
+          <button class="pn-btn primary"><img src="../../assets/ui/kit3/icons/mtn.png" alt="" />New expedition</button>
+          <button class="pn-btn"><img src="../../assets/ui/kit3/icons/play.png" alt="" />Continue</button>
+          <button class="pn-btn on"><img src="../../assets/ui/kit3/icons/hanger.png" alt="" />Wardrobe</button>
+          <button class="pn-btn ok">Let's climb</button>
+          <button class="pn-btn" disabled><img src="../../assets/ui/kit3/icons/gear.png" alt="" />Settings</button>
+        </div>
+        <div class="row" style="margin-top: 12px">
+          <button class="pn-btn icon" aria-label="Back">
+            <img src="../../assets/ui/kit3/icons/back.png" alt="" />
+          </button>
+          <button class="pn-btn icon" aria-label="Settings">
+            <img src="../../assets/ui/kit3/icons/gear.png" alt="" />
+          </button>
+          <button class="pn-btn icon" aria-label="Pause">II</button>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Tabs and slots: plain, picked, worn, locked</p>
+        <div class="pn-window compact">
+          <div class="pn-tabs" style="margin-bottom: 10px">
+            <button class="pn-tab on">
+              <img src="../../assets/ui/kit3/icons/star.png" alt="" width="18" />Collection
+            </button>
+            <button class="pn-tab">Merge</button>
+          </div>
+          <div class="pn-grid" style="--cols: 4">
+            <button class="pn-slot on"><img src="../../assets/clothes/icons/explorer.png" alt="" /></button>
+            <button class="pn-slot worn"><img src="../../assets/clothes/icons/viking.png" alt="" /></button>
+            <button class="pn-slot"><img src="../../assets/clothes/icons/puffer.png" alt="" /></button>
+            <button class="pn-slot"><img src="../../assets/clothes/icons/earmuffs.png" alt="" /></button>
+            <button class="pn-slot"><img src="../../assets/clothes/icons/slippers.png" alt="" /></button>
+            <button class="pn-slot"><img src="../../assets/clothes/icons/cape.png" alt="" /></button>
+            <button class="pn-slot locked" disabled>
+              <img src="../../assets/clothes/icons/propeller.png" alt="" />
+            </button>
+            <button class="pn-slot locked" disabled><img src="../../assets/clothes/icons/disco.png" alt="" /></button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Player status, a bar and the altitude badge</p>
+        <div class="row">
+          <span class="pn-status">
+            <span class="pn-portrait" style="background-image: url(../../assets/avatars/lumberjack.png)"></span>
+            <span class="stack" style="gap: 4px">
+              <span class="pn-hearts"><i></i><i></i><i></i><i class="off"></i></span>
+              <span class="pn-bar" style="--v: 70%; width: 80px"><i></i></span>
+            </span>
+          </span>
+          <span class="pn-alt"><img src="../../assets/ui/kit3/icons/mtn.png" alt="" />482 m</span>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Question: answers two by two; picked, right, wrong, and one column when an answer is long</p>
+        <div class="pn-window pn-question">
+          <h2>What is the capital of France?</h2>
+          <div class="pn-answers">
+            <button class="pn-answer">Berlin</button>
+            <button class="pn-answer on">Paris</button>
+            <button class="pn-answer">London</button>
+            <button class="pn-answer">Madrid</button>
+          </div>
+        </div>
+        <div class="pn-window pn-question" style="margin-top: 12px">
+          <h2>How can you tell the age of a tree after it has been cut down?</h2>
+          <div class="pn-answers long">
+            <button class="pn-answer wrong" disabled>Weigh its trunk</button>
+            <button class="pn-answer right" disabled>Count its rings</button>
+            <button class="pn-answer" disabled>Measure its height</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Mountain card and a toast</p>
+        <div class="row" style="align-items: start">
+          <div class="pn-window compact pn-mtn">
+            <h2>Fernhill</h2>
+            <div class="row">Easy</div>
+            <div class="row">1 240 m</div>
+            <p style="margin: 0">A gentle first climb through ferns and pines.</p>
+            <div class="pn-rule">Rewards</div>
+            <div class="pn-rewards">
+              <img src="../../assets/ui/star-gold.png" alt="" /><img src="../../assets/ui/star-gold.png" alt="" /><img
+                class="off"
+                src="../../assets/ui/star-gold.png"
+                alt=""
+              />
+            </div>
+            <button class="pn-btn primary">Choose mountain</button>
+            <button class="pn-btn locked" disabled>Locked</button>
+          </div>
+          <span class="pn-toast">Partner locked in</span>
+        </div>
+      </section>
+    </template>
+    <script>
+      const cols = document.getElementById("cols"),
+        tpl = document.getElementById("kit");
+      for (const name of ["Desktop", "Phone"]) {
+        const c = document.createElement("div");
+        c.className = "col";
+        c.innerHTML = `<h2>${name}</h2>`;
+        c.append(tpl.content.cloneNode(true));
+        cols.append(c);
+      }
+      const names = [
+        "parch",
+        "parch-light",
+        "ink",
+        "gold-dark",
+        "gold",
+        "gold-light",
+        "gold-glint",
+        "red",
+        "select",
+        "ok",
+        "locked"
+      ];
+      const css = getComputedStyle(document.documentElement);
+      for (const s of document.querySelectorAll("#swatches"))
+        s.innerHTML = names
+          .map(n => `<span class="swatch" style="background:${css.getPropertyValue("--pn-" + n)}">${n}</span>`)
+          .join("");
+    </script>
+  </body>
+</html>
