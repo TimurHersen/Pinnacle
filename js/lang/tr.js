@@ -614,6 +614,7 @@ I18N.tr={
  "Wrong answer. No way up this time":"Yanlış cevap. Bu sefer yukarı yol yok",
  "Wrong hold, but the hook holds":"Yanlış tutamak, ama kanca tutuyor",
  "Wrong hold!":"Yanlış tutamak!",
+ "{name}: {what}":"{name}: {what}",
  "WHOOPS!":"EYVAH!",
  "NICE!":"GÜZEL!",
  "GREAT!":"HARİKA!",

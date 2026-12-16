@@ -12,6 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Redesign session** (owner's brief 2026-12-16, branch `redesign`, not `main`): the UI kit and the four main screens, phase by
+  phase; plan in `docs/redesign/README.md` on that branch. Files: css/, js/ui/, assets/ui/, index.html. Please hold other UI and css work.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
@@ -86,6 +88,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+- 2026-12-16 **Redesign, phase 2 begins** (branch `redesign`, code=223): the owner's references and decisions in
+  `docs/redesign/`. Three usability fixes from the audit: the radio beside the climb is readable again (the old dark-panel
+  rules in altimeter.css removed) and so is "you" on the climber's card; a caption about the partner's miss says whose it
+  is ("Yellow: Wrong answer..."); on a phone on its side the answers go two by two, so Lock in is on the screen.
 
 - 2026-12-15 **Title menu: honey window, narrower buttons** (code=222, art=64). As on the owner's concept, the menu
   window's inside is now a darker honey parchment: a radial gradient, lighter in the middle and shaded toward the

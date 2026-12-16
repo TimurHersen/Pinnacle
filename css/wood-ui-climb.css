@@ -210,6 +210,9 @@ body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
   letter-spacing: 0;
   text-shadow: none;
 }
+.ch-id b em {
+  color: var(--wk-muted);
+}
 .ch-st {
   border: 0 solid transparent;
   color: var(--wk-ink);
