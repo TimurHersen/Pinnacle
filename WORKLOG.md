@@ -12,6 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
+- **Redesign session** (owner's brief 2026-12-16, branch `redesign`, not `main`): the UI kit and the four main screens, phase by
+  phase; plan in `docs/redesign/README.md` on that branch. Files: css/, js/ui/, assets/ui/, index.html. Please hold other UI and css work.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
