@@ -162,6 +162,8 @@ body.ph-summit #main .scell span {
   font-family: var(--wk-font) !important;
 }
 body.ph-summit #main .goals span {
+  /* (clear of the tile's pixel rim: 10px round, 12px under) */
+  padding: 7px 12px 9px !important;
   color: var(--wk-ink) !important;
   background: var(--wkb-cardb) !important;
   border-image: var(--wki-cardb) !important;

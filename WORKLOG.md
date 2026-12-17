@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Summit goals no longer look crossed out
+The summit card's goals (Reach the top, No falls, No hooks used) sit on the gold tile, whose pixel rim is 10px round
+and 12px under, but had almost no padding, so the rim's dark line ran through the words like a strike-through.
+Padded to clear it (css/wood-ui-climb.css).
+
 ### 2026-12-17: The rope radio window without the empty band
 The radio window during a question kept css/kit3.css's 34px window padding, made for the older, deeper wooden
 frame, so an empty band sat above its heading. It now has room for the clean kit's 16px rim only (20px), and on a
