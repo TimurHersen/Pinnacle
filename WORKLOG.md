@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The summit wears the climb's top corners too; the banner's words fit
+The summit now shows the same corner portraits, height pill and pause/radio buttons as the climb and camp
+(`.ph-summit` beside `.ph-camp` in the same rules), checked at phone, sideways phone and desktop and in the
+two-player prize run. The "Level complete!" banner's words ran past its plaque ("complete!" and "on its way" cut);
+the writing now spans the plaque in the picture and is a size smaller (css/summit-banner.css), checked in English
+and Turkish.
+
 ### 2026-12-17: Camp wears the climb's top corners
 At camp the older top bar (name tags, route strip, MENU) showed while the climb has round portraits with hearts in
 the corners and pause/radio buttons. The same corner HUD and buttons now show at camp (css/climb-ref.css,

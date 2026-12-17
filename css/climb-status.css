@@ -188,7 +188,7 @@ body.tv .ch-p.mate .ch-st {
   display: none;
 }
 @media (min-width: 900px) and (min-height: 521px) {
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) .pausebtn {
     position: fixed;
     right: calc(16px + env(safe-area-inset-right, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -205,21 +205,23 @@ body.tv .ch-p.mate .ch-st {
     color: var(--pn-ink);
     cursor: pointer;
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn:active {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2)
+    .pausebtn:active {
     border-image: var(--wki-plaque-down);
     background: var(--wkb-plaque-down);
     box-shadow: var(--wks-plaque-down);
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn svg {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) .pausebtn svg {
     width: 26px;
     height: 26px;
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn:focus-visible {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2)
+    .pausebtn:focus-visible {
     outline: 3px solid var(--pn-gold, #f2b33d);
     outline-offset: 2px;
   }
   /* (the bar's Menu button goes while the pause button is there) */
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) #homeBtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) #homeBtn {
     display: none !important;
   }
   /* (the card leaves the corners free for the pause button) */

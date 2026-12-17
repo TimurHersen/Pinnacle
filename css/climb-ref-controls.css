@@ -90,7 +90,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 
 /* ---------- the pause button, bottom right, in the same dark ---------- */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) .pausebtn {
   position: fixed !important;
   z-index: 40;
   display: grid !important;
@@ -110,7 +110,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#ma
     0 calc(2.5 * var(--cf)) 0 rgba(10, 14, 30, 0.45) !important;
   color: #f4ead2 !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn svg {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) .pausebtn svg {
   width: 50% !important;
   height: 50% !important;
 }
@@ -128,11 +128,11 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#ma
   body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .qgear {
     flex-direction: column !important;
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .pausebtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) .pausebtn {
     top: calc(84 * var(--cf) + env(safe-area-inset-top, 0px)) !important;
     bottom: auto !important;
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) #radioBtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2) #radioBtn {
     top: calc(84 * var(--cf) + 58 * var(--cf) + env(safe-area-inset-top, 0px));
     right: calc(13 * var(--cf));
     bottom: auto;
@@ -169,25 +169,25 @@ body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2.open {
 /* (a wide screen: the camp's card and radio fill a column down the right edge, css/tv.css, so the pause and radio
    buttons sit at the column's left foot instead of over the radio's window) */
 @media (min-width: 900px) and (min-height: 521px) {
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) .pausebtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2) .pausebtn {
     right: calc(min(34vw, 560px) + var(--edgeR) + 12px) !important;
   }
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) #radioBtn {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2) #radioBtn {
     right: calc(min(34vw, 560px) + var(--edgeR) + 12px + 58 * var(--cf));
   }
   /* (the column starts under my partner's portrait, and on a short screen the card scrolls rather than run under
      the radio's window) */
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) #main.game2 {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2) #main.game2 {
     top: calc(78 * var(--cf)) !important;
   }
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) #main.game2 > .panel {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2) #main.game2 > .panel {
     min-height: 0;
     overflow-y: auto !important;
   }
 }
 /* (a phone on its side: the card's column starts under my portrait instead of over it, and scrolls) */
 @media (orientation: landscape) and (max-height: 520px) {
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) #main.game2 {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2) #main.game2 {
     top: calc(76 * var(--cf)) !important;
   }
 }

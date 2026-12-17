@@ -47,7 +47,8 @@
   aspect-ratio: 256 / 80;
   display: flex;
   align-items: center;
-  padding: 0 19.5% 7% 32%;
+  /* (the writing spans the plaque in the picture, from the star to the plaque's right edge) */
+  padding: 0 23% 5% 31%;
   background: url("../assets/ui/banner-gold.png") center / 100% 100% no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 4px 0 rgba(40, 20, 6, 0.35));
@@ -75,14 +76,14 @@
   width: 100%;
 }
 .sb-txt b {
-  font: 400 5.4cqw / 1 var(--head);
+  font: 400 4.2cqw / 1 var(--head);
   letter-spacing: 0.02em;
   color: #4a2408;
   text-shadow: 0 1px 0 rgba(255, 236, 170, 0.8);
   white-space: nowrap;
 }
 .sb-txt small {
-  font: 400 3.5cqw / 1.1 var(--head);
+  font: 400 3cqw / 1.1 var(--head);
   letter-spacing: 0.03em;
   color: #6b3a10;
   white-space: nowrap;
