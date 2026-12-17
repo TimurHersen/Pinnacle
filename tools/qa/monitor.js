@@ -10,8 +10,9 @@
    const p=M.prev;
    if(p&&p.cut===cur.cut&&!p.split&&!cur.split){const dt=cur.t-p.t;
      cur.rigs.forEach((r,i)=>{const q=p.rigs[i];if(r.hidden||q.hidden||!r.d||!q.d||r.mode==='fall'||q.mode==='fall')return;
-       // figure jumps: the drawn body's centre moving more than a body's normal per-frame motion
-       const ft=/^feet:/.test(r.d.kind)&&/^feet:/.test(q.d.kind),dx=ft?r.d.fx-q.d.fx:r.d.cx-q.d.cx,dy=ft?r.d.fy-q.d.fy:r.d.cy-q.d.cy,j=Math.hypot(dx,dy),lim=6+120*dt;if(r.d.kind==='mantle'&&q.d.kind==='mantle')return;
+       // figure jumps: the drawn body's centre moving more than a body's normal per-frame motion (a walk by its body, not
+       // its feet: the middle of the lowest foot swaps between the front and the back one with each stride)
+       const ft=/^feet:/.test(r.d.kind)&&/^feet:/.test(q.d.kind)&&!/^feet:walk/.test(r.d.kind+q.d.kind),dx=ft?r.d.fx-q.d.fx:r.d.cx-q.d.cx,dy=ft?r.d.fy-q.d.fy:r.d.cy-q.d.cy,j=Math.hypot(dx,dy),lim=6+120*dt;if(r.d.kind==='mantle'&&q.d.kind==='mantle')return;
        if(j>lim)bad(`jump ${r.w} ${j.toFixed(1)}px  ${q.mode}/${q.d.kind}/${q.art} -> ${r.mode}/${r.d.kind}/${r.art} ${r.mv||q.mv}`);
        if(r.tie&&q.tie&&!FX.camp){const tj=Math.hypot(r.tie[0]-q.tie[0],r.tie[1]-q.tie[1]);if(tj>lim+4)bad(`tie jump ${r.w} ${tj.toFixed(1)}px ${q.art}->${r.art}`);}});
      if(p.camY!=null&&Math.abs(cur.camY-p.camY)>40)bad('camera jump '+(cur.camY-p.camY).toFixed(0));}

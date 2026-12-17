@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The frame monitor reads a walk by its body (tools only)
+tools/qa/monitor.js flagged Onyx's walk as 11-15 px jumps: it followed a walking figure by the middle of its lowest
+foot, which swaps between the front and the back foot with each of his longer strides. The drawn figure is placed by
+its body (rig-draw.js), so nothing jumped on screen; the monitor now follows a walk by the body too.
+
 ### 2026-12-17: No moss hats on the climb (code=245)
 The rugged wall's front plants (js/scene/rugged-front.js) sit where the climbers touch the rock; a moss cushion that
 landed on Onyx's head read as a green hat. Each rig's last drawn frame now keeps its head box (the top two fifths of the
