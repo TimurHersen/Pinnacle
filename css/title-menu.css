@@ -47,6 +47,14 @@
   pointer-events: auto;
   image-rendering: pixelated;
 }
+/* (a narrow phone: the longest labels, Turkish ones above all, still fit their button's width) */
+@media (max-width: 420px) {
+  .pmini {
+    padding-inline: 2px;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+}
 .pmini::before {
   content: "";
   width: 24px;

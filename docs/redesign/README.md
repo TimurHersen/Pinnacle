@@ -109,7 +109,8 @@ the status row sits under the bar, not in its line, so it moves when a question 
   the clock keeps running, as decided on 2026-12-16. The bar's Menu button goes while it is there. Phones keep the
   Menu button in the bar: the upright card spans the width and there is no free corner for it.
 - The question card on a computer is a little tighter (padding, answer height), leaving the gear and Lock in where
-  they were. Measured with `tools/qa/climbshot.js`, which now fixes its random seed (`RSEED`) so runs compare:
+  they were. Measured with `tools/qa/climbshot.js`, which now fixes its random seed (`RSEED`), so runs usually, though not
+  always, draw the same questions:
 
 | | before | after |
 |---|---|---|
@@ -124,3 +125,11 @@ the status row sits under the bar, not in its line, so it moves when a question 
   (the two desktop pictures happen to show different questions).
 - Left as it is, for the owner to decide: the gear stays in the card beside Lock in rather than a chip at the
   bottom left as in the reference, since it is used while answering; camp keeps its card down the right.
+
+## Phase 7: polish (started 2026-12-17, code=229; Phase 6, animation, waits: the owner asked for no animation work yet)
+
+- Turkish: the redesigned title, map card and climb checked in Turkish at desktop, phone and sideways phone
+  (`QALANG=tr node tools/qa/climbshot.js`). Fixed: the small title button "Get the app" broke mid-word in Turkish on a
+  narrow phone; it now says "Install app" ("Uygulama kur"; the card keeps "Get the app"), and the small labels are a
+  little smaller below 420 px. On an upright phone the clock chip shows only the hourglass and seconds, so the rope's
+  state tag ("Level", "2 ahead · rope tight") is no longer under it, in either language.

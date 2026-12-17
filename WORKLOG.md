@@ -89,6 +89,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phase 7 (polish), Turkish pass** (branch `redesign`, code=229). The new screens checked in
+  Turkish; the small "Install app" title button and the phone's clock chip fixed so nothing breaks or overlaps.
+  climbshot.js takes `QALANG=tr`. Phase 6 (animation) waits for the owner.
 - 2026-12-17 **Redesign Phase 5: climbing status and pause** (branch `redesign`, code=228, waiting for approval).
   Round portraits with nameplates and hearts (partner mirrored), an altitude badge, a pause button in the corner on a
   computer that opens the menu (clock keeps running), a tighter card: desktop 71% open (target 70%). New

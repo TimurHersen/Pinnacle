@@ -44,6 +44,7 @@ I18N.tr={
  "Climber profile":"Tırmanıcı profili",
  "Account":"Hesap",
  "Get the app":"Uygulamayı edin",
+ "Install app":"Uygulama kur",
  "Settings":"Ayarlar",
  "Easy":"Kolay",
  "Medium":"Orta",

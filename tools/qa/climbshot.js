@@ -1,6 +1,6 @@
 // The climb during a question, as player 1 sees it, at desktop, upright phone and sideways phone sizes.
 // node tools/qa/climbshot.js <outDir> [pitch]   ->  <outDir>/climb_desk.png, climb_phone.png, climb_land.png
-// (MORE=1 adds 1280x720 and 1024x768; STATE=reveal|radio|camp|room another moment, saved as climb_<size>_<state>.png)
+// (QALANG=tr plays it in Turkish; MORE=1 adds 1280x720 and 1024x768; STATE=reveal|radio|camp|room another moment, saved as climb_<size>_<state>.png)
 // It also prints, per size, how much of the screen the climb keeps open while the question is up (the redesign's
 // targets: 70% on desktop, 45% on an upright phone), read from the scene's own open area (FX.area, from sceneArea in
 // js/scene/loop.js), and how much of the screen no card, tag or button covers (`visible`).
@@ -23,6 +23,9 @@ fs.mkdirSync(OUT, { recursive: true });
   for (const [name, [w, h]] of Object.entries(SIZES)) {
     const p = await b.newPage({ viewport: { width: Math.max(w + 40, 1200), height: Math.max(h + 200, 900) } });
     p.on("pageerror", e => errs.push(name + ": " + e.message));
+    // (QALANG=tr: the game in Turkish)
+    if (process.env.QALANG)
+      await p.addInitScript(l => localStorage.setItem("pinnacle.lang", JSON.stringify(l)), process.env.QALANG);
     // (the same questions every run, so a layout change can be measured like for like; RSEED=0 for truly random)
     if (process.env.RSEED !== "0")
       await p.addInitScript(seed => {

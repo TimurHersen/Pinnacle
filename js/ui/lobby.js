@@ -212,7 +212,7 @@ export function renderLobby(invite) {
       { id: "secJoin", label: tt("Join team"), small: true },
       { id: "secTv", label: tt("Big screen"), small: true },
       { id: "secHow", label: tt("How to play"), small: true },
-      ...(APP.installed() ? [] : [{ id: "secApp", label: tt("Get the app"), small: true }])
+      ...(APP.installed() ? [] : [{ id: "secApp", label: tt("Install app"), small: true }])
     ],
     open
   );

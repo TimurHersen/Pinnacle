@@ -223,3 +223,25 @@ body:not(.tv):not(.pad) .ch-plate small {
     top: 10px;
   }
 }
+
+/* ---------- an upright phone: the stage line and its tags stop short of the clock chip (Turkish runs longest) ---------- */
+@media (max-width: 599px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qhead {
+    padding-right: 84px;
+  }
+  /* (the clock chip just the hourglass and the seconds) */
+  body:not(.tv):not(.pad).ph-answer #main .cq-time > span:not(.qtime) {
+    display: none;
+  }
+  /* (the rope's state, how far apart the two are, is kept whole; the stage line, which the status shows too, gives way) */
+  body:not(.tv):not(.pad).ph-answer #main .qhead > * {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body:not(.tv):not(.pad).ph-answer #main .qhead > .role {
+    flex-shrink: 0;
+  }
+}
