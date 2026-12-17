@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: the wardrobe exactly as the reference** (branch `redesign`, code=235, art=67). The cabin is
+  the reference's own (`assets/wardrobe/cabin-ref.png`, its climber and UI inpainted by PixelLab, art/wardrobe/README.md),
+  the climber three painting pixels per sprite pixel where the reference's stands; WARDROBE and name plaques, star and
+  puzzle tabs, a four-column board of the sheet's tiles (empty ones with a faint mountain), the card bottom left and a
+  big red EQUIP bottom right; picking a piece tries it on. css/wardrobe-ref*.css; materials from art/tools/refslice.py.
+
 - 2026-12-17 **Redesign: mountain selection exactly as the reference** (branch `redesign`, code=234). No bar on the
   map: Back (to the title) top left, a MOUNTAIN SELECTION plaque top middle, Daily climb, Kit, Climber and a new Menu
   under Back; the road as gold dots (js/ui/map-road.js roadDots); locks as white padlocks on dark squares; the card is

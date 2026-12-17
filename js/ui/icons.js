@@ -166,7 +166,7 @@ export const ICON = {
     "kGGGGGGk",
     "kkkkkkkk"
   ]),
-  // the wardrobe: a hanger (all the pieces, how many found) and one mark per shelf, drawn in one ink (css sets it)
+  // the wardrobe: a hanger (the EQUIP button, the card), drawn in one ink (css sets it)
   hanger: pix([
     "....kk....",
     "...k..k...",
@@ -178,67 +178,32 @@ export const ICON = {
     ".k......k.",
     "kkkkkkkkkk"
   ]),
-  catHat: pix([
-    "..........",
+  // the climber being dressed (the wardrobe's name plaque) and the merge bench's tab, in one ink like the hanger
+  person: pix([
     "...kkkk...",
     "..kkkkkk..",
-    ".kkkkkkkk.",
-    ".kkkkkkkk.",
-    "kkkkkkkkkk",
-    "kkkkkkkkkk",
-    ".........."
-  ]),
-  catFace: pix([
-    "..........",
-    "..........",
-    "kkkkkkkkkk",
-    ".kkk..kkk.",
-    ".kkk..kkk.",
-    "..k....k..",
-    "..........",
-    ".........."
-  ]),
-  catTop: pix([
-    "..kk..kk..",
-    ".kkkkkkkk.",
-    "kkkkkkkkkk",
-    "kk.kkkk.kk",
-    "...kkkk...",
-    "...kkkk...",
-    "...kkkk...",
-    "...kkkk..."
-  ]),
-  catBack: pix([
-    "...kkkk...",
-    "..k....k..",
-    ".kkkkkkkk.",
-    ".kk....kk.",
-    ".kkkkkkkk.",
-    ".kk.kk.kk.",
-    ".kkkkkkkk.",
-    ".kkkkkkkk."
-  ]),
-  catWaist: pix([
-    "..........",
     "..kkkkkk..",
-    ".kk....kk.",
-    "kk......kk",
-    "kk......kk",
-    ".kk....kk.",
     "..kkkkkk..",
-    ".........."
-  ]),
-  catShoes: pix([
-    "..kkk.....",
-    "..kkk.....",
-    "..kkk.....",
-    "..kkk.....",
-    "..kkkkk...",
+    "...kkkk...",
+    "..........",
     ".kkkkkkkk.",
-    ".kkkkkkkkk",
-    ".........."
+    "kkkkkkkkkk",
+    "kkkkkkkkkk",
+    "kkkkkkkkkk"
   ]),
-  catPet: pix([".k.k.k.", ".k.k.k.", "k.....k", "..kkk..", ".kkkkk.", ".kkkkk.", "..k.k.."]),
+  puzzle: pix([
+    "....kkk....",
+    "....kkk....",
+    "kkkkkkkkk..",
+    "kkkkkkkkk..",
+    "kkkkkkkkkkk",
+    "kkkkkkkkkkk",
+    "kkkkkkkkkkk",
+    "kkkkkkkkk..",
+    "kkkkkkkkk..",
+    "kkkk.kkkk..",
+    "kkk...kkk.."
+  ]),
   x: pix(["c.....c", ".c...c.", "..c.c..", "...c...", "..c.c..", ".c...c.", "c.....c"]),
   star: pix([
     "....y....",

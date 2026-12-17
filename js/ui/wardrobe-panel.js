@@ -1,6 +1,6 @@
 // The wardrobe: the Cozy Basecamp, a log cabin where the climber gets ready for the next climb (the owner's design,
-// 2026-12-13, from their reference picture). The cabin is one painting (assets/wardrobe/cabin.png, made with
-// PixelLab: art/wardrobe/README.md) with the climber being dressed standing on its rug, drawn at the painting's own
+// 2026-12-13, from their reference picture). The cabin is one painting (assets/wardrobe/cabin-ref.png: the owner's
+// reference wardrobe, its climber and buttons painted out with PixelLab, art/wardrobe/README.md) with the climber being dressed standing on its rug, drawn at the painting's own
 // pixel size so they belong in it, its lanterns flickering; over it a wooden sign, the climbers to dress, the pieces
 // found, and close; on the right (below the cabin on a phone) the equipment board: the collection
 // (js/ui/wardrobe-grid.js) or the merge bench (js/ui/merge-panel.js); and the card of the piece picked, with TRY ON
@@ -8,41 +8,43 @@
 // (js/rules/inventory.js): one climber at a time wears it, so putting it on one takes it off another. What the
 // climber being played wears goes to the team (js/ui/reward.js), so the partner sees it.
 import { tt } from "../core/i18n.js";
-import { $, S, asset, esc } from "../core/base.js";
+import { $, S, asset } from "../core/base.js";
 import { LS } from "../core/store.js";
-import { PRIZE_ITEMS, fits, itemById } from "../data/wardrobe.js";
+import { fits, itemById } from "../data/wardrobe.js";
 import { fitWear } from "../rules/wardrobe.js";
 import { adoptWear, equip, inventory, outfitsOf, unequip, wearDefs } from "../rules/inventory.js";
 import { profile, profSave } from "../rules/profile.js";
 import { dressFrame, sortWear } from "../scene/dress.js";
 import { sfx } from "../audio/sfx.js";
 import { gsClose, gsOpen } from "./climber-select.js";
-import { ACT, W, climbers, foundCount, nameOfChar } from "./wardrobe-state.js";
+import { ACT, W, climbers, nameOfChar } from "./wardrobe-state.js";
 import { myChar } from "./profile-panel.js";
 import { wardrobeCheck } from "./reward.js";
-import { fillGrid, infoHtml, wireGrid } from "./wardrobe-grid.js";
+import { actHtml, fillGrid, infoHtml, wireGrid } from "./wardrobe-grid.js";
 import { fillMerge, wireMerge } from "./merge-panel.js";
 import { ICON } from "./icons.js";
 
-/* the cabin painting's own measures (458 x 256): where the climber stands (the middle of the rug, and the floor line
-   under their feet) and its three lanterns (x, y, glow radius), so the climber and the lantern light sit on the
-   painting at any size */
+/* the cabin painting's own measures (599 x 401): where the climber stands (on the rug, and the floor line under their
+   feet), the floor just under the rug, and its three lanterns (x, y, glow radius), so the climber and the lantern light
+   sit on the painting at any size. The painting is the owner's reference wardrobe (docs/redesign/references/00), its
+   climber and buttons painted out with PixelLab (art/wardrobe/README.md). */
 const CABIN = {
-  w: 458,
-  h: 256,
-  foot: [150, 226],
+  w: 599,
+  h: 401,
+  foot: [147, 331],
+  under: 372,
   lamps: [
-    [52, 64, 54],
-    [343, 46, 44],
-    [390, 96, 40]
+    [24, 70, 36],
+    [255, 112, 36],
+    [521, 116, 30]
   ]
 };
-// (a climber's frame, where in it the feet stand, and how big the climber is drawn: two of the painting's pixels to
-// each of the sprite's, so they stand nearly as tall as the window, as in the owner's reference; at the painting's
-// own scale they were "way too small for that cabin". A whole number, so the sprite's pixels stay square.)
+// (a climber's frame, where in it the feet stand, and how big the climber is drawn: three of the painting's pixels to
+// each of the sprite's, so they stand as tall as the reference's climber. A whole number, so the sprite's pixels stay
+// square.)
 const FRAME = 96,
   FEET = [42.5, 94],
-  SIZE = 2,
+  SIZE = 3,
   HEAD = CABIN.foot[1] - 84 * SIZE; // (the top of the tallest climber's head, in the painting's pixels)
 
 function markSeen() {
@@ -77,24 +79,22 @@ export function openWardrobe(tab) {
   el.setAttribute("aria-label", tt("Wardrobe"));
   const [fx, fy] = CABIN.foot;
   el.innerHTML = `<div class="cb-room" aria-hidden="true"><div class="cb-scene">
-      <img class="cb-bg" src="${asset("assets/wardrobe/cabin.png")}" alt="">
+      <img class="cb-bg" src="${asset("assets/wardrobe/cabin-ref.png")}" alt="">
       ${CABIN.lamps.map(([x, y, r], i) => `<i class="cb-glow" style="left:${pc(x, CABIN.w)};top:${pc(y, CABIN.h)};width:${pc(2 * r, CABIN.w)};--i:${i}"></i>`).join("")}
       <canvas class="wd-fig" width="${FRAME}" height="${FRAME}" style="left:${pc(fx - FEET[0] * SIZE, CABIN.w)};top:${pc(fy - FEET[1] * SIZE, CABIN.h)};width:${pc(FRAME * SIZE, CABIN.w)}"></canvas>
       <div class="wd-prev" style="left:${pc(fx, CABIN.w)};top:${pc(fy + 3, CABIN.h)}"></div>
-    </div><div class="cb-floor" style="background-image:url('${asset("assets/wardrobe/floor.png")}')"></div></div>
-    <button class="cb-arr" data-step="-1" aria-label="${tt("Previous climber")}"></button>
-    <button class="cb-arr nx" data-step="1" aria-label="${tt("Next climber")}"></button>
+    </div><div class="cb-floor" style="background-image:url('${asset("assets/wardrobe/cabin-ref-floor.png")}')"></div></div>
     <header class="cb-top">
-      <div class="cb-sign"><img src="${asset("assets/wardrobe/sign.png")}" alt=""><h2>${tt("Wardrobe")}</h2></div>
-      <div class="cb-prog"></div>
+      <div class="cb-sign"><h2>${tt("Wardrobe")}</h2></div>
+      <button class="cb-name" title="${tt("Next climber")}" aria-label="${tt("Next climber")}">${ICON.person}<b lang="en"></b></button>
       <button class="xbtn cb-x" id="wdDone" aria-label="${tt("Done")}">${ICON.x}</button>
     </header>
-    <div class="cb-who" role="tablist" aria-label="${tt("Climbers")}"></div>
     <section class="cb-board">
-      <div class="cb-tabs" role="tablist"><button role="tab" data-tab="coll">${tt("Collection")}</button><button role="tab" data-tab="merge">${tt("Merge")}</button></div>
+      <div class="cb-tabs" role="tablist"><button role="tab" data-tab="coll">${ICON.star}<span>${tt("Collection")}</span></button><button role="tab" data-tab="merge">${ICON.puzzle}<span>${tt("Merge")}</span></button></div>
       <div class="wd-body"></div>
     </section>
-    <section class="cb-info" aria-live="polite"></section>`;
+    <section class="cb-info" aria-live="polite"></section>
+    <section class="cb-act"></section>`;
   gsOpen(el);
   const layout = () => place(el);
   const close = () => {
@@ -119,27 +119,17 @@ export function openWardrobe(tab) {
     W.msel = [];
     fill();
   });
-  // (a climber picked from the portraits, or the next one along by the arrows on a phone)
-  const pick = id => {
-    if (!id || id === W.who) return;
+  // (the climber's name plaque: the next climber along)
+  el.querySelector(".cb-name").onclick = () => {
+    const ids = climbers().map(c => c.id);
     sfx("nav");
-    W.who = id;
-    W.try = null;
+    W.who = ids[(ids.indexOf(W.who) + 1) % ids.length];
     const f = el.querySelector(".wd-fig");
     f.classList.remove("swap");
     void f.offsetWidth;
     f.classList.add("swap");
     fill();
   };
-  el.querySelector(".cb-who").addEventListener("click", e => pick(e.target.closest("[data-who]")?.dataset.who));
-  el.querySelectorAll(".cb-arr").forEach(
-    b =>
-      (b.onclick = () => {
-        const ids = climbers().map(c => c.id),
-          i = ids.indexOf(W.who);
-        pick(ids[(i + +b.dataset.step + ids.length) % ids.length]);
-      })
-  );
   wireGrid(el);
   wireMerge(el);
   W.timer = setInterval(() => {
@@ -167,24 +157,26 @@ function place(el) {
   el.toggleAttribute("data-compact", tall || vh < 560);
   let w, top, left;
   if (tall) {
-    // (from above the climber's head to just under the rug, the rug a little left of the middle so the shelves show)
+    // (from well above the climber's head, room for the WARDROBE plaque, to just under the rug; the climber right of
+    // the middle, the name plaque on the left: css/wardrobe-ref-phone.css)
     const h = Math.round(Math.min(vh * 0.44, 400)),
-      k = h / (246 - (HEAD - 16));
+      k = h / (CABIN.under - (HEAD - 50));
     w = CABIN.w * k;
-    top = h - 246 * k;
-    // (the room may sit inset in the window's frame: it is measured, and the climber stands in its middle)
+    top = h - CABIN.under * k;
     const rw = r.clientWidth || vw;
-    left = Math.min(0, Math.max(rw - w, rw * 0.5 - CABIN.foot[0] * k));
+    left = Math.min(0, Math.max(rw - w, rw * 0.62 - CABIN.foot[0] * k));
     el.style.setProperty("--room", h + "px");
   } else {
     w = Math.max(vw, (vh * CABIN.w) / CABIN.h);
     const h = (w * CABIN.h) / CABIN.w;
     const k = w / CABIN.w;
-    // (the floor line at four fifths of the height, unless that would cut off the climber's head: on a short screen
-    // it sits lower, and the card stands under the board there)
-    top = Math.min(0, Math.max(vh * 0.8 - (CABIN.foot[1] + 4) * k, 30 - HEAD * k));
-    // (the climber a third of the way in, with the board on the right)
-    left = Math.min(0, Math.max(vw - w, vw * 0.3 - (CABIN.foot[0] / CABIN.w) * w));
+    // (where the reference wardrobe stands its climber, css/wardrobe-ref.css: one of its pixels is wf, the floor line
+    // at its y 335 and the climber at its x 150, unless that would cut off the climber's head)
+    const wf = Math.min(vw / 607, vh / 413),
+      fx = vw / 2 + (150 - 303.5) * wf,
+      fy = vh / 2 + (335 - 206.5) * wf;
+    top = Math.min(0, Math.max(fy - (CABIN.foot[1] + 4) * k, 30 - HEAD * k));
+    left = Math.min(0, Math.max(vw - w, fx - (CABIN.foot[0] / CABIN.w) * w));
   }
   Object.assign(sc.style, { width: Math.round(w) + "px", top: Math.round(top) + "px", left: Math.round(left) + "px" });
   // (below the painting, where it was raised off the bottom: its own floorboards, carried on down)
@@ -233,12 +225,6 @@ export function takeOff(id) {
   W.try = null;
   fill();
 }
-// try a piece on, or stop trying it: only the picture changes
-export function tryOn(d) {
-  W.try = W.try === d ? null : d;
-  sfx(W.try ? "pick" : "back");
-  fill();
-}
 function save(p) {
   // (the old single list of what's worn, kept for older versions of the game on another device)
   profSave({ ...p, wear: wearDefs(p, myChar()) });
@@ -258,20 +244,10 @@ export function fill() {
   if (!el) return;
   const p = profile(),
     inv = inventory(p),
-    O = outfitsOf(p, inv),
-    n = foundCount(inv),
-    all = PRIZE_ITEMS.length;
+    O = outfitsOf(p, inv);
   el.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === W.tab));
   el.dataset.tab = W.tab;
-  el.querySelector(".cb-who").innerHTML = climbers()
-    .map(c => {
-      const k = (O[c.id] || []).length,
-        me = c.id === myChar();
-      return `<button role="tab" data-who="${c.id}" aria-selected="${c.id === W.who}" aria-label="${esc(c.name)}${me ? ", " + tt("Climbing") : ""}${k ? ", " + tt("{n} worn", { n: k }) : ""}"><img src="${asset(`assets/avatars/${c.id}.png`)}" alt=""><b>${esc(c.name)}</b>${me ? `<em aria-hidden="true"></em>` : ""}</button>`;
-    })
-    .join("");
-  el.querySelector(".cb-prog").innerHTML =
-    `${ICON.hanger}<b aria-hidden="true">${n} / ${all}</b><span class="sr">${tt("{n} of {all} found", { n, all })}</span>`;
+  el.querySelector(".cb-name b").textContent = nameOfChar(W.who);
   // (a piece being tried on, not worn: the cabin says so over the climber)
   const pv = el.querySelector(".wd-prev"),
     trying = W.tab === "coll" && W.try && fits(itemById(W.try), W.who) && !wearDefs(p, W.who).includes(W.try);
@@ -281,9 +257,10 @@ export function fill() {
   const body = el.querySelector(".wd-body");
   if (W.tab === "merge") fillMerge(body, p, inv);
   else fillGrid(body, p, inv, O);
-  el.querySelector(".cb-info").innerHTML = W.tab === "coll" ? infoHtml(p, inv, O) : "";
+  el.querySelector(".cb-info").innerHTML = W.tab === "coll" ? infoHtml(p, inv) : "";
+  el.querySelector(".cb-act").innerHTML = W.tab === "coll" ? actHtml(inv, O) : "";
   el.classList.toggle("picked", W.tab === "coll" && !!W.sel);
   paintFig();
 }
 
-Object.assign(ACT, { fill, paintFig, putOn, takeOff, tryOn });
+Object.assign(ACT, { fill, paintFig, putOn, takeOff });

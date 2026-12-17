@@ -1,0 +1,126 @@
+/* The wardrobe on a phone (data-mode="tall"), the reference's parts stacked: the cabin fills the screen behind, the
+   WARDROBE plaque at the top in the middle, the climber's name plaque under it on the left with the climber standing
+   right of the middle (js/ui/wardrobe-panel.js place), the tabs and the board of tiles four to a row below the room,
+   and at the foot the piece's card with the big red EQUIP beside it, as on the reference. --wf here is one pixel of a
+   312 px wide column (the board's 292 and a margin), so the parts keep the reference's proportions to each other. */
+#wardrobe.cabin[data-mode="tall"] {
+  --wf: min(calc(100vw / 312), 1.6px);
+  --wm: calc((100vw - 292 * var(--wf)) / 2);
+  --wfoot: calc(10 * var(--wf) + env(safe-area-inset-bottom, 0px));
+  background: #2a1610 !important;
+}
+#wardrobe.cabin[data-mode="tall"]::before,
+#wardrobe.cabin[data-mode="tall"] .cb-room::after {
+  display: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-room {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-sign {
+  left: calc(50% - 95 * var(--wf)) !important;
+  top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  width: calc(190 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-name {
+  left: var(--wm) !important;
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 44 * var(--wf)) !important;
+  width: calc(130 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+
+/* (the board: from the room's foot down to the card) */
+#wardrobe.cabin[data-mode="tall"] .cb-board {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  width: calc(292 * var(--wf)) !important;
+  top: calc(var(--room) + 6px) !important;
+  bottom: calc(var(--wfoot) + 66 * var(--wf)) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  display: block !important;
+  overflow: visible !important;
+}
+#wardrobe.cabin[data-mode="tall"] .wd-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(40 * var(--wf)) !important;
+  bottom: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: calc(10 * var(--wf)) calc(6 * var(--wf)) calc(8 * var(--wf)) calc(11 * var(--wf)) !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(30, 14, 6, 0.45));
+}
+#wardrobe.cabin[data-mode="tall"][data-tab="merge"] .wd-body {
+  overflow-y: auto !important;
+}
+
+/* (the card and EQUIP side by side at the foot) */
+#wardrobe.cabin[data-mode="tall"] .cb-info {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: var(--wfoot) !important;
+  width: calc(176 * var(--wf)) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-card {
+  min-height: calc(58 * var(--wf));
+  padding: calc(5 * var(--wf)) calc(8 * var(--wf)) calc(6 * var(--wf)) calc(10 * var(--wf)) !important;
+  gap: calc(8 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-pic {
+  width: calc(36 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+  min-width: 30px;
+  min-height: 30px;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info h3 {
+  font-size: 14px !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info p {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act {
+  left: auto;
+  right: var(--wm);
+  top: auto;
+  bottom: var(--wfoot);
+  width: calc(108 * var(--wf));
+  height: calc(58 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act .cb-btn {
+  gap: calc(8 * var(--wf));
+  font-size: 18px !important;
+}
+#wardrobe.cabin[data-mode="tall"][data-tab="merge"] .cb-board {
+  bottom: var(--wfoot) !important;
+}

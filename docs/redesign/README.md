@@ -179,6 +179,16 @@ Each screen is redone against the reference picture side by side (`docs/redesign
   MOUNTAIN. The route numbers (seconds, hooks, questions) and the stop pager are gone from it; the fastest climbs
   stay behind the small link. The map paintings are still the side-on ones: the reference's top-down map with
   separate peaks would be new art for all six maps and their roads (see Art below).
+- **Wardrobe (done, code=235, art=67):** the room is the reference's own cabin (its climber and buttons painted out
+  with PixelLab); a WARDROBE plaque top middle; the climber's name on a plaque with a person mark top left (tap it for
+  the next climber: the portrait column and its arrows are gone); Collection (star) and Merge (puzzle) tabs over a
+  board of cream tiles four to a row, the picked one gold, pieces still to win and the last row's spares empty tiles with
+  a faint mountain; the piece's card bottom left (picture, name, line) and a big red EQUIP bottom right (TAKE OFF when
+  worn, TAKE FROM when another climber wears it, dimmed with nothing to put on). Picking a piece shows it on the climber
+  at once (the TRY ON button is gone; nothing is put on until EQUIP). The shelf marks, the found count, the collection
+  bar, the worn chips and the card's rarity tags are gone, as the reference has none. The plaques, panel, tabs, tiles
+  and red button are cut from the component sheet (`assets/ui/ref`, `art/tools/refslice.py`). Kept: the close X in the
+  corner. Different: the climber is ours, side-on, not the reference's front-facing chibi.
 
 ## Still open for the owner
 
