@@ -13,8 +13,10 @@ export const ART = { themeTok: 0 },
 // the game, not cut from the original. See the pinnacle-map-art skill)
 export const THEMES = {
   canyon: { dir: "assets/themes/canyon/", snow: false, wall: "tile", ink: "#2a0812", dim: 0.92, ownLedge: true },
-  // (Greenvale's rock is one painting of broken granite in its summits' style, mossy low down and snowy high up:
-  // rock-low.png and rock-high.png are the same picture, its ledges moss in one and snow in the other)
+  // (Greenvale, after the owner's reference pictures, 2026-12-17: the rock is one 256 painting of lavender stone columns
+  // with sunlit tops and moss, rock-low.png and rock-high.png the same picture (snow comes from the wintry copy); the
+  // backdrop is one wide 688x384 painting, sky, snowy peaks, waterfall and forest, so a desktop view never shows a
+  // mirrored copy; the ledge is the old one recoloured into the rock's colours)
   green: {
     dir: "assets/themes/green/",
     snow: true,
@@ -335,8 +337,12 @@ function valleyY(h, climb) {
     ab = A ? R0((A.y + A.h) / FX.px) : h,
     V = ART.valley.height,
     foot = ab - 30,
-    span = -TOPY + 80;
-  return R0(Math.min(0, foot - V + (clamp(climb, 0, span) / span) * (V - foot)));
+    span = -TOPY + 80,
+    t = clamp(climb, 0, span) / span;
+  // (a wide, short painting, sky over snowy peaks over the forest: its foot at the meadow at base camp, then it sinks
+  // as the team climbs until only the peaks' tops show at the bottom of the view, the sky colour filling above it)
+  if (ART.valley.width > V) return R0(foot - V + t * V * 0.5);
+  return R0(Math.min(0, foot - V + t * (V - foot)));
 }
 // the scene's depth, as shares of the camera's movement across (ANIMATION_BIBLE.md "Parallax"): the far valley
 // painting slides a quarter as far as the wall, the clouds in front of its peaks a little more, the wall and the
@@ -355,6 +361,12 @@ export function drawValley(g, w, h, climb) {
     y = valleyY(h, climb),
     x0 = R0(parX(PAR.valley) - V.width * 0.6);
   rect(g, 0, 0, w, Math.max(0, y), ART.sky);
+  // (over a wide painting the sky deepens upward in a few stepped bands, as in the painting itself)
+  if (V.width > V.height && y > 0) {
+    const c = (ART.sky.match(/\d+/g) || []).map(Number);
+    for (let i = 1; i <= 5; i++)
+      rect(g, 0, 0, w, Math.max(0, y - i * 22), `rgb(${c.map((v, j) => R0(v * (1 - i * (j === 2 ? 0.03 : 0.06))))})`);
+  }
   if (y + V.height < h) rect(g, 0, y + V.height, w, h - y - V.height, ART.valleyFoot);
   // (as many copies as cover the whole view, however wide: on the big screen the view is far wider than five copies
   // reach once the camera has moved along the upper stages, and an unpainted strip kept every old frame, so the

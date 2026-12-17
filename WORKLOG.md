@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Greenvale's climb in the reference's look: lavender column wall, wide backdrop
+The wall is now the reference picture's cliff (lavender stone columns, sunlit tops, moss), painted from crops of it and
+made seamless; the camp ledge is recoloured to match; the backdrop is one wide painting (sky, snowy peaks, waterfall,
+stone bridge, forest) that no longer shows mirrored copies on desktop. Other maps keep their art. Next (after the Dec 30
+PixelLab reset): climbers turned a little toward the wall, a test clip on Onyx first.
+
 ### 2026-12-17: Flamingo ring and royal cape on the small climbers
 The last two hidden body prizes are drawn on all 253 frames by art/tools/clothes-wear.py from each frame's skeleton:
 a fat pink float round the waist square to the spine (near half in front, far half behind; kept within 17 degrees of

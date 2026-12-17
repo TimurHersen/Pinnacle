@@ -71,6 +71,17 @@ Look at the sheet at full size: seams (straight lines running the whole height o
 script prints it), the climbers readable against the rock, nothing of the old granite left. Show the owner the sheet
 before committing; they judge the look.
 
+## Greenvale after the owner's reference (2026-12-17), and doing it on a small budget
+
+- **Wall from the reference itself:** `create_image_pro` 256x256 (10 gen) with crops of the reference picture's cliff as
+  `reference_images`, then `wallart.py seam ... flash` (Pro Flash, 9 gen at 256). A leftover patch of sky on an edge:
+  repaint just that with a 96 px `inpaint_image_pro_flash` crop (5 gen). The game tiles a 256 painting as well as a 512.
+- **Ledge to match, free:** `python3 -I ledgegrade.py <rock.png> <old ledge.png> <out.png>` recolours an existing ledge
+  into the new rock's colours.
+- **Wide backdrop:** a valley picture wider than tall (688x384, `create_image_pro`, 25 gen) is placed by `valleyY` with
+  its foot at the meadow and sinks by half its height up the climb, the sky colour (its top row) deepening in bands
+  above it. One copy covers a desktop view, so it no longer shows mirrored copies. The tall 384x688 kind still works.
+
 ## The rugged wall (a trial, 2026-12-14)
 
 Over a map's wall, js/scene/rugged-wall.js paints boulders bulging out behind the climbing line from the map's own

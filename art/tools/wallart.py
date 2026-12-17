@@ -4,6 +4,7 @@
 #   python3 wallart.py style  <backdrop.png> x y size <out.png>        crop a rock-only style reference
 #   python3 wallart.py wall   <style.png> <out-prefix> "<rock words>" [seed]   a wall texture (512 style -> 512, 25 gen)
 #   python3 wallart.py seam   <texture.png> <out-prefix> "<rock words>" [seed] make it tile (25 gen)
+#   python3 wallart.py seam   <texture.png> <out-prefix> "<rock words>" [seed] flash   the same for a 256 texture (9 gen)
 #   python3 wallart.py tiled  <texture.png> <out.png>                   2x2 preview with the joins in the middle
 #   python3 wallart.py ledge  <style.png> <out-prefix> "<ledge words>" [seed]  a camp ledge (288 style -> 288, 15 gen)
 #   python3 wallart.py crop   <ledge.png> <out.png>                     cut the ledge to its own height
@@ -42,7 +43,7 @@ elif cmd == "seam":
     # shift by half so the picture's own edges meet in a cross in the middle, blank a wavy band along that cross to
     # one flat rock colour (left visible, the model keeps the straight joins), and have it painted afresh
     src, out, words = sys.argv[2:5]
-    seed = int(sys.argv[5]) if len(sys.argv) > 5 else 8
+    seed = int(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[5].isdigit() else 8
     im = Image.open(src).convert("RGB"); W, H = im.size
     r = ImageChops.offset(im, W // 2, H // 2)
     m = Image.new("L", (W, H), 0); mp = m.load()
@@ -53,9 +54,17 @@ elif cmd == "seam":
             if abs(x - cx) < 30 or abs(y - cy) < 24: mp[x, y] = 255
     mid = sorted(im.getdata(), key=lambda p: sum(p))[len(im.getdata()) // 2]
     r.paste(mid, (0, 0), m)
-    run("inpaint_image", {"description": words + ", continuing smoothly from the rock around, the same light and "
-        "colours, no straight lines, no ledge, no new objects", "image_base64": b64(r), "mask_image_base64": b64(m),
-        "seed": seed, "no_background": False}, out)
+    desc = words + ", continuing smoothly from the rock around, the same light and colours, no straight lines, no ledge, no new objects"
+    if sys.argv[-1] == "flash":
+        # (Pro Flash takes up to 256 a side and returns only the band: it is laid back over the shifted picture)
+        r.save(out + "-in.png")
+        run("inpaint_image_pro_flash", {"description": desc, "image_base64": b64(r),
+            "mask_image_base64": b64(m.convert("RGB")), "seed": seed}, out + "-band")
+        band = Image.open(out + "-band-0.png").convert("RGBA")
+        r.paste(band.convert("RGB"), (0, 0), m); r.save(out + "-0.png"); print("saved", out + "-0.png")
+    else:
+        run("inpaint_image", {"description": desc, "image_base64": b64(r), "mask_image_base64": b64(m),
+            "seed": seed, "no_background": False}, out)
 elif cmd == "tiled":
     a = Image.open(sys.argv[2]).convert("RGB"); W, H = a.size
     t = Image.new("RGB", (W * 2, H * 2))

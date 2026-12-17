@@ -93,10 +93,11 @@ function summitCard(t) {
   g.fillStyle = sky;
   g.fillRect(0, 0, W, H);
   if (ART.valley) {
+    // (the painting's foot, as wide as it fits: a wide, short backdrop is cut to the card's shape from its middle)
     const V = ART.valley,
-      sw = V.width,
-      sh = Math.round((sw * (H - 150)) / W);
-    g.drawImage(V, 0, V.height - sh, sw, sh, 0, 150, W, H - 150);
+      sh = Math.min(V.height, Math.round((V.width * (H - 150)) / W)),
+      sw = Math.round((sh * W) / (H - 150));
+    g.drawImage(V, (V.width - sw) >> 1, V.height - sh, sw, sh, 0, 150, W, H - 150);
   }
   // the top: a snowy peak rising from the bottom of the card, its tip in the middle
   const tipX = W >> 1,
