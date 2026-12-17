@@ -18,6 +18,7 @@ import { fitWorld, mapShape } from "./map-fit.js";
 import { lbFill, weekOf } from "../net/leaderboards.js";
 import { toolPopHtml, toolsHtml, wireToolPop, wireTools } from "./kit.js";
 import { sfx } from "../audio/sfx.js";
+import { goLobby } from "../net/session.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
@@ -171,8 +172,16 @@ export function renderWorld(t) {
       if (!el.querySelector(".wnav"))
         el.insertAdjacentHTML(
           "beforeend",
-          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wnav"></div><div class="wpop" hidden></div>`
+          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wnav"></div><div class="wpop" hidden></div>${TV() ? "" : `<button class="wback" id="mapBack" type="button"><svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h9v3H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z" fill="currentColor"/></svg>${tt("Back")}</button><h2 class="wtitle">${tt("Mountain selection")}</h2>`}`
         );
+      // (the reference's Back: to the title, the team kept under Continue, as the menu's Leave to title)
+      const bk = el.querySelector("#mapBack");
+      if (bk)
+        bk.onclick = e => {
+          e.stopPropagation();
+          sfx("back");
+          goLobby();
+        };
       const im = mapImg(A.src).cloneNode();
       im.alt = `A painted map of ${M.name}: six mountains along one road`;
       const box = document.createElement("div");
@@ -373,7 +382,8 @@ export function popAway() {
 export const popMode = () => (innerWidth >= 900 || innerHeight <= 520 ? "dock" : "sheet");
 function placeSummit(el, W) {
   const mode = popMode(),
-    bar = Math.max(8, $("#bar").getBoundingClientRect().bottom - W.top + 8);
+    // (under the bar where there is one; on the reference's map, with no bar, under the Back and title row)
+    bar = Math.max(innerHeight <= 520 ? 8 : 70, $("#bar").getBoundingClientRect().bottom - W.top + 8);
   el.dataset.mode = mode;
   if (mode === "dock") {
     const w = Math.round(Math.min(innerHeight <= 520 ? 290 : 340, W.width * 0.44));

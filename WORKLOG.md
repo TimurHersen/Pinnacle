@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: mountain selection exactly as the reference** (branch `redesign`, code=234). No bar on the
+  map: Back (to the title) top left, a MOUNTAIN SELECTION plaque top middle, Daily climb, Kit, Climber and a new Menu
+  under Back; the road as gold dots (js/ui/map-road.js roadDots); locks as white padlocks on dark squares; the card is
+  the reference's (plaque, difficulty, height, description, Rewards: three stars, red CHOOSE MOUNTAIN; route numbers
+  and the stop pager gone, Fastest climbs kept as a link). css/map-ref.css. climb-ref.css split (controls file).
+
 - 2026-12-17 **Redesign: the climb exactly as the reference** (branch `redesign`, code=233). Every size (not the big
   screen or a phone controller): no bar or route strip; round portraits in the top corners with the hearts and a
   yellow bar (the round's time left); the height in a dark pill; the question card slim at the bottom, "?" and four

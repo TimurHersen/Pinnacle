@@ -6,7 +6,8 @@ import { LS } from "../core/store.js";
 import { sfx } from "../audio/sfx.js";
 /* ---------- the team's jeep on the map (drawn on js/ui/map-fx.js's canvas, at the painting's pixels) ----------
    The road is the one painted in the picture (js/rules/road.js follows it, from js/data/road-paths.js), so nothing
-   is drawn over it: only the jeep and the dust it throws up. The jeep (assets/maps/jeep.png, made with PixelLab in
+   is drawn over it but the jeep, the dust it throws up and, as on the owner's reference picture (2026-12-17), a line
+   of gold dots along it (roadDots): bright as far as the team has come, paler beyond. The jeep (assets/maps/jeep.png, made with PixelLab in
    the paintings' own high three-quarter view: 8 rows, one per facing, south first and on clockwise; 9 frames each,
    the first parked, the rest a drive cycle) is the team's one "you are here". It rests where the team last was: by
    the camp on a map not climbed yet, then at the foot of the last mountain the team cleared (owner, 2026-12-12). A tap
@@ -191,10 +192,56 @@ function jeep(g, x, y, row, frame, lean, lift) {
 }
 /* draws the jeep for this frame; gives back where it is ({x, y, walking} for the camera), or null while the map is
    locked */
+// the road as gold dots, one every few painting pixels, drawn once a map onto a canvas of its own (each a round dot of
+// five pixels across in a dark rim, with a light pixel on top); the legs the team has driven bright, the rest pale
+const GAP = 12;
+const DOT = [".###.", "#####", "#####", "#####", ".###."];
+function roadDots(road, w, h, upto) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const g = c.getContext("2d");
+  let carry = GAP / 2;
+  road.legs.forEach((L, li) => {
+    const lit = li <= upto,
+      [rim, fill, glint] = lit ? ["#5a3510", "#f2b632", "#ffe9a0"] : ["rgba(70,48,20,.55)", "#d9c08a", "#f4e8c8"];
+    for (let i = 1; i < L.pts.length; i++) {
+      const [ax, ay] = L.pts[i - 1],
+        [bx, by] = L.pts[i],
+        d = Math.hypot(bx - ax, by - ay);
+      let s = carry;
+      while (s <= d) {
+        const x = R(ax + ((bx - ax) * s) / d) - 2,
+          y = R(ay + ((by - ay) * s) / d) - 2;
+        g.fillStyle = rim;
+        DOT.forEach((r, j) => [...r].forEach((ch, k) => ch === "#" && g.fillRect(x + k - 1, y + j, 1, 1)));
+        DOT.forEach((r, j) => [...r].forEach((ch, k) => ch === "#" && g.fillRect(x + k + 1, y + j, 1, 1)));
+        DOT.forEach((r, j) => [...r].forEach((ch, k) => ch === "#" && g.fillRect(x + k, y + j - 1, 1, 1)));
+        DOT.forEach((r, j) => [...r].forEach((ch, k) => ch === "#" && g.fillRect(x + k, y + j + 1, 1, 1)));
+        g.fillStyle = fill;
+        DOT.forEach((r, j) => [...r].forEach((ch, k) => ch === "#" && g.fillRect(x + k, y + j, 1, 1)));
+        g.fillStyle = glint;
+        g.fillRect(x + 1, y + 1, 2, 1);
+        s += GAP;
+      }
+      carry = s - d;
+    }
+  });
+  return c;
+}
 export function roadDraw(g, dt, T, calm) {
   if (!J || !J.P.open) return null;
   const { road } = J,
     D = J.drive;
+  {
+    const upto = J.P.next ? stopIndex(road, J.P.next) : road.order.length - 1,
+      k = J.k + "|" + upto;
+    if (!J.dots || J.dotsK !== k) {
+      J.dots = roadDots(road, g.canvas.width, g.canvas.height, upto);
+      J.dotsK = k;
+    }
+    g.drawImage(J.dots, 0, 0);
+  }
   let x,
     y,
     speed = 0,

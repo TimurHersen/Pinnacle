@@ -170,6 +170,16 @@ Each screen is redone against the reference picture side by side (`docs/redesign
   still shows as a line in the card when it holds you). Sound and fullscreen are in the pause menu's settings.
   On an upright phone the gear runs down the left under my portrait and pause and radio down the right.
 
+- **Mountain selection (done, code=234):** the bar is off the map; Back (to the title, the team kept under Continue)
+  top left and a MOUNTAIN SELECTION plaque top middle; Daily climb, Kit, Climber and Menu (the team menu, which had
+  been in the bar) under Back, as the reference has no place for them; the painted road carries gold dots (bright as
+  far as the team has come, pale beyond); a stop further on is a white padlock on a dark rounded square; the chosen
+  mountain glows gold. The card: the name on a plaque, the difficulty beside a red mountain, the height beside a dark
+  one, the description, "Rewards:" with the three goals' stars (the game has no gems or chests), and a red CHOOSE
+  MOUNTAIN. The route numbers (seconds, hooks, questions) and the stop pager are gone from it; the fastest climbs
+  stay behind the small link. The map paintings are still the side-on ones: the reference's top-down map with
+  separate peaks would be new art for all six maps and their roads (see Art below).
+
 ## Still open for the owner
 
 - Phase 6 (camp poses, partner reactions, rope lean and wind) waits: the owner asked for no animation work yet.

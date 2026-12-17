@@ -7,7 +7,7 @@ import { CHARM_MAPS, campVote, charmOK, chooseDaily, mapsGot } from "../rules/ac
 import { TV } from "./lobby.js";
 import { ICON } from "./icons.js";
 import { portrait } from "./portraits.js";
-import { SIM } from "./menu.js";
+import { SIM, openMenu } from "./menu.js";
 import { leaderOf, lookOf } from "./render.js";
 import { renderWorld } from "./map-panel.js";
 import { profStars, profile } from "../rules/profile.js";
@@ -44,14 +44,15 @@ async function setLook(part, val) {
   }
 }
 
-/* ---------- on the map: the daily climb and the kit, two buttons at the top, each opening a card ---------- */
+/* ---------- on the map: the daily climb and the kit, each opening a card, the climber select and the team menu ---------- */
 export function toolsHtml(t) {
   if (TV()) return "";
   const day = dayOf(),
     done = (t.stats?.daily || {})[day];
   return `<button class="wtool ${S.mapPop === "@daily" ? "on" : ""}" data-k="@daily">${ICON.flag}<span>${tt("Daily climb")}</span>${done ? "" : `<i class="dot"></i>`}</button>
     <button class="wtool ${S.mapPop === "@kit" ? "on" : ""}" data-k="@kit">${ICON.hook}<span>${tt("Kit")}</span></button>
-    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait === "function" ? portrait(lookOf(t, S.uid)) : ""}" alt=""><span>${tt("Climber")}</span></button>`;
+    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait === "function" ? portrait(lookOf(t, S.uid)) : ""}" alt=""><span>${tt("Climber")}</span></button>
+    <button class="wtool" data-k="@menu"><svg class="px" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h7v1H1zM1 3.5h7v1H1zM1 6h7v1H1z" fill="currentColor"/></svg><span>${tt("Menu")}</span></button>`;
 }
 export function wireTools(el) {
   el.querySelectorAll(".wtool").forEach(
@@ -59,6 +60,11 @@ export function wireTools(el) {
       (b.onclick = e => {
         e.stopPropagation();
         sfx("pop");
+        // (the team's menu: the bar that held it is off the map, as on the owner's reference)
+        if (b.dataset.k === "@menu") {
+          openMenu();
+          return;
+        }
         if (b.dataset.k === "@char") {
           S.charOpen = true;
           CS.view = null;
