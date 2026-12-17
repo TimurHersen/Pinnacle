@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: No moss hats on the climb (code=245)
+The rugged wall's front plants (js/scene/rugged-front.js) sit where the climbers touch the rock; a moss cushion that
+landed on Onyx's head read as a green hat. Each rig's last drawn frame now keeps its head box (the top two fifths of the
+figure, `lastDraw.head` in js/scene/rig-draw.js) and a front plant over either head is skipped; hands and boots keep
+theirs.
+
 ### 2026-12-17: The map's mountain card, tidied (code=244)
 The docked mountain card (Phase 4) already matches the reference; the screen sweep missed it because the card opens
 only once the jeep has parked (tools/qa/screens.js now waits). Fixed: the locked mountains under the docked card

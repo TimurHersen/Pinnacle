@@ -131,6 +131,7 @@ function spot(s, kind, wy) {
 /* draws the spots in view (world rows vy0 to vy1, the screen offset ox, oy) */
 export function drawWallFront(g, ox, oy, vy0, vy1) {
   if (!RUG.on || !FX.wallTile || !ART.zones) return;
+  const heads = [FX.A?.me, FX.A?.mate].map(r => r?.lastDraw?.head).filter(Boolean);
   for (let s = Math.floor((vy0 - 40) / STEP); s <= Math.floor((vy1 + 40) / STEP); s++) {
     if (hash(s, 600) > 0.62) continue;
     const wy = s * STEP + R0(hash(s, 602) * (STEP - 20)),
@@ -140,6 +141,10 @@ export function drawWallFront(g, ox, oy, vy0, vy1) {
       S = spot(s, kind, wy),
       // (where it sits: a stone just outside the line, the rest on it, a vine from a crack just inside)
       dx = kind === "stone" ? -1 : kind === "vine" ? -3 : R0((hash(s, 603) - 0.5) * 4);
-    g.drawImage(S.c, rockEdge(wy) + dx - S.ax + ox, wy - S.ay + oy);
+    const x = rockEdge(wy) + dx - S.ax,
+      y = wy - S.ay;
+    // (none over a climber's head, where a cushion of moss reads as a hat; hands and boots keep theirs)
+    if (heads.some(([x0, y0, x1, y1]) => x < x1 && x + S.c.width > x0 && y < y1 && y + S.c.height > y0)) continue;
+    g.drawImage(S.c, x + ox, y + oy);
   }
 }

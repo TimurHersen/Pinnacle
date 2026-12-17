@@ -209,6 +209,9 @@ export function blit(g, img, px, py, kind, ox, oy) {
   }
   for (const q of ["cx", "fx"]) cur[q] += ex;
   for (const q of ["cy", "fy"]) cur[q] += ey;
+  // (the head, as the top two fifths of the figure: the wall's front plants keep off it, js/scene/rugged-front.js)
+  const b = boxOf(img);
+  cur.head = [wx + ex + b.x0, wy + ey + b.y0, wx + ex + b.x1, wy + ey + b.y0 + (b.y1 - b.y0) * 0.4];
   this.lastDraw = cur;
   this.at = [px + ex, py + ey];
   if (FX.dry) return;
