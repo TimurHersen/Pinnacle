@@ -140,3 +140,19 @@ the status row sits under the bar, not in its line, so it moves when a question 
   names the camp and its height, and the route keeps its room. The camp card itself stays down the right.
 - Dialogs: every title dialog (New expedition, Join, Big screen, How to play, Get the app, Settings), the team menu
   and the wardrobe checked at three sizes with tools/qa/screens.js; they sit in one place and read cleanly.
+- Unused art and styles (survey only, nothing removed): of the pictures under `assets/ui`, only `frame-gold.png`,
+  `kit4/btn-grey-down.png` and `kit4/specks.png` are referenced nowhere (under 1 KB together; the `gear-*.png` icons
+  are built by name in js/ui/panels.js). The bigger saving is in the styles: the climb and the windows are styled in
+  layers (kit, kit3, wood-ui, climb-*, then kit4, climb-dock, climb-status overriding them), and folding those into
+  one set per screen would remove most of the `!important` marks. That is a refactor that changes no look, best done
+  after the owner has approved the phases, one screen at a time with before/after pictures.
+
+## Still open for the owner
+
+- Approve Phases 3, 4 and 5 (and the polish above) for `main`; each section above has its sheet.
+- Phase 6 (camp poses, partner reactions, rope lean and wind) waits: the owner asked for no animation work yet.
+- The gear as a chip at the climb's bottom left, as in the reference, or kept in the card (as now)?
+- Phones keep the Menu button in the bar instead of a pause button in the corner; say if a pause button is wanted
+  there too.
+- Known from Phase 2: right after a fall, at 1280x800, the partner can be just outside the view (the edge tag points
+  to them). That is the camera's work (js/scene/camera.js) and is left for a session on the scene.
