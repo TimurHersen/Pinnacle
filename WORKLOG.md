@@ -12,8 +12,8 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Redesign session** (owner's brief 2026-12-16; taken over 2026-12-16 by cloud session_018rpfmFwqLdqjsfSS4ggaiJ, branch `redesign`, not `main`): the UI kit and the four main screens, phase by
-  phase; plan in `docs/redesign/README.md` on that branch. Files: css/, js/ui/, assets/ui/, index.html. Please hold other UI and css work.
+- **Redesign session** (owner's brief 2026-12-16; cloud session_018rpfmFwqLdqjsfSS4ggaiJ, merged and now on `main`):
+  the UI kit and the screens to the reference pictures; plan in `docs/redesign/README.md`. Files: css/, js/ui/, assets/ui/, index.html. Please hold other UI and css work.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
 - **Art session** (session_018rpfmEX5HfmNYP77j3hC6K): PixelLab art (owner's requests, per-map art sets) under
@@ -88,6 +88,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-17: Camp wears the climb's top corners
+At camp the older top bar (name tags, route strip, MENU) showed while the climb has round portraits with hearts in
+the corners and pause/radio buttons. The same corner HUD and buttons now show at camp (css/climb-ref.css,
+climb-ref-controls.css, climb-status.css: `.ph-camp` added to those rules), the card without its peak as during a
+question. On a wide screen the pause and radio buttons sit at the card column's left foot and the column starts
+under my partner's portrait, its card scrolling on a short screen; on a sideways phone the card starts under mine.
 
 ### 2026-12-17: Map windows: tabs, the day, the Turkish title and date
 The mountain card's Fastest/Week tabs had their words on the bottom rim; they now use the kit's tab pieces, padded

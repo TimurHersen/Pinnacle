@@ -19,16 +19,16 @@
 }
 /* (the bar's own pieces go: the team name and code, the menu, sound and fullscreen (all in the pause menu); the
    radio button stays, moved beside the pause button) */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .bar {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .bar {
   background: none !important;
   box-shadow: none !important;
   border: 0 !important;
   pointer-events: none;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .bar > :not(#radioBtn) {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .bar > :not(#radioBtn) {
   display: none !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #radioBtn {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) #radioBtn {
   position: fixed;
   right: calc(14 * var(--cf) + 56 * var(--cf));
   bottom: calc(10 * var(--cf));
@@ -47,7 +47,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   color: #f4ead2 !important;
   pointer-events: auto;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #radioBtn svg {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) #radioBtn svg {
   width: 46%;
   height: 46%;
 }
@@ -56,7 +56,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 
 /* ---------- the climbers, top corners ---------- */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .hud {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .hud {
   display: block !important;
   position: fixed !important;
   inset: 0 0 auto 0 !important;
@@ -66,13 +66,13 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   box-shadow: none !important;
   border: 0 !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-route {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-route {
   display: none !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-team {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-team {
   display: contents;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p {
   position: fixed !important;
   top: calc(9 * var(--cf));
   display: flex !important;
@@ -86,14 +86,14 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   box-shadow: none !important;
   animation: none;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.me {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.me {
   left: calc(14 * var(--cf));
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.mate {
   right: calc(10 * var(--cf));
   flex-direction: row-reverse;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p .port {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p .port {
   flex: none;
   width: calc(60 * var(--cf)) !important;
   height: calc(60 * var(--cf)) !important;
@@ -107,10 +107,10 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
     0 0 0 calc(5.5 * var(--cf)) #1d2236,
     0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .port {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.mate .port {
   background: radial-gradient(circle at 50% 40%, #9cc4ee, #3d6fb5);
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-id {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-id {
   display: grid !important;
   gap: calc(5 * var(--cf));
   margin: calc(8 * var(--cf)) 0 0 !important;
@@ -119,25 +119,25 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   border: 0 !important;
   box-shadow: none !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-id > b,
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-st {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-id > b,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-st {
   display: none !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-life {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-life {
   display: flex !important;
   gap: calc(1.5 * var(--cf));
   margin: 0 !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-life {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.mate .ch-life {
   justify-content: flex-end;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-life i {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-life i {
   width: calc(17 * var(--cf)) !important;
   height: calc(15 * var(--cf)) !important;
   margin: 0 !important;
   filter: drop-shadow(0 calc(1 * var(--cf)) 0 rgba(10, 14, 30, 0.45));
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-time {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-time {
   display: block;
   position: relative;
   width: calc(76 * var(--cf));
@@ -150,10 +150,10 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
     0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(10, 14, 30, 0.35);
   overflow: hidden;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-time {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.mate .ch-time {
   margin: 0 calc(3 * var(--cf)) 0 auto;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-time i {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-time i {
   position: absolute;
   inset: 0 auto 0 0;
   width: 100%;
@@ -162,7 +162,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   box-shadow: inset 0 calc(-1.5 * var(--cf)) 0 rgba(150, 80, 10, 0.35);
   transition: width 0.25s linear;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-time i {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.mate .ch-time i {
   inset: 0 0 0 auto;
 }
 body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) .ch-time i {
@@ -171,21 +171,25 @@ body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) .ch-time i {
 }
 /* (how the answer stands, on the portrait's ring: gold blinking for the one the round waits on, green once locked
    in or right, red when wrong) */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p:is(.st-locked, .st-right) .port {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2)
+  .ch-p:is(.st-locked, .st-right)
+  .port {
   box-shadow:
     0 0 0 calc(1.5 * var(--cf)) #1d2236,
     0 0 0 calc(4 * var(--cf)) #7fd06a,
     0 0 0 calc(5.5 * var(--cf)) #1d2236,
     0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p:is(.st-wrong, .st-none) .port {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2)
+  .ch-p:is(.st-wrong, .st-none)
+  .port {
   box-shadow:
     0 0 0 calc(1.5 * var(--cf)) #1d2236,
     0 0 0 calc(4 * var(--cf)) #e0533f,
     0 0 0 calc(5.5 * var(--cf)) #1d2236,
     0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.waited .port {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-p.waited .port {
   animation: cr-wait 1.6s steps(1) infinite;
 }
 @keyframes cr-wait {
@@ -199,7 +203,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 
 /* ---------- the height, top middle: a dark pill, the mountain in a cream badge at its left ---------- */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-plate {
   position: fixed !important;
   top: calc(12 * var(--cf));
   left: calc(268 * var(--cf));
@@ -217,13 +221,13 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
     inset 0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(255, 255, 255, 0.12),
     0 calc(2 * var(--cf)) 0 rgba(10, 14, 30, 0.4) !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate > b {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-plate > b {
   display: none !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate small {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-plate small {
   display: contents !important;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate .px {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-plate .px {
   position: absolute;
   left: calc(-6 * var(--cf));
   top: 50%;
@@ -235,7 +239,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   background: #fbf3e0;
   box-shadow: inset 0 0 0 calc(2 * var(--cf)) #1d2236;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-alt {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) .ch-alt {
   color: #fff;
   font: 800 max(14px, calc(17 * var(--cf))) / 1 var(--wk-font);
   letter-spacing: 0;
@@ -270,7 +274,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
 }
 /* (no peak over the card: the reference's card is plain) */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2::before {
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp):has(#main.game2) #main.game2::before {
   display: none !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #qgrab,
