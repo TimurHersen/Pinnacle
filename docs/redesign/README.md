@@ -13,6 +13,13 @@ is the primary target, `01-component-sheet.png` the kit's parts, the rest suppor
 - The four climbers stay as they are.
 - Work lands on the `redesign` branch and merges to `main` one approved phase at a time.
 
+## Decisions (owner, 2026-12-17)
+
+- Engine: Pinnacle stays on its own JavaScript and Canvas code; no move to Godot or Phaser, no Godot spike. The
+  evaluation: https://claude.ai/artifact/JdcL1rdsw6VMfhwqnKsJnH
+- Characters: the compact blue explorer (about 2.7 heads, 56-58 px) is approved as a design
+  (`characters/`, https://claude.ai/artifact/CyUd9MQjXB7FLk6NreQZuj). The other climbers wait; no animation yet.
+
 ## Phase 2: foundation (done, waiting for the owner's approval)
 
 Done (2026-12-16, code=224, art=65):

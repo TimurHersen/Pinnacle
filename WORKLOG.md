@@ -89,6 +89,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Engine decision: stay on the current JavaScript and Canvas code** (owner; no Godot or Phaser, no spike).
+  Recorded in `docs/redesign/README.md`. The redesign continues: Phase 2 (foundation and climbing layout) is put to the
+  owner for approval with `docs/redesign/kit-sheet.png` and `climb-prototype.png`; on approval it merges to `main`.
 - 2026-12-17 **Blue explorer design approved by the owner** (branch `redesign`, no game change). The side,
   three-quarter and mirrored faces got the front's friendlier eyes and smile (`*-touched.png` in
   `docs/redesign/characters/blue-rotations/`). The other climbers, the red explorer included, wait: only the blue one
