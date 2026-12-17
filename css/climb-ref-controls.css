@@ -151,6 +151,8 @@ body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2.open {
   max-height: 52vh;
   overflow: auto;
   margin: 0 !important;
+  /* (room inside the clean kit's 16px rim; the 34px of css/kit3.css was for the older, deeper wooden frame) */
+  padding: 20px 20px 18px !important;
   transform: translateX(-50%) !important;
 }
 /* (on a phone the radio's quick calls are one row that scrolls sideways, css/menu-phone.css: its right end fades

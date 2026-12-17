@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The rope radio window without the empty band
+The radio window during a question kept css/kit3.css's 34px window padding, made for the older, deeper wooden
+frame, so an empty band sat above its heading. It now has room for the clean kit's 16px rim only (20px), and on a
+sideways phone covers less of the climb (css/climb-ref-controls.css).
+
 ### 2026-12-17: The radio's quick calls fade at the edge on a phone
 On a phone the rope radio's quick calls are one sideways-scrolling row, and the card's edge cut a call in half
 ("Clip…"), which read as broken. The row's right end now fades, and the last call can scroll clear of the fade
