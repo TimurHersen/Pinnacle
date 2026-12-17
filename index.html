@@ -32,7 +32,7 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=227";
+window.V="code=228";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
 window.AV="art=65";
@@ -49,7 +49,7 @@ window.AV="art=65";
   const C=CanvasRenderingContext2D.prototype,d=C.drawImage;
   C.drawImage=function(im){if(im instanceof HTMLImageElement&&im.complete&&!im.naturalWidth)return;return d.apply(this,arguments);};})();
 // the stylesheets, in order (later ones build on earlier ones): see css/ and CLAUDE.md
-for(const c of ["tokens","components","base","panels","reveal-camp","overlays","phone","climb","camp-radio","map","menu-phone","title","touch","tv","maps","map-full","map-cards","select","profile","title-look","sheets","postcard","postcard-map","postcard-phone","altimeter","motion","motion-quiz","bigscreen","reward","wardrobe","wardrobe-grid","wardrobe-card","wardrobe-layout","wardrobe-merge","additions","feedback","map-stops","summit-card","controls","wood-ui","kit3","wood-ui-screens","kit3-title","wood-ui-map","wood-ui-summit","wood-ui-daily","kit3-map","wood-ui-profile","wood-ui-wardrobe","wood-ui-wardrobe-phone","kit3-screens","climb-hud","climb-panel","climb-card","climb-feedback","climb-camp","climb-summit","climb-prize","climb-paper","climb-paper-text","summit-banner","wood-ui-climb","kit3-climb","climb-dock","kit4","title-menu","wardrobe-kit4","map-card-dock"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
+for(const c of ["tokens","components","base","panels","reveal-camp","overlays","phone","climb","camp-radio","map","menu-phone","title","touch","tv","maps","map-full","map-cards","select","profile","title-look","sheets","postcard","postcard-map","postcard-phone","altimeter","motion","motion-quiz","bigscreen","reward","wardrobe","wardrobe-grid","wardrobe-card","wardrobe-layout","wardrobe-merge","additions","feedback","map-stops","summit-card","controls","wood-ui","kit3","wood-ui-screens","kit3-title","wood-ui-map","wood-ui-summit","wood-ui-daily","kit3-map","wood-ui-profile","wood-ui-wardrobe","wood-ui-wardrobe-phone","kit3-screens","climb-hud","climb-panel","climb-card","climb-feedback","climb-camp","climb-summit","climb-prize","climb-paper","climb-paper-text","summit-banner","wood-ui-climb","kit3-climb","climb-dock","kit4","title-menu","wardrobe-kit4","map-card-dock","climb-status"])document.write('<link rel="stylesheet" href="css/'+c+'.css?'+V+'">');
 </script>
 <style>
 /* the loading screen: up before anything else is in (so its few styles live here), gone once the first picture
@@ -84,6 +84,7 @@ img.broken{visibility:hidden}
 </header>
 <main id="main" class="lobby"></main>
 <div class="hud" id="hud" hidden></div>
+<button class="pausebtn" id="pauseBtn" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg></button>
 <div class="rbubble" id="rbubble" hidden></div>
 <div class="conn" id="conn" role="status" hidden>Reconnecting…</div>
 <div class="overlay" id="menu" hidden></div>

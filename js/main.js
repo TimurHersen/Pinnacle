@@ -22,6 +22,8 @@ for (const [sel, attr, en] of [
   ["#radioBtn", "title", "Rope radio"],
   ["#radioBtn", "aria-label", "Rope radio"],
   ["#homeBtn", null, "Menu"],
+  ["#pauseBtn", "title", "Menu"],
+  ["#pauseBtn", "aria-label", "Menu"],
   ["#acctBtn", "title", "Account"],
   ["#acctBtn", "aria-label", "Sign in to save your progress"],
   ["#acctBub", null, "Sign in to save progress"],
@@ -39,6 +41,9 @@ for (const [sel, attr, en] of [
 }
 $("#homeBtn").onclick = () => (S.team ? openMenu() : goLobby()); // (in a climb: the menu, with the way out in it)
 $("#radioBtn").onclick = () => toggleRadio();
+// (the pause button at the climb's corner, after the owner's reference: it opens the same menu; the clock keeps
+// running, as the owner decided 2026-12-16, since a shared pause would be a new rule)
+$("#pauseBtn").onclick = () => S.team && openMenu();
 {
   const fs = $("#fsBtn"),
     root = document.documentElement; // real fullscreen where the browser allows it

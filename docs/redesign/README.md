@@ -98,3 +98,29 @@ the status row sits under the bar, not in its line, so it moves when a question 
   maps at desktop and phone size: done, next and locked cards all show, the selected glow is on the right peak, and
   the peak is in view beside the dock or above the sheet on every map; `tools/qa/mapnav.js` still pages level; the
   map's tool cards (Kit, Daily climb) are unchanged; no page errors. The sheet: `phase4-map.png`.
+
+## Phase 5: climbing (done 2026-12-17, waiting for the owner's approval, code=228)
+
+- Status, after the reference: each climber is a round portrait in a cream ring with a short nameplate holding the
+  name and the hearts (the team's hooks); mine at the left, my partner's mirrored at the right. How the answer stands
+  hangs under the plate; the one the round waits on has a ring that blinks gold. The level tag is an altitude badge:
+  the height large, the stage and mountain under it (`css/climb-status.css`, loaded last).
+- Pause: a square button in the climb's bottom right corner on a computer opens the menu (`#pauseBtn`, js/main.js);
+  the clock keeps running, as decided on 2026-12-16. The bar's Menu button goes while it is there. Phones keep the
+  Menu button in the bar: the upright card spans the width and there is no free corner for it.
+- The question card on a computer is a little tighter (padding, answer height), leaving the gear and Lock in where
+  they were. Measured with `tools/qa/climbshot.js`, which now fixes its random seed (`RSEED`) so runs compare:
+
+| | before | after |
+|---|---|---|
+| desktop 1440x900, question | 68% | 71% (target 70%) |
+| upright phone, question | 51% | 52% (target 45%) |
+| sideways phone | 35% | 35% |
+| result: desktop / 1280x720 / 1024x768 | | 65% / 56% / 51% |
+
+- Checked: two climbers played from pitch 6 to the summit (tools/qa/play.js, seed 3, desktop) and six rounds to camp
+  on a phone, no page errors; the only flags are the ones the live game shows too (the summit's camera pan, the camp's
+  kneel). The pause button is on top, opens the menu and closes again during a question. The sheet: `phase5-climb.png`
+  (the two desktop pictures happen to show different questions).
+- Left as it is, for the owner to decide: the gear stays in the card beside Lock in rather than a chip at the
+  bottom left as in the reference, since it is used while answering; camp keeps its card down the right.

@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phase 5: climbing status and pause** (branch `redesign`, code=228, waiting for approval).
+  Round portraits with nameplates and hearts (partner mirrored), an altitude badge, a pause button in the corner on a
+  computer that opens the menu (clock keeps running), a tighter card: desktop 71% open (target 70%). New
+  css/climb-status.css; climbshot.js has a fixed seed; sheet docs/redesign/phase5-climb.png.
 - 2026-12-17 **Redesign Phase 4: mountain selection** (branch `redesign`, code=227, waiting for approval). The
   mountain's card is docked down the right on a computer and is a sheet along the foot on an upright phone; the map
   slides so the mountain stays in view beside or above it. New markers: padlock badges for stops further on, a gold

@@ -23,6 +23,12 @@ fs.mkdirSync(OUT, { recursive: true });
   for (const [name, [w, h]] of Object.entries(SIZES)) {
     const p = await b.newPage({ viewport: { width: Math.max(w + 40, 1200), height: Math.max(h + 200, 900) } });
     p.on("pageerror", e => errs.push(name + ": " + e.message));
+    // (the same questions every run, so a layout change can be measured like for like; RSEED=0 for truly random)
+    if (process.env.RSEED !== "0")
+      await p.addInitScript(seed => {
+        let a = seed >>> 0;
+        Math.random = () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296);
+      }, +(process.env.RSEED || 7));
     await p.goto(`http://127.0.0.1:${port}/test.html?` + Date.now());
     await p.waitForTimeout(6000);
     await p.click('[data-view="p1"]');
