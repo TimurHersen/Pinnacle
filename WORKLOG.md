@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Crisp frames on iPhones and Safari
+The owner's iPhone showed every kit frame (title buttons, lobby windows, the map's plate and arrows) smeared and
+blurry: Safari smooths CSS border-images whatever image-rendering says (WebKit bug 169440), and the kit's pictures are
+tiny. js/ui/frames-apple.js, on Apple's browsers only (?frames=apple anywhere), redraws each frame picture 8x with
+hard pixels and moves the nine-slice cut half a pixel inward on stretched sides; checked identical in Chrome and crisp
+under forced smoothing and in WebKitGTK. Open: on the home-screen app the screens stop short of the bottom and the
+cream page shows in a strip (iOS standalone; not reproducible here).
+
 ### 2026-12-17: Greenvale's climb in the reference's look: lavender column wall, wide backdrop
 The wall is now the reference picture's cliff (lavender stone columns, sunlit tops, moss), painted from crops of it and
 made seamless; the camp ledge is recoloured to match; the backdrop is one wide painting (sky, snowy peaks, waterfall,
