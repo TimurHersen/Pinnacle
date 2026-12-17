@@ -1,0 +1,86 @@
+/* The climber select in the reference look (2026-12-17, the owner: the older screens should be as clear as the title):
+   the heading on a cream plaque in the display letters, the climbers' cards as the wardrobe's tiles (the picked one
+   gold), and the Wardrobe and Let's climb buttons big enough to read at a glance. The materials are the clean pieces
+   of art/tools/refkit.py (css/ref-kit.css, css/kit4.css). Loaded last, so it wins over select, wood-ui-screens. */
+#charPick .gs-eyebrow {
+  padding: 8px 22px 11px;
+  border: 0 solid transparent;
+  border-image: var(--wr-plaque);
+  color: var(--pn-ink) !important;
+  font: 800 clamp(16px, 2.4vh, 22px) / 1 var(--wk-display) !important;
+  letter-spacing: var(--pn-track-display) !important;
+  text-shadow: none !important;
+  white-space: nowrap;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35));
+}
+#charPick .cs-roster {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 112px));
+  justify-content: center;
+  gap: 14px;
+}
+#charPick .cs-tile {
+  padding: 10px 6px 12px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: var(--wki-slot);
+  background: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+#charPick .cs-tile.on {
+  border-image: var(--wki-slot-on);
+  box-shadow: none;
+}
+#charPick .cs-face {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
+}
+#charPick .cs-tile b {
+  font: 800 15px/1 var(--wk-display) !important;
+  letter-spacing: var(--pn-track-display);
+}
+#charPick .cs-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+#charPick .cs-btns .btn {
+  min-height: 54px;
+  padding: 6px 28px 10px !important;
+  margin: 0 !important;
+  font: 800 clamp(17px, 2.4vh, 22px) / 1 var(--wk-display) !important;
+  letter-spacing: var(--pn-track-display) !important;
+  text-transform: uppercase !important;
+  image-rendering: pixelated;
+}
+#charPick .cs-btns .btn.rope {
+  flex: 0 1 260px;
+  width: auto;
+}
+#charPick .cs-arrow {
+  width: 52px;
+  height: 52px;
+  font-size: 20px !important;
+  image-rendering: pixelated;
+}
+
+/* (a sideways phone: the cards and buttons smaller, so the name, its badge and the cards don't crowd) */
+@media (max-height: 500px) {
+  #charPick .cs-face {
+    width: 52px;
+    height: 52px;
+  }
+  #charPick .cs-tile {
+    padding: 7px 5px 9px;
+  }
+  #charPick .cs-roster {
+    margin-top: 18px;
+  }
+  #charPick .cs-btns .btn {
+    min-height: 44px;
+  }
+}

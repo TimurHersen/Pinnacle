@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The older screens in the clean kit; five body prizes hidden (code=242, art=73)
+css/kit4.css now points the windows, buttons (cream, red, green, gold, wood, grey, with pressed states), cards, slots
+and tabs at art/tools/refkit.py's clean pieces, so Settings, the forms, the team menu, the map's buttons and the
+summit cards match the title. Climber select (css/select-ref.css): the heading on a plaque in the display letters,
+the climbers' cards as tiles, bigger Wardrobe and Let's climb. The slippers, flamingo ring, disco backpack, golden
+puffer and royal cape are `soon` (owner: hidden until drawn on the small climbers); `drawPrize` no longer breaks when
+a rarity holds nothing a climber can wear (Onyx has no epic piece now).
+
 ### 2026-12-17: Crisp buttons, panels and tiles (code=240, art=72)
 The owner found the title menu "tacky": it matched the reference but looked low quality. The reference look's materials
 (assets/ui/ref) had been cut out of the reference picture itself, which is soft and colour-reduced, and the button

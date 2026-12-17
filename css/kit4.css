@@ -2,7 +2,10 @@
    parchment, round gold studs at the corners, in place of kit3's wooden beams and leafy corners. The pictures come
    from art/tools/uikit4.py (assets/ui/kit4) and keep each kit3 piece's size and nine-slice cut, so this file only
    points the kit's material names at them and sets the type from css/tokens.css; nothing that places a box moves.
-   Loaded last, so its names win over kit3.css. */
+   Loaded last, so its names win over kit3.css.
+   Since 2026-12-17 the windows, buttons, cards, slots and tabs point at the clean pieces of art/tools/refkit.py
+   (assets/ui/ref), the same as the title, wardrobe and map, so the older screens match them; each art pixel is two
+   screen pixels. */
 :root {
   --wk-font: var(--pn-body);
   --wk-display: var(--pn-display);
@@ -11,31 +14,31 @@
   --wk-muted: var(--pn-ink-soft);
   --wk-paper: var(--pn-parch);
   --wk-card: var(--pn-parch-light);
-  --wki-frame: url("../assets/ui/kit4/frame.png") 14 fill / 28px round;
+  --wki-frame: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
   /* (no leaves or flowers on the slim kit: the decorated windows use the plain frame) */
-  --wk-deco: url("../assets/ui/kit4/frame.png") 14 fill / 28px round;
-  --wki-flowers: url("../assets/ui/kit4/frame.png") 14 fill / 28px round;
-  --wki-plaque: url("../assets/ui/kit4/btn-cream.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-plaque-down: url("../assets/ui/kit4/btn-cream-down.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-red: url("../assets/ui/kit4/btn-red.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-red-down: url("../assets/ui/kit4/btn-red-down.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-green: url("../assets/ui/kit4/btn-green.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-green-down: url("../assets/ui/kit4/btn-green-down.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-wood: url("../assets/ui/kit4/btn-wood.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-wood-down: url("../assets/ui/kit4/btn-wood-down.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-gold: url("../assets/ui/kit4/btn-gold.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-gold-down: url("../assets/ui/kit4/btn-gold-down.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-grey: url("../assets/ui/kit4/btn-grey.png") 5 6 7 6 fill / 10px 12px 14px 12px round;
-  --wki-slot: url("../assets/ui/kit4/slot.png") 5 fill / 10px round;
-  --wki-slot-on: url("../assets/ui/kit4/slot-sel.png") 5 fill / 10px round;
+  --wk-deco: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  --wki-flowers: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  --wki-plaque: url("../assets/ui/ref/btn-cream.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-plaque-down: url("../assets/ui/ref/btn-cream-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-red: url("../assets/ui/ref/btn-red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-red-down: url("../assets/ui/ref/btn-red-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-green: url("../assets/ui/ref/btn-green.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-green-down: url("../assets/ui/ref/btn-green-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-wood: url("../assets/ui/ref/btn-wood.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-wood-down: url("../assets/ui/ref/btn-wood-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-gold: url("../assets/ui/ref/btn-gold.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-gold-down: url("../assets/ui/ref/btn-gold-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-grey: url("../assets/ui/ref/btn-grey.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-slot: url("../assets/ui/ref/tile.png") 5 5 6 fill / 10px 10px 12px stretch;
+  --wki-slot-on: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / 10px 10px 12px stretch;
   --wki-slot-worn: url("../assets/ui/kit4/slot-on.png") 5 fill / 10px round;
   --wki-slot-gold: url("../assets/ui/kit4/slot-gold.png") 5 fill / 10px round;
-  --wki-cardb: url("../assets/ui/kit4/card.png") 4 fill / 8px round;
+  --wki-cardb: url("../assets/ui/ref/card.png") 4 fill / 8px stretch;
   --wki-card-dark: url("../assets/ui/kit4/card-dark.png") 4 fill / 8px round;
   --wki-track: url("../assets/ui/kit4/bar-track.png") 3 fill / 6px round;
   --wki-fill: url("../assets/ui/kit4/bar-fill.png") 3 fill / 6px round;
-  --wki-tab: url("../assets/ui/kit4/tab.png") 5 5 3 5 fill / 10px 10px 6px 10px round;
-  --wki-tab-on: url("../assets/ui/kit4/tab-on.png") 5 5 3 5 fill / 10px 10px 6px 10px round;
+  --wki-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / 10px 10px 14px stretch;
+  --wki-tab-on: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / 10px 10px 14px stretch;
   --wki-plank: url("../assets/ui/kit4/plank.png") 6 7 6 7 fill / 12px 14px 12px 14px round;
   --wki-ribbon: url("../assets/ui/kit4/ribbon.png") 4 9 4 9 fill / 8px 18px 8px 18px round;
   --wk-ribbon: var(--wki-ribbon);

@@ -48,7 +48,8 @@ export const ITEMS = [
     desc: "Warm, soft and waddly. Not made for ice.",
     slot: "shoes",
     rarity: "common",
-    soft: true
+    soft: true,
+    soon: true
   },
   { id: "disguise", name: "Disguise glasses", desc: "Nobody will ever know it's you.", slot: "face", rarity: "common" },
   {
@@ -66,7 +67,8 @@ export const ITEMS = [
     desc: "A pool float that thinks it's a climber.",
     slot: "waist",
     rarity: "rare",
-    soft: true
+    soft: true,
+    soon: true
   },
   {
     id: "beard",
@@ -82,7 +84,8 @@ export const ITEMS = [
     desc: "Every camp becomes a dance floor.",
     slot: "back",
     rarity: "epic",
-    soft: true
+    soft: true,
+    soon: true
   },
   {
     id: "puffer",
@@ -90,7 +93,8 @@ export const ITEMS = [
     desc: "Shines brighter than the summit sun.",
     slot: "top",
     rarity: "epic",
-    soft: true
+    soft: true,
+    soon: true
   },
   {
     id: "cape",
@@ -98,7 +102,8 @@ export const ITEMS = [
     desc: "For the climber who arrives in style.",
     slot: "back",
     rarity: "epic",
-    soft: true
+    soft: true,
+    soon: true
   },
   { id: "banana", name: "Banana hat", desc: "The rarest peel on the mountain.", slot: "head", rarity: "legendary" },
   // The costume is a hood and a suit drawn as one piece: it takes the head and top slots together.
@@ -131,7 +136,8 @@ export const COMPANIONS = { redcat: "ash" };
 export const fits = (it, climber) => !!it && (!it.pet || COMPANIONS[climber] === it.pet);
 
 // The pieces that can be won now: one marked soon is still being drawn on a climber, so it isn't in the draw or the
-// wardrobe yet (art/tools/clothes.py says which).
+// wardrobe yet (art/tools/clothes-small.py draws them). The slippers, flamingo ring, disco backpack, golden puffer and
+// royal cape wait for the small Onyx and Ember (owner, 2026-12-17: hidden until they show on the climbers).
 export const PRIZE_ITEMS = ITEMS.filter(it => !it.soon);
 
 export const itemById = id => ITEMS.find(it => it.id === id);

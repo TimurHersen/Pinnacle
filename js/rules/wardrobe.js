@@ -54,8 +54,11 @@ export function drawPrize(odds, got, rnd, climber) {
     const fresh = ITEMS.filter(it => it.rarity === r && !have.has(it.id));
     if (fresh.length) return { id: fresh[Math.floor(rnd() * fresh.length)].id, rarity: r };
   }
-  const pool = ITEMS.filter(it => it.rarity === rarity);
-  return { id: pool[Math.floor(rnd() * pool.length)].id, rarity, dup: 1 };
+  // (a duplicate of the drawn rarity, or of the nearest one that has a piece this climber can wear: with pieces still
+  // being drawn, a rarity can hold none for them)
+  const r = tryOrder.find(r => ITEMS.some(it => it.rarity === r)) || rarity,
+    pool = ITEMS.filter(it => it.rarity === r);
+  return { id: pool[Math.floor(rnd() * pool.length)].id, rarity: r, dup: 1 };
 }
 
 // The prizes of a summit for every member: { uid: {id, rarity, dup?} }. members: { uid: {got: [ids]} }.

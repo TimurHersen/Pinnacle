@@ -20,6 +20,10 @@ RED = dict(hi=(244, 110, 92), fill=(214, 38, 44), sh=(166, 20, 30))
 GOLDFILL = dict(hi=(255, 236, 150), fill=(250, 196, 66), sh=(226, 156, 34))
 TAN = dict(hi=(242, 214, 168), fill=(226, 190, 136), sh=(206, 164, 108))
 PALE = dict(hi=(255, 249, 232), fill=(250, 236, 204), sh=(236, 212, 168))
+GREEN = dict(hi=(156, 214, 104), fill=(96, 170, 62), sh=(62, 128, 42))
+WOOD = dict(hi=(192, 136, 82), fill=(156, 100, 54), sh=(120, 74, 38))
+GREY = dict(hi=(214, 210, 202), fill=(184, 180, 172), sh=(150, 146, 140))
+GREYRIM = [(INK, INK), ((206, 202, 196), (128, 124, 118)), ((128, 124, 118), (96, 92, 88))]
 
 
 def piece(w, h, ring, fill, cut=2, lip=0, rivet=None, lipc=None):
@@ -83,12 +87,34 @@ def rim(edge=2):
     return [(INK, INK)] + band + [(GOLD['dk'], GOLD['dd'])]
 
 
+def pressed(make, w, h, lip):
+    # the pressed button: the face without its lip, pushed down by it, so the slice keeps the same size
+    face = make(w, h - lip)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    im.alpha_composite(face, (0, lip))
+    return im
+
+
 def pieces():
     rv = (GOLD['hi'], GOLD['lt'], GOLD['dk'])
     out = {}
     # buttons: slice 6 (7 at the bottom with the lip): css "6 6 8 6"
     out['cream'] = piece(18, 20, rim(2), CREAM, lip=2, rivet=(2, rv))
     out['red'] = piece(18, 20, rim(2), RED, lip=2, rivet=(2, rv))
+    # the older screens' kit (css/kit4.css): the same button in every colour, each with its pressed state
+    # (css "6 6 8 6" up, "8 6 6 6" down), the window (the panel) and the cards
+    for name, fill, ring in (
+        ('cream', CREAM, rim(2)),
+        ('red', RED, rim(2)),
+        ('green', GREEN, rim(2)),
+        ('gold', GOLDFILL, rim(2)),
+        ('wood', WOOD, rim(2)),
+        ('grey', GREY, GREYRIM),
+    ):
+        studs = None if name == 'grey' else (2, rv)
+        out['btn-' + name] = piece(18, 20, ring, fill, lip=2, rivet=studs)
+        out['btn-' + name + '-down'] = pressed(lambda w, h: piece(w, h, ring, fill, rivet=studs), 18, 20, 2)
+    out['card'] = piece(12, 12, [(INK, INK), (GOLD['lt'], GOLD['dk'])], PALE, cut=1)
     # the plaque (names, titles): slice 6
     out['plaque'] = piece(18, 18, rim(2), CREAM, rivet=(2, rv))
     # the big panel: slice 8, a wider rim and bigger studs
