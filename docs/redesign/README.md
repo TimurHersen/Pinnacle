@@ -65,7 +65,7 @@ partner just outside the view at 1280x800 (the edge tag points to them; the old 
 the status row sits under the bar, not in its line, so it moves when a question starts (Phase 4 redoes camp).
 
 
-## Phase 3: title menu and wardrobe (done 2026-12-17, waiting for the owner's approval, code=226)
+## Phase 3: title menu and wardrobe (approved by the owner 2026-12-17, merged into `main`)
 
 - Title: the main paths are full buttons (Continue when the climber has a team, New expedition, Wardrobe, Settings);
   Join team, Big screen, How to play and Get the app share one row of small buttons under them (`.prow`/`.pmini`,
@@ -80,7 +80,7 @@ the status row sits under the bar, not in its line, so it moves when a question 
   (tools/qa/beforeafter.js wardrobe scenes); reduced motion keeps the painting mirrored; no page errors. The sheet:
   `phase3-title-wardrobe.png`.
 
-## Phase 4: mountain selection (done 2026-12-17, waiting for the owner's approval, code=227)
+## Phase 4: mountain selection (approved by the owner 2026-12-17, merged into `main`)
 
 - The mountain's card no longer floats over its peak. On a computer, and on a phone on its side, it is docked down
   the right of the map under the top bar (`placeSummit` and `popMode` in js/ui/map-panel.js); on an upright phone it
@@ -99,7 +99,7 @@ the status row sits under the bar, not in its line, so it moves when a question 
   the peak is in view beside the dock or above the sheet on every map; `tools/qa/mapnav.js` still pages level; the
   map's tool cards (Kit, Daily climb) are unchanged; no page errors. The sheet: `phase4-map.png`.
 
-## Phase 5: climbing (done 2026-12-17, waiting for the owner's approval, code=228)
+## Phase 5: climbing (approved by the owner 2026-12-17, merged into `main`)
 
 - Status, after the reference: each climber is a round portrait in a cream ring with a short nameplate holding the
   name and the hearts (the team's hooks); mine at the left, my partner's mirrored at the right. How the answer stands
@@ -126,7 +126,7 @@ the status row sits under the bar, not in its line, so it moves when a question 
 - Left as it is, for the owner to decide: the gear stays in the card beside Lock in rather than a chip at the
   bottom left as in the reference, since it is used while answering; camp keeps its card down the right.
 
-## Phase 7: polish (started 2026-12-17, code=229; Phase 6, animation, waits: the owner asked for no animation work yet)
+## Phase 7: polish (first part approved by the owner 2026-12-17, merged into `main`, code=231; Phase 6, animation, waits: the owner asked for no animation work yet)
 
 - Turkish: the redesigned title, map card and climb checked in Turkish at desktop, phone and sideways phone
   (`QALANG=tr node tools/qa/climbshot.js`). Fixed: the small title button "Get the app" broke mid-word in Turkish on a
@@ -149,7 +149,6 @@ the status row sits under the bar, not in its line, so it moves when a question 
 
 ## Still open for the owner
 
-- Approve Phases 3, 4 and 5 (and the polish above) for `main`; each section above has its sheet.
 - Phase 6 (camp poses, partner reactions, rope lean and wind) waits: the owner asked for no animation work yet.
 - The gear as a chip at the climb's bottom left, as in the reference, or kept in the card (as now)?
 - Phones keep the Menu button in the bar instead of a pause button in the corner; say if a pause button is wanted

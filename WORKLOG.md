@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phases 3, 4, 5 and the first polish are live** (owner approved; `redesign` merged into
+  `main`, code=231): the title menu with Wardrobe, clearer locked wardrobe pieces, the docked mountain card and new
+  map markers, the round climber status with the altitude badge and pause button, the Turkish, big-screen and camp
+  fixes. Still open: Phase 6 (animation, waits for the owner), gear chip or in the card, a pause button on phones.
 - 2026-12-17 **Redesign polish: camp status** (branch `redesign`, code=231). On a wide screen the status row stays in
   the bar's line at camp too, so it no longer jumps when a question starts; the badge steps aside there.
 - 2026-12-17 **Redesign polish: big screen** (branch `redesign`, code=230). The big screen gets the round portraits
