@@ -297,3 +297,20 @@ body.tv .tvjoin .tvwho .climber {
 body.tv .tvjoin .rhead {
   font-weight: 800;
 }
+
+/* ---------- camp on a wide screen: the status row up in the bar's line as during a question, so it doesn't jump
+   when the next question comes; it stops short of the bar's buttons, which at camp end where the card's column
+   begins (css/tv.css) ---------- */
+@media (min-width: 1200px) and (min-height: 521px) {
+  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2) :is(.bar .brand, #teambar.full) {
+    display: none;
+  }
+  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2):has(#teambar.full) .hud {
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    right: calc(min(34vw, 560px) + var(--edgeR) + 12px + 230px);
+  }
+  /* (the camp's card names the camp and its height, so the badge steps aside and the route keeps its room) */
+  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2):has(#teambar.full) .ch-plate {
+    display: none;
+  }
+}

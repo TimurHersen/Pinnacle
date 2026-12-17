@@ -135,5 +135,8 @@ the status row sits under the bar, not in its line, so it moves when a question 
   state tag ("Level", "2 ahead · rope tight") is no longer under it, in either language.
 - Big screen (code=230): the same round portraits and altitude badge as the climb (both cards down its left, neither
   mirrored), the keys bar in dark ink with cream keys instead of the old navy, and the "On the rope" card in ink.
+- Camp on a wide screen (code=231): the status row sits up in the bar's line as during a question, so it no longer
+  jumps when the next question comes (the Phase 2 note); the altitude badge steps aside there, since the camp's card
+  names the camp and its height, and the route keeps its room. The camp card itself stays down the right.
 - Dialogs: every title dialog (New expedition, Join, Big screen, How to play, Get the app, Settings), the team menu
   and the wardrobe checked at three sizes with tools/qa/screens.js; they sit in one place and read cleanly.

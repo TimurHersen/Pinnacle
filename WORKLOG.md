@@ -89,6 +89,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign polish: camp status** (branch `redesign`, code=231). On a wide screen the status row stays in
+  the bar's line at camp too, so it no longer jumps when a question starts; the badge steps aside there.
 - 2026-12-17 **Redesign polish: big screen** (branch `redesign`, code=230). The big screen gets the round portraits
   and altitude badge, its keys bar and "On the rope" card the kit's ink and cream. Dialogs swept at three sizes.
 - 2026-12-17 **Redesign Phase 7 (polish), Turkish pass** (branch `redesign`, code=229). The new screens checked in
