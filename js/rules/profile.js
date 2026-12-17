@@ -78,8 +78,6 @@ export function profSave(p) {
 // the player's avatar: a face for the account icon and the profile, any climber's or Ash the cat's (until one is
 // picked, the face of the climber they play)
 export const AVATARS = [
-  { id: "lumberjack", name: "Birch" },
-  { id: "woman", name: "Juniper" },
   { id: "modcut", name: "Onyx" },
   { id: "redcat", name: "Ember" },
   { id: "ash", name: "Ash" }
@@ -130,8 +128,7 @@ export function profNumbers(p) {
   };
 }
 // (stars of the mountains there are now: an old Mossback climb, now the first camp, no longer counts)
-export const profStars = p =>
-  Object.entries(p.peaks).reduce((a, [k, v]) => a + (MOUNTAINS[k] ? popc(v.g || 0) : 0), 0);
+export const profStars = p => Object.entries(p.peaks).reduce((a, [k, v]) => a + (MOUNTAINS[k] ? popc(v.g || 0) : 0), 0);
 
 // the profile's progress: rank and points with the way to the next rank, the streak, and the journey through the maps
 export function progressHtml(p) {

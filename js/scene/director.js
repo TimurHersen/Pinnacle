@@ -292,7 +292,7 @@ export function drawTopo(t) {
     if (FX.mode !== "lobby") {
       FX.mode = "lobby";
       FX.exp = DEMO;
-      setChars("lumberjack", "woman");
+      setChars("modcut", "redcat");
       setWear(LOOK.me, []);
       setWear(LOOK.mate, []);
       FX.cam = null;
@@ -307,7 +307,7 @@ export function drawTopo(t) {
   if (typeof charOf === "function") {
     const ids = memberIds(t),
       a = charOf(t, ids[0]);
-    setChars(a, ids[1] ? charOf(t, ids[1]) : a === "woman" ? "lumberjack" : "woman");
+    setChars(a, ids[1] ? charOf(t, ids[1]) : a === "redcat" ? "modcut" : "redcat");
   }
   // (the clothes each climber wears, their own choice: js/ui/wardrobe-panel.js)
   {

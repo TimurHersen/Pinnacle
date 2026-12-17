@@ -28,7 +28,7 @@ export function myChar() {
   const t = S.team;
   if (t && t.members[S.uid]) return shownChar(t, S.uid);
   const c = LS.get("char", null);
-  return CHARS.some(x => x.id === c && !x.soon) ? c : "lumberjack";
+  return CHARS.some(x => x.id === c && !x.soon) ? c : "modcut";
 }
 export function openProfile() {
   let el = $("#profPanel");

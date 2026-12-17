@@ -328,8 +328,8 @@
   border-radius: 9px;
   background-color: #22364b;
   background-repeat: no-repeat;
-  background-size: 288px 288px;
-  background-position: -113px -20px;
+  background-size: cover;
+  background-position: center;
   image-rendering: pixelated;
   box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
 }
@@ -361,8 +361,6 @@
   .cs-face {
     width: 54px;
     height: 54px;
-    background-size: 252px 252px;
-    background-position: -99px -17px;
   }
   .cs-tile b {
     font-size: 13px;

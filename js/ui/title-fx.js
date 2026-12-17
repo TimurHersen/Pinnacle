@@ -164,9 +164,9 @@ function draw(dt) {
   // there is one, else the one that goes with it), both at the map's own small size, tied together by a rope that
   // dips between them
   if (team) {
-    const mine = typeof myChar === "function" ? myChar() : "lumberjack",
-      pair = { lumberjack: "woman", woman: "lumberjack", modcut: "redcat", redcat: "modcut" },
-      other = LS.get("partnerChar", null) || pair[mine] || "woman",
+    const mine = typeof myChar === "function" ? myChar() : "modcut",
+      pair = { modcut: "redcat", redcat: "modcut" },
+      other = (pair[LS.get("partnerChar", null)] && LS.get("partnerChar", null)) || pair[mine] || "redcat",
       L = miniAt(mine),
       Sd = miniAt(other === mine ? pair[mine] : other);
     const tie = (im, [x, y]) => [x + 1, y - 10],

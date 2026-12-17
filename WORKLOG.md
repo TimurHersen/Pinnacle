@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Birch and Juniper taken out of the game** (code=239, the owner's call). Only the small Onyx and Ember
+  can be picked; they are the defaults by seat (P1 Onyx, P2 Ember), and a player who had picked Birch or Juniper plays
+  their seat's climber. Gone from the avatars too. The painted stand-ins (shown until frames load) now wear Onyx's and
+  Ember's colours. Their frames stay in assets/climbers/lumberjack and woman: Onyx and Ember were drawn on their poses
+  and the art tools start from them. Also fixed: the climber select's roster faces cropped the front view where the
+  tall heads were (empty sky over the small climbers); they now show the avatars. Open: no clothing prize shows on
+  anyone until the prizes are redrawn for the small build.
 - 2026-12-17 **Redesign: the small Ember** (code=238, art=70). The owner's chosen design "B" (art/reference/
   ember-small-approved.png: chibi, long red hair with blunt bangs, black top, mustard pack, Ash lying across the pack
   and her shoulder) replaces the tall Ember in all 151 frames, drawn from that side view on Juniper's skeletons refitted

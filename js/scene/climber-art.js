@@ -15,39 +15,36 @@ import { CLIMB_GEO, MANTLE_SK, TIE, TIE_GEO, shareBase } from "./climber-geo.js"
    torso toward the wall in degrees, dy drops the body; feet stay planted unless the frame is airborne. */
 export const OUTLINE = "#1c120e";
 export const SKIN = { l: "#ffd9b4", m: "#f0b48a", d: "#c47c56" };
-// player 1: a bearded lumberjack (red beanie, red-and-black plaid, jeans, brown boots, green pack);
-// player 2: yellow bobble beanie, orange jacket, long auburn hair, navy trousers, a tan pack
+// (the painted stand-ins, shown only until a climber's frames have loaded, in the default climbers' colours: the "hat"
+// is drawn as the top of the head, so it takes the hair's colour)
+// player 1, Onyx: black hair, navy track jacket, light jeans, brown boots, an olive pack with a blue roll;
+// player 2, Ember: long red hair, a black top, charcoal trousers, tan-orange boots, a mustard pack
 export const LOOK = {
   me: {
     name: "me",
-    top: { l: "#ea4a3c", m: "#c4262a", d: "#7e1418", plaid: 1 },
+    top: { l: "#3a4f86", m: "#24345e", d: "#141e3a" },
+    zip: 1,
     sleeve: null,
-    pants: { l: "#5574a0", m: "#385682", d: "#22375e" },
-    boot: { l: "#b0703c", m: "#7c4622", d: "#4a2812" },
-    hat: { l: "#f2564a", m: "#cc2a26", d: "#861a1a" },
-    band: { l: "#c02424", m: "#9a1c1c", d: "#661010" },
-    hair: { l: "#8e5c32", m: "#66401e", d: "#3e2612" },
-    beard: 1,
-    pack: { l: "#86a24e", m: "#5e7832", d: "#3a4c1e" },
-    roll: { l: "#d8b07a", m: "#a8804a", d: "#6e5028" },
+    pants: { l: "#8fb4d8", m: "#6a8fb8", d: "#46668e" },
+    boot: { l: "#9a6a44", m: "#6e4426", d: "#40240f" },
+    hat: { l: "#3a3a44", m: "#22222a", d: "#101014" },
+    band: { l: "#3a3a44", m: "#22222a", d: "#101014" },
+    hair: { l: "#3a3a44", m: "#22222a", d: "#101014" },
+    pack: { l: "#8a8a56", m: "#6a6a3e", d: "#464626" },
+    roll: { l: "#5a78a8", m: "#3c5682", d: "#24365a" },
     coil: "#e8792b"
   },
   mate: {
     name: "mate",
-    top: { l: "#ffad66", m: "#e8792b", d: "#a8481a" },
-    zip: 1,
-    pants: { l: "#55678e", m: "#3c4a6a", d: "#262f48" },
-    boot: { l: "#9a6a44", m: "#6e4426", d: "#40240f" },
-    hat: { l: "#ffe27a", m: "#f2b233", d: "#b5741c" },
-    band: { l: "#e8a028", m: "#c4841a", d: "#8a5a10" },
-    stripe: "#d23c2a",
-    pom: { l: "#ffffff", m: "#efe3c4", d: "#bfb090" },
-    hair: { l: "#a84a24", m: "#7a3418", d: "#4a1e0c" },
+    top: { l: "#3a3a40", m: "#24242a", d: "#121216" },
+    pants: { l: "#5a6478", m: "#3e4658", d: "#262c3a" },
+    boot: { l: "#e0954a", m: "#b8692a", d: "#7a4218" },
+    hat: { l: "#e0482a", m: "#b8301c", d: "#7a1c10" },
+    band: { l: "#e0482a", m: "#b8301c", d: "#7a1c10" },
+    hair: { l: "#e0482a", m: "#b8301c", d: "#7a1c10" },
     long: 1,
-    freck: 1,
-    scarf: { l: "#5a9ae0", m: "#3c78b4", d: "#24507e" },
-    pack: { l: "#d08a4a", m: "#a8682a", d: "#6e4218" },
-    roll: { l: "#5aa86a", m: "#3c7a4a", d: "#24502c" },
+    pack: { l: "#e0b44a", m: "#b8902a", d: "#7a5e18" },
+    roll: { l: "#8a8a90", m: "#64646a", d: "#3e3e44" },
     coil: "#d23c2a"
   }
 };
@@ -56,7 +53,7 @@ export const LOOK = {
    Until every frame has loaded, the painted sprites below stand in. */
 // (fall: tipping back off the wall and flailing, its third frame doubles as hanging back in the harness on the rope;
 // belay: braced, paying out rope at the waist; yank: dragged a stumbling step forward by a sudden pull on the rope)
-export const CLIMBER_ART = { me: "lumberjack", mate: "woman" },
+export const CLIMBER_ART = { me: "modcut", mate: "redcat" },
   // (kneel: kneeling with empty hands working at the ground; raise: standing, lifting something overhead. Both made
   // for the tent's set-up at camp, from each climber's own idle frame: art/tools/climber-skeleton.py's method)
   CLIP_N = { climb: 12, idle: 4, cheer: 8, walk: 6, work: 6, fall: 6, belay: 6, yank: 6, kneel: 6, raise: 6 };

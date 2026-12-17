@@ -113,11 +113,13 @@ test("profiles from two devices merge without losing anything",()=>{
   assert.deepEqual(Object.keys(m.maps).sort(),["0","1"]);assert.ok(m.daily["2026-11-19"]);assert.equal(m.peaks.fernhill.ms,undefined);
   assert.equal(g.weekOf(Date.UTC(2026,10,16)),g.weekOf(Date.UTC(2026,10,22,23)));assert.notEqual(g.weekOf(Date.UTC(2026,10,16)),g.weekOf(Date.UTC(2026,10,15,23)));});
 test("choosing climbers: defaults by seat, a choice kept, never both the same",()=>{
-  const t=team();assert.equal(g.charOf(t,"a"),"lumberjack");assert.equal(g.charOf(t,"b"),"woman");
-  t.members.a.char="redcat";t.members.b.char="lumberjack";assert.equal(g.charOf(t,"a"),"redcat");assert.equal(g.charOf(t,"b"),"lumberjack");
+  const t=team();assert.equal(g.charOf(t,"a"),"modcut");assert.equal(g.charOf(t,"b"),"redcat");
+  t.members.a.char="redcat";t.members.b.char="modcut";assert.equal(g.charOf(t,"a"),"redcat");assert.equal(g.charOf(t,"b"),"modcut");
   t.members.b.char="redcat";assert.notEqual(g.charOf(t,"b"),"redcat");
-  delete t.members.a.char;t.members.b.char="lumberjack";assert.notEqual(g.charOf(t,"b"),"lumberjack");
-  t.members.a.char="nobody";assert.equal(g.charOf(t,"a"),"lumberjack");});
+  delete t.members.a.char;t.members.b.char="modcut";assert.notEqual(g.charOf(t,"b"),"modcut");
+  t.members.a.char="nobody";assert.equal(g.charOf(t,"a"),"modcut");
+  t.members.a.char="lumberjack";t.members.b.char="woman";assert.equal(g.charOf(t,"a"),"modcut","Birch is out of the game");
+  assert.equal(g.charOf(t,"b"),"redcat","Juniper is out of the game");});
 test("the ascent score: right answers, less 5 a fall and 2 a rope jerk, never below 0",()=>{
   assert.equal(g.ascentScore({q:10,right:10,falls:1,jerks:1}),93);
   assert.equal(g.ascentScore({q:10,right:1,falls:5}),0);

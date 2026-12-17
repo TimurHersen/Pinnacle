@@ -11,12 +11,13 @@ import { homeAside } from "./title.js";
 import { RM } from "../scene/state.js";
 /* ---------- choosing your climber ----------
    Each climber picks who they climb as (members[id].char); two on a rope can't both be the same one. Until they
-   choose, player one is the lumberjack and player two the explorer. The choice shows on the map (a button at the top)
-   and opens by itself the first time a climber reaches the map without having chosen. */
-// (the two new ones are drawn over the first two's frames, in the same poses: js/scene/climber-art.js gives them those two's measurements)
+   choose, player one is Onyx and player two Ember. The choice shows on the map (a button at the top) and opens by
+   itself the first time a climber reaches the map without having chosen.
+   Birch (lumberjack) and Juniper (woman), the first two climbers, were taken out of the game on 2026-12-17 (the
+   owner's call, with the small chibi redesign): a player who had picked one plays the climber of their seat instead.
+   Their frames stay in assets/climbers/ because Onyx and Ember were drawn on their poses (base) and the art tools
+   start from them. */
 export const CHARS = [
-  { id: "lumberjack", name: "Birch", desc: tt("Red beanie, plaid shirt and a beard you could get lost in.") },
-  { id: "woman", name: "Juniper", desc: tt("Bobble hat, orange jacket and a scarf against the wind.") },
   { id: "modcut", name: "Onyx", base: "lumberjack", desc: tt("A pitch-black mod cut and his navy track jacket.") },
   {
     id: "redcat",
@@ -25,7 +26,7 @@ export const CHARS = [
     desc: tt("Fiery red hair and bangs, with Ash, her grey cat, on her shoulder.")
   }
 ];
-const CHAR_DEFAULT = ["lumberjack", "woman"];
+const CHAR_DEFAULT = ["modcut", "redcat"];
 export function charOf(t, id) {
   const ids = memberIds(t),
     i = Math.max(0, ids.indexOf(id)),
@@ -100,8 +101,10 @@ export function shownChar(t, id) {
 /* the climber select: one climber at a time on a lit stage (breathing, in their own idle frames), arrows and a swipe
    to go through them, the roster below (faces), and the partner's pick marked and locked. A pick is saved at once. */
 export const CS = { view: null, frame: 0, timer: 0, want: null, wantAt: 0, saving: false };
+// (the roster's faces: each climber's avatar, a 32 px crop around the head; the small climbers' heads sit too low in
+// their front view for the old fixed crop of it)
 function charFace(id) {
-  return asset(`assets/climbers/${id}/south.png`);
+  return asset(`assets/avatars/${id}.png`);
 }
 /* a full-screen sheet (the climber select, the profile) over the title: the menu goes first (its quick fade), then the
    sheet comes in; leaving, the sheet goes all the way out (its whole fade) before it is taken away, and only then
