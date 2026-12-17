@@ -42,6 +42,8 @@ I18N.tr={
  "<b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.":"<b>Kamplar</b> ekipmanını yeniler ve yolun devamı için bir ekstra ekipman seçersin.",
  "<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.":"<b>İp telsizi</b> ayrıyken konuşmanızı sağlar. Yan yanaysanız, konuşun yeter.",
  "Climber profile":"Tırmanıcı profili",
+ "2 Players":"2 Oyuncu",
+ "Both of you in one room? Play on a big screen.":"İkiniz aynı odada mısınız? Büyük ekranda oynayın.",
  "Account":"Hesap",
  "Get the app":"Uygulamayı edin",
  "Install app":"Uygulama kur",

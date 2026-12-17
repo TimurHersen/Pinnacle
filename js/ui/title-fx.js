@@ -1,4 +1,5 @@
 import {
+  calm,
   face,
   flag,
   flakes,
@@ -38,7 +39,8 @@ export let cv = null,
   birds = [],
   nextBird = 0,
   breath = [],
-  nextBreath = 2;
+  nextBreath = 2,
+  day = false;
 function place() {
   if (!cv || !img || !img.naturalWidth) return;
   const r = img.getBoundingClientRect(),
@@ -185,7 +187,7 @@ function draw(dt) {
   }
   // the time of day, from the player's own clock: a wash of light over the painting (cool before dawn, warm at sunrise
   // and sunset, nothing by day, deep blue at night), and in the dark, stars and the northern lights in the open sky
-  {
+  if (!day) {
     const L = light();
     if (L.a1 > 0.002 || L.a2 > 0.002) {
       const gr = g.createLinearGradient(0, 0, 0, H);
@@ -350,6 +352,8 @@ async function start(el) {
     W = cv.width = img.naturalWidth;
     H = cv.height = img.naturalHeight;
     survey();
+    day = /title-day/.test(img.currentSrc);
+    if (day) calm();
     snow = [];
     birds = [];
     breath = [];

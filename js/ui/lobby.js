@@ -92,6 +92,8 @@ export function renderLobby(invite) {
     <div class="card" id="secJoin"><h3>${tt("Join team")}</h3>
       <div class="row"><input type="text" id="jcode" maxlength="6" placeholder="${tt("Team code")}" autocomplete="off" style="text-transform:uppercase" value="${invite ? esc(invite.code) : ""}"><button class="btn ${invite ? "rope" : ""}" id="joinBtn">${tt("Join")}</button></div>
       <div class="err" id="joinErr"></div><div id="seats"></div>
+      <p class="note" style="margin-top:14px">${tt("Both of you in one room? Play on a big screen.")}</p>
+      <button class="btn" data-go="secTv">${tt("Play on a big screen")}</button>
     </div>
     <div class="card" id="secNew"><h3>${tt("New expedition")}</h3>
       <label class="note" for="tname">${tt("Rope team name")}</label>
@@ -120,6 +122,12 @@ export function renderLobby(invite) {
     <div class="card" id="secAcct"><h3>${tt("Account")}</h3><div id="acctBody" class="acct"></div></div>
     <div class="card" id="secApp"><h3>${tt("Get the app")}</h3><div id="appBody">${appHtml()}</div></div>
     <div class="card" id="secSet"><h3>${tt("Settings")}</h3>
+      <div class="golinks">
+        <button class="btn" data-go="secHow">${tt("How to play")}</button>
+        <button class="btn" data-go="secProf">${tt("Climber profile")}</button>
+        <button class="btn" data-go="secAcct">${tt("Account")}</button>
+        ${APP.installed() ? "" : `<button class="btn" data-go="secApp">${tt("Get the app")}</button>`}
+      </div>
       ${settingsHtml()}
     </div>`;
   drawTopo(null);
@@ -203,18 +211,24 @@ export function renderLobby(invite) {
         ? tt("All maps collected · {s} of {of} stars", { s: where.stars, of: where.of })
         : tt("Next: {map} · {s} of {of} stars", { map: where.name, s: where.stars, of: where.of })
       : "";
+  // (the reference's four buttons; joining a partner's team is the "2 Players" corner, and the rest is in Settings)
   showHome(
     [
-      ...(S.myTeams.length ? [{ id: "secCont", label: tt("Continue"), sub: wsub }] : []),
       { id: "secNew", label: tt("New expedition") },
+      ...(S.myTeams.length ? [{ id: "secCont", label: tt("Continue"), sub: wsub }] : []),
       { id: "secWard", label: tt("Wardrobe") },
-      { id: "secSet", label: tt("Settings") },
-      { id: "secJoin", label: tt("Join team"), small: true },
-      { id: "secTv", label: tt("Big screen"), small: true },
-      { id: "secHow", label: tt("How to play"), small: true },
-      ...(APP.installed() ? [] : [{ id: "secApp", label: tt("Install app"), small: true }])
+      { id: "secSet", label: tt("Settings") }
     ],
-    open
+    open,
+    { id: "secJoin", label: tt("2 Players") }
+  );
+  // (the links in the Settings and Join cards to the panels that left the title)
+  main.querySelectorAll("[data-go]").forEach(
+    b =>
+      (b.onclick = () => {
+        sfx("nav");
+        open(b.dataset.go);
+      })
   );
   // (the title is rebuilt with no panel open, as when a sign-in completes and the account's teams come in: its logo and
   // menu come back, unless a sheet such as the profile is still open over it; left stepped aside, the title was empty)

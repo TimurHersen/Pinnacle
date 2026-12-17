@@ -166,3 +166,12 @@ export function survey() {
   const nf = Math.round((W * H) / 1500);
   for (let k = 0; k < nf; k++) flakes.push(newFlake(true));
 }
+// the day painting (the owner's reference, assets/title-day.png) already shows its rope team and a clear sky: no little
+// climbers drawn over it, no breath, no snow and no light by the hour, only the clouds, pines, flag and birds moving
+export function calm() {
+  team = null;
+  face = null;
+  peak = null;
+  flakes = [];
+  stars = [];
+}

@@ -1,0 +1,242 @@
+/* The title as the owner's reference picture draws it (docs/redesign/references/00, 2026-12-17): the day valley
+   painting whole and unmirrored, the PINNACLE sign at the top left with the menu under it, four big cream buttons
+   with a gold rim and a dark icon (New expedition red, its mountain white), no window around them, "2 Players" in
+   the bottom left corner and the version with the fullscreen button in the bottom right. The bar, the rank chip and
+   the music hint stay off the title (account, sound and privacy are in Settings). Loaded last, so it wins over the
+   older title layers (title, title-look, wood-ui-screens, kit3-title, kit4, title-menu). */
+
+/* (the painting: whole and the right way round; on a tall phone it is anchored on the peak and the rope team, and
+   fills the screen from the top) */
+body.home #menubg,
+body.home .tfx {
+  transform: none !important;
+}
+body.home #menubg {
+  object-position: 50% 50%;
+}
+body.home:has(#home.tall) #menubg {
+  top: 0;
+  height: 100%;
+  object-position: 95% 50%;
+}
+body.home #bar,
+body.home #privLink,
+#home .rankchip,
+#home .taphint {
+  display: none !important;
+}
+
+/* ---------- the sign, top left ----------
+   --f is one pixel of the reference's 640 x 413 title, so the sign, the buttons and the corners keep its proportions
+   on any screen wider than tall */
+#home {
+  --f: min(calc(100vw / 640), calc(100vh / 413));
+  --tx: calc(90 * var(--f));
+  --tw: calc(330 * var(--f));
+  --ty: calc(14 * var(--f));
+}
+#home .tlogo {
+  position: absolute;
+  left: var(--tx) !important;
+  top: max(env(safe-area-inset-top, 0px), var(--ty)) !important;
+  width: var(--tw);
+  height: auto;
+  padding: 0;
+  background: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 0 rgba(20, 24, 50, 0.3));
+  transform: translateY(-10px);
+}
+#home.ready .tlogo,
+#home.ready:not(.away) .tlogo {
+  transform: none;
+}
+#home .tlogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+#home .tlogo.hit img {
+  animation: tlogo-hit 0.5s var(--ease-out);
+}
+@keyframes tlogo-hit {
+  30% {
+    transform: translateY(-4px) scale(1.02);
+    filter: brightness(1.12);
+  }
+}
+
+/* ---------- the menu: four big buttons under the sign, no window ---------- */
+#home .pmenu {
+  position: absolute;
+  left: calc(142 * var(--f)) !important;
+  top: calc(162 * var(--f)) !important;
+  transform: none !important;
+  width: calc(212 * var(--f));
+  display: grid;
+  gap: calc(5 * var(--f));
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  border-image: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+}
+#home .pmenu .pbtn {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 calc(16 * var(--f));
+  width: 100%;
+  min-height: calc(42 * var(--f));
+  margin: 0;
+  padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(5 * var(--f)) !important;
+  border: 0 solid transparent;
+  border-image: var(--wki-plaque) !important;
+  background: none !important;
+  color: var(--pn-ink);
+  font: 800 max(13px, calc(17 * var(--f))) / 1.05 var(--wk-display) !important;
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+  text-align: left;
+  text-shadow: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35));
+}
+#home .pmenu .pbtn::before,
+#home .pmenu .pbtn::after {
+  display: none !important;
+}
+#home .pmenu .pbtn:active,
+#home .pmenu .pbtn[aria-current="true"] {
+  border-image: var(--wki-plaque-down) !important;
+}
+#home .pmenu .pbtn[data-id="secNew"] {
+  border-image: var(--wki-red) !important;
+  color: #fff !important;
+  text-shadow: 0 2px 0 rgba(90, 14, 10, 0.55);
+}
+#home .pmenu .pbtn[data-id="secNew"]:active,
+#home .pmenu .pbtn[data-id="secNew"][aria-current="true"] {
+  border-image: var(--wki-red-down) !important;
+}
+@media (hover: hover) {
+  #home .pmenu .pbtn:hover {
+    filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35)) brightness(1.06);
+  }
+}
+#home .picon {
+  flex: none;
+  width: max(20px, calc(24 * var(--f)));
+  height: auto;
+  image-rendering: pixelated;
+}
+#home .plabel {
+  flex: 1;
+  min-width: 0;
+  padding-right: calc(10 * var(--f));
+  text-align: center;
+}
+#home .pbtn .psub {
+  font: 600 clamp(11px, 1.6vh, 13px) / 1.2 var(--wk-font);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--pn-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- the corners: 2 Players at the bottom left, the version and fullscreen at the bottom right ---------- */
+#home .tcorner {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom, 0px), calc(10 * var(--f)));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  color: #fff;
+  font: 700 max(13px, calc(14 * var(--f))) / 1 var(--wk-font);
+  text-shadow:
+    0 2px 0 rgba(12, 18, 40, 0.75),
+    0 0 6px rgba(12, 18, 40, 0.5);
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out) 400ms;
+}
+#home.ready:not(.away) .tcorner {
+  opacity: 1;
+}
+#home.away .tcorner {
+  opacity: 0;
+  pointer-events: none;
+}
+#home .tcorner img {
+  width: max(22px, calc(22 * var(--f)));
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(12, 18, 40, 0.7));
+}
+#home .tplayers {
+  left: calc(10 * var(--f));
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#home .tver {
+  right: calc(14 * var(--f));
+}
+#home .tfull {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#home .tcorner:focus-visible,
+#home .tfull:focus-visible {
+  outline: 3px solid var(--pn-select);
+}
+
+/* ---------- a tall phone: the sign centred at the top, the menu centred under it, the rope team below ---------- */
+#home.tall {
+  --tw: min(86vw, 420px);
+  --tx: calc((100vw - var(--tw)) / 2);
+  --ty: 2vh;
+}
+#home.tall .pmenu {
+  left: calc((100vw - var(--tw) * 0.8) / 2) !important;
+  width: calc(var(--tw) * 0.8);
+  top: calc(max(env(safe-area-inset-top, 0px), 2vh) + var(--tw) * 0.42 + 2vh) !important;
+  gap: 10px;
+}
+#home.tall .pmenu .pbtn {
+  min-height: 52px;
+  gap: 16px;
+  padding: 2px 18px 6px !important;
+  font-size: 18px !important;
+}
+#home.tall .picon {
+  width: 28px;
+}
+#home.tall .tcorner {
+  font-size: 15px;
+}
+#home.tall .tcorner img {
+  width: 26px;
+}
+
+/* (the links that left the title, at the top of the Settings card: two to a row) */
+.golinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.golinks .btn {
+  width: 100%;
+  margin: 0;
+}

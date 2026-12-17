@@ -147,6 +147,17 @@ the status row sits under the bar, not in its line, so it moves when a question 
   one set per screen would remove most of the `!important` marks. That is a refactor that changes no look, best done
   after the owner has approved the phases, one screen at a time with before/after pictures.
 
+## The exact pass (owner, 2026-12-17: "make the game look exactly like in the screenshots. I won't accept anything else")
+
+Each screen is redone against the reference picture side by side (`docs/redesign/references/00`).
+
+- **Title (done, code=232):** the reference's own title painting (its logo, buttons and corners filled in by PixelLab
+  inpainting, then the reference's pixels kept everywhere the UI does not cover), the component sheet's logo, four
+  big buttons with the reference's icons, "2 Players" and the version with fullscreen in the corners. The bar, rank chip
+  and music hint are gone from the title; How to play, Climber profile, Account and Get the app are buttons at the top
+  of Settings, and Play on a big screen is a button in the Join card. Continue shows only when there is a team to
+  continue (as before). css/title-ref.css; old painting effects (drawn climbers, snow, night light) are off on it.
+
 ## Still open for the owner
 
 - Phase 6 (camp poses, partner reactions, rope lean and wind) waits: the owner asked for no animation work yet.
