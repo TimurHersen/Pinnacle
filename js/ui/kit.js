@@ -1,4 +1,4 @@
-import { tn, tt } from "../core/i18n.js";
+import { LANG, tn, tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { S, esc, fb, fmt, memberIds, nameOf, partnerId, toast } from "../core/base.js";
 import { fmtDur, newExp, starsOf, total } from "../rules/route.js";
@@ -90,7 +90,7 @@ export function toolPopHtml(t, k) {
       mine = v[S.uid]?.mtn === "@daily";
     const e = Object.assign(newExp(1), { m: dailyMtn(day), daily: day, choice: DAILY.route.slice() });
     return `<div class="wphead"><b>${tt("Daily climb")}</b><button class="ibtn wpx xbtn" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
-      <div class="dyhead"><span class="dyday">${ICON.flag}${new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</span></div>
+      <div class="dyhead"><span class="dyday">${ICON.flag}${new Date(day + "T12:00:00Z").toLocaleDateString(LANG === "tr" ? "tr-TR" : "en-GB", { weekday: "long", day: "numeric", month: "long" })}</span></div>
       <ul class="dytasks">
         <li>${ICON.mtn}<div><b>${tt("{n} pitches", { n: total(e) })}</b><small lang="en">${esc(m.name)} · ${fmt(m.alt.top)} m</small></div></li>
         <li>${ICON.ask}<div><b>${tt("Same questions for every team")}</b><small>${tt("In the same order")}</small></div></li>

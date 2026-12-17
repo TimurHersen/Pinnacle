@@ -7,12 +7,16 @@
   justify-content: center;
   margin-top: -12px;
   min-height: 44px;
+  /* (room for the close button on both sides, so the centred name never runs under it: "Günlük tırmanış") */
+  padding: 0 42px;
 }
 .wpop:not(.summit) .wphead b {
-  font: 900 22px/1 var(--wk-font) !important;
+  min-width: 0;
+  white-space: nowrap;
+  font: 900 clamp(16px, 4.6vw, 22px) / 1 var(--wk-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  padding: 8px 24px 11px !important;
+  padding: 8px 18px 11px !important;
   border-radius: 12px;
 }
 .wpop:not(.summit) .wphead .wpx {
@@ -38,14 +42,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 16px 9px;
-  border-radius: 10px;
+  padding: 4px 8px;
+  /* (the day straight on the strip, css/kit3-map.css: a cream plaque inside the strip's own frame crowded it) */
   color: var(--wk-ink);
-  font: 900 16px/1.1 var(--wk-font);
+  font: 900 17px/1.1 var(--wk-font);
   text-align: center;
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
 }
 .dyday .px {
   flex: none;

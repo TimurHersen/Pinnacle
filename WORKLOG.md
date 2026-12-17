@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Map windows: tabs, the day, the Turkish title and date
+The mountain card's Fastest/Week tabs had their words on the bottom rim; they now use the kit's tab pieces, padded
+(css/wood-ui.css). The daily climb's day sat on a cream plaque squeezed inside its strip; now plain on the strip
+(css/wood-ui-daily.css), and in Turkish it is a Turkish date (it was always English; js/ui/kit.js). A long window
+name ("Günlük tırmanış") no longer runs under the close button.
+
 ### 2026-12-17: Summit goals no longer look crossed out
 The summit card's goals (Reach the top, No falls, No hooks used) sit on the gold tile, whose pixel rim is 10px round
 and 12px under, but had almost no padding, so the rim's dark line ran through the words like a strike-through.

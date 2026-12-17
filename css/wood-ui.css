@@ -270,24 +270,28 @@
   gap: 4px;
   overflow: visible;
 }
+/* (tabs on the kit's tab pieces, the wardrobe's: padded clear of their pixel rim, 10px round and 14px under) */
 .seg > button,
 .seg > button + button {
+  min-height: 40px;
+  padding: 8px 14px 12px;
   border: 0 solid transparent;
-  border-radius: 10px;
+  border-radius: 0;
   color: var(--wk-muted);
   font: 800 17px/1 var(--wk-font);
   letter-spacing: 0;
   text-transform: none;
-  background: var(--wkb-plaque-down);
-  border-image: var(--wki-plaque-down);
-  box-shadow: var(--wks-plaque-down);
+  background: transparent;
+  border-image: var(--wki-tab);
+  box-shadow: none;
+  image-rendering: pixelated;
 }
 .seg > button[aria-selected="true"],
 .seg > button.on {
   color: var(--wk-ink);
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
+  background: transparent;
+  border-image: var(--wki-tab-on);
+  box-shadow: none;
 }
 .wtools {
   border: 0 solid transparent;
