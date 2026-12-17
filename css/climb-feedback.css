@@ -160,3 +160,15 @@
     animation: none !important;
   }
 }
+/* (a phone on its side: the card fills the middle of the short screen once the answers are out, so the ribbon would
+   sit over the question; it goes smaller into the strip of scene left of the card instead) */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  #cfb {
+    /* (the centre of the strip; scale also shrinks the animation's -50% shift, so the box's left is set 34% of its
+       half-width, 71px, short of the centre) */
+    width: 420px;
+    left: calc(max(90px, (100% - 400px) / 4) - 71px);
+    top: 58%;
+    scale: 0.66;
+  }
+}

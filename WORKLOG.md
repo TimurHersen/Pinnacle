@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The "Correct!" ribbon beside the card on a phone on its side
+On a sideways phone the card fills the middle of the short screen once the answers are out, and the ribbon sat over
+the question for its 2.3 s. It now shows smaller in the strip of scene left of the card (css/climb-feedback.css).
+
 ### 2026-12-17: The frame monitor reads a walk by its body (tools only)
 tools/qa/monitor.js flagged Onyx's walk as 11-15 px jumps: it followed a walking figure by the middle of its lowest
 foot, which swaps between the front and the back foot with each of his longer strides. The drawn figure is placed by
