@@ -86,6 +86,11 @@ base's skeletons as they are, such a climber comes out stretched to the base's b
   the clip alone, missing files would 404). Look at what is installed, not only at the judge's verdict: it passed
   white speech-bubble blobs over a cheer because the keys have a few white pixels (a quick check: count pixels with
   every channel over 225 in each in-between).
+- **Clothing** for a small climber: a head or face piece is drawn once by PixelLab on the standing frame
+  (`inpaint_image_pro_flash` over the head of idle/0, 5 generations; keep it in art/clothes/small/<item>_<who>.png)
+  and placed on every frame with `python3 -I art/tools/clothes-small.py <who> <item> <that picture> --sheet out.png`,
+  which needs the climber's skeleton estimates (`art/tools/clothes-skel.py <who>`, 0.1 generation a frame). Body
+  pieces (shoes, waist, back, tops) have no such tool yet.
 - **Ember's Ash** comes with the frames: after redrawing them run `python3 art/tools/ash.py` (needs scipy) so
   assets/climbers/redcat/ash.json follows her, then check her swipe (js/scene/ash.js places ash-reach.png by her head
   on every frame) and her pet pieces.

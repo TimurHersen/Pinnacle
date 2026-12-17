@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Hats and glasses on the small Onyx and Ember** (art=71). The 8 head and face prizes (cone, explorer,
+  party, earmuffs, viking, propeller, banana, disguise) are drawn again for the small build: PixelLab drew each once
+  on each climber's standing frame (art/clothes/small/<item>_<who>.png, inpaint over the head) and the new
+  art/tools/clothes-small.py puts it on every frame by the head (PixelLab's skeleton estimates, now
+  art/clothes/skeletons-modcut.json and -redcat.json; clothes-skel.py skips the in-between folders), the in-betweens
+  taking their nearer key's. clothes.py no longer derives Onyx's and Ember's layers from Birch's and Juniper's, and
+  keeps the index's other climbers when run. Open: the body pieces (slippers, flamingo ring, disco backpack, golden
+  puffer, royal cape) still show on no one; they can be won and worn but are not drawn.
 - 2026-12-17 **Birch and Juniper taken out of the game** (code=239, the owner's call). Only the small Onyx and Ember
   can be picked; they are the defaults by seat (P1 Onyx, P2 Ember), and a player who had picked Birch or Juniper plays
   their seat's climber. Gone from the avatars too. The painted stand-ins (shown until frames load) now wear Onyx's and

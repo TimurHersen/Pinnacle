@@ -10,8 +10,8 @@
 #    placed on the head found by PixelLab's skeleton estimate (art/tools/clothes-skel.py: the point between the
 #    ears, turned with the neck-to-ears line), and cut where a hand passes in front of it. On climb frames PixelLab's own layer is kept unless its size jumps (it sometimes redraws
 #    the hat bigger or smaller from frame to frame), then the tracked one is used.
-#  - Onyx (modcut) and Ember (redcat) were drawn over Birch's and Juniper's poses, so they wear those two's layers,
-#    each frame shifted by the few pixels their body sits differently.
+#  - Onyx (modcut) and Ember (redcat) used to wear those two's layers, shifted to fit; since they were redrawn small
+#    (2026-12-17) their pieces come from art/tools/clothes-small.py.
 # Output: assets/clothes/<climber>/<item>.png (each frame's layer trimmed and packed) and assets/clothes/index.json:
 #   {climber: {item: {"<clip>/<frame>": [sx, sy, w, h, dx, dy]}}}  (dx, dy: where it goes on the game frame)
 #
@@ -38,7 +38,9 @@ ITEMS = {"cone": ["head-traffic-cone-hat"], "explorer": ["head-explorer-hat"], "
          "puffer": ["top-golden-puffer-jacket"], "cape": ["shoulders-royal-cape"],
          "banana": ["head-legendary-banana-hat"], "chicken": ["top-chicken-suit", "head-chicken-hood"]}
 RIGID = {"head", "face"}
-DERIVED = {"modcut": "lumberjack", "redcat": "woman"}
+# (Onyx and Ember wore Birch's and Juniper's layers until 2026-12-17; redrawn small, they have their own pieces from
+# art/tools/clothes-small.py, so nothing is derived now and a run here leaves their entries in index.json alone)
+DERIVED = {}
 ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]  # (to rebuild a few items while trying things)
 
 
@@ -413,7 +415,7 @@ def make_icons(outfit):
 
 if __name__ == "__main__":
     src = dict(a.split("=", 1) for a in sys.argv[1:])
-    index = {}
+    index = json.load(open(os.path.join(OUT, "index.json")))
     built = {}
     if "lumberjack" in src:
         make_icons(src["lumberjack"])

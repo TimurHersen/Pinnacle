@@ -1,7 +1,7 @@
 # clothes-skel.py : PixelLab's skeleton estimate (estimate_skeleton, 0.1 generation a frame) for every game frame of
 # the climbers PixelLab dressed, saved to art/clothes/skeletons-<who>.json, for clothes.py to place hats by the
 # head (ears, eyes, nose and neck) on the frames that weren't dressed. Frames already in the file are skipped.
-# python3 art/tools/clothes-skel.py lumberjack woman
+# python3 art/tools/clothes-skel.py lumberjack woman (2026-12-17: also modcut redcat, the small climbers)
 import sys, os, json, glob, time, threading, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +18,9 @@ def run(who):
     todo = []
     for d in sorted(glob.glob(os.path.join(ROOT, "assets", "climbers", who, "*", ""))):
         c = os.path.basename(os.path.dirname(d))
+        # (the in-betweens, <clip>x, wear their nearer key frame's layer: art/tools/inbetween-install.py)
+        if c.endswith("x"):
+            continue
         for p in glob.glob(d + "*.png"):
             k = f"{c}/{os.path.basename(p)[:-4]}"
             if k not in done:
