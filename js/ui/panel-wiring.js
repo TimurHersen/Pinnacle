@@ -73,6 +73,15 @@ export function wirePanel(t) {
     sfx("pop");
     campPick("skip");
   });
+  // the gear in the climb's bottom left corner, as the reference's gear chip: the row is moved out of the card into
+  // its own dock (its buttons keep their wiring), and the dock is emptied whenever no question is open
+  let dock = $("#gearDock");
+  if (!dock) {
+    dock = document.createElement("div");
+    dock.id = "gearDock";
+    document.body.appendChild(dock);
+  }
+  dock.replaceChildren();
   if (r.phase !== "answer") return;
   // (once any gear has been used, the gear row stops bobbing for attention: see answerView)
   P.querySelector("#hookBtn")?.addEventListener("click", () => {
@@ -93,6 +102,11 @@ export function wirePanel(t) {
   P.querySelectorAll(".qopt[data-i]").forEach(b =>
     b.addEventListener("click", () => {
       if (S.answers[S.uid]) return;
+      // (the reference has no Lock in button: the picked answer turns gold, and a second tap on it locks it in)
+      if (S.local.choice === +b.dataset.i && b.classList.contains("sel")) {
+        $("#lockBtn")?.click();
+        return;
+      }
       S.local.choice = +b.dataset.i;
       sfx("pick");
       buzz("pick");
@@ -108,6 +122,8 @@ export function wirePanel(t) {
       submit({ choice: S.local.choice });
     }
   });
+  const g = P.querySelector(".qgear");
+  if (g) dock.appendChild(g);
 }
 export function updateDynamic(t) {
   const r = t.round;
@@ -150,6 +166,10 @@ export function updateDynamic(t) {
     ptx = $("#partnerTxt");
   if (typeof MUSIC !== "undefined") MUSIC.tension(rem > 0 && rem <= 10 && !memberIds(t).every(i => S.answers[i]));
   if (bar) bar.style.width = Math.max(0, Math.min(100, (100 * rem) / r.dur)) + "%";
+  // (the same clock as the bar under each climber's hearts, emptying as the reference draws it)
+  document
+    .querySelectorAll("#hud .ch-time i")
+    .forEach(i => (i.style.width = Math.max(0, Math.min(100, (100 * rem) / r.dur)) + "%"));
   if (txt) {
     // (seconds as the reference shows them, "12s", under a minute; minutes and seconds above)
     txt.textContent = rem < 60 ? tt("{n}s", { n: Math.max(0, Math.ceil(rem)) }) : clock(rem);

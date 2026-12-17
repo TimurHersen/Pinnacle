@@ -158,6 +158,18 @@ Each screen is redone against the reference picture side by side (`docs/redesign
   of Settings, and Play on a big screen is a button in the Join card. Continue shows only when there is a team to
   continue (as before). css/title-ref.css; old painting effects (drawn climbers, snow, night light) are off on it.
 
+- **Climb (done, code=233):** at every size but the big screen and a phone used as a controller, the bar and the route
+  strip are gone; each climber is a large round portrait in a top corner with the hearts (the team's hooks) and a
+  yellow bar under them (the round's time left: the clock chip and the bar in the card are gone); the height is in a
+  dark pill top middle (the stage and mountain on hover); the question card is slim at the bottom middle with a "?"
+  badge, the answers two by two without letters. The reference has no Lock in button: the picked answer turns gold
+  with a white diamond, and tapping it again (or Enter) locks it in, with a short line saying so under the answers.
+  The gear (hook, chalk, hint) are dark chips with their counts in the bottom left corner (the reference shows one
+  chip; the game has three pieces), pause and the rope radio dark squares in the bottom right. The stage line, the
+  category, the rope tag, the team status cards and the keys bar are not shown during a question (the rope's state
+  still shows as a line in the card when it holds you). Sound and fullscreen are in the pause menu's settings.
+  On an upright phone the gear runs down the left under my portrait and pause and radio down the right.
+
 ## Still open for the owner
 
 - Phase 6 (camp poses, partner reactions, rope lean and wind) waits: the owner asked for no animation work yet.

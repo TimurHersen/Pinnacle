@@ -173,6 +173,7 @@ export function answerView(t, mine) {
     t,
     `<div class="qhead"><span>${pitchLabel(e, pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}</div>
    <div class="qtext">${esc(q.q)}</div><div class="${qoptsClass(q)}">${opts}</div>
+   ${mine ? "" : `<div class="qtap">${tt("Tap your answer again to lock it in")}</div>`}
    <div class="cq-time"><span>${tt("Time left:")}</span> <span class="qtime" id="qtime"></span></div>
    ${ev}${hint}${hooked}${tight}
    <div class="qfoot">${gear}${mine ? `<div class="wait">${tt("Locked in:")} <strong>${mine.choice == null ? tt("no answer") : LETTERS[mine.choice]}</strong></div>` : `<button class="btn rope" id="lockBtn" ${sel == null ? "disabled" : ""}>${tt("Lock in")}</button>`}<span class="note" id="partnerTxt"></span></div>

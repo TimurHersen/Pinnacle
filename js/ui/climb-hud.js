@@ -1,6 +1,7 @@
 // The climb's heads-up display (#hud), over the scene (the owner's climbing UI redesign, 2026-12-14): on the left the
 // rope team, a card each with its portrait, name, pitch and how its answer stands (thinking, locked in, right, wrong),
-// so it's plain who the round waits for; across the top the expedition route, a pitch a notch from base camp through
+// so it's plain who the round waits for (in the exact pass, 2026-12-17, a round portrait with the hearts and a
+// bar under them, the round's time left, as the reference draws it); across the top the expedition route, a pitch a notch from base camp through
 // both camps to the summit, gold as far as this climber has climbed, with both climbers' portraits pinned on it; on
 // the right the mountain and its height. Rendered with the rest (js/ui/render.js) and again each tick while a
 // question is open (js/ui/panel-wiring.js updateDynamic), only when something in it changed.
@@ -52,7 +53,7 @@ export function renderHud(t) {
       return `<div class="ch-p ${id === me ? "me" : "mate"} ${ptag(t, id).toLowerCase()} st-${st || "idle"} ${waited ? "waited" : ""}">
         <img class="port" src="${portrait(lookOf(t, id))}" alt="">
         <div class="ch-id"><b>${esc(S.names[id] || nameOf(id))}${id === me ? ` <em>${tt("you")}</em>` : ""}</b>
-          ${hearts}</div>
+          ${hearts}<span class="ch-time" aria-hidden="true"><i></i></span></div>
         ${st ? `<span class="ch-st" role="status">${LABEL[st]()}</span>` : ""}</div>`;
     })
     .join("");
@@ -77,7 +78,7 @@ export function renderHud(t) {
     .join("");
   const route = `<div class="ch-route" role="img" aria-label="${esc(tt("Pitch {i} of {n} to the summit", { i: pos, n: tot }))}"><div class="ch-rail"><i class="ch-fill" style="width:${at(pos)}"></i>${nodes.join("")}${pins}</div></div>`;
   const m = MT(e),
-    plate = `<div class="ch-plate"><b>${tt("Stage {s}", { s: so.s + 1 })} – <span lang="en">${esc(m.name)}</span></b><small>${ICON.mtn}${fmt(altOf(e, pos))} m</small></div>`;
+    plate = `<div class="ch-plate" title="${esc(tt("Stage {s}", { s: so.s + 1 }))} – ${esc(m.name)}"><b>${tt("Stage {s}", { s: so.s + 1 })} – <span lang="en">${esc(m.name)}</span></b><small>${ICON.mtn}<span class="ch-alt">${fmt(altOf(e, pos))} m</span></small></div>`;
   const html = `<div class="ch-team">${team}</div>${route}${plate}`;
   if (S.hudHtml !== html) {
     S.hudHtml = html;

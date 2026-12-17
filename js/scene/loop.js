@@ -200,8 +200,9 @@ export function sceneArea() {
   // (on a desktop the question and its result dock along the bottom, narrower than the screen (css/climb-dock.css):
   // the climb is framed above the card, not beside it)
   const cl = document.body.classList,
+    // (a phone on its side too, once the card sits along the bottom as on the reference: css/climb-ref.css)
     bottomDock =
-      wide &&
+      (wide || (!!r && r.top > H * 0.3)) &&
       dock &&
       !cl.contains("tv") &&
       (cl.contains("ph-answer") || cl.contains("ph-reveal")) &&

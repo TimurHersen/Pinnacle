@@ -43,6 +43,7 @@ I18N.tr={
  "<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.":"<b>İp telsizi</b> ayrıyken konuşmanızı sağlar. Yan yanaysanız, konuşun yeter.",
  "Climber profile":"Tırmanıcı profili",
  "2 Players":"2 Oyuncu",
+ "Tap your answer again to lock it in":"Kilitlemek için cevabına tekrar dokun",
  "Both of you in one room? Play on a big screen.":"İkiniz aynı odada mısınız? Büyük ekranda oynayın.",
  "Account":"Hesap",
  "Get the app":"Uygulamayı edin",

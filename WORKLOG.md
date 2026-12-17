@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: the climb exactly as the reference** (branch `redesign`, code=233). Every size (not the big
+  screen or a phone controller): no bar or route strip; round portraits in the top corners with the hearts and a
+  yellow bar (the round's time left); the height in a dark pill; the question card slim at the bottom, "?" and four
+  answers without letters; the picked answer gold with a diamond, a second tap (or Enter) locks it in (no Lock in
+  button); gear as dark chips (#gearDock), pause and radio as dark squares. css/climb-ref.css; js/scene/loop.js frames
+  the climb above the card on a phone on its side too.
+
 - 2026-12-17 **Redesign: the title exactly as the reference** (owner: "make the game look exactly like in the
   screenshots", branch `redesign`, code=232, art=66). The day valley painting is the reference's own title picture,
   its UI areas filled by PixelLab (`assets/title-day.png`); the logo is the component sheet's (`assets/ui/title/

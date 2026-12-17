@@ -1,0 +1,530 @@
+/* The climb exactly as the owner's reference picture draws it (docs/redesign/references/00, the climbing panel;
+   owner, 2026-12-17: "make the game look exactly like in the screenshots"), on a screen wide enough for it: no bar
+   and no route strip; each climber a large round portrait in a cream ring in a top corner (mine left, my partner's
+   right, mirrored) with the hearts (the team's hooks) beside it and a yellow bar under them (the round's time left);
+   the height in a dark pill with the mountain in a badge, top middle; the question card slim along the bottom middle,
+   a "?" badge before the question and the answers two by two without letters, the picked one gold with a white
+   diamond (a second tap locks it in: there is no Lock in button on the reference); the gear as dark chips in the
+   bottom left corner (js/ui/panel-wiring.js moves the row into #gearDock) and the pause button in the bottom right,
+   the rope radio beside it. --cf is one pixel of the reference's 725 x 375 climbing picture. Loaded last. */
+
+:root {
+  --cf: min(calc(100vw / 725), calc(100vh / 375));
+}
+/* (an upright phone: the reference's pieces a little smaller against the narrow screen) */
+@media (orientation: portrait) and (max-width: 899px) {
+  :root {
+    --cf: calc(100vw / 520);
+  }
+}
+/* (the bar's own pieces go: the team name and code, the menu, sound and fullscreen (all in the pause menu); the
+   radio button stays, moved beside the pause button) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .bar {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .bar > :not(#radioBtn) {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #radioBtn {
+  position: fixed;
+  right: calc(14 * var(--cf) + 56 * var(--cf));
+  bottom: calc(10 * var(--cf));
+  z-index: 40;
+  width: calc(44 * var(--cf));
+  height: calc(44 * var(--cf));
+  padding: 0;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: calc(9 * var(--cf)) !important;
+  background: linear-gradient(#34405e, #1f2840) !important;
+  box-shadow:
+    inset 0 0 0 2px #0e1424,
+    inset 0 0 0 4px #b8925a,
+    0 3px 0 rgba(10, 14, 30, 0.45) !important;
+  color: #f4ead2 !important;
+  pointer-events: auto;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #radioBtn svg {
+  width: 46%;
+  height: 46%;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #ckeys {
+  display: none !important;
+}
+
+/* ---------- the climbers, top corners ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .hud {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  height: 0;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-route {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-team {
+  display: contents;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p {
+  position: fixed !important;
+  top: calc(9 * var(--cf));
+  display: flex !important;
+  align-items: flex-start;
+  gap: calc(10 * var(--cf));
+  margin: 0;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  animation: none;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.me {
+  left: calc(14 * var(--cf));
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate {
+  right: calc(10 * var(--cf));
+  flex-direction: row-reverse;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p .port {
+  flex: none;
+  width: calc(60 * var(--cf)) !important;
+  height: calc(60 * var(--cf)) !important;
+  margin: 0 !important;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #e9b48a, #b9614a);
+  image-rendering: pixelated;
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #1d2236,
+    0 0 0 calc(4 * var(--cf)) #fbf3e0,
+    0 0 0 calc(5.5 * var(--cf)) #1d2236,
+    0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .port {
+  background: radial-gradient(circle at 50% 40%, #9cc4ee, #3d6fb5);
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-id {
+  display: grid !important;
+  gap: calc(5 * var(--cf));
+  margin: calc(8 * var(--cf)) 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-id > b,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-st {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-life {
+  display: flex !important;
+  gap: calc(1.5 * var(--cf));
+  margin: 0 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-life {
+  justify-content: flex-end;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-life i {
+  width: calc(17 * var(--cf)) !important;
+  height: calc(15 * var(--cf)) !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 calc(1 * var(--cf)) 0 rgba(10, 14, 30, 0.45));
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-time {
+  display: block;
+  position: relative;
+  width: calc(76 * var(--cf));
+  height: calc(10 * var(--cf));
+  margin-left: calc(3 * var(--cf));
+  border-radius: 999px;
+  background: #2b2f45;
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #12162a,
+    0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(10, 14, 30, 0.35);
+  overflow: hidden;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-time {
+  margin: 0 calc(3 * var(--cf)) 0 auto;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-time i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(#ffe27a 0 40%, #f2b32e 40% 100%);
+  box-shadow: inset 0 calc(-1.5 * var(--cf)) 0 rgba(150, 80, 10, 0.35);
+  transition: width 0.25s linear;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.mate .ch-time i {
+  inset: 0 0 0 auto;
+}
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) .ch-time i {
+  width: 100% !important;
+  opacity: 0.35;
+}
+/* (how the answer stands, on the portrait's ring: gold blinking for the one the round waits on, green once locked
+   in or right, red when wrong) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p:is(.st-locked, .st-right) .port {
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #1d2236,
+    0 0 0 calc(4 * var(--cf)) #7fd06a,
+    0 0 0 calc(5.5 * var(--cf)) #1d2236,
+    0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p:is(.st-wrong, .st-none) .port {
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #1d2236,
+    0 0 0 calc(4 * var(--cf)) #e0533f,
+    0 0 0 calc(5.5 * var(--cf)) #1d2236,
+    0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-p.waited .port {
+  animation: cr-wait 1.6s steps(1) infinite;
+}
+@keyframes cr-wait {
+  50% {
+    box-shadow:
+      0 0 0 calc(1.5 * var(--cf)) #1d2236,
+      0 0 0 calc(4 * var(--cf)) #f2b33d,
+      0 0 0 calc(5.5 * var(--cf)) #1d2236,
+      0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35);
+  }
+}
+
+/* ---------- the height, top middle: a dark pill, the mountain in a cream badge at its left ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate {
+  position: fixed !important;
+  top: calc(12 * var(--cf));
+  left: calc(268 * var(--cf));
+  display: flex !important;
+  align-items: center;
+  height: calc(30 * var(--cf));
+  margin: 0 !important;
+  padding: 0 calc(16 * var(--cf)) 0 calc(48 * var(--cf)) !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: 999px !important;
+  background: linear-gradient(#3a4668, #232c48) !important;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #10152a,
+    inset 0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(255, 255, 255, 0.12),
+    0 calc(2 * var(--cf)) 0 rgba(10, 14, 30, 0.4) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate > b {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate small {
+  display: contents !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-plate .px {
+  position: absolute;
+  left: calc(-6 * var(--cf));
+  top: 50%;
+  width: calc(46 * var(--cf)) !important;
+  height: calc(34 * var(--cf)) !important;
+  padding: calc(6 * var(--cf)) calc(9 * var(--cf));
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: #fbf3e0;
+  box-shadow: inset 0 0 0 calc(2 * var(--cf)) #1d2236;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .ch-alt {
+  color: #fff;
+  font: 800 max(14px, calc(17 * var(--cf))) / 1 var(--wk-font);
+  letter-spacing: 0;
+  text-shadow: 0 calc(1.5 * var(--cf)) 0 #10152a;
+  white-space: nowrap;
+}
+
+/* ---------- the question card, bottom middle ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2 {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  left: 50% !important;
+  bottom: calc(9 * var(--cf) + env(safe-area-inset-bottom, 0px)) !important;
+  width: max(min(420px, calc(100vw - 16px)), calc(392 * var(--cf))) !important;
+  height: auto !important;
+  max-height: calc(100vh - 100 * var(--cf));
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  overflow: visible !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2 > .panel {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: max(16px, calc(9 * var(--cf))) max(14px, calc(14 * var(--cf))) max(14px, calc(10 * var(--cf))) !important;
+}
+/* (no peak over the card: the reference's card is plain) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2::before {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #qgrab,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qart,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qhead,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .cq-time,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .timer,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .cq-team,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qfoot #lockBtn,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qfoot .wait,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qfoot .note {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qwrap {
+  display: block !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qmain {
+  display: block !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qfoot {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtext {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--cf));
+  margin: 0 0 calc(6 * var(--cf)) !important;
+  padding: 0 calc(4 * var(--cf)) !important;
+  color: var(--pn-ink) !important;
+  font: 800 max(15px, calc(12.5 * var(--cf))) / 1.2 var(--wk-font) !important;
+  text-align: left !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtext::before {
+  content: "?";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(19 * var(--cf));
+  height: calc(19 * var(--cf));
+  border-radius: 50%;
+  background: #3a3340;
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #fbf3e0,
+    0 0 0 calc(2.5 * var(--cf)) #3a3340;
+  color: #fbf3e0;
+  font: 900 calc(12 * var(--cf)) / 1 var(--wk-font);
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopts {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: calc(4 * var(--cf)) calc(16 * var(--cf)) !important;
+  padding: 0 calc(6 * var(--cf)) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  min-height: max(38px, calc(26 * var(--cf))) !important;
+  margin: 0 !important;
+  padding: calc(2 * var(--cf)) calc(10 * var(--cf)) calc(4 * var(--cf)) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wki-plaque) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--pn-ink) !important;
+  font: 800 max(14px, calc(11.5 * var(--cf))) / 1.15 var(--wk-font) !important;
+  text-align: center !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt > b {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel:disabled {
+  border-image: var(--wki-gold) !important;
+  color: var(--pn-ink) !important;
+  opacity: 1 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel::before {
+  content: "";
+  position: absolute;
+  left: calc(-7 * var(--cf));
+  top: 50%;
+  width: calc(11 * var(--cf));
+  height: calc(11 * var(--cf));
+  transform: translateY(-50%) rotate(45deg);
+  background: #fff;
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #3a3340,
+    calc(1 * var(--cf)) calc(1 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(10, 14, 30, 0.3);
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.cut {
+  opacity: 0.35;
+}
+/* (the answers' result after the round: right in green, a wrong pick in red) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.right {
+  border-image: var(--wki-green) !important;
+  color: #fff !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.wrong {
+  border-image: var(--wki-red) !important;
+  color: #fff !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtap {
+  display: none;
+  margin: calc(5 * var(--cf)) 0 0;
+  color: var(--pn-ink-soft);
+  font: 700 max(12px, calc(8.5 * var(--cf))) / 1.2 var(--wk-font);
+  text-align: center;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopts:has(.qopt.sel) + .qtap {
+  display: block;
+}
+
+/* ---------- the gear, bottom left: dark chips, the piece and its count ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock {
+  position: fixed;
+  left: calc(12 * var(--cf));
+  bottom: calc(10 * var(--cf));
+  z-index: 40;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .qgear {
+  display: flex !important;
+  flex-direction: column-reverse;
+  gap: calc(6 * var(--cf));
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  animation: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  gap: calc(4 * var(--cf));
+  width: auto !important;
+  min-width: calc(70 * var(--cf));
+  height: calc(44 * var(--cf)) !important;
+  margin: 0 !important;
+  padding: 0 calc(10 * var(--cf)) 0 calc(7 * var(--cf)) !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: calc(9 * var(--cf)) !important;
+  background: linear-gradient(#34405e, #1f2840) !important;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #0e1424,
+    inset 0 0 0 calc(3 * var(--cf)) #b8925a,
+    0 calc(2 * var(--cf)) 0 rgba(10, 14, 30, 0.45) !important;
+  color: #fff !important;
+  cursor: pointer;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn:disabled {
+  filter: grayscale(0.7) brightness(0.8);
+  cursor: default;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn.on {
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #0e1424,
+    inset 0 0 0 calc(3 * var(--cf)) #f2c94c,
+    0 calc(2 * var(--cf)) 0 rgba(10, 14, 30, 0.45) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gslot {
+  display: block;
+  width: calc(30 * var(--cf)) !important;
+  height: calc(30 * var(--cf)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-image: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gimg {
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn > span {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn > b {
+  position: static !important;
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font: 800 max(13px, calc(14 * var(--cf))) / 1 var(--wk-font) !important;
+  text-shadow: 0 calc(1.5 * var(--cf)) 0 #0e1424;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn > b::before {
+  content: "x";
+  margin-right: 1px;
+}
+
+/* ---------- the pause button, bottom right, in the same dark ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .pausebtn {
+  position: fixed !important;
+  z-index: 40;
+  display: grid !important;
+  place-items: center;
+  padding: 0 !important;
+  right: calc(10 * var(--cf)) !important;
+  bottom: calc(10 * var(--cf)) !important;
+  width: calc(50 * var(--cf)) !important;
+  height: calc(50 * var(--cf)) !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: calc(10 * var(--cf)) !important;
+  background: linear-gradient(#34405e, #1f2840) !important;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #0e1424,
+    inset 0 0 0 calc(3.5 * var(--cf)) #b8925a,
+    0 calc(2.5 * var(--cf)) 0 rgba(10, 14, 30, 0.45) !important;
+  color: #f4ead2 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .pausebtn svg {
+  width: 50% !important;
+  height: 50% !important;
+}
+
+/* ---------- an upright phone: the card the screen's width; the gear down the left under my portrait, the pause
+   button and the radio down the right under my partner's, clear of the card ---------- */
+@media (orientation: portrait) and (max-width: 899px) {
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2 {
+    width: calc(100vw - 16px) !important;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock {
+    top: calc(84 * var(--cf) + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .qgear {
+    flex-direction: column !important;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .pausebtn {
+    top: calc(84 * var(--cf) + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #radioBtn {
+    top: calc(84 * var(--cf) + 58 * var(--cf) + env(safe-area-inset-top, 0px));
+    right: calc(13 * var(--cf));
+    bottom: auto;
+  }
+}
+
+/* (the rope radio, opened: a window just above the card, at every size) */
+body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2.open {
+  display: grid !important;
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  left: 50% !important;
+  bottom: calc(100% + 8px) !important;
+  width: min(400px, calc(100vw - 16px)) !important;
+  max-height: 52vh;
+  overflow: auto;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+}

@@ -29,7 +29,8 @@ function onKey(e) {
   if (i < 0 && k.length === 1) i = LETTERS.toLowerCase().indexOf(k);
   let done = false;
   if (B.contains("ph-answer") && i >= 0) done = press(`#main .qopt[data-i="${i}"]`);
-  else if (k === "enter") done = B.contains("ph-answer") ? press("#lockBtn") : press("#nextBtn");
+  else if (k === "enter")
+    done = B.contains("ph-answer") ? press("#lockBtn") || press("#main .qopt.sel") : press("#nextBtn");
   else if (B.contains("ph-answer") && GEAR[k]) done = press(GEAR[k]);
   if (done) e.preventDefault();
 }
