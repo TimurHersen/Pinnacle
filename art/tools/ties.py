@@ -27,7 +27,11 @@ ANCHORS = {
     # the small Onyx (2026-12-17) is drawn on Birch's poses but to his own short build, so he has his own marks
     "modcut": {"climb": (0, 70, 85), "idle": (0, 54, 76), "walk": (0, 55, 75), "belay": (0, 66, 84), "yank": (3, 72, 84),
                "fall": (0, 66, 84), "dangle": (0, 68, 80), "tumble": (0, 64, 78), "land": (0, 57, 77), "sit": (8, 50, 85),
-               "cheer": (0, 73, 89), "mantle": (8, 74, 81)}}
+               "cheer": (0, 73, 89), "mantle": (8, 74, 81)},
+    # the small Ember (2026-12-17), drawn on Juniper's poses to the same short build; her harness sits a little higher
+    "redcat": {"climb": (0, 69, 83), "idle": (0, 53, 73), "walk": (0, 54, 72), "belay": (0, 62, 81), "yank": (3, 62, 81),
+               "fall": (0, 62, 81), "dangle": (0, 68, 78), "tumble": (0, 61, 77), "land": (0, 55, 74), "sit": (8, 47, 84),
+               "cheer": (0, 72, 86), "mantle": (8, 72, 80)}}
 # (clips drawn in the pose of another's marked frame)
 SAME = {"rest": "climb", "yes": "climb", "look": "idle", "drink": "idle", "slump": "idle"}
 ALSO = {"sit": ["idle"], "land": ["idle"], "mantle": ["climb", "idle"], "yank": ["belay", "idle"], "cheer": ["idle"],

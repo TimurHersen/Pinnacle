@@ -89,6 +89,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: the small Ember** (code=238, art=70). The owner's chosen design "B" (art/reference/
+  ember-small-approved.png: chibi, long red hair with blunt bangs, black top, mustard pack, Ash lying across the pack
+  and her shoulder) replaces the tall Ember in all 151 frames, drawn from that side view on Juniper's skeletons refitted
+  to the short build (`--retarget`, `--arm 1.4` for the climb), with a front view from the rotation and a 32 px avatar.
+  Her own measurements are in js/scene/climber-geo.js (rope ties marked by hand in art/tools/ties.py, knee line,
+  body and boot rows on the wall, pull-up). Ash re-read from the new frames (art/tools/ash.py): her swipe at the strand
+  still lines up, so ash-reach.png stays. In-betweens: walk and pull-up in; the cheer's were rejected on two tries
+  (wandering poses, then white speech-bubble blobs), so the cheer and the climb play their own frames. Open: her
+  clothing layers are out until redone for the small build, as Onyx's; Birch and Juniper are still tall.
 - 2026-12-17 **Redesign: the small Onyx** (branch `redesign`, code=237, art=69). The owner's chosen small, chibi Onyx
   (art/reference/onyx-small-approved.png, warmer skin "B"; the lighter "A" is onyx-small-skinA.png) replaces the tall
   one in every frame: all 151 frames drawn from one side view (onyx-small-ref.png, from rotate_image) on Birch's

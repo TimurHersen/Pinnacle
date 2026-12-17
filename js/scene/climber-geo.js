@@ -72,15 +72,39 @@ export const TIE_GEO = {
     yank: [68, 83, 68, 84, 68, 84, 72, 84, 72, 84, 71, 84],
     cheer: [73, 89, 70, 89, 67, 86, 65, 83, 65, 86, 67, 87, 70, 89, 67, 84],
     mantle: [70, 87, 70, 88, 72, 78, 72, 73, 75, 79, 77, 80, 79, 78, 75, 81, 74, 81]
+  },
+  // the small Ember (2026-12-17): drawn to the same short build as the small Onyx, her own marks
+  redcat: {
+    climb: [
+      69, 83, 69, 81, 70, 81, 70, 81, 69, 83, 69, 84, 69, 84, 69, 83, 70, 83, 70, 83, 70, 83, 69, 83, 70, 83, 70, 84,
+      70, 83, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84, 70, 84,
+      70, 84, 70, 84
+    ],
+    fall: [
+      62, 81, 62, 81, 67, 79, 58, 83, 55, 89, 55, 89, 68, 78, 66, 79, 68, 78, 68, 78, 68, 78, 68, 78, 68, 78, 68, 78,
+      66, 79, 61, 77, 58, 77, 57, 77, 57, 77, 57, 77, 57, 77, 58, 77, 60, 78
+    ],
+    idle: [
+      53, 73, 53, 72, 52, 72, 53, 71, 53, 73, 53, 73, 53, 73, 52, 74, 52, 74, 52, 74, 51, 72, 53, 73, 53, 73, 52, 73,
+      52, 74, 51, 72, 49, 72, 49, 74, 53, 73, 50, 72, 50, 73, 52, 73, 55, 74, 54, 76, 52, 73, 50, 73, 51, 75, 51, 74,
+      51, 75, 52, 77, 51, 78, 50, 79, 50, 80, 49, 82, 48, 83, 47, 84, 53, 73, 53, 73, 53, 72, 54, 73, 53, 73, 53, 73,
+      53, 73, 54, 72, 54, 73
+    ],
+    walk: [54, 72, 52, 73, 52, 74, 52, 73, 52, 73, 52, 73],
+    belay: [62, 81, 62, 81, 61, 81, 61, 81, 60, 81, 60, 81],
+    yank: [61, 82, 62, 80, 62, 80, 62, 81, 64, 83, 63, 83],
+    cheer: [72, 86, 71, 86, 68, 87, 65, 86, 65, 86, 67, 88, 67, 88, 69, 88],
+    mantle: [67, 91, 65, 93, 65, 85, 70, 80, 75, 78, 81, 72, 75, 78, 73, 79, 72, 80]
   }
 };
 
 // (pelv and boot: where the body's point and the boots sit in a climbing frame, for a climber whose build differs from
-// the base climbers' CYC_PELV and CLIMB_BOOT; the small Onyx is drawn to a short chibi build)
+// the base climbers' CYC_PELV and CLIMB_BOOT; the small Onyx and Ember are drawn to a short chibi build)
 export const CLIMB_GEO = {
   lumberjack: { wall: [84, 85, 85, 85, 84, 84, 83, 83, 84, 86, 85, 84] },
   woman: { wall: [83, 83, 83, 83, 83, 84, 84, 84, 83, 84, 84, 83] },
-  modcut: { wall: [77, 79, 80, 76, 79, 78, 78, 78, 79, 77, 79, 76], pelv: 85, boot: 104 }
+  modcut: { wall: [77, 79, 80, 76, 79, 78, 78, 78, 79, 77, 79, 76], pelv: 85, boot: 104 },
+  redcat: { wall: [75, 75, 72, 76, 76, 76, 76, 76, 76, 77, 77, 79], pelv: 83, boot: 103 }
 };
 
 // the pull-up over a ledge: where its first frame sits from the still climb frame, and each frame's sole row
@@ -103,6 +127,12 @@ export const MANTLE_SK = {
     off: [0, 2],
     sole: [108, 109, 99, 97, 96, 96, 96, 96, 96],
     foot: [69, 70, 70, 69, 69, 68, 69, 70, 69]
+  },
+  redcat: {
+    step: [106, 106, 99, 96, 98, 96, 96, 96, 96],
+    off: [0, 2],
+    sole: [107, 107, 100, 97, 99, 97, 97, 97, 97],
+    foot: [68, 68, 68, 68, 72, 66, 68, 68, 68]
   }
 };
 // the climbers drawn over the first two's frames (the same poses, so the same grips on the rock and the same pull-up

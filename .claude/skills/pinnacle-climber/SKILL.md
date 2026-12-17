@@ -82,7 +82,13 @@ base's skeletons as they are, such a climber comes out stretched to the base's b
 - The avatar is cut 32x32 around the head (a chibi head is wider than the old 20 px crop); it is shown scaled.
 - In-betweens (inbetween.py) for a chibi often overshoot (big overhead reaches); inbetween-install.py holds those
   pairs, which then play the clip's own frames. Retry held pairs with `--seed N --only who/clip/k,...` into a fresh
-  folder.
+  folder. A held clip still gets its `<clip>x/` folder of copies (the loader asks for every file; copies play as
+  the clip alone, missing files would 404). Look at what is installed, not only at the judge's verdict: it passed
+  white speech-bubble blobs over a cheer because the keys have a few white pixels (a quick check: count pixels with
+  every channel over 225 in each in-between).
+- **Ember's Ash** comes with the frames: after redrawing them run `python3 art/tools/ash.py` (needs scipy) so
+  assets/climbers/redcat/ash.json follows her, then check her swipe (js/scene/ash.js places ash-reach.png by her head
+  on every frame) and her pet pieces.
 
 ## Pitfalls
 
