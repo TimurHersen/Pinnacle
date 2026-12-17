@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Camp gear choices clear of their rim
+The camp's extra-gear choices (hook, chalk, hint) wear the pixel plaque, whose rim is 12px at the sides and 16px
+under; their padding was from the older smooth card, so each description sat on the bottom rim. Padded to clear it
+(css/climb-camp.css).
+
 ### 2026-12-17: The result card's leftovers from the older card
 In the result (css/climb-ref.css): the green/red banner showed the older inked strip's colour round its pixel rim;
 the strip behind "Make camp" was the older card's darker paper; "Why?" was squeezed into the thick button rim (now the

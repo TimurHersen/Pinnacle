@@ -46,7 +46,8 @@ body.ph-camp #main .routes.bonus .route {
   align-items: center;
   column-gap: 10px;
   min-height: 0 !important;
-  padding: 6px 10px 6px 6px !important;
+  /* (clear of the plaque's pixel rim, css/wood-ui-climb.css: 12px at the sides and top, 16px under) */
+  padding: 10px 16px 15px 10px !important;
   border: 0 !important;
   border-radius: 6px !important;
   background: #fbf3df !important;
@@ -124,7 +125,7 @@ body.ph-camp #main #campBtn:disabled {
 }
 @media (max-width: 899px), (max-height: 520px) {
   body.ph-camp #main .routes.bonus .route {
-    padding: 4px 8px 4px 4px !important;
+    padding: 8px 14px 14px 8px !important;
   }
   body.ph-camp #main .qtitle {
     font-size: 22px !important;
