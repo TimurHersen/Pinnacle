@@ -89,6 +89,16 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: the small Onyx** (branch `redesign`, code=237, art=69). The owner's chosen small, chibi Onyx
+  (art/reference/onyx-small-approved.png, warmer skin "B"; the lighter "A" is onyx-small-skinA.png) replaces the tall
+  one in every frame: all 151 frames drawn from one side view (onyx-small-ref.png, from rotate_image) on Birch's
+  skeletons refitted to his short build (art/tools/retarget.py, climber-skeleton.py `--retarget`, `--arm 1.4` for the
+  climb so the hands reach the rock), front view and a 32 px avatar from the rotation. He has his own measurements in
+  the new js/scene/climber-geo.js (rope ties, knee line, the body's and boots' rows on the wall, pull-up), moved out of
+  climber-art.js with Birch's and Juniper's (no change for them). In-betweens: walk, cheer and pull-up in; the climb's
+  were all held (the model overshot to big overhead reaches on three tries), so his climb plays its 12 frames. Open:
+  his clothing layers (prizes) were made for the tall body and are taken out until redone for his build; the other
+  climbers are still tall.
 - 2026-12-17 **Redesign: the reference's own materials on every screen** (branch `redesign`, code=236, art=68). The
   title's buttons, the map's plaques, card and name plate, and the climb's question card and answers now use the
   component sheet's cream plaque, panel, red button and answer buttons (css/ref-kit.css, cut by art/tools/refslice.py);

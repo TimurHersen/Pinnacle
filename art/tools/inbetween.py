@@ -3,7 +3,8 @@
 #
 #   python3 art/tools/inbetween.py <out-dir> <climber>[,<climber>...] <clip>[,<clip>...] [--seed N] [--only who/clip/k,...]
 #
-# --only redraws just those pairs (e.g. the ones inbetween-install.py held), --seed another try at them.
+# --only redraws just those pairs (e.g. the ones inbetween-install.py held), --seed another try at them, --act "..."
+# another description of the motion.
 #
 # For each pair of neighbouring frames of a clip (assets/climbers/<who>/<clip>/<k>.png and the next one, the last
 # looping back to the first, except for a clip played once, OPEN), animate_image is given both as the first and the last frame, so it draws the motion
@@ -34,6 +35,10 @@ OPEN = {"mantle"}
 out, whos, clips = sys.argv[1], sys.argv[2].split(","), sys.argv[3].split(",")
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 SEED, ONLY = int(arg("--seed", 11)), set(filter(None, arg("--only", "").split(",")))
+# --act: another description of the motion for these clips (a small chibi climber over-reached with the climb's own:
+# the arm shot overhead, beyond both key poses)
+if "--act" in sys.argv:
+    ACT.update({c: arg("--act", "") for c in clips})
 pairs = []
 for who in whos:
     for clip in clips:

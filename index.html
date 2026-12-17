@@ -32,10 +32,10 @@
 /* GitHub Pages lets browsers keep every file for ten minutes. The game's styles and scripts are fetched at one code
    version, so a browser keeps them between visits and never mixes files from two updates: raise the number with every
    change to css/ or js/, and everyone gets the new files the next time this page loads. */
-window.V="code=236";
+window.V="code=237";
 /* The art (everything under assets/) changes rarely and is most of the download, so it keeps one version, which
    browsers may hold on to: raise the number whenever a picture is changed or added. */
-window.AV="art=68";
+window.AV="art=69";
 /* A picture that fails to load (a bad copy the browser kept from while an update was going up, or a dropped
    connection) is asked for once more at a fresh address, past any cache; and drawing one that is still broken draws
    nothing instead of throwing, which would stop that whole frame of the scene. */
@@ -66,7 +66,7 @@ img.broken{visibility:hidden}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="paperEdge" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a id="privLink" href="privacy.html">Privacy</a>
-<div id="boot" role="status" aria-label="Loading Pinnacle"><img src="assets/emblem.png?art=68" alt=""><i></i></div>
+<div id="boot" role="status" aria-label="Loading Pinnacle"><img src="assets/emblem.png?art=69" alt=""><i></i></div>
 <div class="scene" id="scene">
   <canvas id="topo" role="img" aria-label="A rope team climbing a granite cliff from base camp to the summit"></canvas>
   <div class="fx" id="fx" aria-hidden="true"></div>
@@ -106,7 +106,7 @@ const MODS=["core/i18n","lang/tr",
   "core/store","core/base","rules/route","rules/progress","rules/road","rules/questions","rules/judge","rules/actions","ui/settings","ui/lobby","net/session","ui/icons","ui/portraits","ui/menu","ui/join-notice","ui/render","ui/climb-hud","ui/climb-keys","ui/climb-feedback","ui/panels","ui/map-ground","ui/map-road","ui/map-pins","ui/summit-card","ui/map-panel","ui/map-fx","ui/map-fit","ui/camp-summit","ui/reward-card","ui/reward","ui/wardrobe-state","ui/wardrobe-grid","ui/merge-panel","ui/wardrobe-panel","ui/radio","ui/report","ui/panel-wiring","ui/tips","ui/update-check","core/tick",
   "rules/wardrobe","rules/inventory","rules/merge","rules/words","rules/prize-time","rules/profile","rules/points","rules/badges","net/leaderboards","ui/kit","ui/profile-summary","ui/climber-select","ui/profile-panel",
   "audio/sfx-bank","audio/sfx-sprites","audio/sfx-synth","audio/sfx","audio/ambience","audio/instruments","audio/songs","audio/songs-maps","audio/songs-summit-camp","audio/synth","audio/music","ui/title","ui/title-survey","ui/title-sky","ui/title-fx",
-  "scene/state","scene/pixels","scene/backdrop","scene/summit","scene/art","scene/rugged-wall","scene/wall-features","scene/cliff","scene/rugged-front","scene/route","scene/inbetween","scene/climber-art","scene/dress","scene/ash","scene/climber-pose","scene/rig-update","scene/rig-draw","scene/rig","scene/rope","scene/effects","scene/camp-art","scene/summit-draw","scene/loop","scene/camera","scene/paint","scene/overlays","scene/moves","scene/director","scene/birds","scene/prize-reveal","scene/delivery-flight","scene/delivery","scene/banner",
+  "scene/state","scene/pixels","scene/backdrop","scene/summit","scene/art","scene/rugged-wall","scene/wall-features","scene/cliff","scene/rugged-front","scene/route","scene/inbetween","scene/climber-geo","scene/climber-art","scene/dress","scene/ash","scene/climber-pose","scene/rig-update","scene/rig-draw","scene/rig","scene/rope","scene/effects","scene/camp-art","scene/summit-draw","scene/loop","scene/camera","scene/paint","scene/overlays","scene/moves","scene/director","scene/birds","scene/prize-reveal","scene/delivery-flight","scene/delivery","scene/banner",
   "main"];
 document.write('<script type="importmap">'+JSON.stringify({imports:Object.fromEntries(MODS.map(m=>["./js/"+m+".js","./js/"+m+".js?"+V]))})+'<\/script>');
 document.write('<script type="module">'+MODS.map(m=>'import "./js/'+m+'.js";').join("")+'<\/script>');

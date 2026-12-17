@@ -62,6 +62,28 @@ A whole climber: about 80-90 generations once the reference is approved.
    that owns clothing, or run it.
 8. Commit per the pinnacle-release skill; worklog entry.
 
+## A climber of another build (the small chibi climbers, 2026-12-17)
+
+The redesign's climbers are small and chibi (big head, short limbs); the small Onyx was the first. Drawn on the
+base's skeletons as they are, such a climber comes out stretched to the base's build, so:
+- **`--retarget`** on climber-skeleton.py refits every base skeleton to the reference's bone lengths
+  (art/tools/retarget.py: each bone keeps the base's direction, takes the reference's length; the hips are scaled
+  about the base's ground point by the leg ratio, so standing boots stay on the ground line). Check the refitted
+  skeletons as stick figures before drawing (they are written to `<out>/kp/<clip>.retargeted.json`).
+- The front view can come from `rotate_image` on the approved reference (1 generation, 8 directions; index 7 of a
+  south-east start is south), placed on a 96 px canvas with the boots at row 90.
+- He has **his own measurements** in `js/scene/climber-geo.js` (a base's are shared only by a climber without its
+  own): `TIE_GEO` from art/tools/ties.py with his own hand-marked ANCHORS; `CLIMB_GEO` with `wall` (the knee line:
+  the rightmost pixel in the rows 55-80% down each climb frame), `pelv` (the rope tie's row in a climb frame) and
+  `boot` (the boots' row); `MANTLE_SK` (sole = each pull-up frame's lowest row + 1, step = sole - 1, foot = middle of
+  its lowest 4 rows, off from the still climb frame).
+- His clothing layers (summit prizes) need the clothes redone for his build; until then he has none in
+  assets/clothes/index.json (the game then simply draws no piece on him).
+- The avatar is cut 32x32 around the head (a chibi head is wider than the old 20 px crop); it is shown scaled.
+- In-betweens (inbetween.py) for a chibi often overshoot (big overhead reaches); inbetween-install.py holds those
+  pairs, which then play the clip's own frames. Retry held pairs with `--seed N --only who/clip/k,...` into a fresh
+  folder.
+
 ## Pitfalls
 
 - **Never describe the rope** (belay, yank): the game draws it; a described one is drawn in the hands and doubles it.

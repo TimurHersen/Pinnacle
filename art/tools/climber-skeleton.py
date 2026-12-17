@@ -23,6 +23,7 @@ ap.add_argument("--work",default=", holding a steel hammer, with a metal piton")
 # --retarget: the climber's proportions differ from the base's (a small chibi climber): every base skeleton is refitted
 # to the reference's bone lengths first (art/tools/retarget.py), or the drawings come out stretched to the base's build
 ap.add_argument("--retarget",action="store_true")
+ap.add_argument("--arm",type=float,default=1.0,help="with --retarget: a factor on the arms' length (retarget.py)")
 ap.add_argument("clips",nargs="*")
 a=ap.parse_args();OUT=a.out or f"/tmp/climber-{a.char}";EXTRA={"work":a.work,"drink":a.drink}
 for d in ("kp","ref",""):os.makedirs(os.path.join(OUT,d),exist_ok=True)
@@ -53,7 +54,7 @@ for clip in clips:
         k=f"{OUT}/kp/stand.json";st=A+a.base+"/idle/0.png"
         if not os.path.exists(k):json.dump(px.skeleton(st),open(k,"w"))
         sk=json.load(open(k));im=Image.open(st).convert("RGBA");W=im.width;bb=im.getbbox();hp=retarget.pts(sk,W)["ROOT"]
-        kps=[retarget.retarget(q,S,rk,S,sk,W,(hp[0],bb[3])) for q in kps];json.dump(kps,open(f"{OUT}/kp/{clip}.retargeted.json","w"))
+        kps=[retarget.retarget(q,S,rk,S,sk,W,(hp[0],bb[3]),a.arm) for q in kps];json.dump(kps,open(f"{OUT}/kp/{clip}.retargeted.json","w"))
     c,_=px.call("animate_with_skeleton_v3",{"description":a.look+EXTRA.get(clip,""),"action":clip,"direction":"east",
         "first_frame_url":px.durl(ref),"first_frame_keypoints":rk,"keypoints":kps,"no_background":True,"seed":a.seed})
     t=px.text(c);j=px.jobid(t)

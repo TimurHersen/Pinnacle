@@ -5,6 +5,7 @@ import { R0, clamp, mk } from "./pixels.js";
 import { baseOf, between, climbX, loadInb, useOf } from "./inbetween.js";
 import { ART } from "./art.js";
 import { FACE, edgeL, stageAt } from "./cliff.js";
+import { CLIMB_GEO, MANTLE_SK, TIE, TIE_GEO, shareBase } from "./climber-geo.js";
 /* ---------- climbers: side-view explorer sprites ----------
    Human proportions (head about a sixth of the body), seen side-on facing the wall, after the concept sheet.
    Every pose is rasterised once per climber into a grid of hard pixels and cached: each body part is a tapered
@@ -79,55 +80,6 @@ export const ART_POSE = {
   yank5: ["yank", 5]
 };
 export const HANG_ART = ["fall", 2]; // hanging back in the harness
-const TIE = [70, 58]; // the front of the belt in the climbing frames (where the rope ties in)
-// where the rope ties in on every frame of every clip, [x,y] pairs in clip order (the clips' extra frames after their
-// own, as loadClimber appends them), measured from the art by art/tools/ties.py; the knot moves with the body
-const TIE_GEO = {
-  lumberjack: {
-    climb: [
-      70, 58, 70, 57, 71, 56, 71, 56, 71, 57, 71, 57, 70, 58, 70, 58, 71, 57, 71, 57, 71, 56, 71, 56, 71, 57, 71, 57,
-      70, 59, 69, 59, 69, 60, 69, 60, 70, 59, 71, 58, 71, 57, 71, 57, 71, 57, 69, 57, 68, 58, 67, 59, 68, 58, 69, 57,
-      70, 57, 71, 57
-    ],
-    fall: [
-      66, 56, 65, 55, 68, 54, 57, 68, 55, 73, 54, 76, 68, 54, 67, 56, 65, 53, 66, 55, 66, 57, 68, 60, 65, 53, 68, 54,
-      68, 54, 64, 53, 64, 53, 64, 53, 64, 53, 64, 53, 64, 53, 64, 53, 64, 53
-    ],
-    idle: [
-      55, 54, 54, 53, 54, 52, 54, 54, 55, 54, 55, 54, 54, 54, 52, 54, 51, 54, 51, 54, 52, 55, 53, 54, 55, 54, 55, 54,
-      55, 54, 52, 53, 51, 53, 50, 53, 50, 53, 52, 53, 55, 54, 55, 54, 59, 57, 59, 59, 59, 55, 59, 55, 55, 54, 55, 54,
-      59, 56, 54, 58, 55, 61, 56, 64, 56, 68, 57, 71, 58, 74, 59, 77, 55, 54, 55, 54, 54, 54, 51, 54, 51, 54, 51, 54,
-      51, 54, 54, 54, 55, 54
-    ],
-    walk: [54, 53, 53, 53, 53, 52, 55, 54, 54, 53, 53, 55],
-    belay: [66, 58, 66, 58, 66, 57, 66, 57, 66, 58, 66, 57],
-    yank: [66, 58, 68, 55, 73, 55, 76, 60, 75, 61, 73, 60],
-    cheer: [75, 68, 75, 67, 73, 60, 70, 62, 71, 63, 71, 64, 73, 63, 75, 68],
-    mantle: [71, 62, 72, 53, 74, 39, 79, 34, 84, 37, 87, 37, 85, 38, 78, 53, 78, 53]
-  },
-  woman: {
-    climb: [
-      70, 58, 70, 58, 70, 57, 70, 57, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58, 70, 58,
-      68, 61, 66, 63, 67, 64, 66, 62, 67, 61, 69, 59, 70, 58, 70, 58, 70, 58, 67, 60, 67, 61, 67, 60, 67, 61, 67, 60,
-      69, 58, 70, 58
-    ],
-    fall: [
-      63, 58, 63, 59, 65, 56, 56, 58, 53, 59, 50, 65, 65, 56, 65, 56, 64, 56, 63, 56, 65, 50, 62, 55, 63, 56, 64, 56,
-      65, 56, 61, 55, 59, 54, 59, 54, 60, 56, 58, 54, 60, 55, 61, 54, 60, 54
-    ],
-    idle: [
-      53, 55, 52, 56, 52, 53, 52, 55, 53, 55, 53, 55, 51, 55, 51, 55, 51, 55, 51, 55, 51, 55, 53, 55, 53, 55, 53, 55,
-      53, 55, 52, 55, 51, 55, 51, 55, 51, 55, 51, 55, 52, 55, 53, 55, 55, 64, 55, 58, 55, 54, 55, 55, 53, 55, 53, 55,
-      53, 57, 53, 60, 54, 62, 55, 64, 56, 66, 56, 67, 57, 69, 58, 71, 53, 55, 53, 55, 52, 54, 52, 54, 52, 54, 52, 54,
-      52, 54, 53, 54, 53, 55
-    ],
-    walk: [54, 54, 54, 53, 54, 54, 53, 53, 51, 55, 51, 55],
-    belay: [65, 60, 65, 60, 63, 60, 63, 61, 63, 61, 63, 61],
-    yank: [63, 59, 62, 58, 63, 57, 72, 60, 74, 65, 73, 64],
-    cheer: [73, 67, 73, 66, 71, 65, 70, 65, 70, 66, 71, 68, 71, 68, 73, 67],
-    mantle: [71, 63, 70, 54, 69, 53, 74, 48, 80, 48, 83, 50, 79, 51, 77, 52, 76, 52]
-  }
-};
 export const tieOf = (who, k, i) => {
   // (an in-between: the harness eased between its two frames')
   const base = baseOf(k);
@@ -159,10 +111,6 @@ export const CYC_H = 12,
   CYC_PELV = 58,
   CYC_RISE = [0, 0, 0, 0, 6, 12],
   CLIMB_BOOT = 96;
-export const CLIMB_GEO = {
-  lumberjack: { wall: [84, 85, 85, 85, 84, 84, 83, 83, 84, 86, 85, 84] },
-  woman: { wall: [83, 83, 83, 83, 83, 84, 84, 84, 83, 84, 84, 83] }
-};
 const KNEE_IN = 4;
 // a climbing frame's contact points: [x, row] of the hand's and of the boot's wall-side pixel, measured once
 function contactOf(im) {
@@ -219,8 +167,8 @@ export function climbAt(L, y, still) {
   const g = CLIMB_GEO[L.art?.who || CLIMBER_ART[L.name]],
     m = useOf(L.art, "climb"),
     P = climbPhase(y, still, m),
-    top = -P.rise - CYC_PELV,
-    b = top + CLIMB_BOOT;
+    top = -P.rise - (g.pelv ?? CYC_PELV),
+    b = top + (g.boot ?? CLIMB_BOOT);
   // (an in-between: its own picture, and the knee line eased between its two frames')
   const [k, i] = P.s ? ["climbx", climbX(m, P.f, P.s)] : ["climb", P.f],
     u = P.s ? between("climb", i)[2] : 0,
@@ -270,20 +218,6 @@ export function mantleK(k0) {
   while (i < MANTLE_N - 1 && MANTLE_CW[i + 1] <= t) i++;
   return Math.min(0.999, (i + (t - MANTLE_CW[i]) / MANTLE_W[i]) / MANTLE_N);
 }
-const MANTLE_SK = {
-  lumberjack: {
-    step: [105, 97, 86, 83, 83, 85, 85, 83, 83],
-    off: [0, 5],
-    sole: [106, 98, 87, 84, 84, 86, 86, 84, 84],
-    foot: [76, 75, 72, 72, 78, 80, 80, 76, 76]
-  },
-  woman: {
-    step: [104, 95, 84, 82, 82, 83, 83, 83, 83],
-    off: [0, 4],
-    sole: [105, 96, 85, 83, 83, 84, 84, 84, 84],
-    foot: [76, 78, 76, 72, 76, 79, 78, 76, 76]
-  }
-};
 export const GEST_FAST = 3,
   STAND_N = 9,
   STAND_MS = 2000,
@@ -484,14 +418,8 @@ function loadClimber(L) {
 }
 loadClimber(LOOK.me);
 loadClimber(LOOK.mate);
-/* the climbers a player can be. The two new ones are drawn over the first two's frames (the same poses, so the same
-   grips on the rock and the same pull-up over a ledge), so they share those two's measurements */
-for (const c of CHARS)
-  if (c.base) {
-    CLIMB_GEO[c.id] = CLIMB_GEO[c.base];
-    MANTLE_SK[c.id] = MANTLE_SK[c.base];
-    TIE_GEO[c.id] = TIE_GEO[c.base];
-  }
+// the climbers a player can be: one drawn on a base climber's poses shares its measurements (js/scene/climber-geo.js)
+shareBase(CHARS);
 // (player one's climber and player two's)
 export function setChars(a, b) {
   for (const [k, who] of [

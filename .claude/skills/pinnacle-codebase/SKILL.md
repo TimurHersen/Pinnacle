@@ -61,7 +61,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   `cliff.js` (rock chunks; `wall-features.js` the slab wall's cracks and ledges), `rugged-wall.js` +
   `rugged-front.js` (the rugged wall, kept: a broken rock edge behind the climbing line, plants and stones in front
   of the climbers; `?wall=classic` turns it off), `route.js` (`holdXY`, `restSpot`, `rigTargets`, roles).
-- Climbers: `climber-art.js` (`CLIMB_GEO`, `TIE_GEO`, `MANTLE_*`, `loadClimber`), `climber-pose.js` (`POSES`,
+- Climbers: `climber-art.js` (`CYC_*`, `MANTLE_*` timing, `tieOf`, `climbAt`, `loadClimber`), `climber-geo.js`
+  (each climber's measured numbers: `TIE_GEO`, `CLIMB_GEO`, `MANTLE_SK`, `shareBase`), `climber-pose.js` (`POSES`,
   `pixelSprite`), `rig.js` (`class Rig` and its moves),
   `rig-update.js` (`Rig.update`: physics each frame), `rig-draw.js` (`artFrame`, `blit`, `draw`); the last two are
   plain functions using `this`, put on `Rig.prototype` at the end of rig.js. `inbetween.js` (the drawn in-between

@@ -32,9 +32,14 @@ def leg(p):
                                                   ("LEFT HIP", "LEFT KNEE"), ("LEFT KNEE", "LEFT LEG"))) / 2
 
 
-def retarget(base_kps, Sb, ref_kps, Sr, stand_kps, Ss, ground):
+ARMS = {"RIGHT ELBOW", "RIGHT ARM", "LEFT ELBOW", "LEFT ARM"}
+
+
+def retarget(base_kps, Sb, ref_kps, Sr, stand_kps, Ss, ground, arm=1.0):
     """base_kps: the frame to copy, on an Sb canvas; ref_kps: the reference's own skeleton (Sr); stand_kps: the base
-    standing (Ss), for the leg ratio; ground: (x, y) in pixels of the base's ground point on the Ss canvas."""
+    standing (Ss), for the leg ratio; ground: (x, y) in pixels of the base's ground point on the Ss canvas.
+    arm: a factor on the arms' length (a reference holding its pack straps reads short-armed, and a climb drawn with
+    those arms keeps the hands at the chest, hidden by the big head)."""
     b, r = pts(base_kps, Sb), pts(ref_kps, Sr)
     s = leg(r) / leg(pts(stand_kps, Ss))
     off = (Sb - Ss) / 2  # canvases are centred on one another
@@ -44,7 +49,7 @@ def retarget(base_kps, Sb, ref_kps, Sr, stand_kps, Ss, ground):
         par = PARENT[lab]
         dx, dy = b[lab][0] - b[par][0], b[lab][1] - b[par][1]
         n = math.hypot(dx, dy)
-        L = math.dist(r[lab], r[par])
+        L = math.dist(r[lab], r[par]) * (arm if lab in ARMS else 1.0)
         if n < 1e-6:  # base points on top of each other: keep the reference's own offset
             dx, dy = r[lab][0] - r[par][0], r[lab][1] - r[par][1]
             n, L = 1.0, 1.0
