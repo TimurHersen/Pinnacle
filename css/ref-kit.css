@@ -1,12 +1,13 @@
-/* The materials of the owner's reference pictures (docs/redesign/references/01, the component sheet), cut by
-   art/tools/refslice.py into assets/ui/ref: a cream plaque with gold rim and rivets, the big cream panel, the red
-   button, the answers (plain and picked in gold). Nine-slice border images at a fixed rim width, for the screens made
-   as the reference (title-ref, climb-ref, map-ref); the wardrobe scales its own with the screen (wardrobe-ref). */
+/* The materials of the owner's reference pictures (docs/redesign/references/01, the component sheet), drawn as clean
+   pixel art by art/tools/refkit.py into assets/ui/ref: a cream plaque with gold rim and rivets, the big cream panel,
+   the red and cream buttons (a darker lip under them), the answers (plain and picked in gold). Nine-slices at two
+   screen pixels per art pixel, so the rims stay crisp, for the screens made as the reference (title-ref, climb-ref,
+   map-ref); the title and the wardrobe scale theirs with the screen, by whole pixels (--pp). */
 :root {
-  --wr-plaque: url("../assets/ui/ref/plaque.png") 20 fill / 13px stretch;
-  --wr-panel: url("../assets/ui/ref/panel.png") 30 fill / 15px round;
-  --wr-red: url("../assets/ui/ref/red.png") 16 fill / 11px stretch;
-  --wr-cream: url("../assets/ui/ref/cream.png") 16 fill / 11px stretch;
-  --wr-ans: url("../assets/ui/ref/ans.png") 12 fill / 8px stretch;
-  --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 12 fill / 8px stretch;
+  --wr-plaque: url("../assets/ui/ref/plaque.png") 6 fill / 12px stretch;
+  --wr-panel: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-cream: url("../assets/ui/ref/cream.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-ans: url("../assets/ui/ref/ans.png") 4 4 5 fill / 8px 8px 10px stretch;
+  --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 4 4 5 fill / 8px 8px 10px stretch;
 }

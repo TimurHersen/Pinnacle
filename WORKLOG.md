@@ -89,6 +89,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Crisp buttons, panels and tiles (code=240, art=72)
+The owner found the title menu "tacky": it matched the reference but looked low quality. The reference look's materials
+(assets/ui/ref) had been cut out of the reference picture itself, which is soft and colour-reduced, and the button
+slices held strips of the buttons above and below, so each button showed smeared dark bands. `art/tools/refkit.py` now
+draws them as clean pixel art (rims in rings, rivets in the corners), shown at whole screen pixels per art pixel
+(`--pp` on the title, `--wpp` in the wardrobe, 2 px elsewhere); bolder title icons; the wardrobe's tiles are nine-slices.
+Still unlike the reference: the wardrobe shows the climber from the side, the map has no docked mountain card on
+desktop, and the older screens (settings, forms, team menu, climber select) still wear the older orange kit.
+
 - 2026-12-17 **Hats and glasses on the small Onyx and Ember** (art=71). The 8 head and face prizes (cone, explorer,
   party, earmuffs, viking, propeller, banana, disguise) are drawn again for the small build: PixelLab drew each once
   on each climber's standing frame (art/clothes/small/<item>_<who>.png, inpaint over the head) and the new

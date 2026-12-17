@@ -1,3 +1,4 @@
+# Replaced 2026-12-17 by art/tools/refkit.py, which draws these pieces clean; kept to show where they came from.
 # Cuts the wardrobe's materials out of the owner's component sheet (docs/redesign/references/01) as nine-slice images:
 # the four corners kept whole, one plain strip of each edge and of the middle, the dark sheet behind made transparent.
 import sys

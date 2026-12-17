@@ -147,16 +147,16 @@
 /* (the merge bench on the same board: its spare pieces and its three sockets on the reference's tiles) */
 #wardrobe.cabin .mg-spares .wd-item,
 #wardrobe.cabin .mg-socket {
-  background: url("../assets/ui/ref/tile.png") 50% 50% / 100% 100% !important;
+  background: none !important;
   border: 0 !important;
-  border-image: none !important;
+  border-image: var(--wr-tile) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 #wardrobe.cabin .mg-spares .wd-item.sel,
 #wardrobe.cabin .mg-socket.on {
-  background-image: url("../assets/ui/ref/tile-gold.png") !important;
-  background-size: 108% 108% !important;
+  border-image: var(--wr-tile-gold) !important;
+  border-image-outset: var(--wpp) !important;
 }
 #wardrobe.cabin .mg-rule,
 #wardrobe.cabin .mg-hint,

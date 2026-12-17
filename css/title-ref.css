@@ -34,6 +34,8 @@ body.home #privLink,
   --tx: calc(90 * var(--f));
   --tw: calc(330 * var(--f));
   --ty: calc(14 * var(--f));
+  /* (one art pixel of the buttons' rims: whole screen pixels, so they stay crisp) */
+  --pp: max(2px, round(calc(var(--f) * 1.4), 1px));
 }
 #home .tlogo {
   position: absolute;
@@ -95,7 +97,8 @@ body.home #privLink,
   margin: 0;
   padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(4 * var(--f)) !important;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/cream.png") 16 fill / calc(10 * var(--f)) stretch !important;
+  border-image: url("../assets/ui/ref/cream.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp))
+    calc(8 * var(--pp)) stretch !important;
   background: none !important;
   color: var(--pn-ink);
   font: 800 max(14px, calc(19 * var(--f))) / 1.05 var(--wk-display) !important;
@@ -114,9 +117,10 @@ body.home #privLink,
 #home .pmenu .pbtn[aria-current="true"] {
   transform: translateY(2px);
 }
-/* (the buttons' rims and rivets: the owner's component sheet, cut by art/tools/refslice.py) */
+/* (the buttons' rims and rivets: the owner's component sheet, drawn clean by art/tools/refkit.py) */
 #home .pmenu .pbtn[data-id="secNew"] {
-  border-image: url("../assets/ui/ref/red.png") 16 fill / calc(10 * var(--f)) stretch !important;
+  border-image: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp)) calc(8 * var(--pp))
+    stretch !important;
   color: #fff !important;
   text-shadow: 0 2px 0 rgba(90, 14, 10, 0.55);
 }
@@ -211,14 +215,17 @@ body.home #privLink,
   gap: 10px;
 }
 #home.tall .pmenu .pbtn {
+  --pp: 3px;
   min-height: 54px;
-  border-image: url("../assets/ui/ref/cream.png") 16 fill / 12px stretch !important;
+  border-image: url("../assets/ui/ref/cream.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp))
+    calc(8 * var(--pp)) stretch !important;
   gap: 16px;
   padding: 2px 18px 6px !important;
   font-size: 18px !important;
 }
 #home.tall .pmenu .pbtn[data-id="secNew"] {
-  border-image: url("../assets/ui/ref/red.png") 16 fill / 12px stretch !important;
+  border-image: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp)) calc(8 * var(--pp))
+    stretch !important;
 }
 #home.tall .picon {
   width: 30px;

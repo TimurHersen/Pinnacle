@@ -13,12 +13,22 @@
   --wx: calc(50vw - 303.5 * var(--wf));
   --wy: calc(50vh - 206.5 * var(--wf));
   --wink: #2a1a10;
-  /* (the materials, cut from the owner's component sheet, docs/redesign/references/01, by art/tools/refslice.py) */
-  --wr-plaque: url("../assets/ui/ref/plaque.png") 20 fill / calc(14 * var(--wf)) stretch;
-  --wr-panel: url("../assets/ui/ref/panel.png") 30 fill / calc(13 * var(--wf)) round;
-  --wr-tab: url("../assets/ui/ref/tab.png") 16 fill / calc(9 * var(--wf)) stretch;
-  --wr-tab-gold: url("../assets/ui/ref/tab-gold.png") 16 fill / calc(9 * var(--wf)) stretch;
-  --wr-red: url("../assets/ui/ref/red.png") 16 fill / calc(12 * var(--wf)) stretch;
+  /* (the materials of the owner's component sheet, docs/redesign/references/01, drawn clean by art/tools/refkit.py;
+     --wpp is one art pixel in whole screen pixels, so the rims stay crisp) */
+  --wpp: max(2px, round(calc(var(--wf) * 1.4), 1px));
+  --wr-plaque: url("../assets/ui/ref/plaque.png") 6 fill / calc(6 * var(--wpp)) stretch;
+  --wr-panel: url("../assets/ui/ref/panel.png") 8 fill / calc(8 * var(--wpp)) stretch;
+  --wr-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp)) calc(7 * var(--wpp))
+    stretch;
+  --wr-tab-gold: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(7 * var(--wpp)) stretch;
+  --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--wpp)) calc(6 * var(--wpp)) calc(8 * var(--wpp))
+    stretch;
+  --wr-tile: url("../assets/ui/ref/tile.png") 5 5 6 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(6 * var(--wpp)) stretch;
+  --wr-tile-gold: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(6 * var(--wpp)) stretch;
+  --wr-tile-empty: url("../assets/ui/ref/tile-empty.png") 5 / calc(5 * var(--wpp)) stretch;
 }
 /* (no longer drawn: the climbers' portraits, the arrows, the count of pieces found, the shelves' marks) */
 #wardrobe.cabin .cb-who,
@@ -241,9 +251,9 @@
   aspect-ratio: auto !important;
   margin: 0 !important;
   padding: 0 !important;
-  background: url("../assets/ui/ref/tile.png") 50% 50% / 100% 100% !important;
+  background: none !important;
   border: 0 !important;
-  border-image: none !important;
+  border-image: var(--wr-tile) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   filter: none !important;
@@ -255,8 +265,8 @@
   display: none !important;
 }
 #wardrobe.cabin .wd-grid .wd-item.sel {
-  background-image: url("../assets/ui/ref/tile-gold.png") !important;
-  background-size: 108% 108% !important;
+  border-image: var(--wr-tile-gold) !important;
+  border-image-outset: var(--wpp) !important;
 }
 #wardrobe.cabin .wd-grid .wd-item img {
   width: 68% !important;
@@ -268,7 +278,15 @@
 }
 #wardrobe.cabin .wd-grid .wd-item.locked,
 #wardrobe.cabin .wd-grid .wd-item.empty {
-  background-image: url("../assets/ui/ref/tile-empty.png") !important;
+  /* (the rim from the border image, the middle and its faint mountain from the background, which a filled border
+     image would cover) */
+  border-image: var(--wr-tile-empty) !important;
+  padding: calc(2 * var(--wpp)) !important;
+  background:
+    url("../assets/ui/ref/tile-mtn.png") 50% 50% / calc(16 * var(--wpp)) calc(12 * var(--wpp)) no-repeat,
+    #d6b486 !important;
+  background-clip: content-box !important;
+  image-rendering: pixelated;
 }
 #wardrobe.cabin .wd-grid .wd-item.empty {
   cursor: default;
