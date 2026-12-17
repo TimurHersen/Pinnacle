@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Blue explorer design approved by the owner** (branch `redesign`, no game change). The side,
+  three-quarter and mirrored faces got the front's friendlier eyes and smile (`*-touched.png` in
+  `docs/redesign/characters/blue-rotations/`). The other climbers, the red explorer included, wait: only the blue one
+  is being made for now. Next: one test climb clip on a branch, checked in the game, before any other animation.
 - 2026-12-17 **Character redesign: blue explorer prototype, for approval only** (branch `redesign`, no game change). A
   compact model at 56-58 px and about 2.7 heads (now 84 px, 4.5 heads), made with PixelLab from modcut (one job, 8
   directions), front face touched up by hand. Pictures and raw rotations in `docs/redesign/characters/`; the proposal,
