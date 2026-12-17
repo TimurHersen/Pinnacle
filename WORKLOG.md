@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Golden puffer, disco backpack and penguin slippers on the small climbers
+Three of the five hidden body prizes are back in the draw and the wardrobe. They replace what Onyx and Ember already
+wear, so art/tools/clothes-body.py recolours it on all 253 frames (in-betweens included), found by colour and the
+skeleton estimate (art/tools/clothes-find.py): the jacket on the gold ramp, quilted and puffed out by a pixel; the
+pack as mirror-ball tiles; each boot a penguin. The wardrobe's front views get their own layers
+(art/tools/clothes-front-body.py; the mirror ball shows round the climber). The flamingo ring and royal cape stay hidden.
+
 ### 2026-12-17: The map's tools readable on a phone
 On an upright phone the map's tools (Daily climb, Kit, Climber, Menu) are icon over label on the pixel plaque, but
 were 50px tall with a 12/16px rim, so the icon sat on the top rim and the 10px label on the bottom one. Now 62px

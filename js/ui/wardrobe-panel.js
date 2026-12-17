@@ -54,8 +54,12 @@ function markSeen() {
 }
 // The climber faces us here, as in the owner's reference (2026-12-17): their front view (assets/climbers/<who>/south.png)
 // with each piece worn drawn over it from its front layer (assets/clothes/<who>/front/<piece>.png, made by
-// art/tools/clothes-front.py). A piece without one (the body pieces still being drawn) shows nothing.
+// art/tools/clothes-front.py, and the body pieces by art/tools/clothes-front-body.py). A piece without one (one still
+// being drawn) shows nothing.
 const FRONT_PIECES = new Set([
+  "slippers",
+  "disco",
+  "puffer",
   "cone",
   "party",
   "explorer",
