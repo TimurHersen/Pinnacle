@@ -1,0 +1,155 @@
+/* The mountain selection in the redesign (Phase 4, after the owner's reference picture). The mountain's card is docked
+   down the right of the map on a computer and on a phone on its side, and is a sheet along the foot on a phone held
+   upright (placePop in js/ui/map-panel.js sets data-mode; fitWorld in js/ui/map-fit.js slides the map so the mountain
+   sits in the open part). Docked or as a sheet it stays still (no float), one column, its button kept in reach at the
+   card's foot while the rest scrolls. The markers: a stop further on is a padlock on a round cream badge, the mountain
+   whose card is open (or that this climber chose) glows gold under its peak. Loaded last. */
+
+/* ---------- the card, docked or as a sheet ---------- */
+.wpop.summit[data-mode] {
+  animation: m-card var(--t-base) var(--ease-out) both;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* (the name's plaque, which rose over the frame's top, sits just inside it, where the scrolling part keeps it whole) */
+.wpop.summit[data-mode] {
+  padding-top: 20px !important;
+}
+.wpop.summit[data-mode] .scplaque {
+  margin-top: 0 !important;
+}
+/* (what is inside scrolls, not the card: the frame is drawn over the card's padding, and text scrolling across it
+   would show over the wood) */
+.wpop.summit[data-mode] > .sc {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.wpop.summit[data-mode="sheet"] {
+  border-radius: 16px 16px 0 0 !important;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important;
+  animation: sc-sheet var(--t-base) var(--ease-out) both;
+}
+@keyframes sc-sheet {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpop.summit[data-mode] {
+    animation: none;
+  }
+}
+/* (the action stays at the card's foot while the card scrolls) */
+.wpop.summit[data-mode] .scgo,
+.wpop.summit[data-mode] .scunlock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+.wpop.summit[data-mode] .scunlock {
+  background: var(--pn-parch-light);
+}
+/* (a phone on its side: one column in the docked card, not the two the floating card used; the text is left off) */
+@media (max-height: 520px) {
+  .wpop.summit[data-mode] .sc {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .wpop.summit[data-mode] .sc > *,
+  .wpop.summit[data-mode] .scprog > *,
+  .wpop.summit[data-mode] .scart,
+  .wpop.summit[data-mode] .scnav,
+  .wpop.summit[data-mode] .scgoals,
+  .wpop.summit[data-mode] .scunlock,
+  .wpop.summit[data-mode] .scplaque {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .wpop.summit[data-mode] .scprog {
+    display: grid;
+  }
+  .wpop.summit[data-mode] .scid h3 {
+    font-size: inherit !important;
+  }
+}
+/* (an upright phone: the sheet across the whole width and a little tighter, its picture a wide strip, so more of the
+   map stays in view above it) */
+.wpop.summit[data-mode="sheet"] {
+  max-width: none !important;
+  box-sizing: border-box;
+}
+.wpop.summit[data-mode="sheet"] .scdesc {
+  margin-block: 4px;
+}
+.wpop.summit[data-mode="sheet"] .scart {
+  aspect-ratio: 132 / 56;
+}
+/* (a phone on its side: the docked card narrow, its picture a thin strip and its text left off, so the name, the
+   rewards and the button show without scrolling) */
+@media (max-height: 520px) {
+  .wpop.summit[data-mode="dock"] .scart {
+    aspect-ratio: 132 / 44;
+  }
+  .wpop.summit[data-mode="dock"] .scdesc,
+  .wpop.summit[data-mode="dock"] .scbadge {
+    display: none;
+  }
+}
+/* (with the card docked, the map's name plate and arrows are centred in the part of the map left of it) */
+#world:has(.wpop.summit[data-mode="dock"]:not([hidden])) .wnav {
+  left: calc((100% - var(--dockw, 0px)) / 2);
+}
+
+/* ---------- the markers ---------- */
+/* a stop further on: the kit's padlock on a round cream badge with a dark rim */
+.wpin.lk {
+  opacity: 1;
+}
+.wpin.lk .wflag,
+.wpin.lk .wflag::before {
+  all: unset;
+}
+.wpin.lk .wflag {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: url("../assets/ui/kit4/lock.png") center / 10px 13px no-repeat var(--pn-parch-light);
+  box-shadow:
+    0 0 0 2px var(--pn-ink),
+    0 3px 0 2px rgba(20, 10, 4, 0.35);
+  image-rendering: pixelated;
+}
+/* the mountain whose card is open, or that this climber chose: a gold glow under its peak, breathing slowly */
+.wpin.sel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  z-index: -1;
+  border: 0;
+  width: 64px;
+  height: 64px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 102, 0.75) 0%, rgba(255, 190, 60, 0.35) 45%, transparent 70%);
+  pointer-events: none;
+  animation: pin-glow 2.4s steps(6) infinite;
+}
+@keyframes pin-glow {
+  50% {
+    scale: 1.18;
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpin.sel::after {
+    animation: none;
+  }
+}

@@ -367,12 +367,36 @@ export function popAway() {
     if (S.team) renderWorld(S.team);
   }, 140);
 }
+/* where the mountain's card goes (the redesign, Phase 4, after the owner's reference): docked down the right of the
+   map on a computer and on a phone on its side, the map sliding so the mountain sits in the part left of it; a sheet
+   along the foot on a phone held upright, the mountain above it (fitWorld, js/ui/map-fit.js, reads both) */
+export const popMode = () => (innerWidth >= 900 || innerHeight <= 520 ? "dock" : "sheet");
+function placeSummit(el, W) {
+  const mode = popMode(),
+    bar = Math.max(8, $("#bar").getBoundingClientRect().bottom - W.top + 8);
+  el.dataset.mode = mode;
+  if (mode === "dock") {
+    const w = Math.round(Math.min(innerHeight <= 520 ? 290 : 340, W.width * 0.44));
+    $("#world").style.setProperty("--dockw", w + 24 + "px");
+    Object.assign(el.style, {
+      width: w + "px",
+      left: W.width - w - 12 + "px",
+      top: bar + "px",
+      maxHeight: W.height - bar - 12 + "px"
+    });
+    return;
+  }
+  Object.assign(el.style, { width: W.width + "px", left: "0px", maxHeight: Math.round(W.height * 0.6) + "px" });
+  el.style.top = W.height - el.offsetHeight + "px";
+}
 // (next to its banner: below it if there's room, else above; kept on the screen)
 export function placePop() {
   const el = $("#world .wpop"),
     tool = (S.mapPop || "")[0] === "@",
     b = S.mapPop && $(tool ? `#world .wtool[data-k="${S.mapPop}"]` : `#world .wpin[data-mtn="${S.mapPop}"]`);
   if (!el || el.hidden || !b) return;
+  if (!tool && el.classList.contains("summit")) return placeSummit(el, $("#world").getBoundingClientRect());
+  delete el.dataset.mode;
   const W = $("#world").getBoundingClientRect(),
     r = b.getBoundingClientRect(),
     // (the summit card is a column on a phone, two columns side by side on a short screen: a phone on its side)
@@ -384,7 +408,6 @@ export function placePop() {
   // (never taller than the map below the top bar: on a short screen, a phone on its side, it scrolls inside instead of
   // running off the bottom with its button out of reach)
   el.style.maxHeight = Math.max(160, W.height - 76) + "px";
-  el.style.overflowY = "auto";
   const h = el.offsetHeight;
   let x = r.left + r.width / 2 - w / 2 - W.left,
     y = r.bottom + 10 - W.top;

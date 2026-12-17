@@ -59,10 +59,13 @@ export function fitWorld() {
     pick = t && t.round.votes?.[S.uid]?.mtn,
     tm = MAPFX.team();
   // (the open part is between the top bar and the controls at the foot of the map: the map's card and its buttons)
-  const foot = [...document.querySelectorAll("#world .wnav, #world .wtools")]
-    .map(x => x.getBoundingClientRect())
-    .filter(r => r.height && r.top > R.h * 0.5)
-    .reduce((a, r) => Math.min(a, r.top), R.y + R.vis);
+  // (the mountain's card, as a sheet along the foot, ends the open part where it starts)
+  const sheet = $('#world .wpop.summit[data-mode="sheet"]:not([hidden])'),
+    foot = [...document.querySelectorAll("#world .wnav, #world .wtools")]
+      .map(x => x.getBoundingClientRect())
+      .filter(r => r.height && r.top > R.h * 0.5)
+      .concat(sheet ? [{ top: R.y + parseFloat(sheet.style.top) }] : [])
+      .reduce((a, r) => Math.min(a, r.top), R.y + R.vis);
   const top = Math.max(0, bar - R.y),
     vis = Math.min(R.vis, foot - 8) - R.y;
   let pts = next.length
@@ -74,7 +77,10 @@ export function fitWorld() {
         : t && progress(t, mi).done
           ? [P[road.order[road.order.length - 1]]] // (a finished map looks at its summit, where the jeep is)
           : [road.camp];
-  if (tm && tm.walking) pts = [[tm.x, tm.y - 20]];
+  // (a mountain's card open: the map looks at that mountain)
+  const popK = S.mapPop && P[S.mapPop] && $("#world .wpop.summit:not([hidden])") ? S.mapPop : null;
+  if (popK) pts = [P[popK]];
+  else if (tm && tm.walking) pts = [[tm.x, tm.y - 20]];
   else if (tm) {
     const all = [...pts, [tm.x, tm.y - 10]],
       ys = all.map(q => q[1]),
@@ -90,8 +96,9 @@ export function fitWorld() {
     F = S.mapFocus;
   // (eased toward its target, unless the map or its shape just changed)
   // (looking along to another map keeps the height the view is at, so paging through the maps only ever slides
-  // sideways; only on the team's own map does the view settle up or down onto its next stop)
-  const own = !t || mi === currentMap(t);
+  // sideways; only on the team's own map does the view settle up or down onto its next stop, or on any map onto the
+  // mountain whose card is open)
+  const own = !t || mi === currentMap(t) || !!popK;
   if (!F || F.k !== mi + "|" + map.dataset.shape) {
     S.mapFocus = {
       k: mi + "|" + map.dataset.shape,
@@ -112,11 +119,17 @@ export function fitWorld() {
       : (S.mapPan = { k: mi + "|" + map.dataset.shape, x: 0, y: 0 });
   // (it may slide up until its foot meets the question box, which hides what's below)
   pan.x = pan.y = 0;
-  const cw = R.cw || R.w;
+  // (the mountain's card docked down the right: the view is centred in the part left of it; the painting's size and
+  // shape stay as they were, so opening the card never rescales the map)
+  const dock = $('#world .wpop.summit[data-mode="dock"]:not([hidden])'),
+    cw = dock && !R.cw && R.x === 0 ? Math.max(200, dock.getBoundingClientRect().left - 12) : R.cw || R.w;
   let x = cw / 2 - fx * s,
     y = (top + vis) / 2 + 20 - fy * s;
   x = Math.min(0, Math.max(R.w - w, x));
-  y = Math.min(0, Math.max(Math.min(R.h, R.vis - R.y) - h, y)); // (the painting still covers the screen down to its foot)
+  // (the painting still covers the screen down to its foot; with the card as a sheet along the foot, down to the
+  // sheet, so a mountain low on the painting can still rise into view above it)
+  const floor = sheet ? parseFloat(sheet.style.top) : Math.min(R.h, R.vis - R.y);
+  y = Math.min(0, Math.max(floor - h, y));
   // (the pan is kept within the painting, so dragging past an edge doesn't build up)
   pan.x = x - (cw / 2 - fx * s);
   pan.y = y - ((top + vis) / 2 + 20 - fy * s);

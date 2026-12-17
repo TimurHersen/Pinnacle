@@ -79,3 +79,22 @@ the status row sits under the bar, not in its line, so it moves when a question 
 - Checked: Continue, New expedition and Join open their forms and the menu comes back; equip, try on and merge work
   (tools/qa/beforeafter.js wardrobe scenes); reduced motion keeps the painting mirrored; no page errors. The sheet:
   `phase3-title-wardrobe.png`.
+
+## Phase 4: mountain selection (done 2026-12-17, waiting for the owner's approval, code=227)
+
+- The mountain's card no longer floats over its peak. On a computer, and on a phone on its side, it is docked down
+  the right of the map under the top bar (`placeSummit` and `popMode` in js/ui/map-panel.js); on an upright phone it
+  is a sheet along the foot, at most 60% of the screen. It stays still (no float), and the part inside it scrolls
+  while the Choose button stays in reach at its foot (`css/map-card-dock.css`).
+- The map makes room: with the card docked, the view centres the mountain in the part left of the card and the
+  map's name plate and arrows move there too; with the sheet, the painting may slide up behind the sheet so even a
+  mountain at the painting's foot shows above it. The map is never rescaled by opening a card (`fitWorld` in
+  js/ui/map-fit.js). On any map, not only the team's own, the view settles onto the mountain whose card is open.
+- Markers: a stop further on is a padlock on a round cream badge with a dark rim; the mountain whose card is open (or
+  that this climber chose) has a slow gold glow under its peak. Next stop and climbed stops keep their plates.
+- Phone on its side: the docked card is narrower, its picture a thin strip, the description and stop number left
+  off, so name, rewards and Choose show without scrolling.
+- Checked: `tools/qa/sixmaps.js` seeds a team that finished Greenvale and two stops of Jade Peaks and pages all six
+  maps at desktop and phone size: done, next and locked cards all show, the selected glow is on the right peak, and
+  the peak is in view beside the dock or above the sheet on every map; `tools/qa/mapnav.js` still pages level; the
+  map's tool cards (Kit, Daily climb) are unchanged; no page errors. The sheet: `phase4-map.png`.

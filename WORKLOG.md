@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phase 4: mountain selection** (branch `redesign`, code=227, waiting for approval). The
+  mountain's card is docked down the right on a computer and is a sheet along the foot on an upright phone; the map
+  slides so the mountain stays in view beside or above it. New markers: padlock badges for stops further on, a gold
+  glow under the chosen peak. New css/map-card-dock.css, tools/qa/sixmaps.js; sheet docs/redesign/phase4-map.png.
 - 2026-12-17 **Redesign Phase 3: title menu and wardrobe** (branch `redesign`, code=226, waiting for approval). The
   title's main paths are full buttons (Continue, New expedition, the new Wardrobe, Settings), the rest one row of small
   buttons; on wide screens the menu stands at the left and the painting is mirrored so the rope team stands at the
