@@ -1,0 +1,154 @@
+/* The redesign's design tokens (owner's brief, 2026-12-16): one place for the colours, type, spacing, borders,
+   shadows, states and motion durations the UI uses. Components (css/kit4.css and the screens' own files) read these
+   names; a value changes here, not in a screen's file. The fonts are stored in assets/fonts (OFL, OFL-Barlow.txt) so
+   the text keeps its shape when Google's servers can't be reached. Loaded first of the redesign's files; the older
+   kit names (--wk-*) are pointed at these in css/kit4.css. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-500-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  /* colour: parchment and ink */
+  --pn-parch: #f7d49c;
+  --pn-parch-light: #fbe0b0;
+  --pn-parch-dark: #e8b97c;
+  --pn-ink: #2a1610;
+  --pn-ink-soft: #5a3420;
+  --pn-line: #5a2e14;
+  /* colour: the gold rim and studs */
+  --pn-gold-dark: #8a4a1c;
+  --pn-gold: #c47c30;
+  --pn-gold-light: #eab25a;
+  --pn-gold-glint: #ffd98c;
+  /* colour: actions and states */
+  --pn-red: #c8282a;
+  --pn-red-dark: #8e1a18;
+  --pn-select: #f6b236;
+  --pn-ok: #5e9a34;
+  --pn-bad: #c8282a;
+  --pn-locked: #a89c94;
+  --pn-on-dark: #fff4dc;
+  /* type: a condensed face for titles and buttons (capitals, as the reference letters them), a semi-condensed one
+     for reading, the game's pixel face for small tags */
+  --pn-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --pn-body: "Barlow Semi Condensed", "Trebuchet MS", sans-serif;
+  --pn-pixel: "Pinnacle Head", monospace;
+  --pn-size-xs: 12px;
+  --pn-size-s: 14px;
+  --pn-size-m: 16px;
+  --pn-size-l: 20px;
+  --pn-size-xl: 26px;
+  --pn-track-display: 0.02em;
+  /* spacing: multiples of 4, the kit's art pixel being 2 screen pixels */
+  --pn-space-1: 4px;
+  --pn-space-2: 8px;
+  --pn-space-3: 12px;
+  --pn-space-4: 16px;
+  --pn-space-5: 24px;
+  --pn-space-6: 32px;
+  /* borders: the depth each piece's rim takes (nine-slice widths, in screen pixels) */
+  --pn-rim-window: 28px;
+  --pn-rim-button: 10px 12px 14px 12px;
+  --pn-rim-slot: 10px;
+  --pn-rim-card: 8px;
+  /* shadows: one under a window, one under a button, nothing else */
+  --pn-shadow-window: 0 10px 22px rgba(16, 8, 4, 0.4);
+  --pn-shadow-lift: 0 3px 0 rgba(16, 8, 4, 0.35);
+  /* states */
+  --pn-hover-bright: brightness(1.07);
+  --pn-press-shift: 2px;
+  --pn-disabled-opacity: 0.55;
+  --pn-focus: 0 0 0 3px rgba(255, 217, 140, 0.9);
+  /* motion: durations and the easing every UI transition uses */
+  --pn-fast: 120ms;
+  --pn-mid: 220ms;
+  --pn-slow: 360ms;
+  --pn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pn-ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+}

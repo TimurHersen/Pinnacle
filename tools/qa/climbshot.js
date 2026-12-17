@@ -1,0 +1,82 @@
+// The climb during a question, as player 1 sees it, at desktop, upright phone and sideways phone sizes.
+// node tools/qa/climbshot.js <outDir> [pitch]   ->  <outDir>/climb_desk.png, climb_phone.png, climb_land.png
+// (MORE=1 adds 1280x720 and 1024x768; STATE=reveal|radio|camp|room another moment, saved as climb_<size>_<state>.png)
+// It also prints, per size, how much of the screen the climb keeps open while the question is up (the redesign's
+// targets: 70% on desktop, 45% on an upright phone), read from the scene's own open area (FX.area, from sceneArea in
+// js/scene/loop.js), and how much of the screen no card, tag or button covers (`visible`).
+const { chromium } = require("playwright");
+const fs = require("fs");
+const OUT = process.argv[2] || "qa-out";
+const PITCH = process.argv[3] || "2";
+const SIZES = { desk: [1440, 900], phone: [390, 844], land: [844, 390], ...(process.env.MORE ? { small: [1280, 720], mid: [1024, 768] } : {}) };
+// STATE=reveal shows the result after both answered right; STATE=radio the rope radio opened during the question;
+// STATE=camp the camp after that result (at the default pitch, the stage's last); STATE=room that result folded as
+// when the two are too far apart to fit above it (js/scene/camera.js)
+const STATE = process.env.STATE || "answer";
+fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  const port = +(process.env.PORT || 8125),
+    srv = await require("./serve.js")(port);
+  const b = await chromium.launch();
+  const errs = [],
+    report = {};
+  for (const [name, [w, h]] of Object.entries(SIZES)) {
+    const p = await b.newPage({ viewport: { width: Math.max(w + 40, 1200), height: Math.max(h + 200, 900) } });
+    p.on("pageerror", e => errs.push(name + ": " + e.message));
+    await p.goto(`http://127.0.0.1:${port}/test.html?` + Date.now());
+    await p.waitForTimeout(6000);
+    await p.click('[data-view="p1"]');
+    if (name !== "desk") await p.click('[data-size="phone"]');
+    await p.evaluate(() => document.getElementById("goPitch").dispatchEvent(new Event("focus")));
+    await p.selectOption("#goPitch", PITCH);
+    await p.waitForTimeout(5000);
+    // the player's frame at exactly the size under test (the page's own fitting turned off)
+    await p.evaluate(
+      ([w, h]) => {
+        const f = document.getElementById("f1");
+        Object.assign(f.style, { width: w + "px", height: h + "px", transform: "none", maxWidth: "none" });
+        Object.assign(f.parentElement.style, { width: w + "px", height: h + "px", transform: "none", overflow: "visible" });
+      },
+      [w, h]
+    );
+    await p.waitForTimeout(2500);
+    const fr = p.frame({ url: /as=p1/ });
+    await fr.evaluate(() => {
+      S.tipsOff = true;
+      document.querySelector(".cskip")?.click();
+    });
+    await p.waitForTimeout(1500);
+    if (STATE === "reveal" || STATE === "camp" || STATE === "room") {
+      await p.click('[data-force="both"]');
+      await p.waitForTimeout(+(process.env.WAIT || 2500));
+    }
+    if (STATE === "camp") {
+      await p.waitForTimeout(3000);
+      await fr.evaluate(() => document.getElementById("nextBtn")?.click());
+      await p.waitForTimeout(6000);
+    }
+    if (STATE === "room") {
+      await fr.evaluate(() => document.body.classList.add("qroom"));
+      await p.waitForTimeout(1500);
+    }
+    if (STATE === "radio") await fr.evaluate(() => document.getElementById("radioBtn")?.click());
+    report[name] = await fr.evaluate(() => {
+      const a = window.FX && FX.area;
+      const W = innerWidth,
+        H = innerHeight;
+      // (and the share of the screen no card, tag or button covers: the climb shows round a card narrower than the screen)
+      const boxes = [...document.querySelectorAll("#main > .panel, #main > .radio2.open, .hud .ch-p, .hud .ch-plate, .hud .ch-rail, #bar > *")]
+        .filter(e => e.offsetParent !== null)
+        .map(e => e.getBoundingClientRect());
+      const covered = boxes.reduce((n, r) => n + Math.max(0, r.width) * Math.max(0, r.height), 0);
+      return a
+        ? { open: Math.round(((a.w * a.h) / (W * H)) * 100) + "%", visible: Math.round((1 - covered / (W * H)) * 100) + "%", area: a }
+        : { open: "n/a" };
+    });
+    await (await p.$("#f1")).screenshot({ path: `${OUT}/climb_${name}${STATE === "answer" ? "" : "_" + STATE}.png` });
+    await p.close();
+  }
+  console.log(JSON.stringify({ errs, report }));
+  await b.close();
+  srv.close();
+})();

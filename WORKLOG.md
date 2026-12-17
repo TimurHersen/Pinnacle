@@ -12,7 +12,7 @@ alone. Don't start on files another line claims: message that session (send_mess
 line in the commit that finishes the work. Message the other sessions when you push something that moves files or
 touches shared code (index.html, CLAUDE.md, skills, tools).
 
-- **Redesign session** (owner's brief 2026-12-16, branch `redesign`, not `main`): the UI kit and the four main screens, phase by
+- **Redesign session** (owner's brief 2026-12-16; taken over 2026-12-16 by cloud session_018rpfmFwqLdqjsfSS4ggaiJ, branch `redesign`, not `main`): the UI kit and the four main screens, phase by
   phase; plan in `docs/redesign/README.md` on that branch. Files: css/, js/ui/, assets/ui/, index.html. Please hold other UI and css work.
 - **Summits, next** (same session): more Greenvale summits (twin horns, knife ridge, broken tower), then the other
   maps. Files: js/scene/summit.js, summit-draw.js, birds.js, assets/summits/, assets/birds/, art/summit/.
@@ -88,6 +88,41 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+- 2026-12-17 **Redesign Phase 2 is live** (owner approved; `redesign` merged into `main`, code=225). The slim
+  parchment kit, tokens, components, the docked climbing layout and the three usability fixes reach players. Phase 3
+  (title menu and wardrobe) starts on `redesign`.
+- 2026-12-17 **Engine decision: stay on the current JavaScript and Canvas code** (owner; no Godot or Phaser, no spike).
+  Recorded in `docs/redesign/README.md`. The redesign continues: Phase 2 (foundation and climbing layout) is put to the
+  owner for approval with `docs/redesign/kit-sheet.png` and `climb-prototype.png`; on approval it merges to `main`.
+- 2026-12-17 **Blue explorer design approved by the owner** (branch `redesign`, no game change). The side,
+  three-quarter and mirrored faces got the front's friendlier eyes and smile (`*-touched.png` in
+  `docs/redesign/characters/blue-rotations/`). The other climbers, the red explorer included, wait: only the blue one
+  is being made for now. The test climb clip waits too (owner: not now).
+- 2026-12-17 **Character redesign: blue explorer prototype, for approval only** (branch `redesign`, no game change). A
+  compact model at 56-58 px and about 2.7 heads (now 84 px, 4.5 heads), made with PixelLab from modcut (one job, 8
+  directions), front face touched up by hand. Pictures and raw rotations in `docs/redesign/characters/`; the proposal,
+  size-tied constants and plan in the doc "Pinnacle: new character scale and the blue explorer prototype". Waiting on
+  the owner: approve the model, and pick the red explorer (lumberjack or redcat). No animation started.
+- 2026-12-17 **Redesign Phase 2: the climbing layout prototype** (branch `redesign`, code=225). On a computer the
+  question docks along the bottom (answers two by two, gear and Lock in on the right, the result beside the answers so
+  the card keeps its height), the status in one row at the top, the radio behind its button: the climb gets 68% of a
+  1440x900 screen (was 51%), 51-54% of an upright phone (was 25%). The camera frames the space above the card, and the
+  result folds to a strip when the two are too far apart to fit (`qroom`). New `css/climb-dock.css`;
+  `tools/qa/climbshot.js` gained `MORE=1` and `STATE=`. Numbers and known gaps in `docs/redesign/README.md`. Not on
+  `main` yet: waiting for the owner's approval of Phase 2.
+
+- 2026-12-16 **Redesign Phase 2: slim parchment kit, tokens, components** (branch `redesign`, code=224, art=65). The
+  owner's approved redesign moved to a cloud session. `art/tools/uikit4.py` draws the slim parchment kit
+  (`assets/ui/kit4`: thin gold rim, studs, no leaves), same sizes and cuts as kit3, so `css/kit4.css` re-points the
+  material names and every screen changes at once. New `css/tokens.css` (fonts now stored locally: Barlow),
+  `css/components.css` (reusable parts, shown on `docs/redesign/kit.html`), the asset manifest
+  (`docs/redesign/ASSETS.md`) and `tools/qa/climbshot.js` (the climb's open space per size). Not on `main` yet.
+
+- 2026-12-16 **Redesign, phase 2 begins** (branch `redesign`, code=223): the owner's references and decisions in
+  `docs/redesign/`. Three usability fixes from the audit: the radio beside the climb is readable again (the old dark-panel
+  rules in altimeter.css removed) and so is "you" on the climber's card; a caption about the partner's miss says whose it
+  is ("Yellow: Wrong answer..."); on a phone on its side the answers go two by two, so Lock in is on the screen.
 
 - 2026-12-15 **Title menu: honey window, narrower buttons** (code=222, art=64). As on the owner's concept, the menu
   window's inside is now a darker honey parchment: a radial gradient, lighter in the middle and shaded toward the

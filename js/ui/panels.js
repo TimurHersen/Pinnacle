@@ -59,6 +59,13 @@ function gapTag(t) {
     full = Math.abs(g) >= MAX_GAP;
   return `<span class="role ${full ? "lead" : "belay"}" title="${tt("You're roped together: at most {n} pitches apart.", { n: MAX_GAP })}">${g === 0 ? tt("Level") : g > 0 ? tt("{n} ahead", { n: Math.abs(g) }) : tt("{n} behind", { n: Math.abs(g) })}${full ? " · " + tt("rope tight") : ""}</span>`;
 }
+// the answers sit two by two (the redesign's question panel); when any answer is long, one under another instead, so
+// no answer wraps onto three lines (8% of questions have one over 22 characters, and Turkish often runs longer).
+// "long" is for a phone's narrow columns, "xlong" for a desktop's wider ones (css/climb-dock.css)
+const qoptsClass = q => {
+  const n = Math.max(...q.o.map(o => String(o).length));
+  return "qopts" + (n > 22 ? " long" : "") + (n > 34 ? " xlong" : "");
+};
 // the big screen's question: the same, with nothing to press and both climbers' progress under it
 function tvAnswerView(t) {
   const r = t.round,
@@ -81,7 +88,7 @@ function tvAnswerView(t) {
   return frameQ(
     t,
     `<div class="qhead"><span>${pitchLabel(e, e.pitch)} · ${esc(tt(q.cat))}</span><span class="qtime" id="qtime"></span></div>
-   <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>
+   <div class="qtext">${esc(q.q)}</div><div class="${qoptsClass(q)}">${opts}</div>
    ${r.scout ? `<div class="hint"><b>${tt("Hint")}:</b> ${esc(q.hint)}</div>` : ""}${r.hook ? `<div class="hooked">${ICON.hook}<span><b>${tt("{name} clipped a hook at {alt} m.", { name: esc(S.names[r.hookBy] || tt("A climber")), alt: fmt(altOf(e, r.hookAt ?? e.pitch)) })}</b> ${tt("Falls from there or above stop at it.")}</span></div>` : ""}
    <div class="qfoot"><span class="note" id="partnerTxt"></span></div><div class="timer"><i id="timerBar"></i></div>`
   );
@@ -165,7 +172,7 @@ export function answerView(t, mine) {
   return frameQ(
     t,
     `<div class="qhead"><span>${pitchLabel(e, pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}</div>
-   <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>
+   <div class="qtext">${esc(q.q)}</div><div class="${qoptsClass(q)}">${opts}</div>
    <div class="cq-time"><span>${tt("Time left:")}</span> <span class="qtime" id="qtime"></span></div>
    ${ev}${hint}${hooked}${tight}
    <div class="qfoot">${gear}${mine ? `<div class="wait">${tt("Locked in:")} <strong>${mine.choice == null ? tt("no answer") : LETTERS[mine.choice]}</strong></div>` : `<button class="btn rope" id="lockBtn" ${sel == null ? "disabled" : ""}>${tt("Lock in")}</button>`}<span class="note" id="partnerTxt"></span></div>
@@ -261,7 +268,7 @@ export function revealView(t) {
     })
     .join("");
   const head = `<div class="qhead"><span>${pitchLabel(e, mine.from ?? e.pitch)} · ${esc(tt(q.cat))}</span>${!sus && o.jerk ? `<span class="jerk">${tt("ROPE JERK!")}</span>` : ""}</div>
-   <div class="qtext">${esc(q.q)}</div><div class="qopts">${opts}</div>`;
+   <div class="qtext">${esc(q.q)}</div><div class="${qoptsClass(q)}">${opts}</div>`;
   // (the beat before the result: a word that gives nothing away, and only mentions the rope when it does hold someone)
   if (sus)
     return frameQ(
@@ -323,16 +330,17 @@ export function revealView(t) {
     ri = o.right,
     folded = !LS.get("qopen", false);
   const sum = `<div class="qsum"><span class="qans">${my !== undefined && my !== ri ? `<em class="bad">${LETTERS[my]}</em>` : ""}${ri !== undefined ? `<em class="good">${LETTERS[ri]}</em><i>${esc(q.o[r.order[ri]])}</i>` : ""}</span><button class="qwhy" id="qwhy" type="button" aria-expanded="${!folded}"><span class="w1">${tt("Why?")}</span><span class="w2">${tt("Less")}</span></button></div>`;
+  // (.qafter holds the result's side: one box only where the docked desktop card sets it beside the answers)
   return frameQ(
     t,
     head +
       sum +
-      `<div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b>${oc[3] ? `<span>${oc[3]}</span>` : ""}</div></div>
+      `<div class="qafter"><div class="result ${oc[0]}">${oc[1]}<div><b>${oc[2]}</b>${oc[3] ? `<span>${oc[3]}</span>` : ""}</div></div>
    ${ptsLine(t, o)}
    ${other ? `<p class="note mateline"><strong>${esc(nameOf(pid))}:</strong> ${them(other[2])}</p>` : ""}
    ${q.x ? `<p class="fact">${esc(q.x)}</p>` : ""}
    ${reportHtml(r.qid)}
    <div class="cq-team">${teamStatusHtml(t)}</div>
-   <div class="actions">${atCamp ? `<button class="btn rope" id="nextBtn">${tt("Make camp")}</button>` : atTop ? `<button class="btn rope" id="nextBtn">${tt("Stand on top")}</button>` : `<span class="autonext">${tt("Next question")}<span id="nextIn"></span></span>${canAnchor ? `<button class="btn ghost" id="anchorBtn" title="${tt("A fall without a hook will drop you no lower than this")}">${tt("Place anchor ({n} left)", { n: e.anchors })}</button>` : ""}`}</div>`
+   <div class="actions">${atCamp ? `<button class="btn rope" id="nextBtn">${tt("Make camp")}</button>` : atTop ? `<button class="btn rope" id="nextBtn">${tt("Stand on top")}</button>` : `<span class="autonext">${tt("Next question")}<span id="nextIn"></span></span>${canAnchor ? `<button class="btn ghost" id="anchorBtn" title="${tt("A fall without a hook will drop you no lower than this")}">${tt("Place anchor ({n} left)", { n: e.anchors })}</button>` : ""}`}</div></div>`
   );
 }

@@ -183,35 +183,3 @@ body.ph-reveal #main .role {
   color: #fff !important;
   border-color: rgba(255, 255, 255, 0.6) !important;
 }
-/* (the radio, open during the climb, in the same style) */
-body.ph-answer #main > .radio2,
-body.ph-reveal #main > .radio2 {
-  background: rgba(12, 16, 34, 0.6) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4) !important;
-  color: #fff !important;
-  border-radius: 14px !important;
-}
-body.ph-answer #main > .radio2 *,
-body.ph-reveal #main > .radio2 * {
-  color: #fff;
-}
-body.ph-answer #main > .radio2 .chip,
-body.ph-reveal #main > .radio2 .chip,
-body.ph-answer #main > .radio2 .call,
-body.ph-reveal #main > .radio2 .call {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55) !important;
-  border-radius: 999px !important;
-}
-body.ph-answer #main > .radio2 input,
-body.ph-reveal #main > .radio2 input {
-  color: #fff !important;
-  border-bottom-color: rgba(255, 255, 255, 0.7) !important;
-}
-body.ph-answer #main > .radio2 .btn,
-body.ph-reveal #main > .radio2 .btn,
-body.ph-answer #main > .radio2 .ibtn,
-body.ph-reveal #main > .radio2 .ibtn {
-  background: #fff !important;
-  color: #1a2040 !important;
-}

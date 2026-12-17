@@ -87,6 +87,7 @@
     overflow-y: auto;
   }
   .qmain > .actions,
+  .qmain > .qafter > .actions,
   .qmain > .qfoot,
   .qmain > .btn {
     position: static;

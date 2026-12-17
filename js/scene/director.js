@@ -64,13 +64,16 @@ export function dirReset() {
   FX.ch.main++;
   FX.runner = null;
 }
+// a caption about one climber: this player's own needs no name, their partner's (and both on the big screen) says whose
+const captionFor = (id, what) =>
+  caption(id === S.uid ? what : tt("{name}: {what}", { name: S.names[id] || tt("Partner"), what }));
 async function runEvent(exp, o, t) {
   const id = FX.ch.main,
     A = FX.A,
     ok = () => FX.ch.main === id,
     T = rigTargets(t);
   const who = memberIds(t)
-    .map(u => ({ r: rigOfId(t, u), x: (o.pl || {})[u] || {} }))
+    .map(u => ({ u, r: rigOfId(t, u), x: (o.pl || {})[u] || {} }))
     .filter(w => w.r);
   // (chalking up: a little dust off the hands, at the hand on the wall)
   for (const w of who) {
@@ -143,7 +146,7 @@ async function runEvent(exp, o, t) {
     // still on the meadow or a ledge: a wrong answer doesn't get them onto the rock at all. They stay where they stand,
     // shoulders down, and it doesn't hold the partner up.
     if (r.mode === "stand") {
-      caption(tt("Wrong answer. No way up this time"));
+      captionFor(w.u, tt("Wrong answer. No way up this time"));
       if (r.L.art && r.L.art.slump) {
         r.play(
           [
@@ -156,7 +159,7 @@ async function runEvent(exp, o, t) {
         r.calm();
       }
     } else if (w.x.caught || tg >= r.hi) {
-      caption(w.x.caught ? tt("Wrong hold, but the hook holds") : tt("Wrong hold!"));
+      captionFor(w.u, w.x.caught ? tt("Wrong hold, but the hook holds") : tt("Wrong hold!"));
       if (!(await fallRig(r, r.hi - 1, r.hi, id, "main", true, w.x.caught ? hookIdxAt(exp, w.x.to) : null))) return;
     } else {
       title(

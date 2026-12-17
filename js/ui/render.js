@@ -117,6 +117,8 @@ export function render() {
     S.sus = r.id;
     setTimeout(() => revealNow(r.id), SUSPENSE_MS * 3);
   }
+  // (a result folded for the camera's sake on a computer (js/scene/camera.js) opens again with the next round)
+  if (!S.seen || S.seen.id !== r.id || S.seen.phase !== r.phase) document.body.classList.remove("qroom");
   S.seen = { id: r.id, phase: r.phase };
   for (const ph of ["answer", "reveal", "camp", "summit", "map"])
     document.body.classList.toggle("ph-" + ph, r.phase === ph);

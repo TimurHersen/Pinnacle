@@ -347,6 +347,20 @@ body.ph-answer #main:has(.cq-team:not(:empty)) #partnerTxt {
     height: 24px;
   }
 }
+/* (a phone on its side has a short column for the card: the answers go two by two, so the clock, the gear and Lock in
+   are on the screen without scrolling) */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  body:is(.ph-answer, .ph-reveal) #main .qopts {
+    grid-template-columns: 1fr 1fr !important;
+    padding-left: 0;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .qopt {
+    font-size: 17px !important;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-time {
+    margin-left: 4px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   body:is(.ph-answer, .ph-reveal) #main .qopt.sel::before,
   body:is(.ph-answer, .ph-reveal) #main .cq-pl span i,
