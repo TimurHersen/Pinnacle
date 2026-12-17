@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Character redesign: blue explorer prototype, for approval only** (branch `redesign`, no game change). A
+  compact model at 56-58 px and about 2.7 heads (now 84 px, 4.5 heads), made with PixelLab from modcut (one job, 8
+  directions), front face touched up by hand. Pictures and raw rotations in `docs/redesign/characters/`; the proposal,
+  size-tied constants and plan in the doc "Pinnacle: new character scale and the blue explorer prototype". Waiting on
+  the owner: approve the model, and pick the red explorer (lumberjack or redcat). No animation started.
 - 2026-12-17 **Redesign Phase 2: the climbing layout prototype** (branch `redesign`, code=225). On a computer the
   question docks along the bottom (answers two by two, gear and Lock in on the right, the result beside the answers so
   the card keeps its height), the status in one row at the top, the radio behind its button: the climb gets 68% of a
