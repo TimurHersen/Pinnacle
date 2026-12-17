@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The result card's leftovers from the older card
+In the result (css/climb-ref.css): the green/red banner showed the older inked strip's colour round its pixel rim;
+the strip behind "Make camp" was the older card's darker paper; "Why?" was squeezed into the thick button rim (now the
+answer plaque's thinner one); the partner's name under the result was white on cream.
+
 ### 2026-12-17: Who picked an answer: tags on the plaque's top edge
 After the answers, the P1/P2 tags sat inside the answer's plaque on the right, and a longer answer ran under them
 ("Every 4 yea…" on a phone). They now hang small on the plaque's top edge (css/climb-ref.css), so the answer keeps
