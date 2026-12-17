@@ -227,3 +227,13 @@ body.atmap:not(.tv):not(.pad) .wnplate::before,
 body.atmap:not(.tv):not(.pad) .wnplate::after {
   display: none !important;
 }
+
+/* (a mountain under the docked card hides while it is open, js/ui/map-fit.js) */
+#world .wpin.undock {
+  visibility: hidden;
+}
+
+/* (the mountains' name plates on the clean slot frames, whose bottom rim is the thickest: room for the text inside) */
+#world .wpin .wplate {
+  padding: 6px 12px 11px !important;
+}

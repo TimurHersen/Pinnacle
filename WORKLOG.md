@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The map's mountain card, tidied (code=244)
+The docked mountain card (Phase 4) already matches the reference; the screen sweep missed it because the card opens
+only once the jeep has parked (tools/qa/screens.js now waits). Fixed: the locked mountains under the docked card
+peeked out from its edges (now hidden while it is open, `hideUnderDock` in js/ui/map-fit.js), and "Next stop" was
+squeezed into the bottom rim of the name plate since the clean frames (more padding, css/map-ref.css).
+
 ### 2026-12-17: The wardrobe shows the climber facing us (code=243, art=74)
 As the owner's reference draws it: the wardrobe paints the climber's front view (south.png) on the rug instead of the
 side view's breathing frames, its feet on the same spot. The pieces have front layers (assets/clothes/<who>/front/,

@@ -138,6 +138,16 @@ export function fitWorld() {
   map.classList.toggle("tight", R.w < 430);
   placePins();
   placePop();
+  hideUnderDock();
+}
+// (the mountains the docked card covers hide while it is open: their flags would peek out from behind its edges)
+function hideUnderDock() {
+  const dock = $('#world .wpop.summit[data-mode="dock"]:not([hidden])'),
+    c = dock?.getBoundingClientRect();
+  for (const p of document.querySelectorAll("#world .wpin")) {
+    const r = c && p.dataset.mtn !== S.mapPop && p.getBoundingClientRect();
+    p.classList.toggle("undock", !!r && r.right > c.left && r.left < c.right && r.bottom > c.top && r.top < c.bottom);
+  }
 }
 // the mountains' banners kept clear of everything over the map: inside the screen's edges, off the top bar's
 // buttons and the map's controls, and off each other. Each banner is nudged (its own translate, on top of its
