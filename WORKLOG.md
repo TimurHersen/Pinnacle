@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The wardrobe shows the climber facing us (code=243, art=74)
+As the owner's reference draws it: the wardrobe paints the climber's front view (south.png) on the rug instead of the
+side view's breathing frames, its feet on the same spot. The pieces have front layers (assets/clothes/<who>/front/,
+`art/tools/clothes-front.py`): the hats moved from the side layers onto the front hair (the explorer hat and Onyx's
+viking helmet made symmetric), the earmuffs and the disguise glasses drawn for the front, Ash's nemes on her head.
+No PixelLab used. The body pieces, still `soon`, have none.
+
 ### 2026-12-17: The older screens in the clean kit; five body prizes hidden (code=242, art=73)
 css/kit4.css now points the windows, buttons (cream, red, green, gold, wood, grey, with pressed states), cards, slots
 and tabs at art/tools/refkit.py's clean pieces, so Settings, the forms, the team menu, the map's buttons and the

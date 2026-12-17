@@ -14,7 +14,7 @@ import { fits, itemById } from "../data/wardrobe.js";
 import { fitWear } from "../rules/wardrobe.js";
 import { adoptWear, equip, inventory, outfitsOf, unequip, wearDefs } from "../rules/inventory.js";
 import { profile, profSave } from "../rules/profile.js";
-import { dressFrame, sortWear } from "../scene/dress.js";
+import { sortWear } from "../scene/dress.js";
 import { sfx } from "../audio/sfx.js";
 import { gsClose, gsOpen } from "./climber-select.js";
 import { ACT, W, climbers, nameOfChar } from "./wardrobe-state.js";
@@ -52,15 +52,53 @@ function markSeen() {
   for (const it of inventory(profile()).items) seen[it.id] = 1;
   LS.set("wseen", seen);
 }
-const FRAMES = {};
-const frameOf = (who, n) => {
-  const k = who + "/" + n;
-  if (!FRAMES[k]) {
-    FRAMES[k] = new Image();
-    FRAMES[k].src = asset(`assets/climbers/${who}/idle/${n}.png`);
+// The climber faces us here, as in the owner's reference (2026-12-17): their front view (assets/climbers/<who>/south.png)
+// with each piece worn drawn over it from its front layer (assets/clothes/<who>/front/<piece>.png, made by
+// art/tools/clothes-front.py). A piece without one (the body pieces still being drawn) shows nothing.
+const FRONT_PIECES = new Set([
+  "cone",
+  "party",
+  "explorer",
+  "propeller",
+  "banana",
+  "viking",
+  "earmuffs",
+  "disguise",
+  "nemes"
+]);
+const IMGS = {};
+const imgOf = path => {
+  if (!IMGS[path]) {
+    IMGS[path] = new Image();
+    IMGS[path].src = asset(path);
   }
-  return FRAMES[k];
+  return IMGS[path];
 };
+const ready = im => im.complete && im.naturalWidth > 0;
+// (where the front view's feet are: the middle of its lowest rows and the row under them, measured once)
+const FOOT = new Map();
+function footOf(im) {
+  if (FOOT.has(im)) return FOOT.get(im);
+  const c = document.createElement("canvas");
+  [c.width, c.height] = [im.naturalWidth, im.naturalHeight];
+  const g = c.getContext("2d");
+  g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data,
+    on = (x, y) => d[(y * c.width + x) * 4 + 3] > 40;
+  let y1 = c.height - 1;
+  while (y1 > 0 && ![...Array(c.width).keys()].some(x => on(x, y1))) y1--;
+  let x0 = c.width,
+    x1 = -1;
+  for (let y = y1 - 3; y <= y1; y++)
+    for (let x = 0; x < c.width; x++)
+      if (on(x, y)) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+      }
+  const f = [(x0 + x1 + 1) / 2, y1 + 1];
+  FOOT.set(im, f);
+  return f;
+}
 const pc = (v, of) => `${((100 * v) / of).toFixed(3)}%`;
 
 export function openWardrobe(tab) {
@@ -132,10 +170,8 @@ export function openWardrobe(tab) {
   };
   wireGrid(el);
   wireMerge(el);
-  W.timer = setInterval(() => {
-    W.fr = (W.fr + 1) % 4;
-    paintFig();
-  }, 260);
+  // (the front view is one still picture: painted again until it and the pieces' layers have loaded)
+  W.timer = setInterval(paintFig, 260);
   fill();
   layout();
   setTimeout(() => el.querySelector("#wdDone")?.focus({ preventScroll: true }), 60);
@@ -200,13 +236,20 @@ export function shownDefs() {
 export function paintFig() {
   const el = $("#wardrobe"),
     c = el?.querySelector(".wd-fig"),
-    img = frameOf(W.who, W.fr);
-  if (!c || !img.complete || !img.naturalWidth) return;
-  const f = dressFrame(img, sortWear(shownDefs())) || img;
-  if (c.width !== img.naturalWidth) [c.width, c.height] = [img.naturalWidth, img.naturalHeight];
-  const g = c.getContext("2d");
+    body = imgOf(`assets/climbers/${W.who}/south.png`);
+  if (!c || !ready(body)) return;
+  const layers = sortWear(shownDefs())
+    .filter(id => FRONT_PIECES.has(id))
+    .map(id => imgOf(`assets/clothes/${W.who}/front/${id}.png`));
+  if (layers.some(im => !im.complete)) return;
+  // (the feet on the canvas's standing point, so the climber stands on the rug as the side view did)
+  const [fx, fy] = footOf(body),
+    dx = Math.round(FEET[0] + 0.5 - fx),
+    dy = Math.round(FEET[1] + 1 - fy),
+    g = c.getContext("2d");
   g.clearRect(0, 0, c.width, c.height);
-  g.drawImage(f, 0, 0);
+  g.drawImage(body, dx, dy);
+  for (const im of layers) if (ready(im)) g.drawImage(im, dx, dy);
 }
 
 // put a piece on the climber being dressed (taking it from whoever wore it), or take it off

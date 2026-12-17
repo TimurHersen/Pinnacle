@@ -91,6 +91,9 @@ base's skeletons as they are, such a climber comes out stretched to the base's b
   and placed on every frame with `python3 -I art/tools/clothes-small.py <who> <item> <that picture> --sheet out.png`,
   which needs the climber's skeleton estimates (`art/tools/clothes-skel.py <who>`, 0.1 generation a frame). Body
   pieces (shoes, waist, back, tops) have no such tool yet.
+  The wardrobe shows the climber's front view (south.png): its pieces come from `python3 -I art/tools/clothes-front.py
+  --sheet out.png` (hats moved from the side layers, earmuffs and glasses drawn; a new climber needs its head, ears and
+  eyes in that file's FRONT, and a new piece its name in FRONT_PIECES in js/ui/wardrobe-panel.js).
 - **Ember's Ash** comes with the frames: after redrawing them run `python3 art/tools/ash.py` (needs scipy) so
   assets/climbers/redcat/ash.json follows her, then check her swipe (js/scene/ash.js places ash-reach.png by her head
   on every frame) and her pet pieces.
