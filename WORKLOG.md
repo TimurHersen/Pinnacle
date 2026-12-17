@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Who picked an answer: tags on the plaque's top edge
+After the answers, the P1/P2 tags sat inside the answer's plaque on the right, and a longer answer ran under them
+("Every 4 yea…" on a phone). They now hang small on the plaque's top edge (css/climb-ref.css), so the answer keeps
+the whole width; they scale with the card on a desktop.
+
 ### 2026-12-17: The "Correct!" ribbon beside the card on a phone on its side
 On a sideways phone the card fills the middle of the short screen once the answers are out, and the ribbon sat over
 the question for its 2.3 s. It now shows smaller in the strip of scene left of the card (css/climb-feedback.css).

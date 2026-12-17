@@ -373,6 +373,21 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   border-image: var(--wr-red) !important;
   color: #fff !important;
 }
+/* (who picked it: small tags hung on the plaque's top edge at the right, so the answer keeps the plaque's whole width
+   instead of running under them) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em {
+  top: 0;
+  right: calc(5 * var(--cf));
+  z-index: 1;
+  padding: 0.2em 0.4em 0.1em;
+  font-size: max(10px, calc(7.5 * var(--cf)));
+  line-height: 1;
+  transform: translateY(-60%);
+  box-shadow: 0 0 0 1.5px #f6e7c2;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em + em {
+  right: calc(5 * var(--cf) + 2.4em);
+}
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtap {
   display: none;
   margin: calc(5 * var(--cf)) 0 0;
