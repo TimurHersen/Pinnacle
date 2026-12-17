@@ -197,8 +197,20 @@ export function sceneArea() {
     dock = m && m.classList.contains("game2");
   // (a phone on its side has the panel as a column down the left edge instead: the climb is framed beside it)
   // (and on the big screen the panel is a column down the right edge: the climb has the rest, full height)
+  // (on a desktop the question and its result dock along the bottom, narrower than the screen (css/climb-dock.css):
+  // the climb is framed above the card, not beside it)
+  const cl = document.body.classList,
+    bottomDock =
+      wide &&
+      dock &&
+      !cl.contains("tv") &&
+      (cl.contains("ph-answer") || cl.contains("ph-reveal")) &&
+      !!r &&
+      r.bottom > H * 0.8;
   if (r && r.width > 0 && r.height > 0) {
-    if (r.width < W * 0.7 && r.left > W * 0.4) {
+    if (bottomDock) {
+      bottomArea(a, r, W, H, top);
+    } else if (r.width < W * 0.7 && r.left > W * 0.4) {
       a.w = Math.max(240, r.left - 8);
       a.y = Math.max(64, hb);
       a.h = H - a.y;
@@ -206,24 +218,8 @@ export function sceneArea() {
       a.x = Math.min(W - 240, r.right + 8);
       a.w = W - a.x;
     }
-    // (under a panel along the bottom, the space left changes with every phase: a short count, the answers, the
-    // result. Framing the climb in whatever was left re-centred the view each time, so it panned up and down all
-    // through a round. The climb is framed in the smallest space seen at this screen size instead, the one the
-    // tallest panel leaves, and the view holds still whatever the panel does)
-    else {
-      // (a phone's result folded to a strip is a second, roomier frame: the climb gets the space while it moves)
-      // (the smallest space is counted afresh from each new question: kept for good, one long question or result
-      // left every shorter one after it with a wide empty gap between the ground and the panel. Within a question
-      // the view still holds still)
-      const open = Math.max(150, r.top - top),
-        k = W + "x" + H + (document.body.classList.contains("qfold") ? ":fold" : ""),
-        M = (FX.areaMin = FX.areaMin || {}),
-        ask = document.body.classList.contains("ph-answer");
-      if (ask && !FX.areaAsk) delete M[k];
-      FX.areaAsk = ask;
-      if (!(k in M) || open < M[k]) M[k] = open;
-      a.h = Math.max(150, M[k]);
-    }
+    // (under a card along the bottom: bottomArea)
+    else bottomArea(a, r, W, H, top);
   }
   // (a first-climb tip laid over the climb takes its part of the view: the climbers are framed clear of it)
   const co = $("#coach");
@@ -234,6 +230,24 @@ export function sceneArea() {
       a.h = Math.min(a.h, c.top - 8 - a.y);
   }
   return a;
+}
+// the climb's space above a card docked along the bottom. The space left changes with every phase (a short count, the
+// answers, the result); framing the climb in whatever was left re-centred the view each time, so it panned up and
+// down all through a round. The climb is framed in the smallest space seen at this screen size instead, the one the
+// tallest card leaves, and the view holds still whatever the card does. A result folded to a strip (a phone's, or a
+// computer's when the two are far apart) is a second, roomier frame: the climb gets the space while it moves. The smallest space is counted afresh from each new
+// question: kept for good, one long question or result left every shorter one after it with a wide empty gap
+// between the ground and the card. Within a question the view still holds still.
+function bottomArea(a, r, W, H, top) {
+  const open = Math.max(150, r.top - top),
+    cl = document.body.classList,
+    k = W + "x" + H + (cl.contains("qfold") ? ":fold" : "") + (cl.contains("qroom") ? ":room" : ""),
+    M = (FX.areaMin = FX.areaMin || {}),
+    ask = document.body.classList.contains("ph-answer");
+  if (ask && !FX.areaAsk) delete M[k];
+  FX.areaAsk = ask;
+  if (!(k in M) || open < M[k]) M[k] = open;
+  a.h = Math.max(150, M[k]);
 }
 // a critically damped spring: eases into a move and settles without overshoot (implicit, so stable at any dt)
 export function damp(x, v, to, w, dt) {

@@ -75,8 +75,8 @@ export function updateCam(dt) {
     now = performance.now(),
     cam0 = FX.cam ? { ...FX.cam } : null,
     ox0 = FX.oxF;
-  // (measured again at once when a phone's result folds or opens, so the view starts to use the new room straight away)
-  const fold = document.body.classList.contains("qfold");
+  // (measured again at once when a result folds or opens, so the view starts to use the new room straight away)
+  const fold = document.body.classList.contains("qfold") || document.body.classList.contains("qroom");
   if (now - FX.areaAt > 250 || !FX.area || fold !== FX.areaFold) {
     FX.areaFold = fold;
     FX.area = sceneArea();
@@ -156,6 +156,11 @@ export function updateCam(dt) {
   const tvS = document.body.classList.contains("tv");
   FX.offPair = two && !fits && !tvS;
   if (FX.offPair) FX.apartAt = FX.time;
+  // (on a computer the result docked along the bottom folds to a strip when even zoomed out the two don't fit above
+  // it, as after a fall: the camera gets the room to keep both in view. It stays folded until the round moves on, see
+  // render in js/ui/render.js, so it never opens and folds again as the view eases)
+  const cl = document.body.classList;
+  if (FX.offPair && cl.contains("ph-reveal") && !cl.contains("pad") && FX.W >= 900 && FX.H >= 521) cl.add("qroom");
   if (!two || !tvS) FX.splitK = 0;
   else if (!fits) FX.splitK = 1;
   else if (comfy) FX.splitK = Math.max(0, (FX.splitK || 0) - dt / SPLIT_OUT);

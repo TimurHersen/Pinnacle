@@ -13,7 +13,7 @@ is the primary target, `01-component-sheet.png` the kit's parts, the rest suppor
 - The four climbers stay as they are.
 - Work lands on the `redesign` branch and merges to `main` one approved phase at a time.
 
-## Phase 2: foundation (in progress)
+## Phase 2: foundation (done, waiting for the owner's approval)
 
 Done (2026-12-16, code=224, art=65):
 - `css/tokens.css`: colours, type, spacing, rims, shadows, states and motion durations. The fonts (Barlow Condensed for
@@ -29,4 +29,30 @@ Done (2026-12-16, code=224, art=65):
 - `tools/qa/climbshot.js`: the climb during a question at three sizes, with the share of screen left open
   (baseline: desktop 51%, upright phone 25%, sideways phone 35%; targets 70% and 45%).
 
-Still to do in Phase 2: the climbing layout prototype (question along the bottom, answers two by two, compact status).
+The climbing layout prototype (2026-12-17, code=225), `css/climb-dock.css`:
+- On a computer the question card docks along the bottom, centred and at most 860 px wide: the question and the answers
+  two by two on the left (one column when an answer is very long), the clock as a chip in the corner, the gear and
+  Lock in in a column on the right. The result keeps the same card: the answers stay put, the outcome, points, fact and
+  the next step take the right column (`.qafter` in `revealView`, js/ui/panels.js), so the card does not grow.
+- The status runs in one row along the top (my card, the level, the route, the partner's card); from 1200 px wide it
+  moves up into the bar's line. The rope radio waits behind its button and opens as a window over the climb's right.
+- The camera frames the climb above the card (`bottomDock` in `sceneArea`, js/scene/loop.js). When even zoomed out the
+  two climbers don't fit above the result (after a fall), the result folds to a strip until the round moves on
+  (`qroom`, js/scene/camera.js), as a phone's result already does.
+- On an upright phone the same card, tighter: the clock a chip, answers two by two (one column when long), gear and
+  Lock in in one row. The sideways phone and the big screen keep their layouts. Camp and the summit keep theirs until
+  Phase 4.
+
+Measured with `tools/qa/climbshot.js` (share of the screen the camera frames / share no card covers):
+
+| | before | question | result | result folded |
+|---|---|---|---|---|
+| desktop 1440x900 | 51% | 68% / 84% | 61-64% / 81% | 82% |
+| 1280x720 | | 60% / 77% | 55% / 74% | 77% |
+| 1024x768 | | 50% / 67% | 46-49% / 66% | 71% |
+| upright phone | 25% | 51-54% / 63% | 59% / 70% | |
+| sideways phone | 35% | 35% | 35% | |
+
+Known, for later phases: the question just after a fall, while the two are still two pitches apart, can leave the
+partner just outside the view at 1280x800 (the edge tag points to them; the old tall right column fitted them). At camp
+the status row sits under the bar, not in its line, so it moves when a question starts (Phase 4 redoes camp).

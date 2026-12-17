@@ -257,6 +257,7 @@
     padding: 10px 12px;
   }
   .qmain > .actions,
+  .qmain > .qafter > .actions,
   .qmain > .qfoot {
     position: sticky;
     bottom: -8px;

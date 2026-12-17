@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phase 2: the climbing layout prototype** (branch `redesign`, code=225). On a computer the
+  question docks along the bottom (answers two by two, gear and Lock in on the right, the result beside the answers so
+  the card keeps its height), the status in one row at the top, the radio behind its button: the climb gets 68% of a
+  1440x900 screen (was 51%), 51-54% of an upright phone (was 25%). The camera frames the space above the card, and the
+  result folds to a strip when the two are too far apart to fit (`qroom`). New `css/climb-dock.css`;
+  `tools/qa/climbshot.js` gained `MORE=1` and `STATE=`. Numbers and known gaps in `docs/redesign/README.md`. Not on
+  `main` yet: waiting for the owner's approval of Phase 2.
+
 - 2026-12-16 **Redesign Phase 2: slim parchment kit, tokens, components** (branch `redesign`, code=224, art=65). The
   owner's approved redesign moved to a cloud session. `art/tools/uikit4.py` draws the slim parchment kit
   (`assets/ui/kit4`: thin gold rim, studs, no leaves), same sizes and cuts as kit3, so `css/kit4.css` re-points the

@@ -348,6 +348,7 @@ body.pad #main.game2 .routes.mts {
    the radio is kept short under it */
 @media (min-width: 900px) and (min-height: 521px) {
   #main.game2 .qmain > .actions,
+  #main.game2 .qmain > .qafter > .actions,
   #main.game2 .qmain > .qfoot {
     position: sticky;
     bottom: -18px;
