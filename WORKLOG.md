@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The radio's quick calls fade at the edge on a phone
+On a phone the rope radio's quick calls are one sideways-scrolling row, and the card's edge cut a call in half
+("Clip…"), which read as broken. The row's right end now fades, and the last call can scroll clear of the fade
+(css/climb-ref-controls.css).
+
 ### 2026-12-17: css/climb-ref-result.css split off (no change in look)
 css/climb-ref.css had grown past 400 lines with today's result fixes; what the card shows once the answers are out
 (answer tags, banner, Why?, partner line, pinned buttons) moved to its own file, loaded straight after it.

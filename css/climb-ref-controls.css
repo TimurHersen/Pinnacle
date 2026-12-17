@@ -153,3 +153,12 @@ body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2.open {
   margin: 0 !important;
   transform: translateX(-50%) !important;
 }
+/* (on a phone the radio's quick calls are one row that scrolls sideways, css/menu-phone.css: its right end fades
+   instead of cutting a call in half, and the last call can scroll clear of the fade) */
+@media (max-width: 899px), (max-height: 520px) {
+  body:not(.tv):not(.pad) #main.game2 > .radio2.open .calls {
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent);
+  }
+}
