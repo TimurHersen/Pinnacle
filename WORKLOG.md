@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: The map's tools readable on a phone
+On an upright phone the map's tools (Daily climb, Kit, Climber, Menu) are icon over label on the pixel plaque, but
+were 50px tall with a 12/16px rim, so the icon sat on the top rim and the 10px label on the bottom one. Now 62px
+with room inside the rim and an 11px label (css/map-ref.css); checked in English and Turkish, 390 and 360 wide.
+
 ### 2026-12-17: The summit wears the climb's top corners too; the banner's words fit
 The summit now shows the same corner portraits, height pill and pause/radio buttons as the climb and camp
 (`.ph-summit` beside `.ph-camp` in the same rules), checked at phone, sideways phone and desktop and in the

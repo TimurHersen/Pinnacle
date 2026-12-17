@@ -237,3 +237,20 @@ body.atmap:not(.tv):not(.pad) .wnplate::after {
 #world .wpin .wplate {
   padding: 6px 12px 11px !important;
 }
+
+/* (an upright phone: the tools are icon over label, on the plaque whose pixel rim is 12px round and 16px under, so
+   each is tall enough for both inside the rim; the label a little larger than the 10px it was squeezed to) */
+@media (max-width: 420px) {
+  body.atmap:not(.tv) .wtools .wtool {
+    height: 62px;
+    padding: 11px 11px 15px;
+    gap: 3px;
+  }
+  body.atmap:not(.tv) .wtools .wtool span {
+    font-size: 11px !important;
+  }
+  body.atmap:not(.tv) .wtools .wtool .dot {
+    top: 8px;
+    right: 8px;
+  }
+}
