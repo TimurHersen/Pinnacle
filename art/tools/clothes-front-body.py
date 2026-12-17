@@ -165,7 +165,99 @@ def slippers(who, f):
     return lay
 
 
-ITEMS = {"puffer": puffer, "disco": disco, "slippers": slippers}
+# where each front view's waist (the ring's middle) and shoulders (the cape's top) are, the body's middle, and how
+# far down the cape falls
+BODY = {
+    "modcut": dict(cx=46.5, waist=68, shoulder=52, half=13, hem=86, collar=(53, 55)),
+    "redcat": dict(cx=49.5, waist=66, shoulder=53, half=11, hem=86, collar=(52, 54.5)),
+}
+
+
+def flamingo(who, f):
+    """The ring round the waist seen from the front: its near half over the climber, its far half behind, the
+    flamingo's neck rising from its front with the head turned to the side."""
+    import importlib.util as iu
+
+    H, W = f.shape[:2]
+    Wr = B.F  # (the frame helpers; the colours are clothes-wear.py's)
+    spec = iu.spec_from_file_location("clothes_wear", os.path.join(HERE, "clothes-wear.py"))
+    CW = iu.module_from_spec(spec)
+    spec.loader.exec_module(CW)
+    b0 = BODY[who]
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    s, t = xx - b0["cx"], yy - b0["waist"]
+    a, b, w = b0["half"] + 2.0, 3.6, 2.6
+    outer = (s / (a + w)) ** 2 + (t / (b + w)) ** 2 <= 1
+    inner = (s / (a - w)) ** 2 + (t / max(b - w, 0.6)) ** 2 < 1
+    ring = outer & ~inner
+    near = ring & (t > 0.5)
+    far = ring & ~near & (f[..., 3] <= 40)
+    tc = np.sqrt(np.clip(1 - (s / a) ** 2, 0, 1)) * b * np.where(t > 0, 1, -1)
+    off = t - tc
+    idx = np.where(off < -1.0, 3, np.where(off > 1.0, 1, 2))
+    idx[(off < -1.0) & (off > -2.0) & (s < -2) & (s > -a + 2) & near] = 4
+    # the neck from the ring's front, an S up the belly, the head looking right
+    pts = [(1.0, b + 1.0), (2.5, b - 3.0), (1.0, b - 6.5), (-0.5, b - 9.0), (0.5, b - 11.5)]
+    neck = np.zeros((H, W), bool)
+    for (s0, t0), (s1, t1) in zip(pts, pts[1:]):
+        for k in np.linspace(0, 1, 10):
+            neck |= (s - (s0 + (s1 - s0) * k)) ** 2 + (t - (t0 + (t1 - t0) * k)) ** 2 <= 2.0
+    hs, ht = 1.3, b - 12.2
+    head = (s - hs) ** 2 + (t - ht) ** 2 <= 4.2
+    beak = (s >= hs + 1.2) & (s <= hs + 4.2) & (t >= ht - 0.6) & (t <= ht + 1.4 + 0.5 * (s - hs - 1.2))
+    bird = neck | head | beak
+    m = near | far | bird
+    lay = np.zeros((H, W, 4), np.int16)
+    g = np.array(CW.PINK)
+    lay[m] = np.concatenate([g[idx[m]], np.full((m.sum(), 1), 255)], 1)
+    nh = neck | head
+    lay[nh] = (*CW.PINK[2], 255)
+    lay[nh & ~np.roll(nh, 1, axis=1)] = (*CW.PINK[3], 255)
+    lay[beak & ~nh] = (*CW.BEAK[0], 255)
+    lay[beak & ~nh & (s >= hs + 3.0)] = (*CW.BEAK[1], 255)
+    lay[(np.abs(s - (hs + 0.3)) <= 0.5) & (np.abs(t - (ht - 0.3)) <= 0.5)] = (*CW.BEAK[1], 255)
+    edge = ndimage.binary_dilation(m, np.ones((3, 3))) & ~m
+    lay[edge] = (*CW.PINK[0], 255)
+    return lay
+
+
+def cape(who, f):
+    """The cape from the front: falling behind the climber from the shoulders, wider at the hem, with the ermine
+    collar over the shoulders and a gold clasp at the throat."""
+    import importlib.util as iu
+
+    spec = iu.spec_from_file_location("clothes_wear", os.path.join(HERE, "clothes-wear.py"))
+    CW = iu.module_from_spec(spec)
+    spec.loader.exec_module(CW)
+    H, W = f.shape[:2]
+    b0 = BODY[who]
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    s, t = xx - b0["cx"], yy - b0["shoulder"]
+    L = b0["hem"] - b0["shoulder"]
+    half = b0["half"] - 1 + 6 * np.clip(t / L, 0, 1)
+    hem = L + 1.2 * np.sin(xx * 0.9)
+    m = (t >= 0) & (t <= hem) & (np.abs(s) <= half) & (f[..., 3] <= 40)
+    fold = np.sin(xx * 1.25)
+    idx = np.clip(np.round(2.2 + 0.9 * fold - 0.6 * (s > 0)), 1, 4).astype(int)
+    lay = np.zeros((H, W, 4), np.int16)
+    lay[m] = np.concatenate([np.array(CW.RED)[idx[m]], np.full((m.sum(), 1), 255)], 1)
+    bottom = m & ~np.roll(m, -1, axis=0)
+    lay[m & np.roll(bottom, -1, axis=0)] = (*CW.TRIM[2], 255)
+    lay[bottom] = (*CW.TRIM[1], 255)
+    edge = m & ndimage.binary_dilation(~m & (f[..., 3] <= 40), np.ones((3, 3))) & ~bottom
+    lay[edge] = (*CW.RED[0], 255)
+    # the collar: the climber's top two rows across the shoulders, not the head or the hands
+    c0, c1 = b0["collar"]
+    sh = (f[..., 3] > 40) & (np.abs(s) <= b0["half"] - 1) & (yy >= c0) & (yy <= c1)
+    pal = B.PAL[who]
+    sh &= B.of_colour(f, pal["jacket"], 6) | B.of_colour(f, pal["pack"], 6) | B.of_colour(f, pal["outline"], 6)
+    lay[sh] = (*CW.ERMINE[2], 255)
+    lay[sh & (np.round(xx).astype(int) % 3 == 0) & (yy >= c0 + 1)] = (*CW.ERMINE[0], 255)
+    lay[(np.abs(s) <= 0.6) & (yy >= c1) & (yy <= c1 + 1.2)] = (*CW.TRIM[2], 255)
+    return lay
+
+
+ITEMS = {"puffer": puffer, "disco": disco, "slippers": slippers, "flamingo": flamingo, "cape": cape}
 
 
 def main():
@@ -185,7 +277,7 @@ def main():
         print(who, ", ".join(ITEMS))
     if sheet:
         w = 96
-        S = Image.new("RGBA", (w * 4, w * len(tiles)), (120, 150, 180, 255))
+        S = Image.new("RGBA", (w * (len(ITEMS) + 1), w * len(tiles)), (120, 150, 180, 255))
         for r, row in enumerate(tiles):
             for k, im in enumerate(row):
                 S.alpha_composite(im, (k * w, r * w))

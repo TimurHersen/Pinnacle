@@ -66,8 +66,7 @@ export const ITEMS = [
     desc: "A pool float that thinks it's a climber.",
     slot: "waist",
     rarity: "rare",
-    soft: true,
-    soon: true
+    soft: true
   },
   {
     id: "beard",
@@ -99,8 +98,7 @@ export const ITEMS = [
     desc: "For the climber who arrives in style.",
     slot: "back",
     rarity: "epic",
-    soft: true,
-    soon: true
+    soft: true
   },
   { id: "banana", name: "Banana hat", desc: "The rarest peel on the mountain.", slot: "head", rarity: "legendary" },
   // The costume is a hood and a suit drawn as one piece: it takes the head and top slots together.
@@ -133,9 +131,9 @@ export const COMPANIONS = { redcat: "ash" };
 export const fits = (it, climber) => !!it && (!it.pet || COMPANIONS[climber] === it.pet);
 
 // The pieces that can be won now: one marked soon is still being drawn on a climber, so it isn't in the draw or the
-// wardrobe yet (art/tools/clothes-small.py draws the hats, art/tools/clothes-body.py the slippers, disco backpack and
-// golden puffer). The flamingo ring and royal cape wait for the small Onyx and Ember (owner, 2026-12-17: hidden until
-// they show on the climbers).
+// wardrobe yet (owner, 2026-12-17: hidden until they show on the climbers). On the small Onyx and Ember,
+// art/tools/clothes-small.py draws the hats, art/tools/clothes-body.py the slippers, disco backpack and golden puffer,
+// art/tools/clothes-wear.py the flamingo ring and royal cape.
 export const PRIZE_ITEMS = ITEMS.filter(it => !it.soon);
 
 export const itemById = id => ITEMS.find(it => it.id === id);

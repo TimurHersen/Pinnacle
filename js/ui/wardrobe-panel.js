@@ -60,6 +60,8 @@ const FRONT_PIECES = new Set([
   "slippers",
   "disco",
   "puffer",
+  "flamingo",
+  "cape",
   "cone",
   "party",
   "explorer",

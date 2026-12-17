@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: Flamingo ring and royal cape on the small climbers
+The last two hidden body prizes are drawn on all 253 frames by art/tools/clothes-wear.py from each frame's skeleton:
+a fat pink float round the waist square to the spine (near half in front, far half behind; kept within 17 degrees of
+level on upright clips, where a few skeleton estimates tip), its flamingo neck rising at the front; the cape over the
+backpack (same back slot as the disco pack) in velvet folds, falling behind the legs to a gold hem, ermine where it
+folds over the shoulders. Front views for the wardrobe in art/tools/clothes-front-body.py. All five are unhidden.
+
 ### 2026-12-17: Golden puffer, disco backpack and penguin slippers on the small climbers
 Three of the five hidden body prizes are back in the draw and the wardrobe. They replace what Onyx and Ember already
 wear, so art/tools/clothes-body.py recolours it on all 253 frames (in-betweens included), found by colour and the
