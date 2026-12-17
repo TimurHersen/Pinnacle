@@ -89,6 +89,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-17: css/climb-ref-result.css split off (no change in look)
+css/climb-ref.css had grown past 400 lines with today's result fixes; what the card shows once the answers are out
+(answer tags, banner, Why?, partner line, pinned buttons) moved to its own file, loaded straight after it.
+
 ### 2026-12-17: Camp gear choices clear of their rim
 The camp's extra-gear choices (hook, chalk, hint) wear the pixel plaque, whose rim is 12px at the sides and 16px
 under; their padding was from the older smooth card, so each description sat on the bottom rim. Padded to clear it

@@ -269,31 +269,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   box-shadow: none !important;
   filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
 }
-/* (the result's buttons are pinned on the card's own cream, css/climb-card.css, not the older card's darker paper) */
-body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .actions {
-  background: linear-gradient(rgba(250, 236, 204, 0), #faeccc 10px) !important;
-}
-/* (the result's banner is the pixel button piece, css/kit3-climb.css; the older inked strip's colour and inner lines
-   from css/climb-paper-text.css showed round its rim) */
-body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .result:is(.good, .bad, .warn) {
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-/* (the partner's line under the result: the name was white for the old dark scene, unreadable on the cream card) */
-body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .mateline strong {
-  color: var(--pn-ink) !important;
-}
-/* (the "Why?" button on the result's strip: the answer plaque's thinner rim, so the word has room in a small button) */
-body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .qwhy {
-  height: auto;
-  min-height: 30px;
-  padding: 2px 10px 4px !important;
-  border: 0 solid transparent !important;
-  border-image: var(--wr-ans) !important;
-  font: 800 max(12px, calc(9 * var(--cf))) / 1 var(--wk-font) !important;
-  letter-spacing: 0.04em;
-}
 /* (no peak over the card: the reference's card is plain) */
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2::before {
   display: none !important;
@@ -397,21 +372,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.wrong {
   border-image: var(--wr-red) !important;
   color: #fff !important;
-}
-/* (who picked it: small tags hung on the plaque's top edge at the right, so the answer keeps the plaque's whole width
-   instead of running under them) */
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em {
-  top: 0;
-  right: calc(5 * var(--cf));
-  z-index: 1;
-  padding: 0.2em 0.4em 0.1em;
-  font-size: max(10px, calc(7.5 * var(--cf)));
-  line-height: 1;
-  transform: translateY(-60%);
-  box-shadow: 0 0 0 1.5px #f6e7c2;
-}
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em + em {
-  right: calc(5 * var(--cf) + 2.4em);
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtap {
   display: none;
