@@ -155,4 +155,6 @@ the status row sits under the bar, not in its line, so it moves when a question 
 - Phones keep the Menu button in the bar instead of a pause button in the corner; say if a pause button is wanted
   there too.
 - Known from Phase 2: right after a fall, at 1280x800, the partner can be just outside the view (the edge tag points
-  to them). That is the camera's work (js/scene/camera.js) and is left for a session on the scene.
+  to them). The same shows on an upright phone when the two are pitches apart after the rope jerks (tools/qa/play.js
+  9 phone 3 5: "off screen" flags on `main` as well as on `redesign`). That is the camera's work
+  (js/scene/camera.js) and is left for a session on the scene.
