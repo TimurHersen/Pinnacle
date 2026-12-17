@@ -13,6 +13,7 @@ import { avatarSrc, profile } from "../rules/profile.js";
 import { profWhere } from "../rules/points.js";
 import { profileHtml } from "./profile-summary.js";
 import { openCharTitle } from "./climber-select.js";
+import { openWardrobe } from "./wardrobe-panel.js";
 import { openProfile } from "./profile-panel.js";
 import { sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
@@ -156,6 +157,10 @@ export function renderLobby(invite) {
       openCharTitle();
       return;
     }
+    if (id === "secWard") {
+      openWardrobe();
+      return;
+    }
     main
       .querySelectorAll(".card")
       .forEach(c => (c.hidden = !(c.id === id || (c.dataset.for || "").split(" ").includes(id))));
@@ -202,11 +207,12 @@ export function renderLobby(invite) {
     [
       ...(S.myTeams.length ? [{ id: "secCont", label: tt("Continue"), sub: wsub }] : []),
       { id: "secNew", label: tt("New expedition") },
-      { id: "secTv", label: tt("Big screen") },
-      { id: "secJoin", label: tt("Join team") },
-      { id: "secHow", label: tt("How to play") },
-      ...(APP.installed() ? [] : [{ id: "secApp", label: tt("Get the app") }]),
-      { id: "secSet", label: tt("Settings") }
+      { id: "secWard", label: tt("Wardrobe") },
+      { id: "secSet", label: tt("Settings") },
+      { id: "secJoin", label: tt("Join team"), small: true },
+      { id: "secTv", label: tt("Big screen"), small: true },
+      { id: "secHow", label: tt("How to play"), small: true },
+      ...(APP.installed() ? [] : [{ id: "secApp", label: tt("Get the app"), small: true }])
     ],
     open
   );

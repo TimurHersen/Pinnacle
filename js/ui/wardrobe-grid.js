@@ -64,7 +64,7 @@ function tile(it, copies, worn, fresh) {
     others = [...new Set(copies.map(x => worn[x.id]).filter(c => c && c !== W.who))],
     // (a piece still to win says where it comes from: a summit, or for Ash's pieces, a summit climbed as Ember)
     label = got ? tt(it.name) : it.pet ? tt("Climb as Ember to win it") : tt("Win it at a summit");
-  return `<button class="wd-item r-${it.rarity}${got ? "" : " locked"}${mine ? " on" : ""}${W.sel === it.id ? " sel" : ""}${W.try === it.id ? " try" : ""}" role="listitem" data-id="${it.id}" title="${esc(label)}" ${got ? "" : "disabled"} aria-label="${esc(label)}, ${tt(RARITY_NAME[it.rarity])}${copies.length > 1 ? ", " + tt("{n} copies", { n: copies.length }) : ""}${mine ? ", " + tt("Worn") : others.length ? ", " + tt("on {name}", { name: others.map(nameOfChar).join(", ") }) : ""}${fresh ? ", " + tt("New") : ""}">
+  return `<button class="wd-item r-${it.rarity}${got ? "" : " locked"}${mine ? " on" : ""}${W.sel === it.id ? " sel" : ""}${W.try === it.id ? " try" : ""}" role="listitem" data-id="${it.id}" title="${esc(label)}" aria-label="${esc(label)}, ${got ? "" : tt("Locked") + ", "}${tt(RARITY_NAME[it.rarity])}${copies.length > 1 ? ", " + tt("{n} copies", { n: copies.length }) : ""}${mine ? ", " + tt("Worn") : others.length ? ", " + tt("on {name}", { name: others.map(nameOfChar).join(", ") }) : ""}${fresh ? ", " + tt("New") : ""}">
     <img src="${icon(it.id)}" alt="">${copies.length > 1 ? `<i class="n">×${copies.length}</i>` : ""}${fresh && !mine ? `<i class="new" aria-hidden="true"></i>` : ""}${mine ? `<i class="tick" aria-hidden="true">✓</i>` : ""}${got ? "" : `<i class="lock" aria-hidden="true">${ICON.lock}</i>`}</button>`;
 }
 
@@ -73,6 +73,12 @@ export function infoHtml(p, inv, O) {
   const worn = wornBy(O),
     it = W.sel && itemById(W.sel),
     copies = (it && inv.byDef[it.id]) || [];
+  // (a piece still to win, picked: its shadow, and where it is won; nothing to try on or equip)
+  if (it && !copies.length)
+    return `<div class="cb-card locked r-${it.rarity}"><span class="cb-pic"><img src="${icon(it.id)}" alt=""><i class="lock" aria-hidden="true">${ICON.lock}</i></span>
+    <div class="cb-txt"><h3>${tt("Locked")}</h3><p>${it.pet ? tt("Climb as Ember to win it") : tt("Win it at a summit")}</p>
+      <div class="cb-tags"><span class="cb-rar">◆ ${tt(RARITY_NAME[it.rarity])}</span><span>${tt(SHELVES.find(s => s.slot === shelfOf(it)).name)}</span></div></div>
+    <button class="xbtn cb-cl" data-cancel aria-label="${tt("Cancel")}">${ICON.x}</button></div>`;
   if (!it || !copies.length) {
     const mine = (O[W.who] || []).map(id => inv.get(id)).filter(Boolean);
     return `<div class="cb-card idle"><div class="cb-txt"><h3 lang="en">${esc(nameOfChar(W.who))}</h3>
@@ -121,8 +127,8 @@ export function wireGrid(el) {
       W.sel = W.try = null;
       return ACT.fill();
     }
-    if ((b = q(".wd-grid .wd-item")) && !b.disabled) {
-      sfx("pick");
+    if ((b = q(".wd-grid .wd-item"))) {
+      sfx(b.classList.contains("locked") ? "nav" : "pick");
       W.sel = W.sel === b.dataset.id ? null : b.dataset.id;
       // (another piece picked: what was being tried on comes off)
       if (W.try && W.try !== W.sel) W.try = null;

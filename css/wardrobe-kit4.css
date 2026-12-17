@@ -1,0 +1,48 @@
+/* The wardrobe in the redesign (Phase 3): its name in capitals like every window name on the slim kit, and pieces
+   still to win that read as locked at a glance (owner's audit: the faint shadows on the board were easy to miss).
+   A locked tile is sunk and greyed, its piece a dark shadow, with the padlock on a round cream badge in its corner. It can be
+   picked: the card then says where it is won (infoHtml, js/ui/wardrobe-grid.js), with nothing to try on.
+   Loaded after the other wardrobe and kit files, so it wins over them. */
+.cabin .cb-sign h2,
+.cabin[data-mode] .cb-sign h2 {
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+}
+
+/* ---------- a piece still to win ---------- */
+.cabin .wd-grid .wd-item.locked {
+  cursor: pointer;
+  filter: saturate(0.3) brightness(0.86);
+}
+.cabin .wd-grid .wd-item.locked img,
+.cb-card.locked .cb-pic img {
+  filter: brightness(0) opacity(0.38);
+}
+.cabin .wd-item.locked i.lock,
+.cb-card.locked .cb-pic i.lock {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pn-parch-light);
+  box-shadow: 0 0 0 2px var(--pn-ink);
+}
+.cabin .wd-item.locked i.lock .px,
+.cb-card.locked .cb-pic i.lock .px {
+  width: 12px;
+  height: 14px;
+}
+.cabin .wd-grid .wd-item.locked.sel {
+  filter: saturate(0.5) brightness(0.95);
+}
+.cb-card.locked .cb-pic {
+  position: relative;
+}
+.cb-card.locked h3 {
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+}

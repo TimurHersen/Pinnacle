@@ -335,9 +335,12 @@ export async function showHome(items, onPick) {
     };
   }
   const nav = home.querySelector(".pmenu");
+  // (the main items are big buttons; the ones marked small share one row of little buttons under them, as on the
+  // owner's reference, where only the menu's main paths are full buttons)
+  let row = null;
   for (const it of items) {
     const b = document.createElement("button");
-    b.className = "pbtn";
+    b.className = it.small ? "pmini" : "pbtn";
     b.dataset.id = it.id;
     b.setAttribute("aria-label", it.label);
     b.textContent = it.label;
@@ -348,10 +351,17 @@ export async function showHome(items, onPick) {
       b.appendChild(s);
       b.setAttribute("aria-label", it.label + ". " + it.sub);
     }
-    nav.appendChild(b);
+    if (it.small) {
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "prow";
+        nav.appendChild(row);
+      }
+      row.appendChild(b);
+    } else nav.insertBefore(b, row);
     b.onclick = () => {
       sfx("nav");
-      nav.querySelectorAll(".pbtn").forEach(x => x.setAttribute("aria-current", x === b));
+      nav.querySelectorAll(".pbtn,.pmini").forEach(x => x.setAttribute("aria-current", x === b));
       onPick(it.id);
     };
   }
@@ -369,7 +379,7 @@ export async function showHome(items, onPick) {
       `<div class="taphint" aria-hidden="true">♪ ${tt("Tap anywhere for music")}</div>`
     );
   // (the menu's items rise in one after another, once the painting is there; seen before, straight away)
-  nav.querySelectorAll(".pbtn").forEach((b, i) => b.style.setProperty("--i", i));
+  nav.querySelectorAll(".pbtn,.pmini").forEach((b, i) => b.style.setProperty("--i", i));
   const bg = document.getElementById("menubg");
   if (bg && bg.complete && bg.naturalWidth) {
     bg.classList.add("in");
@@ -434,7 +444,7 @@ export function homeMenu(on) {
   const h = document.getElementById("home");
   if (!h) return;
   h.classList.toggle("away", !on);
-  if (on) h.querySelectorAll(".pbtn").forEach(x => x.removeAttribute("aria-current"));
+  if (on) h.querySelectorAll(".pbtn,.pmini").forEach(x => x.removeAttribute("aria-current"));
 }
 export function hideHome() {
   HOME_N++;

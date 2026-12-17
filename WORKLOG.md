@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign Phase 3: title menu and wardrobe** (branch `redesign`, code=226, waiting for approval). The
+  title's main paths are full buttons (Continue, New expedition, the new Wardrobe, Settings), the rest one row of small
+  buttons; on wide screens the menu stands at the left and the painting is mirrored so the rope team stands at the
+  right. Locked wardrobe pieces are greyed with a clear padlock and say where they are won. New css/title-menu.css,
+  css/wardrobe-kit4.css; sheet docs/redesign/phase3-title-wardrobe.png.
 - 2026-12-17 **Redesign Phase 2 is live** (owner approved; `redesign` merged into `main`, code=225). The slim
   parchment kit, tokens, components, the docked climbing layout and the three usability fixes reach players. Phase 3
   (title menu and wardrobe) starts on `redesign`.

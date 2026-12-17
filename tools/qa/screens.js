@@ -7,7 +7,7 @@ for(const [w,h,dsf,tag] of [[390,844,3,'phone'],[844,390,3,'land'],[1440,900,1,'
   const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:dsf});p.on('pageerror',e=>errs.push(tag+' '+e.message));
   const shot=async n=>{await p.waitForTimeout(900);await p.screenshot({path:`${out}/${tag}_${n}.png`});};
   await p.goto(U+'?x='+Date.now());await p.waitForTimeout(3500);await shot('1title');
-  for(const id of await p.$$eval('.pbtn',bs=>bs.map(b=>b.dataset.id))){await p.click(`.pbtn[data-id="${id}"]`).catch(()=>{});await shot('2menu_'+id);await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.back')?.click()).catch(()=>{});await p.waitForTimeout(600);}
+  for(const id of await p.$$eval('.pbtn,.pmini',bs=>bs.map(b=>b.dataset.id))){await p.click(`#home [data-id="${id}"]`).catch(()=>{});await shot('2menu_'+id);await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.back')?.click()).catch(()=>{});await p.waitForTimeout(600);}
   await p.goto(U+'?test&as=p1&x='+Date.now());await p.waitForTimeout(5000);await shot('3charpick');
   await p.evaluate(()=>document.querySelector('#cpDone')?.click());await p.waitForTimeout(2000);await p.evaluate(()=>{S.tipsOff=true;document.querySelector('.cskip')?.click();});await shot('4map');
   await p.evaluate(()=>document.querySelector('.wpin.nx')?.click());await shot('5mappop');

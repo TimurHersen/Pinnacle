@@ -63,3 +63,19 @@ Measured with `tools/qa/climbshot.js` (share of the screen the camera frames / s
 Known, for later phases: the question just after a fall, while the two are still two pitches apart, can leave the
 partner just outside the view at 1280x800 (the edge tag points to them; the old tall right column fitted them). At camp
 the status row sits under the bar, not in its line, so it moves when a question starts (Phase 4 redoes camp).
+
+
+## Phase 3: title menu and wardrobe (done 2026-12-17, waiting for the owner's approval, code=226)
+
+- Title: the main paths are full buttons (Continue when the climber has a team, New expedition, Wardrobe, Settings);
+  Join team, Big screen, How to play and Get the app share one row of small buttons under them (`.prow`/`.pmini`,
+  `showHome` in js/ui/title.js, items in js/ui/lobby.js). Wardrobe opens the cabin straight from the title.
+- On a screen wider than tall the sign and the menu stand in a column at the left, and the painting and its motion
+  layers are mirrored together, so the cliff and the rope team stand at the right looking at the peak
+  (`css/title-menu.css`). An upright phone keeps the centred menu. Continue's line is readable on the red button.
+- Wardrobe: its name in capitals; a piece still to win is a sunk, greyed tile with a dark shadow and a padlock on a
+  round badge, and it can be picked: the card says where it is won, with nothing to try on (`css/wardrobe-kit4.css`,
+  `infoHtml` in js/ui/wardrobe-grid.js).
+- Checked: Continue, New expedition and Join open their forms and the menu comes back; equip, try on and merge work
+  (tools/qa/beforeafter.js wardrobe scenes); reduced motion keeps the painting mirrored; no page errors. The sheet:
+  `phase3-title-wardrobe.png`.
