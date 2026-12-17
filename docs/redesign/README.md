@@ -133,3 +133,7 @@ the status row sits under the bar, not in its line, so it moves when a question 
   narrow phone; it now says "Install app" ("Uygulama kur"; the card keeps "Get the app"), and the small labels are a
   little smaller below 420 px. On an upright phone the clock chip shows only the hourglass and seconds, so the rope's
   state tag ("Level", "2 ahead · rope tight") is no longer under it, in either language.
+- Big screen (code=230): the same round portraits and altitude badge as the climb (both cards down its left, neither
+  mirrored), the keys bar in dark ink with cream keys instead of the old navy, and the "On the rope" card in ink.
+- Dialogs: every title dialog (New expedition, Join, Big screen, How to play, Get the app, Settings), the team menu
+  and the wardrobe checked at three sizes with tools/qa/screens.js; they sit in one place and read cleanly.

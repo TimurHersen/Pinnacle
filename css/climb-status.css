@@ -3,10 +3,10 @@
    team's hooks); mine on the left, my partner's mirrored on the right. The level tag becomes an altitude badge, the
    height large and the mountain under it. A pause button sits in the climb's bottom right corner on a computer and
    opens the menu (js/main.js; the clock keeps running, the owner's decision of 2026-12-16), so the bar's Menu button
-   goes while climbing there. Loaded last; the !important marks only match the older climb files' own. */
+   goes while climbing there. The big screen gets the same status, both cards down its left. Loaded last; the !important marks only match the older climb files' own. */
 
 /* ---------- the climbers: a round portrait and a nameplate ---------- */
-body:not(.tv):not(.pad) .ch-p {
+body:not(.pad) .ch-p {
   grid-template-columns: 56px auto;
   column-gap: 0;
   min-width: 0;
@@ -15,7 +15,7 @@ body:not(.tv):not(.pad) .ch-p {
   border-image: none;
   box-shadow: none;
 }
-body:not(.tv):not(.pad) .ch-p .port {
+body:not(.pad) .ch-p .port {
   position: relative;
   z-index: 1;
   width: 56px;
@@ -28,7 +28,7 @@ body:not(.tv):not(.pad) .ch-p .port {
     0 0 0 7px var(--pn-ink),
     0 4px 0 6px rgba(20, 10, 4, 0.3);
 }
-body:not(.tv):not(.pad) .ch-id {
+body:not(.pad) .ch-id {
   margin-left: -10px;
   padding: 5px 14px 6px 20px;
   border-radius: 0 10px 10px 0;
@@ -37,18 +37,18 @@ body:not(.tv):not(.pad) .ch-id {
     inset 0 0 0 2px var(--pn-ink),
     0 3px 0 rgba(20, 10, 4, 0.3);
 }
-body:not(.tv):not(.pad) .ch-id b {
+body:not(.pad) .ch-id b {
   font-size: 15px;
 }
 /* (my partner, mirrored: the portrait on the outer side, the plate toward the middle) */
-body:not(.tv):not(.pad) .ch-p.mate {
+body:not(.pad) .ch-p.mate {
   grid-template-columns: auto 56px;
 }
-body:not(.tv):not(.pad) .ch-p.mate .port {
+body:not(.pad) .ch-p.mate .port {
   grid-column: 2;
   grid-row: 1;
 }
-body:not(.tv):not(.pad) .ch-p.mate .ch-id {
+body:not(.pad) .ch-p.mate .ch-id {
   grid-column: 1;
   grid-row: 1;
   margin: 0 -10px 0 0;
@@ -56,24 +56,24 @@ body:not(.tv):not(.pad) .ch-p.mate .ch-id {
   border-radius: 10px 0 0 10px;
   text-align: right;
 }
-body:not(.tv):not(.pad) .ch-p.mate .ch-life {
+body:not(.pad) .ch-p.mate .ch-life {
   justify-content: flex-end;
 }
 /* (how the answer stands hangs under the plate, toward the middle) */
-body:not(.tv):not(.pad) .ch-p .ch-st {
+body:not(.pad) .ch-p .ch-st {
   right: 4px;
   bottom: -9px;
   z-index: 2;
 }
-body:not(.tv):not(.pad) .ch-p.mate .ch-st {
+body:not(.pad) .ch-p.mate .ch-st {
   right: auto;
   left: 4px;
 }
 /* (the one the round waits on: their ring blinks gold, in steps) */
-body:not(.tv):not(.pad) .ch-p.waited {
+body:not(.pad) .ch-p.waited {
   animation: none;
 }
-body:not(.tv):not(.pad) .ch-p.waited .port {
+body:not(.pad) .ch-p.waited .port {
   animation: st-wait 1.6s steps(1) infinite;
 }
 @keyframes st-wait {
@@ -86,13 +86,13 @@ body:not(.tv):not(.pad) .ch-p.waited .port {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body:not(.tv):not(.pad) .ch-p.waited .port {
+  body:not(.pad) .ch-p.waited .port {
     animation: none;
   }
 }
 
 /* ---------- the altitude badge: the height large, the stage and mountain under it ---------- */
-body:not(.tv):not(.pad) .ch-plate {
+body:not(.pad) .ch-plate {
   display: grid;
   grid-template-columns: auto auto;
   grid-template-areas: "ic alt" "ic name";
@@ -107,22 +107,22 @@ body:not(.tv):not(.pad) .ch-plate {
     inset 0 0 0 2px var(--pn-ink),
     0 3px 0 rgba(20, 10, 4, 0.3);
 }
-body:not(.tv):not(.pad) .ch-plate small {
+body:not(.pad) .ch-plate small {
   display: contents;
 }
-body:not(.tv):not(.pad) .ch-plate small .px {
+body:not(.pad) .ch-plate small .px {
   grid-area: ic;
   width: 26px;
   height: 26px;
 }
-body:not(.tv):not(.pad) .ch-plate b {
+body:not(.pad) .ch-plate b {
   grid-area: name;
   font-size: 11px;
   font-weight: 700;
   color: var(--wk-muted);
 }
 /* (the height itself is the text node left in small; it takes the first row) */
-body:not(.tv):not(.pad) .ch-plate small {
+body:not(.pad) .ch-plate small {
   font-size: 20px;
   font-weight: 900;
   color: var(--pn-ink);
@@ -131,13 +131,13 @@ body:not(.tv):not(.pad) .ch-plate small {
 
 /* ---------- a phone: the portraits smaller ---------- */
 @media (max-width: 899px), (max-height: 520px) {
-  body:not(.tv):not(.pad) .ch-p {
+  body:not(.pad) .ch-p {
     grid-template-columns: 36px minmax(0, 1fr);
   }
-  body:not(.tv):not(.pad) .ch-p.mate {
+  body:not(.pad) .ch-p.mate {
     grid-template-columns: minmax(0, 1fr) 36px;
   }
-  body:not(.tv):not(.pad) .ch-p .port {
+  body:not(.pad) .ch-p .port {
     width: 36px;
     height: 36px;
     box-shadow:
@@ -145,20 +145,42 @@ body:not(.tv):not(.pad) .ch-plate small {
       0 0 0 4px var(--pn-parch-light),
       0 0 0 5px var(--pn-ink);
   }
-  body:not(.tv):not(.pad) .ch-id {
+  body:not(.pad) .ch-id {
     margin-left: -6px;
     padding: 3px 8px 4px 12px;
   }
-  body:not(.tv):not(.pad) .ch-p.mate .ch-id {
+  body:not(.pad) .ch-p.mate .ch-id {
     margin-right: -6px;
     padding: 3px 12px 4px 8px;
   }
-  body:not(.tv):not(.pad) .ch-id b {
+  body:not(.pad) .ch-id b {
     font-size: 12px;
   }
-  body:not(.tv):not(.pad) .ch-plate {
+  body:not(.pad) .ch-plate {
     display: none;
   }
+}
+
+/* (the big screen stacks both climbers down the left, so my partner's card is not mirrored there) */
+body.tv .ch-p.mate {
+  grid-template-columns: 56px auto;
+}
+body.tv .ch-p.mate .port {
+  grid-column: 1;
+}
+body.tv .ch-p.mate .ch-id {
+  grid-column: 2;
+  margin: 0 0 0 -10px;
+  padding: 5px 14px 6px 20px;
+  border-radius: 0 10px 10px 0;
+  text-align: left;
+}
+body.tv .ch-p.mate .ch-life {
+  justify-content: flex-start;
+}
+body.tv .ch-p.mate .ch-st {
+  right: 4px;
+  left: auto;
 }
 
 /* ---------- the pause button ---------- */
@@ -244,4 +266,34 @@ body:not(.tv):not(.pad) .ch-plate small {
   body:not(.tv):not(.pad).ph-answer #main .qhead > .role {
     flex-shrink: 0;
   }
+}
+
+/* ---------- the keys bar (where it still shows: the big screen with a mouse): dark ink and cream keys, the kit's
+   colours instead of the old navy ---------- */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 521px) {
+  body:is(.ph-answer, .ph-reveal) #ckeys:not(:empty) {
+    background: linear-gradient(#3a2216, var(--pn-ink));
+    box-shadow:
+      0 -2px 0 var(--pn-ink),
+      0 -4px 0 rgba(196, 124, 48, 0.45);
+    color: var(--pn-parch-light);
+  }
+  #ckeys kbd {
+    background: var(--pn-parch-light);
+    color: var(--pn-ink);
+    box-shadow:
+      inset 0 -3px 0 var(--pn-parch-dark),
+      0 0 0 2px var(--pn-ink);
+  }
+}
+
+/* ---------- the big screen's "On the rope" card: ink on the parchment, as the rest of the kit ---------- */
+body.tv .tvjoin .rhead,
+body.tv .tvjoin .rhead span,
+body.tv .tvjoin .tvwho,
+body.tv .tvjoin .tvwho .climber {
+  color: var(--pn-ink) !important;
+}
+body.tv .tvjoin .rhead {
+  font-weight: 800;
 }
