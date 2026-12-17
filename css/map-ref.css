@@ -16,7 +16,7 @@ body.atmap:not(.tv):not(.pad) #bar {
   top: calc(10px + env(safe-area-inset-top, 0px));
   margin: 0;
   border: 0 solid transparent;
-  border-image: var(--wki-plaque);
+  border-image: var(--wr-plaque);
   background: none;
   color: var(--pn-ink);
   font: 800 clamp(16px, 1.9vw, 30px) / 1 var(--wk-display);
@@ -41,7 +41,7 @@ body.atmap:not(.tv):not(.pad) #bar {
   height: auto;
 }
 .wback:active {
-  border-image: var(--wki-plaque-down);
+  transform: translateY(2px);
 }
 .wtitle {
   left: calc((100% - var(--dockw, 0px)) / 2);
@@ -83,6 +83,24 @@ body.atmap:not(.tv) .wtools {
 }
 
 /* ---------- the card ---------- */
+/* (the reference's own materials, css/ref-kit.css: the card a cream panel with a gold rim, its name on a plaque) */
+.wpop.summit[data-mode] {
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 0 rgba(20, 10, 4, 0.4));
+}
+.wpop.summit[data-mode]::before,
+.wpop.summit[data-mode]::after {
+  display: none !important;
+}
+.wpop.summit .scplaque {
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
 .wpop.summit .sc > .xbtn {
   position: absolute;
   top: 6px;
@@ -161,14 +179,14 @@ body.atmap:not(.tv) .wtools {
 /* (the one button: red, in capitals, as the reference's CHOOSE MOUNTAIN) */
 .wpop.summit .scgo {
   width: 100%;
-  border-image: var(--wki-red) !important;
+  border-image: var(--wr-red) !important;
   color: #fff !important;
   font: 800 clamp(16px, 1.4vw, 21px) / 1 var(--wk-display) !important;
   text-transform: uppercase !important;
   letter-spacing: var(--pn-track-display);
 }
 .wpop.summit .scgo:active {
-  border-image: var(--wki-red-down) !important;
+  transform: translateY(2px);
 }
 .wpop.summit .scgo::before,
 .wpop.summit .scgo .px {
@@ -195,4 +213,17 @@ body.atmap:not(.tv) .wtools {
   body.atmap:not(.tv) .wtools {
     top: calc(56px + env(safe-area-inset-top, 0px)) !important;
   }
+}
+
+/* (the map's name plate at the foot, on the reference's plaque like the rest of the screen) */
+body.atmap:not(.tv):not(.pad) .wnplate {
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+}
+body.atmap:not(.tv):not(.pad) .wnplate::before,
+body.atmap:not(.tv):not(.pad) .wnplate::after {
+  display: none !important;
 }

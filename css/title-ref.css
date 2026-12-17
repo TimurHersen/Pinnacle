@@ -91,14 +91,14 @@ body.home #privLink,
   justify-content: flex-start;
   gap: 0 calc(16 * var(--f));
   width: 100%;
-  min-height: calc(42 * var(--f));
+  min-height: calc(43 * var(--f));
   margin: 0;
-  padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(5 * var(--f)) !important;
+  padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(4 * var(--f)) !important;
   border: 0 solid transparent;
-  border-image: var(--wki-plaque) !important;
+  border-image: url("../assets/ui/ref/cream.png") 16 fill / calc(10 * var(--f)) stretch !important;
   background: none !important;
   color: var(--pn-ink);
-  font: 800 max(13px, calc(17 * var(--f))) / 1.05 var(--wk-display) !important;
+  font: 800 max(14px, calc(19 * var(--f))) / 1.05 var(--wk-display) !important;
   text-transform: uppercase;
   letter-spacing: var(--pn-track-display);
   text-align: left;
@@ -112,16 +112,13 @@ body.home #privLink,
 }
 #home .pmenu .pbtn:active,
 #home .pmenu .pbtn[aria-current="true"] {
-  border-image: var(--wki-plaque-down) !important;
+  transform: translateY(2px);
 }
+/* (the buttons' rims and rivets: the owner's component sheet, cut by art/tools/refslice.py) */
 #home .pmenu .pbtn[data-id="secNew"] {
-  border-image: var(--wki-red) !important;
+  border-image: url("../assets/ui/ref/red.png") 16 fill / calc(10 * var(--f)) stretch !important;
   color: #fff !important;
   text-shadow: 0 2px 0 rgba(90, 14, 10, 0.55);
-}
-#home .pmenu .pbtn[data-id="secNew"]:active,
-#home .pmenu .pbtn[data-id="secNew"][aria-current="true"] {
-  border-image: var(--wki-red-down) !important;
 }
 @media (hover: hover) {
   #home .pmenu .pbtn:hover {
@@ -130,7 +127,7 @@ body.home #privLink,
 }
 #home .picon {
   flex: none;
-  width: max(20px, calc(24 * var(--f)));
+  width: max(22px, calc(28 * var(--f)));
   height: auto;
   image-rendering: pixelated;
 }
@@ -214,13 +211,17 @@ body.home #privLink,
   gap: 10px;
 }
 #home.tall .pmenu .pbtn {
-  min-height: 52px;
+  min-height: 54px;
+  border-image: url("../assets/ui/ref/cream.png") 16 fill / 12px stretch !important;
   gap: 16px;
   padding: 2px 18px 6px !important;
   font-size: 18px !important;
 }
+#home.tall .pmenu .pbtn[data-id="secNew"] {
+  border-image: url("../assets/ui/ref/red.png") 16 fill / 12px stretch !important;
+}
 #home.tall .picon {
-  width: 28px;
+  width: 30px;
 }
 #home.tall .tcorner {
   font-size: 15px;

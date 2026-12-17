@@ -262,6 +262,12 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   max-height: none !important;
   overflow: visible !important;
   padding: max(16px, calc(9 * var(--cf))) max(14px, calc(14 * var(--cf))) max(14px, calc(10 * var(--cf))) !important;
+  /* (the reference's own card: cream, a gold rim with rivets; css/ref-kit.css) */
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
 }
 /* (no peak over the card: the reference's card is plain) */
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2::before {
@@ -294,7 +300,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   margin: 0 0 calc(6 * var(--cf)) !important;
   padding: 0 calc(4 * var(--cf)) !important;
   color: var(--pn-ink) !important;
-  font: 800 max(15px, calc(12.5 * var(--cf))) / 1.2 var(--wk-font) !important;
+  font: 800 max(15px, calc(15 * var(--cf))) / 1.2 var(--wk-font) !important;
   text-align: left !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtext::before {
@@ -326,11 +332,11 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   margin: 0 !important;
   padding: calc(2 * var(--cf)) calc(10 * var(--cf)) calc(4 * var(--cf)) !important;
   border: 0 solid transparent !important;
-  border-image: var(--wki-plaque) !important;
+  border-image: var(--wr-ans) !important;
   background: none !important;
   box-shadow: none !important;
   color: var(--pn-ink) !important;
-  font: 800 max(14px, calc(11.5 * var(--cf))) / 1.15 var(--wk-font) !important;
+  font: 800 max(14px, calc(13.5 * var(--cf))) / 1.15 var(--wk-font) !important;
   text-align: center !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt > b {
@@ -338,7 +344,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel,
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel:disabled {
-  border-image: var(--wki-gold) !important;
+  border-image: var(--wr-ans-gold) !important;
   color: var(--pn-ink) !important;
   opacity: 1 !important;
 }
@@ -364,7 +370,7 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   color: #fff !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.wrong {
-  border-image: var(--wki-red) !important;
+  border-image: var(--wr-red) !important;
   color: #fff !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtap {

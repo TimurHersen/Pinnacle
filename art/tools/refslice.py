@@ -57,3 +57,19 @@ def tile(name, box, inset=None):
 tile('tile', (1233, 110, 1323, 199), 9)
 tile('tile-gold', (1131, 106, 1229, 202), 17)
 tile('tile-empty', (1418, 302, 1504, 388))
+
+# the title's cream button (CONTINUE), its rim and rivets; the middle from the plain strip left of its arrow
+nine('cream', (18, 464, 292, 530), 16, sx=18, e=12)
+
+# the question card's answers, cut straight from the card (they sit on its cream, so nothing is made transparent):
+# a plain one (Berlin) and the picked one in gold (Paris), the middle from the plain strip left of the word
+def nine_raw(name, box, c, sx, e, mirror=False):
+    a = im[box[1]:box[3], box[0]:box[2]]
+    h, w, _ = a.shape
+    # (mirror: the left corner is the right one turned round, where the picked answer's diamond covers its own)
+    left = list(range(w - 1, w - c - 1, -1)) if mirror else list(range(c))
+    cols = left + list(range(sx, sx + e)) + list(range(w - c, w))
+    Image.fromarray(a[:, cols].astype('uint8')).save(OUT + name + '.png')
+    print(name, box, '->', len(cols), h, 'slice', c)
+nine_raw('ans', (98, 788, 338, 833), 12, 14, 30)
+nine_raw('ans-gold', (372, 788, 618, 833), 12, 30, 30, mirror=True)

@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-17 **Redesign: the reference's own materials on every screen** (branch `redesign`, code=236, art=68). The
+  title's buttons, the map's plaques, card and name plate, and the climb's question card and answers now use the
+  component sheet's cream plaque, panel, red button and answer buttons (css/ref-kit.css, cut by art/tools/refslice.py);
+  the climb's question and answers are larger. Side by side with the reference: docs/redesign/exact-pass-compare.png.
+
 - 2026-12-17 **Redesign: the wardrobe exactly as the reference** (branch `redesign`, code=235, art=67). The cabin is
   the reference's own (`assets/wardrobe/cabin-ref.png`, its climber and UI inpainted by PixelLab, art/wardrobe/README.md),
   the climber three painting pixels per sprite pixel where the reference's stands; WARDROBE and name plaques, star and

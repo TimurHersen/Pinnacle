@@ -1,0 +1,12 @@
+/* The materials of the owner's reference pictures (docs/redesign/references/01, the component sheet), cut by
+   art/tools/refslice.py into assets/ui/ref: a cream plaque with gold rim and rivets, the big cream panel, the red
+   button, the answers (plain and picked in gold). Nine-slice border images at a fixed rim width, for the screens made
+   as the reference (title-ref, climb-ref, map-ref); the wardrobe scales its own with the screen (wardrobe-ref). */
+:root {
+  --wr-plaque: url("../assets/ui/ref/plaque.png") 20 fill / 13px stretch;
+  --wr-panel: url("../assets/ui/ref/panel.png") 30 fill / 15px round;
+  --wr-red: url("../assets/ui/ref/red.png") 16 fill / 11px stretch;
+  --wr-cream: url("../assets/ui/ref/cream.png") 16 fill / 11px stretch;
+  --wr-ans: url("../assets/ui/ref/ans.png") 12 fill / 8px stretch;
+  --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 12 fill / 8px stretch;
+}
