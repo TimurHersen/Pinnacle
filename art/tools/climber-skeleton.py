@@ -11,7 +11,7 @@
 # climber-check.py). Finished clips are skipped on a rerun. Runs one clip at a time. Uses art/tools/px.py.
 import sys,os,json,argparse
 from PIL import Image
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import px
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import px,retarget
 A=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../assets/climbers/")
 ap=argparse.ArgumentParser()
 ap.add_argument("--char",required=True);ap.add_argument("--base",required=True);ap.add_argument("--ref",required=True)
@@ -20,6 +20,9 @@ ap.add_argument("--out",default=None);ap.add_argument("--seed",type=int,default=
 # held items per clip, added to the look (the reference holds none of them); the rope is drawn by the game, so it is
 # never described
 ap.add_argument("--work",default=", holding a steel hammer, with a metal piton");ap.add_argument("--drink",default=", holding a white water bottle")
+# --retarget: the climber's proportions differ from the base's (a small chibi climber): every base skeleton is refitted
+# to the reference's bone lengths first (art/tools/retarget.py), or the drawings come out stretched to the base's build
+ap.add_argument("--retarget",action="store_true")
 ap.add_argument("clips",nargs="*")
 a=ap.parse_args();OUT=a.out or f"/tmp/climber-{a.char}";EXTRA={"work":a.work,"drink":a.drink}
 for d in ("kp","ref",""):os.makedirs(os.path.join(OUT,d),exist_ok=True)
@@ -45,6 +48,12 @@ for clip in clips:
             if im.size!=(S,S):c=Image.new("RGBA",(S,S));c.paste(im,((S-im.width)//2,(S-im.height)//2));im=c
             im.save(f"{OUT}/kp/{clip}_{f}");json.dump(px.skeleton(f"{OUT}/kp/{clip}_{f}"),open(k,"w"))
         kps.append(json.load(open(k)))
+    if a.retarget:
+        # the base standing (idle, first frame) gives the leg ratio and the ground point the hips are scaled about
+        k=f"{OUT}/kp/stand.json";st=A+a.base+"/idle/0.png"
+        if not os.path.exists(k):json.dump(px.skeleton(st),open(k,"w"))
+        sk=json.load(open(k));im=Image.open(st).convert("RGBA");W=im.width;bb=im.getbbox();hp=retarget.pts(sk,W)["ROOT"]
+        kps=[retarget.retarget(q,S,rk,S,sk,W,(hp[0],bb[3])) for q in kps];json.dump(kps,open(f"{OUT}/kp/{clip}.retargeted.json","w"))
     c,_=px.call("animate_with_skeleton_v3",{"description":a.look+EXTRA.get(clip,""),"action":clip,"direction":"east",
         "first_frame_url":px.durl(ref),"first_frame_keypoints":rk,"keypoints":kps,"no_background":True,"seed":a.seed})
     t=px.text(c);j=px.jobid(t)
