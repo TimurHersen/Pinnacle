@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 10 | 16 |
+| 26 | 0 | 1 | 0 | 0 | 10 | 15 |
 
-Now reviewing: **T11**.
+Now reviewing: **T12**.
 
 ## What works and stays
 
@@ -136,7 +136,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Mountain information cards
 
-- [ ] **T11 · The climbers on the mountain card wear their clothes.**
+- [-] **T11 · The climbers on the mountain card wear their clothes.**
   Now: the two little climbers on the ledge are drawn without what they wear.
   Change: draw them with their worn pieces, as the climb does.
   Why: small, but prizes should show everywhere. Complexity: Small.
@@ -254,6 +254,9 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T11 skipped** ("Yep, let's move on"): the ledge climbers are tiny and hidden on a sideways phone, and
+  worn pieces already show on the climb, the summit and in the wardrobe. Revisit only if the mismatch is noticed.
 
 - 2026-12-18 · **T10 approved and built** ("Yes"): on a computer the map card fills the height with larger stop
   cards; the maps either side are plank arrows with their names (greyed with a padlock until reached); the mountain
