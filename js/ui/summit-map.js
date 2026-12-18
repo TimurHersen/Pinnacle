@@ -40,6 +40,9 @@ function mapState(t, mi) {
   };
 }
 
+// the arrow to the next map (a phone, once that map is open): Back's arrow turned round
+const ARROW = `<svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1H5zM5 1h2v1H5zM5 2h3v1H5zM0 3h9v3H0zM5 6h3v1H5zM5 7h2v1H5zM5 8h1v1H5z" fill="currentColor"/></svg>`;
+
 // the menu's gear, in the icons' pixels
 const GEAR = pix([
   "....kkk....",
@@ -69,6 +72,7 @@ export function smapHtml(t, mi) {
     <div class="smstops"></div>
     <div class="smstar" role="img" aria-label="${tt("{i} of {n} stars", { i: got, n: all })}">${paperStar(true)}<b>${got}</b><small>/${all}</small></div>
     ${TV() ? "" : `<button class="smgear" type="button" aria-label="${tt("Menu")}">${GEAR}${(t.stats?.daily || {})[dayOf()] ? "" : `<i class="dot" aria-hidden="true"></i>`}</button>`}
+    ${!TV() && mi + 1 < MAPS.length && mapOpen(t, mi + 1) ? `<button class="smnext" type="button" aria-label="${tt("Next map: {m}", { m: MAPS[mi + 1].name })}">${ARROW}</button>` : ""}
     ${TV() ? "" : `<button class="smback" id="mapBack" type="button"><svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h9v3H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z" fill="currentColor"/></svg>${tt("Back")}</button>`}
   </div>
   <h2 class="smtitle"><b lang="en">${esc(M.name)}</b><small>${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })} · ${M.theme ? tt(M.theme + " questions") : tt("Every kind of question")}</small></h2>`;
@@ -113,6 +117,8 @@ export function smapPlace() {
     card = box?.querySelector(".smcard");
   if (!W || !card) return;
   const R = W.getBoundingClientRect(),
+    // (a phone held upright: the map fills the screen, no frame and no maps peeking in; the owner, 2026-12-18)
+    full = R.width < 600 && R.height >= 560,
     tools = W.querySelector(".wtools"),
     tb = tools && tools.offsetHeight ? tools.getBoundingClientRect().bottom - R.top : 0,
     short = R.height < 560,
@@ -120,11 +126,13 @@ export function smapPlace() {
     foot = 34,
     peek = R.width < 600 ? 14 : 70,
     // (on a short screen, a phone on its side, the card keeps its upright shape and the map scrolls down it)
-    h = Math.round(Math.max(R.height - top - foot, 560)),
-    w = Math.round(Math.min(R.width - 2 * peek - 16, h * 0.66, 620));
+    h = full ? Math.round(R.height) : Math.round(Math.max(R.height - top - foot, 560)),
+    w = full ? Math.round(R.width) : Math.round(Math.min(R.width - 2 * peek - 16, h * 0.66, 620));
+  W.classList.toggle("smfull", full);
+  FRAME = full ? 0 : 12;
   W.style.setProperty("--smw", w + "px");
   W.style.setProperty("--smh", h + "px");
-  W.style.setProperty("--smtop", top + "px");
+  W.style.setProperty("--smtop", (full ? 0 : top) + "px");
   const mi = +box.dataset.map,
     F = framing(SUMMIT_MAPS[MAPS[mi].id], PAINT, w - 2 * FRAME, h - 2 * FRAME);
   W.style.setProperty("--smps", (F.k / F.dpr).toFixed(4));
@@ -143,7 +151,7 @@ function placeStops(box, w, h) {
     ih = h - 2 * FRAME,
     card = box.querySelector(".smcard").getBoundingClientRect(),
     // (what a plaque must keep off: the card's own plates, and the plaques placed before it)
-    taken = [...box.querySelectorAll(".smtitle,.smstar,.smgear,.smback")].map(e => {
+    taken = [...box.querySelectorAll(".smtitle,.smstar,.smgear,.smback,.smnext")].map(e => {
       const r = e.getBoundingClientRect();
       return [r.left - card.left - FRAME, r.top - card.top - FRAME, r.width, r.height];
     }),
@@ -221,7 +229,7 @@ function placeStops(box, w, h) {
     team.style.top = Math.round(best.ry) + "px";
   }
 }
-const FRAME = 12; // the wooden frame's width (css/summit-map.css)
+let FRAME = 12; // the wooden frame's width (css/summit-map.css), none when the map fills a phone's screen
 
 // the maps either side: their pictures peeking in at the edges, darker, a padlock on one not reached
 function placePeeks() {
@@ -287,6 +295,13 @@ export const SMAP = {
         e.stopPropagation();
         sfx("pop");
         (SMAP.menu || openMenu)();
+      };
+    const nx = box.querySelector(".smnext");
+    if (nx)
+      nx.onclick = e => {
+        e.stopPropagation();
+        sfx("pop");
+        SMAP.look?.(1);
       };
     const bk = box.querySelector(".smback");
     if (bk)

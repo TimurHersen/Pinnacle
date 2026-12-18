@@ -94,6 +94,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The phone map fills the screen; an arrow to the next open map
+The owner: no frame. On a phone held upright (`full` in smapPlace, js/ui/summit-map.js) the map is edge to edge with
+no wooden frame and no maps peeking in; the name plate, stars, gear and Back sit on the picture (`#world.smfull`,
+css/summit-map.css). Only when the next map is open, a paper arrow at the right edge nudges and takes you there.
+Desktop keeps the framed card and the peeks.
+
 ### 2026-12-18: The map's top buttons moved into the gear menu
 The owner found the Daily climb / Kit / Climber strip over the map unnecessary. The map no longer shows it (the card
 gets the room); the gear's menu on the map has the three buttons in a row at its top (`mapMenu` in js/ui/map-panel.js),

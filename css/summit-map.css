@@ -267,3 +267,65 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   width: 24px;
   height: 24px;
 }
+
+/* ---------- a phone held upright: the map fills the screen (js/ui/summit-map.js smapPlace) ---------- */
+/* (no wooden frame and no maps peeking in, the owner, 2026-12-18; the plates sit on the picture) */
+#world.smfull:has(.smap)::after {
+  height: var(--smh);
+}
+#world.smfull .smcard {
+  border: 0;
+  filter: none;
+}
+#world.smfull .smpeek {
+  display: none;
+}
+#world.smfull .smtitle {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+#world.smfull :is(.smstar, .smgear) {
+  top: calc(86px + env(safe-area-inset-top, 0px));
+}
+#world.smfull .smback {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+/* (the next map open: only an arrow at the right edge, nudging, to say there is more that way) */
+.smnext {
+  display: none;
+}
+#world.smfull .smnext {
+  position: absolute;
+  z-index: 3;
+  right: 6px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 58px;
+  padding: 0 0 3px 2px;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
+  image-rendering: pixelated;
+  color: #3a2414;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  cursor: pointer;
+  translate: 0 -50%;
+  animation: smnudge 1.2s steps(2) infinite;
+}
+#world.smfull .smnext .px {
+  width: 22px;
+  height: auto;
+}
+#world.smfull .smnext:active {
+  scale: 0.92;
+}
+@keyframes smnudge {
+  50% {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #world.smfull .smnext {
+    animation: none;
+  }
+}
