@@ -43,6 +43,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   team can climb its next stop and any stop behind it; further stops and later maps are locked. test.html's "Open
   every map" switch opens everything for testing (`setAllOpen` in `js/rules/progress.js`).
 
+- **Map trails lead into the cards (owner, 2026-12-18)**: on every map, now and future, the dotted/beaded trail runs up
+  to each stop's card and on from it to the next, entering every card at the same place (its middle); nothing stands
+  beside a card. Details in the pinnacle-map-roads skill.
+
 - **The rugged wall stays** (owner, 2026-12-14: "I like the new wall"). js/scene/rugged-wall.js is on by default; the
   classic wall remains as a fallback with ?wall=classic.
 - **The rope jerk stays strong.** A climber who answers right but is already MAX_GAP (2 since 2026-11-29, was 3) pitches ahead is held with the full
@@ -88,6 +92,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-18: The trail runs from card to card
+The owner: more circles, and they must lead up to each card at the same place, then on to the next; a rule for every
+map from now on (Decisions, and the pinnacle-map-roads skill). Each card is now centred on its mountain top (moved off
+only to avoid another card) and the trail is routed through the middle of each card, beads 1.7 apart. The round marks
+beside the cards are gone: the next stop's flag and a padlock sit inside the card, and the next card glows.
 
 ### 2026-12-18: Bigger, fewer, even trail beads; no star beside a climbed stop's plaque
 The owner: the beads should be bigger, fewer and all one size, and the extra star beside each card is not needed. Beads

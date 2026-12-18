@@ -9,6 +9,15 @@ description: How Pinnacle's world map progression works (each map one road of st
 the jeep"). It is a close-up card (js/ui/summit-map.js), its stops placed in `js/data/summit-maps.js`. The order and
 progression below still hold; `roads.js`, `road-paths.js` and `js/rules/road.js` are kept for their tests only.
 
+**The trail and cards rule (the owner, 2026-12-18; for every map, now and future):** a dotted or beaded trail always
+leads up to the stop's card and goes on from that card to the next one, entering every card at the same place (its
+middle). Nothing stands beside a card (no extra star or round mark; the next stop's flag and a padlock sit inside the
+card before the name). How the summit card does it: each card is centred on its mountain top in `SUMMIT_MAPS` (moved off
+it a little only to avoid another card, `placeStops`), and `js/ui/summit-map-draw.js` routes the trail through the
+middle of each card where it ended up (`SMD.cover(rects, mids, SM)`); beads under a card are not drawn or ticked.
+Beads: all one size (17-21 CSS px), about 1.7 beads apart. When placing stops for a new map, pick mountain tops far
+enough apart for a ~120x60 px card each, and check with `ALL=1 node tools/qa/mapshot.js <out> <map index>`.
+
 Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connections). One source of truth each:
 
 - **Order** (rules): `MAPS[].order` in `js/data/content.js`, the mountain ids (six; Greenvale five, as Mossback became

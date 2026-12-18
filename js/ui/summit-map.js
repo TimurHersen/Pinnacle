@@ -9,14 +9,15 @@ import { portrait } from "./portraits.js";
 import { lookOf } from "./render.js";
 import { openMenu } from "./menu.js";
 import { TV } from "./lobby.js";
-import { SMD, beadsOf, framing } from "./summit-map-draw.js";
+import { SMD, framing } from "./summit-map-draw.js";
 import { sfx } from "../audio/sfx.js";
 import { RM } from "../scene/state.js";
 /* ---------- the level map as a card (the owner's "Summit Map" reference, 2026-12-18: "zoom in on the map, forget the
    jeep, forget most of the stuff"): a close-up of the map's painting in a wooden frame, its name on a plaque over it,
    the stars won on this map top left and the menu's gear top right, Back at its foot. The stops sit on the mountain
-   tops along one trail of pebbles (drawn by js/ui/summit-map-draw.js), each a round mark (a gold star climbed, the
-   next one glowing with its flag, a padlock further on) and a plaque with its name and three stars. The team's faces
+   tops, each a paper card with its name and three stars (the next one glowing, with its flag; a padlock further on),
+   and one trail of beads (js/ui/summit-map-draw.js) runs from card to card, into each at its middle (the owner's rule,
+   2026-12-18: the circles always lead up to the card, then on from it to the next). The team's faces
    stand where it has got to. The maps either side peek in at the edges: tap one, or swipe the card, to go there.
    A tap on a stop squashes it, bursts sparkles and opens its summit card (js/ui/map-panel.js). ---------- */
 
@@ -84,7 +85,7 @@ export function smapStops(t, mi) {
         cls = { done: "dn", next: "nx", open: "op", locked: "lk" }[s],
         sel = votes[S.uid]?.mtn === k || S.mapPop === k,
         picked = ids.filter(id => votes[id]?.mtn === k).length,
-        mark = s === "done" ? "" : s === "locked" ? ICON.lock || "" : ICON.flag,
+        mark = s === "next" ? ICON.flag : s === "locked" ? ICON.lock || "" : "",
         sub =
           s === "next"
             ? `<small>${m.final ? tt("Summit") : tt("Next stop")}</small>`
@@ -97,7 +98,7 @@ export function smapStops(t, mi) {
           { done: tt("climbed"), next: tt("next stop"), open: tt("behind you"), locked: tt("further along the road") }[
             s
           ];
-      return `<button class="smstop ${cls} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smnode" aria-hidden="true">${mark}</span><span class="smplate"><b lang="en">${esc(m.name)}</b>${sub}</span></button>`;
+      return `<button class="smstop ${cls} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smplate"><b lang="en">${mark ? `<span class="smico" aria-hidden="true">${mark}</span>` : ""}${esc(m.name)}</b>${sub}</span></button>`;
     })
     .join("");
   const faces = ids
@@ -144,7 +145,7 @@ function placeStops(box, w, h) {
     iw = w - 2 * FRAME,
     ih = h - 2 * FRAME,
     card = box.querySelector(".smcard").getBoundingClientRect(),
-    // (what a plaque must keep off: the card's own plates, and every stop's mark)
+    // (what a plaque must keep off: the card's own plates, and the plaques placed before it)
     taken = [...box.querySelectorAll(".smtitle,.smstar,.smgear,.smback")].map(e => {
       const r = e.getBoundingClientRect();
       return [r.left - card.left - FRAME, r.top - card.top - FRAME, r.width, r.height];
@@ -153,73 +154,69 @@ function placeStops(box, w, h) {
       const [x, y] = at(SM.stops[b.dataset.mtn]);
       b.style.left = Math.round(x) + "px";
       b.style.top = Math.round(y) + "px";
-      // (a climbed stop has no mark: its plaque sits on the trail's end, so only the other marks are kept clear)
-      if (!b.classList.contains("dn")) taken.push([x - 21, y - 21, 42, 42]);
       return { b, x, y };
     });
-  // (and the beads from the team's place to the next stop: they light up when it is tapped, so they stay in view)
-  const nx = box.querySelector(".smstop.nx"),
-    from = +(box.querySelector(".smteam")?.dataset.at ?? -1);
-  if (nx) {
-    const { pts, at: of } = beadsOf(SM, MAPS[mi].order, F);
-    for (let i = from >= 0 ? of[from] + 1 : 0; i < of[+nx.dataset.i]; i++) {
-      const [x, y] = at(pts[i]);
-      taken.push([x - 8, y - 8, 16, 16]);
-    }
-  }
   const over = (a, r) =>
     Math.max(0, Math.min(a[0] + a[2], r[0] + r[2]) - Math.max(a[0], r[0])) *
     Math.max(0, Math.min(a[1] + a[3], r[1] + r[3]) - Math.max(a[1], r[1]));
-  // each plaque where it covers least: beside its mark on the side with more room, else the other side, below or
-  // above; the next stop's first, then from the summit down (the trail runs up, so a plaque hangs off its own stop)
+  // each plaque centred on its mountain top if it fits, else moved off it a little (up, down, to a side) where it
+  // covers least; the next stop's first, then from the summit down. The trail is then drawn into the middle of each
+  // plaque wherever it went, so the beads always lead to a card and on from it.
   const plates = [],
+    mids = {},
     order = [...stops].sort((p, q) => q.b.classList.contains("nx") - p.b.classList.contains("nx") || p.y - q.y);
   for (const { b, x, y } of order) {
     const pl = b.querySelector(".smplate"),
       pw = pl.offsetWidth,
       ph = pl.offsetHeight,
-      nr = b.classList.contains("nx") ? 21 : 16, // (the next stop's ring is larger)
-      side = x < iw * 0.55 ? 1 : -1,
       tries = [
-        // (a climbed stop: its plaque right over the stop, the trail running into it)
-        ...(b.classList.contains("dn") ? [[-pw / 2, -ph / 2]] : []),
-        [side > 0 ? nr - 4 : -pw - nr + 4, -ph / 2],
-        [side > 0 ? -pw - nr + 4 : nr - 4, -ph / 2],
-        [-pw / 2, nr + 2],
-        [-pw / 2, -ph - nr - 2]
+        [0, 0],
+        [0, -0.55],
+        [0, 0.55],
+        [-0.4, 0],
+        [0.4, 0],
+        [-0.45, -0.6],
+        [0.45, -0.6],
+        [-0.45, 0.6],
+        [0.45, 0.6],
+        [0, -1.1],
+        [0, 1.1]
       ];
     let best = null;
-    tries.forEach(([dx, dy], n) => {
+    tries.forEach(([fx, fy], n) => {
       // (kept inside the card)
-      const rx = Math.max(4, Math.min(iw - pw - 4, x + dx)),
-        ry = Math.max(4, Math.min(ih - ph - 4, y + dy)),
+      const cx = x + fx * pw,
+        cy = y + fy * ph,
+        rx = Math.max(4, Math.min(iw - pw - 4, cx - pw / 2)),
+        ry = Math.max(4, Math.min(ih - ph - 4, cy - ph / 2)),
         r = [rx, ry, pw, ph],
-        cost = taken.reduce((c, q) => c + over(r, q), 0) + n * 40 + Math.abs(rx - x - dx) * 20;
-      if (!best || cost < best.cost) best = { cost, rx, ry, r, n };
+        cost = taken.reduce((c, q) => c + over(r, q), 0) + n * 25;
+      if (!best || cost < best.cost) best = { cost, rx, ry, r };
     });
     taken.push(best.r);
     plates.push(best.r);
+    mids[b.dataset.i] = [best.rx + pw / 2, best.ry + ph / 2];
     pl.style.left = Math.round(best.rx - x) + "px";
     pl.style.top = Math.round(best.ry - y) + "px";
-    b.classList.toggle("pr", best.rx > x);
   }
-  SMD.cover(plates);
+  SMD.cover(plates, mids, SM);
   // the team's faces by the stop it climbed last (or the trail's foot), where they cover least
   const team = box.querySelector(".smteam");
   if (team) {
     const i = +team.dataset.at,
-      [x, y] = at(i >= 0 ? SM.stops[MAPS[mi].order[i]] : SM.start),
       fw = team.offsetWidth,
-      fh = team.offsetHeight;
+      fh = team.offsetHeight,
+      // (beside that stop's card, or round the trail's foot)
+      [x0, y0, w0, h0] = i >= 0 ? plates[order.findIndex(o => +o.b.dataset.i === i)] : [...at(SM.start), 0, 0];
     let best = null;
     [
-      [-fw - 18, -fh / 2],
-      [18, -fh / 2],
-      [-fw / 2, -fh - 20],
-      [-fw / 2, 20]
-    ].forEach(([dx, dy], n) => {
-      const rx = Math.max(2, Math.min(iw - fw - 2, x + dx)),
-        ry = Math.max(2, Math.min(ih - fh - 2, y + dy)),
+      [x0 - fw - 4, y0 + h0 / 2 - fh / 2],
+      [x0 + w0 + 4, y0 + h0 / 2 - fh / 2],
+      [x0 + w0 / 2 - fw / 2, y0 - fh - 4],
+      [x0 + w0 / 2 - fw / 2, y0 + h0 + 4]
+    ].forEach(([tx, ty], n) => {
+      const rx = Math.max(2, Math.min(iw - fw - 2, tx)),
+        ry = Math.max(2, Math.min(ih - fh - 2, ty)),
         cost = taken.reduce((c, q) => c + over([rx, ry, fw, fh], q), 0) + n * 30;
       if (!best || cost < best.cost) best = { cost, rx, ry };
     });

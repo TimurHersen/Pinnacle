@@ -1,7 +1,7 @@
-/* The level map's stops (js/ui/summit-map.js): each a round mark on its mountain top and a plaque with its name and
-   three stars; the next stop glowing; a tap squashes it; the team's faces where it has got to. */
+/* The level map's stops (js/ui/summit-map.js): each a paper card on its mountain top with its name and three stars,
+   the trail running into its middle; the next stop glowing; a tap squashes it; the team's faces where it has got to. */
 
-/* ---------- the stops: a round mark on the mountain top, a plaque beside it ---------- */
+/* ---------- the stops: a card on the mountain top ---------- */
 .smstop {
   position: absolute;
   width: 0;
@@ -12,25 +12,16 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.smnode {
-  position: absolute;
-  left: -15px;
-  top: -15px;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #3a2a1e;
-  box-shadow:
-    0 0 0 2px #2a1c14,
-    inset 0 0 0 2px #7a6248,
-    0 3px 0 2px rgba(20, 10, 4, 0.45);
-  z-index: 2;
+/* (the next stop's flag and a padlock further on: small, inside the card before the name, so nothing stands beside a
+   card and the trail always runs into its middle) */
+.smico {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: -2px;
 }
-.smnode .px {
-  width: 18px;
-  height: 18px;
+.smico .px {
+  width: 16px;
+  height: 16px;
 }
 .smplate {
   position: absolute;
@@ -75,54 +66,31 @@
 .smst.off {
   background-image: url("../assets/ui/ref/star-off.png");
 }
-/* (climbed: a gold star on the mark) */
-/* (climbed: no mark, the plaque itself sits on the trail's end; the owner, 2026-12-18) */
-.smstop.dn .smnode {
-  display: none;
-}
 /* (the next stop: the loudest thing on the card, glowing, its plaque a little larger) */
 .smstop.nx {
   z-index: 3;
 }
-.smstop.nx .smnode {
-  left: -19px;
-  top: -19px;
-  width: 38px;
-  height: 38px;
-  background: #fff6c8;
-  box-shadow:
-    0 0 0 2px #2a1c14,
-    inset 0 0 0 3px #ffcf33,
-    0 3px 0 2px rgba(20, 10, 4, 0.45),
-    0 0 0 6px rgba(255, 207, 51, 0.35);
+.smstop.nx .smplate {
   animation: smglow 1s steps(4) infinite;
 }
 .smstop.nx .smplate b {
   font-size: 16px;
 }
 @keyframes smglow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px #ffcf33) drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
+  }
   50% {
-    box-shadow:
-      0 0 0 2px #2a1c14,
-      inset 0 0 0 3px #ffcf33,
-      0 3px 0 2px rgba(20, 10, 4, 0.45),
-      0 0 0 10px rgba(255, 207, 51, 0.2);
+    filter: drop-shadow(0 0 7px #ffcf33) drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   }
 }
-/* (further on: a padlock on a dark mark, the plaque greyed) */
-.smstop.lk .smnode {
-  background: #2c2f3a;
-  color: #f2f2f2;
-  box-shadow:
-    0 0 0 2px #15161c,
-    inset 0 0 0 2px #4e5262,
-    0 3px 0 2px rgba(10, 10, 14, 0.45);
-}
+/* (further on: a padlock, the plaque greyed) */
 .smstop.lk .smplate {
   filter: grayscale(0.6) brightness(0.8) drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
 }
 .smstop.lk .smplate b {
-  font-size: 12px;
+  font-size: 14px;
   opacity: 0.85;
 }
 /* (picked: a gold ring round the mark, the plaque in gold) */
@@ -130,19 +98,17 @@
   filter: drop-shadow(2px 0 0 #ffcf33) drop-shadow(-2px 0 0 #ffcf33) drop-shadow(0 2px 0 #ffcf33)
     drop-shadow(0 -2px 0 #ffcf33) drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
 }
-.smstop.sel .smnode {
-  outline: 3px solid #ffcf33;
-  outline-offset: 2px;
+.smstop.nx.sel .smplate {
+  animation: none;
 }
 .smstop:focus-visible .smplate {
   outline: 3px solid #fff6c8;
 }
 
-/* a tap: the mark squashes and springs back, the plaque with it; a stop further on shakes */
-.smstop:active .smnode {
-  scale: 0.86;
+/* a tap: the card squashes and springs back; a stop further on shakes */
+.smstop:active .smplate {
+  scale: 0.94;
 }
-.smstop.pop .smnode,
 .smstop.pop .smplate {
   animation: smpop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
@@ -157,7 +123,6 @@
     scale: 1;
   }
 }
-.smstop.no .smnode,
 .smstop.no .smplate {
   animation: smno 0.3s steps(6);
 }
@@ -204,11 +169,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .smstop.nx .smnode,
+  .smstop.nx .smplate,
   .smteam,
-  .smstop.pop .smnode,
   .smstop.pop .smplate,
-  .smstop.no .smnode,
   .smstop.no .smplate {
     animation: none;
   }

@@ -9,7 +9,7 @@ import { sfx } from "../audio/sfx.js";
    bead before the stop it reaches bursts; and the stretch to the next stop lighting up the same way when it is tapped. With reduced motion it is one still picture. Tempos from
    ANIMATION_BIBLE.md: twinkle 4 fps, the shine 6, a run of beads lighting 11 a second with a tick each; sparkles are the rewards' gold. ---------- */
 
-// a bead is 17-21 CSS pixels across (more on a big card), 2.3 beads apart along the trail and CLEAR from a stop's mark,
+// a bead is 17-21 CSS pixels across (more on a big card), 1.7 beads apart along the trail and CLEAR from a stop's mark,
 // whatever the card's scale (in whole painting pixels, so they share the painting's big pixels); every bead the same
 // size (the owner, 2026-12-18: "bigger, fewer, and uniform in size")
 const beadCss = F => Math.min(21, Math.max(17, (F.W / F.dpr) * 0.04)),
@@ -93,15 +93,37 @@ export function trailOf(SM, order, gap, clear) {
   return { pts, at };
 }
 
-// the trail as the card shows it at framing F (the beads' spacing follows its scale)
-export const beadsOf = (SM, order, F) => trailOf(SM, order, (beadCss(F) * 2.3) / (F.k / F.dpr), CLEAR / (F.k / F.dpr));
+// the trail as the card shows it: through the middle of each stop's plaque (mids, CSS pixels from the picture's top
+// left, set by js/ui/summit-map.js; the stop itself until then), the beads' size and spacing following the scale. A
+// run of beads under way starts again from where it began.
+function retrail() {
+  const css = M.k / M.dpr,
+    mids = coverOf === M.SM ? middles : {},
+    SM = {
+      ...M.SM,
+      stops: Object.fromEntries(
+        M.order.map((k, i) => [k, mids[i] ? [M.vx + mids[i][0] / css, M.vy + mids[i][1] / css] : M.SM.stops[k]])
+      )
+    };
+  M.trail = trailOf(SM, M.order, (beadCss(M) * 1.7) / css, CLEAR / css);
+  const at = M.trail.at,
+    again = R =>
+      R &&
+      Object.assign(R, { to: at[R.stop], cur: R.done || R.from == null ? at[R.stop] : R.from >= 0 ? at[R.from] : 0 });
+  again(M.fill);
+  again(M.lit);
+}
 
 // the plaques on the card (CSS rectangles from the picture's top left, set by js/ui/summit-map.js): a bead under one
 // is not drawn and is passed over when the trail lights up
-let cover = [];
+let cover = [],
+  middles = {},
+  coverOf = null; // (the map they were measured on)
 function hidden(i) {
   const [x, y] = SMD.toCss(M.trail.pts[i]);
-  return cover.some(r => x > r[0] - 4 && x < r[0] + r[2] + 4 && y > r[1] - 4 && y < r[1] + r[3] + 4);
+  return (
+    coverOf === M.SM && cover.some(r => x > r[0] - 4 && x < r[0] + r[2] + 4 && y > r[1] - 4 && y < r[1] + r[3] + 4)
+  );
 }
 
 // ---------- the running picture ----------
@@ -177,7 +199,7 @@ export const SMD = {
     if (o.fillFrom != null && o.fillFrom < o.done && !RM.matches) {
       const a = o.fillFrom ? trail.at[o.fillFrom - 1] : 0,
         b = trail.at[o.done - 1];
-      M.fill = { cur: a, to: b, t: -0.7, stop: o.done - 1, cb: o.onFill };
+      M.fill = { cur: a, to: b, t: -0.7, from: o.fillFrom - 1, stop: o.done - 1, cb: o.onFill };
     }
     t0 = last = performance.now();
     cv.dataset.ready = "1";
@@ -202,10 +224,7 @@ export const SMD = {
     // (the beads' size and spacing follow the scale; a run of them under way finishes at once)
     const css = M.k / M.dpr;
     M.bead = Math.max(5, Math.round(beadCss(M) / css));
-    M.trail = beadsOf(M.SM, M.order, M);
-    const at = M.trail.at;
-    if (M.fill) M.fill.cur = M.fill.to = at[M.fill.stop];
-    if (M.lit) M.lit.cur = M.lit.to = at[M.lit.stop];
+    retrail();
     // (clouds across the sky above the stops; on the night map stars in the dark sky instead)
     M.drift = M.night
       ? []
@@ -237,7 +256,7 @@ export const SMD = {
       draw(0);
       return cb?.();
     }
-    M.lit = { stop: i, cur: gold, to, t: STEP, cb };
+    M.lit = { stop: i, cur: gold, to, t: STEP, from: M.done - 1, cb };
   },
   // the lit trail as the card says it should be: to stop i (picked), or none (-1); a run under way is left alone
   setLit(i) {
@@ -247,9 +266,12 @@ export const SMD = {
     else if (M.lit?.stop !== i) M.lit = { stop: i, cur: M.trail.at[i], to: M.trail.at[i], done: true };
     if (RM.matches) draw(0);
   },
-  // where the plaques are (see hidden)
-  cover(rects) {
+  // where the plaques are and their middles: the trail runs into each, and no bead shows under one (see hidden)
+  cover(rects, mids, SM) {
     cover = rects;
+    middles = mids || {};
+    coverOf = SM;
+    if (M) retrail();
     if (M && (RM.matches || !raf)) draw((performance.now() - t0) / 1000);
   },
   // a burst of sparkles at a stop (tapped, or reached)
