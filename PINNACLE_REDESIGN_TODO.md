@@ -2,7 +2,8 @@
 
 The owner's review of what to improve next (brief of 2026-12-18). Claude proposes, the owner decides **one task at a
 time**; nothing is built until the whole list has been reviewed and the owner says to start. Every decision is
-recorded here as it is made, so a later session can carry on.
+recorded here as it is made, so a later session can carry on. The owner's way (2026-12-18): one short yes/no
+question per task that sums it up; details only when asked.
 
 Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postponed · `[!]` needs modification ·
 `[✓]` completed
