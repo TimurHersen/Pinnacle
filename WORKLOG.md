@@ -94,6 +94,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T06: New expedition in one step. Name asked only when unknown, team name prefilled from
+  js/data/team-names.js (↻ rerolls), no keyboard popping up; after Create, js/ui/invite-sheet.js offers the code and
+  Invite your partner (menu.js invite) or Later. Tested in ?test via the team menu's Leave to title.
 - 2026-12-18 · Redesign T05: the account plate opens one Profile sheet (js/ui/profile-card.js, css/profile-card.css):
   name, climber face, rank and points, stars/summits/maps, "Full profile" plank (the old profile panel), then the
   account. Settings has one "Profile" link. The sheet's body now starts at the top each time it opens.

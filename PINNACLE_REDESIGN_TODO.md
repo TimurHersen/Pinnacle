@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 5 | 21 |
+| 26 | 0 | 0 | 0 | 0 | 6 | 20 |
 
-Now reviewing: **T06**.
+Now reviewing: **T07**.
 
 ## What works and stays
 
@@ -90,7 +90,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### New expedition
 
-- [ ] **T06 · New expedition in one short step.**
+- [✓] **T06 · New expedition in one short step.**
   Now: two cards: "Your name" and "Rope team name", then Create rope team.
   Change: your name filled in from the profile (asked only the first time), the team name optional with a suggested
   one ("Pine Rope" etc.), one Create button, then straight to inviting the partner.
@@ -254,6 +254,11 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T06 approved and built** ("Yess"): New expedition asks your name only the first time (then
+  "Climbing as {name} · Change"), the team name comes filled with a suggestion (↻ for another; js/data/team-names.js),
+  and Create is followed by a "Rope team ready!" sheet with the code and a green Invite your partner
+  (js/ui/invite-sheet.js).
 
 - 2026-12-18 · **T05 approved and built** ("Yes"): the account plate opens a Profile sheet: your name, your climber's
   face with rank, points and who you climb as, stars / summits / maps, a plank to the full profile, then the

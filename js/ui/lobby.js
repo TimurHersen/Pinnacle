@@ -16,6 +16,8 @@ import { openCharTitle } from "./climber-select.js";
 import { openWardrobe } from "./wardrobe-panel.js";
 import { openProfile } from "./profile-panel.js";
 import { renderProfileCard } from "./profile-card.js";
+import { showInviteSheet } from "./invite-sheet.js";
+import { suggestTeamName } from "../data/team-names.js";
 import { sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { AMB } from "../audio/ambience.js";
@@ -99,8 +101,9 @@ export function renderLobby(invite) {
       <button class="btn nav mplank" data-go="secTv">${tt("Play on a big screen")}</button>
     </div>
     <div class="card" id="secNew"><h3>${tt("New expedition")}</h3>
+      <p class="note newas" id="newAs" hidden></p>
       <label class="note" for="tname">${tt("Rope team name")}</label>
-      <input type="text" id="tname" maxlength="32" placeholder="${tt("e.g. Summit Seekers")}">
+      <div class="row tnrow"><input type="text" id="tname" maxlength="32" placeholder="${tt("e.g. Summit Seekers")}" value="${esc(suggestTeamName())}"><button class="btn tnroll" id="tnRoll" type="button" aria-label="${tt("Suggest another name")}" title="${tt("Suggest another name")}">↻</button></div>
       <button class="btn ${invite ? "" : "rope"}" id="createBtn">${tt("Create rope team")}</button>
       <div class="err" id="createErr"></div>
     </div>
@@ -135,6 +138,10 @@ export function renderLobby(invite) {
     ${lbCardHtml()}</div></div>`;
   drawTopo(null);
   $("#myname").onchange = readName;
+  $("#tnRoll").onclick = () => {
+    sfx("pop");
+    $("#tname").value = suggestTeamName($("#tname").value);
+  };
   $("#createBtn").onclick = () => {
     sfx("confirm");
     createTeam();
@@ -175,6 +182,15 @@ export function renderLobby(invite) {
     main
       .querySelectorAll(".card")
       .forEach(c => (c.hidden = !(c.id === id || (c.dataset.for || "").split(" ").includes(id))));
+    // (New expedition asks for your name only the first time; after that it says who you climb as)
+    const known = id === "secNew" && !!S.myName;
+    if (known) $("#myname").closest(".card").hidden = true;
+    $("#newAs").hidden = !known;
+    if (known)
+      $("#newAs").innerHTML =
+        tt("Climbing as <b>{name}</b>", { name: esc(S.myName) }) +
+        ` · <button class="linkbtn" type="button" id="newAsChg">${tt("Change")}</button>`;
+    $("#newAsChg")?.addEventListener("click", () => open("secAcct"));
     // (one sheet for every panel: the opened card's heading moves onto the sheet's plank; the invite keeps its own)
     const lead = main.querySelector("#" + id),
       title = id === "secInv" ? "" : lead?.querySelector(":scope > h3")?.textContent || "";
@@ -193,7 +209,7 @@ export function renderLobby(invite) {
     main.classList.add("arrive");
     if (id === "secLb") lbCardOpen($("#secLb"));
     if (id === "secAcct") renderProfileCard($("#pcBody"));
-    const f = { secNew: "tname", secJoin: "jcode" }[id];
+    const f = { secJoin: "jcode", secNew: known ? "" : "myname" }[id];
     if (f) setTimeout(() => $("#" + f)?.focus({ preventScroll: true }), 60);
   };
   // (the panel slips away first; the menu comes back as it goes. A quick second tap never leaves it half gone)
@@ -309,6 +325,9 @@ async function createTeam() {
     await fb.put("teams/" + code, t);
     rememberTeam(code, name);
     openTeam(code);
+    // (then straight to asking the partner along, once the team is open)
+    for (let i = 0; i < 40 && S.team?.code !== code; i++) await new Promise(r => setTimeout(r, 150));
+    if (S.team?.code === code) showInviteSheet();
   } catch (e) {
     err.textContent = tt("Couldn't create the team. Check your connection and try again.");
     btn.disabled = false;
