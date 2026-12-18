@@ -8,7 +8,9 @@
 // dressed and a hint. The big button (actHtml): EQUIP (put on; TAKE OFF if this climber wears it, TAKE FROM if another
 // does), dimmed when there is nothing to put on.
 import { tt } from "../core/i18n.js";
-import { esc } from "../core/base.js";
+import { asset, esc } from "../core/base.js";
+import { MAPS, MOUNTAINS } from "../data/content.js";
+import { SUMMIT_MAPS } from "../data/summit-maps.js";
 import { PRIZE_ITEMS, RARITIES, fits, itemById } from "../data/wardrobe.js";
 import { wornBy } from "../rules/inventory.js";
 import { sfx } from "../audio/sfx.js";
@@ -25,7 +27,7 @@ export function fillGrid(body, p, inv, O) {
     ),
     // (the last row filled out with empty tiles, as on the reference)
     pad = (4 - (list.length % 4)) % 4;
-  body.innerHTML = `<div class="wd-grid" role="list">${list
+  body.innerHTML = `${foundCount(inv) ? "" : goalHtml(p)}<div class="wd-grid" role="list">${list
     .map(it =>
       tile(
         it,
@@ -35,6 +37,39 @@ export function fillGrid(body, p, inv, O) {
       )
     )
     .join("")}${`<i class="wd-item empty" aria-hidden="true"></i>`.repeat(pad)}</div>`;
+  fitGoal(body.querySelector(".wd-goal-art"));
+}
+/* An empty wardrobe points somewhere (redesign T09): over the grid, the first prize as a goal: the next mountain to
+   climb, a window on its summit in its map's painting with a gift box on it, "Climb Pine Knoll to win it". Every
+   summit brings a prize (drawn at random, js/rules/wardrobe.js), so it promises a prize there, not a given piece. */
+function nextPeak(p) {
+  for (const M of MAPS) for (const k of M.order) if (!(p.peaks || {})[k] && MOUNTAINS[k]) return { M, k };
+  return null;
+}
+function goalHtml(p) {
+  const n = nextPeak(p);
+  if (!n) return "";
+  const tip = SUMMIT_MAPS[n.M.id]?.stops[n.k] || [n.M.art.tall.w / 2, n.M.art.tall.h / 2];
+  return `<div class="wd-goal"><span class="wd-goal-art" data-src="${asset(n.M.art.tall.src)}" data-w="${n.M.art.tall.w}" data-h="${n.M.art.tall.h}" data-x="${tip[0]}" data-y="${tip[1]}" aria-hidden="true"><img src="${asset("assets/prize/giftbox.png")}" alt=""></span>
+    <div class="wd-goal-txt"><small>${tt("Your first prize")}</small><b>${tt("Climb {mountain} to win it", { mountain: `<i lang="en">${esc(MOUNTAINS[n.k].name)}</i>` })}</b><span>${tt("Every summit brings a new piece to wear.")}</span></div></div>`;
+}
+// (the window on the painting in whole screen pixels per painting pixel, the summit a little above its middle)
+function fitGoal(el) {
+  if (!el) return;
+  requestAnimationFrame(() => {
+    const d = el.dataset,
+      W = el.clientWidth,
+      H = el.clientHeight,
+      dpr = devicePixelRatio || 1,
+      s = Math.max(1, Math.round((W * dpr) / 90)) / dpr,
+      x0 = Math.round(Math.max(0, Math.min(d.w - W / s, d.x - W / s / 2))),
+      y0 = Math.round(Math.max(0, Math.min(d.h - H / s, d.y - (H / s) * 0.4)));
+    Object.assign(el.style, {
+      backgroundImage: `url('${d.src}')`,
+      backgroundSize: `${d.w * s}px ${d.h * s}px`,
+      backgroundPosition: `${-x0 * s}px ${-y0 * s}px`
+    });
+  });
 }
 function tile(it, copies, worn, fresh) {
   const got = copies.length > 0,

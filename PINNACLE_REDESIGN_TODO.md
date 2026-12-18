@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 8 | 18 |
+| 26 | 0 | 0 | 0 | 0 | 9 | 17 |
 
-Now reviewing: **T09**.
+Now reviewing: **T10**.
 
 ## What works and stays
 
@@ -116,7 +116,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Wardrobe and equipment
 
-- [ ] **T09 · An empty wardrobe that points somewhere.**
+- [✓] **T09 · An empty wardrobe that points somewhere.**
   Now: a new player sees 12 identical locked tiles.
   Change: the first locked prize shown large with "Climb Pine Knoll to win it" and the mountain's picture; the grid
   below it.
@@ -254,6 +254,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T09 approved and built** ("Yesss"): an empty wardrobe shows "Your first prize · Climb Pine Knoll to
+  win it" over the grid, with a window on that summit in its map painting and the gift box on it. Prizes are drawn
+  at random at any summit, so it names the next mountain, not a given piece.
 
 - 2026-12-18 · **T08 approved and built** ("Yessss"): leaderboard rows as cream plaques with place (gold, silver,
   bronze), both climbers' faces, team name, time as a clock, ★★★ or right answers on the daily; your team gold,

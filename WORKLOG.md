@@ -94,6 +94,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T09: empty wardrobe goal (wardrobe-grid.js goalHtml/fitGoal, css/wardrobe-goal.css): the next
+  unclimbed mountain's summit in its painting, the gift box bobbing on it (still under reduced motion), "Climb
+  {mountain} to win it". Gone once the first piece is won.
 - 2026-12-18 · Redesign T08: leaderboard rows (js/net/leaderboards.js, css/leaderboard-rows.css): faces, name, clock
   time, stars or right answers; own team gold and pinned; "Climb it first" on an empty daily. Entries now carry "c"
   (the climbers); **the owner must publish database.rules.json** for it to be stored (until then the write retries
