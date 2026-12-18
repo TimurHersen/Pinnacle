@@ -3,6 +3,9 @@
 # a little black around the edges"). Draws, in assets/ui/ref:
 #   qcard.png  the card: warm yellow paper, a burnt orange band along its edges darkening into a near-black torn
 #              outline with small chips and nicks, a torn lower lip, and a small tack in each corner;
+#   paper-big.png, paper-small.png  the same paper for every other window (css/kit4.css --wki-frame, css/ref-kit.css
+#              --wr-panel) and every plaque and card (--wr-plaque, --wki-cardb, .pn-card, the summit map's plates); owner,
+#              2026-12-18: "let's use this paper style everywhere";
 #   qans.png, qans-gold.png, qans-green.png, qans-red.png  the answers: printed paper plaques with a brown outline, a
 #              light top edge, a shaded bottom edge, chipped corners and a step of shadow under them (the chosen one
 #              amber, and after the round the right one green and a wrong one red).
@@ -26,11 +29,13 @@ PAPER = (246, 210, 150)
 # from the outline inward (the reference's left edge: near-black, dark brown, then a band of burnt orange into paper)
 RIM = [(22, 13, 6), (64, 38, 14), (150, 98, 56), (196, 142, 88), (216, 158, 94), (224, 166, 98), (227, 172, 104),
        (231, 180, 112), (235, 188, 122), (239, 196, 132), (243, 203, 141)]
+# (a small piece, a plaque or a card: the same outline, a narrower burnt band)
+RIM_SMALL = [(22, 13, 6), (64, 38, 14), (176, 122, 72), (216, 158, 94), (228, 176, 108), (238, 194, 128)]
 SPECK = (150, 96, 50)
 TACK = ((252, 240, 214), (92, 60, 32))
 
 
-def edge_profile(n, ends, seed, nicks=True):
+def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3)):
     """How far in the edge is at each step along one side (0 or 1, now and then a nick 2-3 deep): a slow wobble plus
     nicks. `ends`: steps at each end kept at 0, so a strip meets its corners and repeats without a seam."""
     r = random.Random(seed)
@@ -45,7 +50,7 @@ def edge_profile(n, ends, seed, nicks=True):
     if nicks:
         i = r.randint(10, 24)
         while i < n - 8:
-            d, w = r.choice([1, 2, 2, 3]), r.choice([2, 3, 3])
+            d, w = r.choice(deep), r.choice([2, 3, 3])
             for k in range(w):
                 # (a V: deepest in its middle)
                 e[i + k] = max(e[i + k], d - abs(k - (w - 1) / 2) // 1)
@@ -55,7 +60,9 @@ def edge_profile(n, ends, seed, nicks=True):
     return [int(x) for x in e]
 
 
-def card():
+def card(W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=True, lip=True, specks=70, deep=(1, 2, 2, 3)):
+    """A sheet of the torn paper, W x H, its nine-slice corners SL (sides), ST (top), SB (bottom). rim: the colours
+    from the outline inward; seeds: the four sides' tears and the lower lip's wave."""
     inside = np.zeros((H, W), bool)
     r = 4  # (the corners' rounding)
     for y in range(H):
@@ -65,10 +72,10 @@ def card():
                 continue
             inside[y, x] = True
     # the torn edges: each side's middle strip gets its own repeating profile; corners keep a few small chips
-    top = edge_profile(W - 2 * SL, 3, 1)
-    bot = edge_profile(W - 2 * SL, 3, 2)
-    lef = edge_profile(H - ST - SB, 3, 3)
-    rig = edge_profile(H - ST - SB, 3, 4)
+    top = edge_profile(W - 2 * SL, 3, seeds[0], deep=deep)
+    bot = edge_profile(W - 2 * SL, 3, seeds[1], deep=deep)
+    lef = edge_profile(H - ST - SB, 3, seeds[2], deep=deep)
+    rig = edge_profile(H - ST - SB, 3, seeds[3], deep=deep)
     for i, d in enumerate(top):
         inside[:d, SL + i] = False
     for i, d in enumerate(bot):
@@ -91,13 +98,13 @@ def card():
             if not inside[y, x]:
                 continue
             k = int(d[y, x]) - 1
-            c = RIM[k] if k < len(RIM) else PAPER
+            c = rim[k] if k < len(rim) else PAPER
             im[y, x] = (*c, 255)
     # the torn lower lip: a wavy fold line a few pixels above the bottom, the paper below it darker and burnt
-    lip = edge_profile(W - 2 * SL, 3, 7, nicks=False)
-    for x in range(W):
+    wave = edge_profile(W - 2 * SL, 3, seeds[4], nicks=False)
+    for x in range(W if lip else 0):
         i = x - SL
-        yy = H - 7 - (lip[i] if 0 <= i < len(lip) else 0)
+        yy = H - 7 - (wave[i] if 0 <= i < len(wave) else 0)
         if not inside[yy, x] or d[yy, x] < 3:
             continue
         im[yy, x, :3] = (206, 160, 118)
@@ -106,12 +113,12 @@ def card():
             if inside[y2, x] and d[y2, x] >= 3:
                 im[y2, x, :3] = (240, 186, 122) if d[y2, x] > 4 else (214, 150, 90)
     # specks of grime in the burnt band (fixed, so the repeating strips carry them too)
-    for _ in range(70):
+    for _ in range(specks):
         x, y = rng.randrange(W), rng.randrange(H)
         if inside[y, x] and 2 <= d[y, x] <= 5:
             im[y, x, :3] = SPECK
     # a small tack in each corner
-    for cx, cy in [(7, 7), (W - 8, 7), (7, H - 9), (W - 8, H - 9)]:
+    for cx, cy in [(7, 7), (W - 8, 7), (7, H - 9), (W - 8, H - 9)] if tacks else []:
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):
                 im[cy + dy, cx + dx, :3] = TACK[1] if abs(dx) + abs(dy) == 2 else TACK[0]
@@ -165,6 +172,13 @@ def plaque(c):
 
 def main():
     pieces = {"qcard": card()}
+    # the same paper for every other window and card in the game (owner, 2026-12-18: "let's use this paper style
+    # everywhere"): a large square sheet for windows, whose sides repeat as well up as across, and a small one for
+    # plaques and cards, with a narrow band, shallow tears and no tacks
+    pieces["paper-big"] = card(216, 216, seeds=(11, 12, 13, 14, 17))
+    pieces["paper-small"] = card(
+        120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=14, deep=(1, 1, 2)
+    )
     for k, c in PLAQUES.items():
         pieces[k] = plaque(c)
     for k, im in pieces.items():
@@ -172,7 +186,9 @@ def main():
     if "--sheet" in sys.argv:
         out = sys.argv[sys.argv.index("--sheet") + 1]
         z = 4
-        S = Image.new("RGBA", (W * z + 20 + 4 * (AW * z + 10), H * z), (60, 70, 120, 255))
+        S = Image.new("RGBA", (W * z + 20 + 4 * (AW * z + 10), H * z + 900), (60, 70, 120, 255))
+        S.alpha_composite(pieces["paper-big"].resize((216 * 2, 216 * 2), Image.NEAREST), (0, H * z + 10))
+        S.alpha_composite(pieces["paper-small"].resize((120 * 4, 48 * 4), Image.NEAREST), (460, H * z + 10))
         S.alpha_composite(pieces["qcard"].resize((W * z, H * z), Image.NEAREST), (0, 0))
         for i, k in enumerate(PLAQUES):
             S.alpha_composite(pieces[k].resize((AW * z, AH * z), Image.NEAREST), (W * z + 20 + i * (AW * z + 10), 0))

@@ -14,10 +14,11 @@
   --wk-muted: var(--pn-ink-soft);
   --wk-paper: var(--pn-parch);
   --wk-card: var(--pn-parch-light);
-  --wki-frame: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  /* (every window, the torn paper of the question card: art/tools/qpaper.py; owner, 2026-12-18) */
+  --wki-frame: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
   /* (no leaves or flowers on the slim kit: the decorated windows use the plain frame) */
-  --wk-deco: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
-  --wki-flowers: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  --wk-deco: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
+  --wki-flowers: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
   --wki-plaque: url("../assets/ui/ref/btn-cream.png") 6 6 8 fill / 12px 12px 16px stretch;
   --wki-plaque-down: url("../assets/ui/ref/btn-cream-down.png") 8 6 6 fill / 16px 12px 12px stretch;
   --wki-red: url("../assets/ui/ref/btn-red.png") 6 6 8 fill / 12px 12px 16px stretch;
@@ -33,7 +34,7 @@
   --wki-slot-on: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / 10px 10px 12px stretch;
   --wki-slot-worn: url("../assets/ui/kit4/slot-on.png") 5 fill / 10px round;
   --wki-slot-gold: url("../assets/ui/kit4/slot-gold.png") 5 fill / 10px round;
-  --wki-cardb: url("../assets/ui/ref/card.png") 4 fill / 8px stretch;
+  --wki-cardb: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   --wki-card-dark: url("../assets/ui/kit4/card-dark.png") 4 fill / 8px round;
   --wki-track: url("../assets/ui/kit4/bar-track.png") 3 fill / 6px round;
   --wki-fill: url("../assets/ui/kit4/bar-fill.png") 3 fill / 6px round;

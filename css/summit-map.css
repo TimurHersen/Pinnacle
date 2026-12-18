@@ -83,7 +83,7 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   margin: 0;
   padding: 10px 28px 11px;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   image-rendering: pixelated;
   color: #3a2414;
   text-align: center;
@@ -113,7 +113,7 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   position: absolute;
   z-index: 3;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   image-rendering: pixelated;
   background: none;
   color: #3a2414;
@@ -221,7 +221,7 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   transform: translateX(-50%);
   padding: 8px 14px;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   image-rendering: pixelated;
   color: #3a2414;
   font:

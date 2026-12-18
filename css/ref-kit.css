@@ -4,8 +4,9 @@
    screen pixels per art pixel, so the rims stay crisp, for the screens made as the reference (title-ref, climb-ref,
    map-ref); the title and the wardrobe scale theirs with the screen, by whole pixels (--pp). */
 :root {
-  --wr-plaque: url("../assets/ui/ref/plaque.png") 6 fill / 12px stretch;
-  --wr-panel: url("../assets/ui/ref/panel.png") 8 fill / 16px stretch;
+  /* (the panel and the plaques in the torn paper of the question card, as every paper in the game: owner, 2026-12-18) */
+  --wr-plaque: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
+  --wr-panel: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
   --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / 12px 12px 16px stretch;
   --wr-cream: url("../assets/ui/ref/cream.png") 6 6 8 fill / 12px 12px 16px stretch;
   --wr-ans: url("../assets/ui/ref/ans.png") 4 4 5 fill / 8px 8px 10px stretch;

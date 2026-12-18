@@ -94,6 +94,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The torn warm paper everywhere
+The owner: use the question card's paper everywhere there is paper. art/tools/qpaper.py also draws paper-big.png (a
+square sheet for windows) and paper-small.png (a narrow band, shallow tears, no tacks: plaques and cards). The kit's
+window tokens (--wki-frame, --wk-deco, --wki-flowers, --wr-panel, the wardrobe's --wpp ones) and its plaque and card
+tokens (--wr-plaque, --wki-cardb, .pn-card, .pn-toast, the summit map's title, plates and peeks) point at them, so
+the title's windows, settings, team menu, wardrobe, mountain card, map and the climb's camp card are all torn paper.
+Buttons, tabs, tiles and slots keep their own look. The map's stop plates use the small paper at 1x (they are small).
+
 ### 2026-12-18: The question card in the reference's torn, warm paper
 The owner, with a picture of the question card: match its paper exactly (a yellow-orange hue, the tears and edges, a
 little black round them). art/tools/qpaper.py draws assets/ui/ref/qcard.png (warm paper, a burnt orange band, a dark

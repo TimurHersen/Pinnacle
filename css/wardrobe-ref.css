@@ -16,8 +16,10 @@
   /* (the materials of the owner's component sheet, docs/redesign/references/01, drawn clean by art/tools/refkit.py;
      --wpp is one art pixel in whole screen pixels, so the rims stay crisp) */
   --wpp: max(2px, round(calc(var(--wf) * 1.4), 1px));
-  --wr-plaque: url("../assets/ui/ref/plaque.png") 6 fill / calc(6 * var(--wpp)) stretch;
-  --wr-panel: url("../assets/ui/ref/panel.png") 8 fill / calc(8 * var(--wpp)) stretch;
+  --wr-plaque: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / calc(7 * var(--wpp)) calc(7 * var(--wpp))
+    calc(8 * var(--wpp)) round;
+  --wr-panel: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / calc(14 * var(--wpp)) calc(14 * var(--wpp))
+    calc(16 * var(--wpp)) round;
   --wr-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp)) calc(7 * var(--wpp))
     stretch;
   --wr-tab-gold: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))

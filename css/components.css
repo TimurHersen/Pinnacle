@@ -213,7 +213,7 @@
 /* ---------- the inner card: an item's description, a stat row, a reward ---------- */
 .pn-card {
   padding: var(--pn-space-2) var(--pn-space-3);
-  border-image: url("../assets/ui/kit4/card.png") 4 fill / 8px round;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   image-rendering: pixelated;
 }
 .pn-item {
@@ -386,7 +386,7 @@
   color: var(--pn-ink);
   padding: var(--pn-space-2) var(--pn-space-4);
   font: 700 var(--pn-size-m) / 1.2 var(--pn-body);
-  border-image: url("../assets/ui/kit4/card.png") 4 fill / 8px round;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
   image-rendering: pixelated;
   animation: pn-in var(--pn-mid) var(--pn-ease) both;
 }
