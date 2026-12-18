@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 13 | 12 |
+| 26 | 0 | 1 | 0 | 0 | 14 | 11 |
 
-Now reviewing: **T15**.
+Now reviewing: **T16**.
 
 ## What works and stays
 
@@ -163,7 +163,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Correct and incorrect answer feedback
 
-- [ ] **T15 · "Missed!" as clear as "Correct!".**
+- [✓] **T15 · "Missed!" as clear as "Correct!".**
   Now: the right answer gets a banner with rays; a wrong one or a rope jerk is told mostly in the text below.
   Change: a matching banner for a miss and for the jerk that says what happened ("Ember slipped: a hook held her").
   The jerk itself stays as strong as it is.
@@ -254,6 +254,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T15 already done** ("Yeah, you can mark that as done"): a miss already has its red "Missed!" ribbon
+  in the same shape as "Correct!", the rope holding you back an amber one beside the ROPE JERK! pop and caption
+  (kept as strong as they are). Only gap left alone: the rope ribbon's title is a sentence, not one word.
 
 - 2026-12-18 · **T14 approved and built** ("Sounds good"): once locked in, "✓ Locked in · waiting for {partner}…"
   under the answers (just "Locked in" when both are in); at the result each climber's round face sits on the answer
