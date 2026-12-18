@@ -19,6 +19,7 @@ import { sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { AMB } from "../audio/ambience.js";
 import { homeMenu, showHome } from "./title.js";
+import { lbCardHtml, lbCardOpen } from "./leaderboard-panel.js";
 import { FX, RM } from "../scene/state.js";
 import { drawTopo } from "../scene/director.js";
 function rememberTeam(code, name) {
@@ -129,7 +130,8 @@ export function renderLobby(invite) {
         ${APP.installed() ? "" : `<button class="btn" data-go="secApp">${tt("Get the app")}</button>`}
       </div>
       ${settingsHtml()}
-    </div>`;
+    </div>
+    ${lbCardHtml()}`;
   drawTopo(null);
   $("#myname").onchange = readName;
   $("#createBtn").onclick = () => {
@@ -180,6 +182,7 @@ export function renderLobby(invite) {
     main.classList.remove("arrive");
     void main.offsetWidth;
     main.classList.add("arrive");
+    if (id === "secLb") lbCardOpen($("#secLb"));
     const f = { secNew: "tname", secJoin: "jcode" }[id];
     if (f) setTimeout(() => $("#" + f)?.focus({ preventScroll: true }), 60);
   };
@@ -211,7 +214,8 @@ export function renderLobby(invite) {
         ? tt("All maps collected · {s} of {of} stars", { s: where.stars, of: where.of })
         : tt("Next: {map} · {s} of {of} stars", { map: where.name, s: where.stars, of: where.of })
       : "";
-  // (the reference's four buttons; joining a partner's team is the "2 Players" corner, and the rest is in Settings)
+  // (the reference's buttons; joining a partner's team is the "2 Players" corner; the account, the leaderboards and
+  // the settings are the top corners; the rest is in Settings)
   showHome(
     [
       { id: "secNew", label: tt("New expedition") },
@@ -220,7 +224,8 @@ export function renderLobby(invite) {
       { id: "secSet", label: tt("Settings") }
     ],
     open,
-    { id: "secJoin", label: tt("2 Players") }
+    { id: "secJoin", label: tt("2 Players") },
+    { name: S.myName || "" }
   );
   // (the links in the Settings and Join cards to the panels that left the title)
   main.querySelectorAll("[data-go]").forEach(

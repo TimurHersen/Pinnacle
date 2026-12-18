@@ -1,5 +1,5 @@
 import { LANG, tt } from "../core/i18n.js";
-import { asset } from "../core/base.js";
+import { asset, esc } from "../core/base.js";
 import { sfx } from "../audio/sfx.js";
 import { TSC } from "./title-scene.js";
 import { RM } from "../scene/state.js";
@@ -8,8 +8,8 @@ import { RM } from "../scene/state.js";
    its flag, the waterfall, and the small Onyx and Ember on a ledge looking out at it), the PINNACLE sign
    (assets/ui/title/logo.png) at the top, and under it the big buttons with an icon each, New expedition in red first.
    "2 Players" (joining a team) sits in the bottom left corner, the version and the fullscreen button in the bottom
-   right. Everything else (how to play, the app, the account, the profile, the big screen) is reached from Settings
-   and Join. Also here: PF, the small 5-pixel font the climb's canvas uses. */
+   right; the account on a plank in the top left, the leaderboards (a trophy) and the settings (a gear) in the top right.
+   Everything else (how to play, the app, the profile, the big screen) is reached from Settings and Join. Also here: PF, the small 5-pixel font the climb's canvas uses. */
 
 // a 5-pixel-high font: each glyph is five rows of "#" and "."
 export const PF = (() => {
@@ -112,13 +112,14 @@ function titleScale() {
 addEventListener("resize", () => titleScale());
 
 // the menu's icons (assets/ui/title), by item
-const ICONS = { secNew: "mtn", secCont: "play", secWard: "hanger", secSet: "gear" };
+const ICONS = { secNew: "mtn-blue", secCont: "play", secWard: "hanger", secSet: "gear" };
 const icon = n => `<img class="picon" src="${asset("assets/ui/title/" + n + ".png")}" alt="" aria-hidden="true">`;
 
-// the title screen; items are [{id,label,sub}], corner is {id,label} for the bottom left button, and onPick(id)
-// opens that part of the menu
+// the title screen; items are [{id,label,sub}], corner is {id,label} for the bottom left button, who is {name} for the
+// account plate, and onPick(id) opens that part of the menu (the plate the account, the trophy the leaderboards, the
+// gear the settings)
 let HOME_N = 0;
-export async function showHome(items, onPick, corner) {
+export async function showHome(items, onPick, corner, who = {}) {
   const n = ++HOME_N;
   document.body.classList.add("home");
   let home = document.getElementById("home");
@@ -133,7 +134,11 @@ export async function showHome(items, onPick, corner) {
   }
   home.hidden = false;
   const ver = "v1.0." + String(window.V || "").replace(/\D/g, "");
-  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav>${corner ? `<button class="tcorner tplayers" type="button" data-id="${corner.id}">${icon("players")}<span>${corner.label}</span></button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
+  // (the owner's reference, 2026-12-18: the account on a plank in the top left, a trophy and a gear in the top right)
+  const plate = who.name
+    ? `<small>${tt("Welcome back,")}</small><b>${esc(who.name)}</b>`
+    : `<small>${tt("Welcome!")}</small><b>${tt("Sign in")}</b>`;
+  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav><button class="ttop tacct" type="button" data-id="secAcct" aria-label="${tt("Account")}">${icon("person")}<span>${plate}</span>${icon("caret")}</button><div class="ttop tright"><button class="tsq" type="button" data-id="secLb" aria-label="${tt("Leaderboards")}">${icon("trophy")}</button><button class="tsq" type="button" data-id="secSet" aria-label="${tt("Settings")}">${icon("gear")}</button></div>${corner ? `<button class="tcorner tplayers" type="button" data-id="${corner.id}">${icon("players-dark")}<span>${corner.label}</span>${icon("arrow")}</button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
   const nav = home.querySelector(".pmenu");
   const pick = (b, id) => {
     sfx("nav");
@@ -153,6 +158,7 @@ export async function showHome(items, onPick, corner) {
   }
   const pl = home.querySelector(".tplayers");
   if (pl) pl.onclick = () => pick(pl, corner.id);
+  home.querySelectorAll(".tacct, .tsq").forEach(b => (b.onclick = () => pick(b, b.dataset.id)));
   // (the corner's fullscreen button does what the bar's does)
   home.querySelector(".tfull").onclick = () => document.getElementById("fsBtn")?.click();
   titleScale();

@@ -35,7 +35,7 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - `title.js` (title menu `showHome`, `PF` 5-pixel font, logo). `title-scene.js` (`TSC`): the living scene behind it,
   from the game's own art (Greenvale's valley seen right of its waterfall, its flag, snow, clouds, and the small Onyx
   and Ember on a ledge); `title-life.js` (`LIFE`): the valley's mist, circling hawk and flock.
-- `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
+- `lobby.js` (`renderLobby`, create/join), `leaderboard-panel.js` (the title trophy's Leaderboards card), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
 - The climb's UI (owner's reference pictures, 2026-12-14): `climb-hud.js` (`renderHud`: the team's cards with hearts =

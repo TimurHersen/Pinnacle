@@ -94,6 +94,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · The main menu after the owner's reference ("the buttons exactly like this"). Every menu button is the
+  same worn tan plank (art/tools/plank.py draws each plank whole at its shown size, so nothing repeats or stretches)
+  with dark condensed capitals and its icon (blue snowy mountains for New expedition, no more red). The account sits
+  on a plank plate in the top left ("Welcome back, <name>" or "Welcome! / Sign in"), the leaderboards' trophy and the
+  settings' gear on two square planks in the top right, 2 Players on a plank plate in the bottom left. The trophy opens
+  a new Leaderboards card (js/ui/leaderboard-panel.js: daily climb, fastest per mountain, week). css/title-plank.css.
+
 - 2026-12-18 · The mountain card after the owner's Pine Knoll reference. A tapped mountain opens js/ui/mountain-card.js
   over the blurred map: the name and a new subtitle on a plaque between pines, a red close button, the summit cut from
   the map's painting with a flag on its tip, three facts (how hard, height, the questions' theme), a longer description

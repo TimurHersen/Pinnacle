@@ -973,5 +973,10 @@ I18N.tr={
  "{n}s":"{n} sn",
  "white dove":"beyaz güvercin",
  "Level complete!":"Seviye tamam!",
- "A gift is on its way!":"Bir hediye yolda!"
+ "A gift is on its way!":"Bir hediye yolda!",
+ "Leaderboards":"Liderlik tabloları",
+ "Mountain":"Dağ",
+ "The fastest rope teams on today's daily climb.":"Bugünkü günlük tırmanışın en hızlı ip takımları.",
+ "Welcome back,":"Tekrar hoş geldin,",
+ "Welcome!":"Hoş geldin!"
 };
