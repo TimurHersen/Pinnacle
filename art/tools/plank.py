@@ -9,7 +9,7 @@ drawn once, and every row and column between them is alike, so css stretches the
 
     python3 -I art/tools/plank.py [--sheet out.png]
       -> assets/ui/title/plank.png (30 x 24)
-         assets/ui/title/mtn-blue.png, menu-gear.png, menu-hanger.png, trophy.png, person.png, players-dark.png, caret.png, arrow.png (the title's icons)
+         assets/ui/title/mtn-blue.png, menu-gear.png, menu-hanger.png, trophy.png, person.png, players-dark.png, key.png, caret.png, arrow.png (the title's icons)
 """
 
 import random
@@ -265,6 +265,23 @@ def players():
     )
 
 
+def key():
+    """Join a team's icon: a gold key lying on its side, the bow at the left with its hole, two teeth under the tip."""
+    return grid(
+        [
+            ".KKKKK..............",
+            "KgGGGgK.............",
+            "KGKKKgKKKKKKKKKKKKK.",
+            "KGK.KggGGGGGGGGGGGgK",
+            "KGKKKgoooooooooooooK",
+            "KggggoKKKKKKKKoKKoKK",
+            ".KoooK.......KoK.KoK",
+            "..KKK........KKK.KKK",
+        ],
+        {"K": DARK, "G": (255, 236, 140), "g": (255, 200, 51), "o": (196, 126, 26)},
+    )
+
+
 def caret():
     return grid(["KKKKKKK", ".KKKKK.", "..KKK..", "...K..."], {"K": DARK})
 
@@ -285,6 +302,7 @@ def main():
         ROOT / "assets/ui/title/person.png": person(),
         ROOT / "assets/ui/title/caret.png": caret(),
         ROOT / "assets/ui/title/players-dark.png": players(),
+        ROOT / "assets/ui/title/key.png": key(),
         ROOT / "assets/ui/title/arrow.png": arrow(),
     }
     for p, im in P.items():

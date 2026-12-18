@@ -7,7 +7,7 @@ import { RM } from "../scene/state.js";
    The home screen: the game's own living scene behind (js/ui/title-scene.js: Greenvale's valley, the snowy peak with
    its flag, the waterfall, and the small Onyx and Ember on a ledge looking out at it), the PINNACLE sign
    (assets/ui/title/logo.png) at the top, and under it the big buttons with an icon each, New expedition in red first.
-   "2 Players" (joining a team) sits in the bottom left corner, the version and the fullscreen button in the bottom
+   "Join a team" (with a key) sits in the bottom left corner, the version and the fullscreen button in the bottom
    right; the account on a plank in the top left, the leaderboards (a trophy) and the settings (a gear) in the top right.
    Everything else (how to play, the app, the profile, the big screen) is reached from Settings and Join. Also here: PF, the small 5-pixel font the climb's canvas uses. */
 
@@ -138,7 +138,7 @@ export async function showHome(items, onPick, corner, who = {}) {
   const plate = who.name
     ? `<small>${tt("Welcome back,")}</small><b>${esc(who.name)}</b>`
     : `<small>${tt("Welcome!")}</small><b>${tt("Sign in")}</b>`;
-  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav><button class="ttop tacct mplank" type="button" data-id="secAcct" aria-label="${tt("Account")}">${icon("person")}<span>${plate}</span>${icon("caret")}</button><div class="ttop tright"><button class="tsq mplank" type="button" data-id="secLb" aria-label="${tt("Leaderboards")}">${icon("trophy")}</button><button class="tsq mplank" type="button" data-id="secSet" aria-label="${tt("Settings")}">${icon("menu-gear")}</button></div>${corner ? `<button class="tcorner tplayers mplank" type="button" data-id="${corner.id}">${icon("players-dark")}<span>${corner.label}</span>${icon("arrow")}</button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
+  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav><button class="ttop tacct mplank" type="button" data-id="secAcct" aria-label="${tt("Account")}">${icon("person")}<span>${plate}</span>${icon("caret")}</button><div class="ttop tright"><button class="tsq mplank" type="button" data-id="secLb" aria-label="${tt("Leaderboards")}">${icon("trophy")}</button><button class="tsq mplank" type="button" data-id="secSet" aria-label="${tt("Settings")}">${icon("menu-gear")}</button></div>${corner ? `<button class="tcorner tplayers mplank" type="button" data-id="${corner.id}">${icon("key")}<span>${corner.label}</span>${icon("arrow")}</button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
   const nav = home.querySelector(".pmenu");
   const pick = (b, id) => {
     sfx("nav");

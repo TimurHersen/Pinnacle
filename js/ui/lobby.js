@@ -221,7 +221,7 @@ export function renderLobby(invite) {
         ? tt("All maps collected · {s} of {of} stars", { s: where.stars, of: where.of })
         : tt("Next: {map} · {s} of {of} stars", { map: where.name, s: where.stars, of: where.of })
       : "";
-  // (the reference's buttons; joining a partner's team is the "2 Players" corner; the account, the leaderboards and
+  // (the reference's buttons; joining a partner's team is the "Join a team" corner; the account, the leaderboards and
   // the settings are the top corners; the rest is in Settings)
   showHome(
     [
@@ -231,7 +231,7 @@ export function renderLobby(invite) {
       { id: "secSet", label: tt("Settings") }
     ],
     open,
-    { id: "secJoin", label: tt("2 Players") },
+    { id: "secJoin", label: tt("Join a team") },
     { name: S.myName || "" }
   );
   // (the links in the Settings and Join cards to the panels that left the title)

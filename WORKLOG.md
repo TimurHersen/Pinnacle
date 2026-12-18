@@ -94,6 +94,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T04: the title's bottom left plank says "Join a team" with a gold key (key.png, drawn by
+  art/tools/plank.py) instead of "2 Players"; it still opens the team-code panel.
 - 2026-12-18 · Redesign T03 built: two type families, five sizes (css/type.css, loaded last). Words in Barlow
   (Condensed for labels and buttons, Semi Condensed for text), names and numbers in Fredoka; the climber select's
   pixel font is gone. Scaled pieces (mountain card, map plates, title planks) keep their sizes; the climb is untouched.

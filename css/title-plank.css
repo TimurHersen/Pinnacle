@@ -1,7 +1,7 @@
 /* The title's wooden planks (the owner's main-menu reference, 2026-12-18: "I want the buttons to look exactly like
    this"): every menu button the same worn tan plank with dark brown condensed capitals and its icon on the left; the
    account on a plank plate in the top left, the leaderboards' trophy and the settings' gear on two square planks in
-   the top right, "2 Players" on a plank plate in the bottom left. All of them are the menu plank (.mplank,
+   the top right, "Join a team" (a key) on a plank plate in the bottom left. All of them are the menu plank (.mplank,
    css/menu-plank.css), --pp screen pixels to one of its pixels. Loaded after
    css/title-ref.css and wins over it (#home#home). */
 
@@ -170,7 +170,7 @@
   width: calc(14 * var(--pp));
 }
 
-/* ---------- 2 Players, bottom left ---------- */
+/* ---------- Join a team, bottom left ---------- */
 #home#home .tplayers {
   left: max(env(safe-area-inset-left, 0px), 10px);
   bottom: max(env(safe-area-inset-bottom, 0px), 10px);
@@ -185,7 +185,7 @@
   white-space: nowrap;
 }
 #home#home .tplayers img:first-child {
-  width: calc(21 * var(--pp) * 0.5);
+  width: calc(20 * var(--pp) * 0.5);
 }
 #home#home .tplayers img:last-child {
   width: calc(8 * var(--pp) * 0.5);

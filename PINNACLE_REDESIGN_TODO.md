@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 3 | 23 |
+| 26 | 0 | 0 | 0 | 0 | 4 | 22 |
 
-Now reviewing: **T04**.
+Now reviewing: **T05**.
 
 ## What works and stays
 
@@ -75,7 +75,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Main menu
 
-- [ ] **T04 · "2 Players" becomes "Join a team".**
+- [✓] **T04 · "2 Players" becomes "Join a team".**
   Now: the bottom left plate says "2 Players" but opens Join a team (team code, big screen).
   Change: label "Join a team" with a key or code icon; same place, same plank.
   Why: says what it does; every expedition is two-player already. Complexity: Small.
@@ -254,6 +254,9 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T04 approved and built** ("Yes sure"): the bottom left plank says "Join a team" (Turkish "Takıma
+  katıl") with a gold key icon (assets/ui/title/key.png, drawn in art/tools/plank.py).
 
 - 2026-12-18 · **T03 approved and built** ("Ok looks good go") after a before/after of six phone screens:
   css/type.css holds five sizes as tokens (--fs-xs 12, -s 14, -m 16, -l 20, -xl 26) and the families: Barlow
