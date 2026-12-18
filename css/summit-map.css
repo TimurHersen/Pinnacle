@@ -152,6 +152,27 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   width: 22px;
   height: 22px;
 }
+/* (today's daily climb not yet done: a gold dot on the gear, whose menu now holds it) */
+.smgear .dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2b233;
+  box-shadow: 0 0 0 2px #3a2414;
+}
+/* (the gear's menu on the map: the daily climb, the kit and the climber in a row at its top; js/ui/map-panel.js) */
+#menu .mtools {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+#menu .mtools .wtool {
+  flex: 1;
+  justify-content: center;
+}
 .smback {
   bottom: -30px;
   left: 50%;

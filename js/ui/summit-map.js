@@ -3,6 +3,7 @@ import { MAPS, MOUNTAINS } from "../data/content.js";
 import { $, S, asset, esc, memberIds } from "../core/base.js";
 import { SUMMIT_MAPS } from "../data/summit-maps.js";
 import { starsOf } from "../rules/route.js";
+import { dayOf } from "../rules/questions.js";
 import { mapOpen, progress, stopState } from "../rules/progress.js";
 import { ICON, pix } from "./icons.js";
 import { portrait } from "./portraits.js";
@@ -67,7 +68,7 @@ export function smapHtml(t, mi) {
     <canvas class="smart" aria-hidden="true"></canvas>
     <div class="smstops"></div>
     <div class="smstar" role="img" aria-label="${tt("{i} of {n} stars", { i: got, n: all })}">${paperStar(true)}<b>${got}</b><small>/${all}</small></div>
-    ${TV() ? "" : `<button class="smgear" type="button" aria-label="${tt("Menu")}">${GEAR}</button>`}
+    ${TV() ? "" : `<button class="smgear" type="button" aria-label="${tt("Menu")}">${GEAR}${(t.stats?.daily || {})[dayOf()] ? "" : `<i class="dot" aria-hidden="true"></i>`}</button>`}
     ${TV() ? "" : `<button class="smback" id="mapBack" type="button"><svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h9v3H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z" fill="currentColor"/></svg>${tt("Back")}</button>`}
   </div>
   <h2 class="smtitle"><b lang="en">${esc(M.name)}</b><small>${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })} · ${M.theme ? tt(M.theme + " questions") : tt("Every kind of question")}</small></h2>`;
@@ -285,7 +286,7 @@ export const SMAP = {
       gear.onclick = e => {
         e.stopPropagation();
         sfx("pop");
-        openMenu();
+        (SMAP.menu || openMenu)();
       };
     const bk = box.querySelector(".smback");
     if (bk)

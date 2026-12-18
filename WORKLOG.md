@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The map's top buttons moved into the gear menu
+The owner found the Daily climb / Kit / Climber strip over the map unnecessary. The map no longer shows it (the card
+gets the room); the gear's menu on the map has the three buttons in a row at its top (`mapMenu` in js/ui/map-panel.js),
+and the gear wears a gold dot while today's daily climb isn't done.
+
 ### 2026-12-18: Every map stop card is a name and three stars
 The owner: every card over a mountain like the climbed ones, grey stars when not played, a little greyed when it
 can't be played yet. The flag, padlock and "Next stop" label are gone from the cards (js/ui/summit-map.js); the next

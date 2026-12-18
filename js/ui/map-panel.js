@@ -15,6 +15,7 @@ import { lbFill, weekOf } from "../net/leaderboards.js";
 import { toolPopHtml, toolsHtml, wireToolPop, wireTools } from "./kit.js";
 import { sfx } from "../audio/sfx.js";
 import { goLobby } from "../net/session.js";
+import { closeMenu, openMenu } from "./menu.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
@@ -209,12 +210,9 @@ export function renderWorld(t) {
       lk.innerHTML = `<div class="wlplate tvnote"><b>${tt("Choose on your phones")}</b><span>${PR.next ? tt("Next stop: {m}", { m: esc(MOUNTAINS[PR.next].name) }) : tt("Climb any mountain again.")}</span></div>`;
       lk.classList.add("tv");
     } else lk.classList.remove("tv");
-    {
-      const tl = el.querySelector(".wtools");
-      tl.classList.toggle("fresh", !!fresh);
-      tl.innerHTML = typeof toolsHtml === "function" ? toolsHtml(t) : "";
-      if (typeof wireTools === "function") wireTools(tl);
-    }
+    // (the daily climb, the kit and the climber are no longer a strip over the map, which the owner found
+    // unnecessary: they open from the gear's menu, mapMenu below)
+    el.querySelector(".wtools").innerHTML = "";
     if (fresh) {
       smapPlace();
       // (a short screen scrolls the card: it opens on the next stop)
@@ -228,7 +226,19 @@ export function renderWorld(t) {
 }
 // (the card's turns, taps and Back, wired from here: js/ui/summit-map.js can't import this file back; the rules tests
 // load this file without it)
-if (typeof SMAP !== "undefined") Object.assign(SMAP, { look: lookMap, open: k => openPop(k), back: () => goLobby() });
+if (typeof SMAP !== "undefined")
+  Object.assign(SMAP, { look: lookMap, open: k => openPop(k), back: () => goLobby(), menu: mapMenu });
+// the gear's menu on the map: the team menu with the daily climb, the kit and the climber at its top; a tap on one
+// closes the menu first, then opens it as the strip over the map used to
+function mapMenu() {
+  openMenu();
+  const body = $("#menu .msheet .mbody");
+  if (!body || TV() || !S.team) return;
+  body.insertAdjacentHTML("afterbegin", `<div class="mtools">${toolsHtml(S.team)}</div>`);
+  const tl = body.firstElementChild;
+  tl.addEventListener("click", closeMenu, true);
+  wireTools(tl);
+}
 // the confirm card on a banner: the mountain, its numbers and what it is, and the way to set off (or to choose it, if
 // the partner leads this choice); a tap anywhere else on the map closes it
 function openPop(k) {
