@@ -94,6 +94,15 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Title view without the waterfall, small life in the valley; Ember's feet held still
+The owner: the waterfall needs movement or it looks dead, so use another place in the painting and add small
+animations; and Ember steps in place with one foot. The title now shows a closer view right of the waterfall (phone:
+the snowy foothills and forest under the menu, 3 CSS px a pixel; desktop: the summit, 4-5 px a pixel). The waterfall
+code is gone; js/ui/title-life.js adds streaks of mist sliding along the forest, a hawk circling with a wing beat now
+and then, and the small flock. Ember's idle frames were each drawn with her legs elsewhere (boots rising up to 3 px):
+art/tools/idle-hold.py keeps each frame's upper body (rising at most 1 px) over frame 0's legs, and moves her clothes
+layers and Ash's places to match.
+
 ### 2026-12-18: The whole UI in the reference's old paper style
 The owner, with the reference sheets: every screen's UI must be the same paper style. The shared kit pictures are
 redrawn: art/tools/refkit.py (assets/ui/ref: buttons, plaque, panel, tabs, answers, tiles) and art/tools/uikit4.py

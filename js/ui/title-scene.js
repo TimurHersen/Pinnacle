@@ -1,17 +1,21 @@
 import { asset } from "../core/base.js";
 import { RM } from "../scene/state.js";
+import { LIFE } from "./title-life.js";
 /* ---------- the title's living scene (owner, 2026-12-18: the title was the reference picture copied, with two
    children who aren't in the game, and nothing moved). It is drawn from the game's own art: Greenvale's valley
-   painting (assets/themes/green/valley.png: sky, the snowy peak, the waterfall and the forest), its camp ledge in the
-   front, and on it the real small Onyx and Ember (with Ash on her pack), looking out at the peak. Everything is in
-   the painting's own big pixels, a whole number of device pixels each: the climbers breathe, now and then one looks
-   up or takes a drink; the summit flag flutters and the wind blows snow off the peak; the waterfall pours; clouds
-   drift across the sky and a small flock of birds crosses it now and then. With reduced motion it is one still
-   picture. Tempos from ANIMATION_BIBLE.md: breath 4 fps, work 6, flag 8. ---------- */
+   painting (assets/themes/green/valley.png: sky, the snowy peak and the forest), its camp ledge in the front, and on
+   it the real small Onyx and Ember (with Ash on her pack), looking out at the peak. Everything is in the painting's
+   own big pixels, a whole number of device pixels each: the climbers breathe, now and then one looks up or takes a
+   drink; the summit flag flutters and the wind blows snow off the peak; clouds drift across the sky; mist, a
+   circling hawk and now and then a small flock move through the valley (title-life.js). The view is a close one,
+   right of the painting's waterfall (owner, 2026-12-18: falling water that doesn't move looks dead, so it is kept out
+   of view). With reduced motion it is one still picture. Tempos from ANIMATION_BIBLE.md: breath 4 fps, work 6,
+   flag 8. ---------- */
 
-// where things are in the valley painting (688 x 384): the main peak's tip, the falling water, the sky's band
-// (and, for an upright phone, the middle of the valley view: the waterfall at the left, the lake and bridge)
-const PAINT = { src: "assets/themes/green/valley.png", tip: [356, 28], water: [68, 222, 112, 312], vale: 150 };
+// where things are in the valley painting (688 x 384): the main peak's tip; `left`, the first column right of the
+// waterfall (the view never reaches past it); and, for an upright phone, the middle of its view and the row seen just
+// under the menu (`vale`: the snowy foothills and the forest right of the peak)
+const PAINT = { src: "assets/themes/green/valley.png", tip: [356, 28], left: 118, vale: [285, 175] };
 const CLIPS = { idle: 4, look: 9, drink: 9 };
 const WHO = ["modcut", "redcat"];
 
@@ -70,18 +74,6 @@ async function load() {
   if (!valley) return null;
   const v = pixels(valley),
     sky = [v.data[(344 + 0) * 4], v.data[344 * 4 + 1], v.data[344 * 4 + 2]];
-  // (the falling water: the bright pixels in its box, kept column by column so they can be poured downward)
-  const [x0, y0, x1, y1] = PAINT.water,
-    water = [];
-  for (let x = x0; x <= x1; x++) {
-    const col = [];
-    for (let y = y0; y <= y1; y++) {
-      const i = (y * v.width + x) * 4;
-      if (Math.min(v.data[i], v.data[i + 1], v.data[i + 2]) > 160)
-        col.push([y, v.data[i], v.data[i + 1], v.data[i + 2]]);
-    }
-    if (col.length > 6) water.push([x, col]);
-  }
   // (the top of the ledge's walkable middle: where the climbers' boots go)
   let top = 0;
   if (ledge) {
@@ -89,7 +81,7 @@ async function load() {
       mx = ledge.width >> 1;
     while (top < ledge.height && d[(top * ledge.width + mx) * 4 + 3] === 0) top++;
   }
-  A = { valley, ledge, ledgeTop: top, clouds: clouds.filter(Boolean), team, sky, water };
+  A = { valley, ledge, ledgeTop: top, clouds: clouds.filter(Boolean), team, sky };
   return A;
 }
 
@@ -104,7 +96,6 @@ let cv = null,
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clouds = [],
   snow = [],
-  flock = { t: 0, birds: [] },
   acts = [
     { clip: "idle", t: 0, next: rnd(4, 8) },
     { clip: "idle", t: 0, next: rnd(8, 13) }
@@ -114,20 +105,30 @@ function layout() {
   const W = cv.clientWidth || innerWidth,
     H = cv.clientHeight || innerHeight,
     dpr = devicePixelRatio || 1,
-    // (a phone shows about 195 art pixels across, a desktop about 480: two and three CSS pixels to one art pixel)
-    s = Math.max(2, Math.floor(Math.min(W / 190, H / 300))),
+    tall = H > W * 1.1,
+    // (a close view: an upright phone shows about 130 art pixels across, three CSS pixels to one; a desktop about
+    // 360-400, four or five; a phone on its side keeps two, its height being short)
+    s = tall
+      ? Math.max(2, Math.floor(Math.min(W / 130, H / 280)))
+      : Math.max(2, Math.floor(Math.min(W / 190, H / 300)), Math.min(Math.ceil(W / 400), Math.floor(H / 200))),
     k = Math.max(1, Math.round(s * dpr)),
     w = Math.ceil((W * dpr) / k),
     h = Math.ceil((H * dpr) / k),
-    tall = H > W * 1.1,
     V = A.valley,
-    // (on a short screen the painting's foot sinks under the ledge, enough that the summit and its flag stay in view)
-    // (an upright phone: the sign and the menu cover the summit, so the view is the valley under them instead, the
-    // waterfall and the lake beside the ledge)
-    vy = tall ? h - V.height : Math.max(h - V.height, Math.min(0, 18 - PAINT.tip[1])),
-    vx = Math.min(0, Math.max(w - V.width, Math.round(tall ? w * 0.5 - PAINT.vale : w * 0.6 - PAINT.tip[0]))),
+    // (an upright phone: the sign and the menu cover the top four tenths, so the view under them is the snowy
+    // foothills and the forest; elsewhere the summit and its flag, the painting's foot sinking under the ledge on a
+    // short screen. Never as far left as the waterfall.)
+    free = tall ? Math.round(h * 0.43) : 0,
+    vy = tall
+      ? Math.min(0, Math.max(h - V.height, free - PAINT.vale[1]))
+      : Math.max(h - V.height, Math.min(0, 18 - PAINT.tip[1])),
+    vx = Math.min(
+      -PAINT.left,
+      Math.max(w - V.width, Math.round(tall ? w * 0.5 - PAINT.vale[0] : w * 0.6 - PAINT.tip[0]))
+    ),
     lw = A.ledge ? A.ledge.width : 0,
-    lx = tall ? w - lw + 40 : w - lw + 10,
+    // (on a narrow phone the ledge's left end sits just off the screen's edge, so both climbers fit on its top)
+    lx = tall ? Math.max(-74, w - lw + 40) : w - lw + 24,
     ly = h - (tall ? 62 : 74) - A.ledgeTop;
   cv.width = Math.round(W * dpr);
   cv.height = Math.round(H * dpr);
@@ -138,7 +139,14 @@ function layout() {
   const foot = ly + A.ledgeTop + 6,
     span = [lx + 80, Math.min(w - 20, lx + lw - 40)],
     xs = [Math.round(span[0] + (span[1] - span[0]) * 0.3), Math.round(span[0] + (span[1] - span[0]) * 0.72)];
-  L = { w, h, k, vx, vy, lx, ly, foot, xs, tall };
+  // (where the valley's life goes: `band` the open rows above the climbers' heads, `mist` the rows its haze drifts
+  // along, `lane` the columns the hawk circles over, clear of the menu)
+  const head = foot - 66,
+    band = tall ? [free, head] : [Math.round(h * 0.12), head],
+    mist = tall ? [Math.round((free + head) / 2), head - 4] : [Math.round(h * 0.76), h - 16],
+    lane = tall ? [w * 0.2, w * 0.55] : [w * 0.6, w * 0.85];
+  L = { w, h, k, vx, vy, lx, ly, foot, xs, tall, band, mist, lane };
+  LIFE.relayout();
   if (!clouds.length)
     for (let i = 0; i < 4; i++)
       clouds.push({ x: rnd(-40, w), y: rnd(4, Math.max(20, vy + PAINT.tip[1] + 20)), v: rnd(1.2, 3.2), n: i % 3 });
@@ -162,7 +170,7 @@ function drawSky(c) {
     c.fillRect(0, 0, w, hh);
   }
 }
-function drawValley(c, t) {
+function drawValley(c) {
   const V = A.valley,
     { vx, vy, w } = L;
   for (let x = vx; x < w; x += V.width) c.drawImage(V, x, vy);
@@ -172,15 +180,6 @@ function drawValley(c, t) {
     c.scale(-1, 1);
     c.drawImage(V, 0, 0);
     c.restore();
-  }
-  // the waterfall pours: each column's bright pixels shift down a pixel at a time, wrapping round
-  const step = Math.floor(t * 14);
-  for (const [x, col] of A.water) {
-    const n = col.length;
-    for (let i = 0; i < n; i++) {
-      const [, r, gg, b] = col[(((i - step) % n) + n) % n];
-      px(c, vx + x, vy + col[i][0], `rgb(${r},${gg},${b})`);
-    }
   }
 }
 function drawFlag(c, t) {
@@ -228,37 +227,6 @@ function drawClouds(c, dt) {
       k.y = rnd(4, Math.max(20, L.vy + PAINT.tip[1] + 20));
     }
     c.drawImage(im, Math.round(k.x), Math.round(k.y));
-  }
-}
-// a few small birds cross the sky now and then, beating their wings in their own time
-function drawBirds(c, dt) {
-  flock.t -= dt;
-  if (flock.t <= 0 && !flock.birds.length) {
-    const y = rnd(14, Math.max(30, L.vy + 60)),
-      n = 3 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < n; i++)
-      flock.birds.push({ x: -6 - i * rnd(5, 9), y: y + rnd(-5, 5), v: rnd(13, 17), ph: Math.random() * 4 });
-    flock.t = rnd(14, 24);
-  }
-  for (let i = flock.birds.length - 1; i >= 0; i--) {
-    const b = flock.birds[i];
-    b.x += b.v * dt;
-    b.ph += dt * 7;
-    if (b.x > L.w + 6) {
-      flock.birds.splice(i, 1);
-      continue;
-    }
-    const up = Math.floor(b.ph) % 2 === 0,
-      x = Math.round(b.x),
-      y = Math.round(b.y);
-    c.fillStyle = "#2a3150";
-    c.fillRect(x, y, 1, 1);
-    c.fillRect(x - 1, y + (up ? -1 : 0), 1, 1);
-    c.fillRect(x + 1, y + (up ? -1 : 0), 1, 1);
-    if (!up) {
-      c.fillRect(x - 2, y + 1, 1, 1);
-      c.fillRect(x + 2, y + 1, 1, 1);
-    }
   }
 }
 function drawTeam(c, t, dt) {
@@ -320,11 +288,13 @@ function frame(now) {
   const c = buf.getContext("2d");
   c.imageSmoothingEnabled = false;
   drawSky(c);
-  drawValley(c, t);
+  drawValley(c);
   drawClouds(c, dt);
   drawFlag(c, t);
   drawSnow(c, dt);
-  drawBirds(c, dt);
+  LIFE.mist(c, dt, L);
+  LIFE.hawk(c, dt, L);
+  LIFE.flock(c, dt, L);
   drawTeam(c, t, dt);
   g.imageSmoothingEnabled = false;
   g.drawImage(buf, 0, 0, L.w * L.k, L.h * L.k);

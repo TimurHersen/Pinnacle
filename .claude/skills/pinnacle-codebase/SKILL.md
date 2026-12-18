@@ -33,8 +33,8 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 
 **js/ui/** what the player sees
 - `title.js` (title menu `showHome`, `PF` 5-pixel font, logo). `title-scene.js` (`TSC`): the living scene behind it,
-  from the game's own art (Greenvale's valley, its flag, snow, waterfall, clouds, birds, and the small Onyx and Ember
-  on a ledge).
+  from the game's own art (Greenvale's valley seen right of its waterfall, its flag, snow, clouds, and the small Onyx
+  and Ember on a ledge); `title-life.js` (`LIFE`): the valley's mist, circling hawk and flock.
 - `lobby.js` (`renderLobby`, create/join), `settings.js` (settings rows, install card `APP`, log lines), `qr.js`.
 - `render.js` (`renderBar`, `render`, `renderPanel`), `panels.js` (`answerView`, `outcomeOf`,
   `revealView`), `panel-wiring.js` (`wirePanel`, `updateDynamic`), `camp-summit.js` (camp, summit, share card).
