@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The map's trail is round beads that light up, ticking, to the next stop
+The owner wanted the small trail dots as bigger circles between the cards, and a tap on the next stop to light the grey
+ones from the team's place up to it one by one in yellow, with a tick each. The trail is now 12-16 px pixel beads (gold
+where climbed, grey to the next stop, darker beyond; sized from the card's scale, kept clear of the stop marks, and the
+plaques and faces keep off the next stretch). Tapping the next stop lights them at 11 a second, each with the new "dot"
+sound (a wooden tick and a bell note, a step up the D major scale each, art/sfx/sounds_ui.py), bursts at the stop, then
+opens its card; it stays lit while the card is open or the stop is chosen. A stretch climbed since last look ticks too.
+
 ### 2026-12-18: The level map's plaques are old paper
 The owner: the mountains' cards in the reference are more like old paper. The stop plaques, and with them the map's
 title, star count, gear and Back, are now a parchment card with a burnt brown edge and round corners

@@ -9,7 +9,7 @@ import { portrait } from "./portraits.js";
 import { lookOf } from "./render.js";
 import { openMenu } from "./menu.js";
 import { TV } from "./lobby.js";
-import { SMD, framing } from "./summit-map-draw.js";
+import { SMD, beadsOf, framing } from "./summit-map-draw.js";
 import { sfx } from "../audio/sfx.js";
 import { RM } from "../scene/state.js";
 /* ---------- the level map as a card (the owner's "Summit Map" reference, 2026-12-18: "zoom in on the map, forget the
@@ -156,6 +156,16 @@ function placeStops(box, w, h) {
       taken.push([x - 21, y - 21, 42, 42]);
       return { b, x, y };
     });
+  // (and the beads from the team's place to the next stop: they light up when it is tapped, so they stay in view)
+  const nx = box.querySelector(".smstop.nx"),
+    from = +(box.querySelector(".smteam")?.dataset.at ?? -1);
+  if (nx) {
+    const { pts, at: of } = beadsOf(SM, MAPS[mi].order, F);
+    for (let i = from >= 0 ? of[from] + 1 : 0; i < of[+nx.dataset.i]; i++) {
+      const [x, y] = at(pts[i]);
+      taken.push([x - 8, y - 8, 16, 16]);
+    }
+  }
   const over = (a, r) =>
     Math.max(0, Math.min(a[0] + a[2], r[0] + r[2]) - Math.max(a[0], r[0])) *
     Math.max(0, Math.min(a[1] + a[3], r[1] + r[3]) - Math.max(a[1], r[1]));
@@ -296,16 +306,23 @@ export const SMAP = {
       b.onclick = e => {
         e.stopPropagation();
         if (swiped) return;
-        const k = b.dataset.mtn;
+        const k = b.dataset.mtn,
+          i = +b.dataset.i,
+          lk = b.classList.contains("lk");
         b.classList.remove("pop", "no");
         void b.offsetWidth;
         // (a stop further on shakes its padlock; its card still says what opens it)
-        b.classList.add(b.classList.contains("lk") ? "no" : "pop");
-        if (!b.classList.contains("lk")) SMD.burst(+b.dataset.i);
-        sfx(b.classList.contains("lk") ? "lock" : "pin");
+        b.classList.add(lk ? "no" : "pop");
+        // the next stop: the grey beads from the team's place light up to it one by one, ticking, then its card
+        if (b.classList.contains("nx") && S.mapPop !== k) return SMD.light(i, () => SMAP.open?.(k));
+        if (!lk) SMD.burst(i);
+        sfx(lk ? "lock" : "pin");
         setTimeout(() => SMAP.open?.(k), RM.matches ? 0 : 140);
       };
     });
+    // (the trail stays lit to the next stop while its card is open or someone has chosen it; otherwise grey again)
+    const nx = box.querySelector(".smstop.nx");
+    SMD.setLit(nx && (nx.classList.contains("sel") || nx.classList.contains("pk")) ? +nx.dataset.i : -1);
   }
 };
 

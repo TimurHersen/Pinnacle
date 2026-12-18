@@ -63,7 +63,7 @@ def st(x):
 
 def render(kind, spec, i):
     rng = np.random.default_rng(zlib.crc32(kind.encode()) + 7919 * i)
-    x = spec["fn"](rng, i) if kind == "tick" else spec["fn"](rng)
+    x = spec["fn"](rng, i) if kind == "tick" or spec.get("pitched") else spec["fn"](rng)
     x = st(x)
     x = x - x.mean(axis=1, keepdims=True)
     # (the tail ends where it falls 50 dB under the peak, faded over its last 60 ms: nobody hears that far down

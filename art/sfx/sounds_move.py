@@ -11,9 +11,9 @@ from dsp import (SR, n_of, white, pink, brown, lp, hp, bp, bp_sweep, lp_sweep, p
 REG = {}
 
 
-def snd(kind, var=1, group="move", weight=1):
+def snd(kind, var=1, group="move", weight=1, pitched=False):
     def deco(fn):
-        REG[kind] = dict(fn=fn, var=var, group=group, weight=weight)
+        REG[kind] = dict(fn=fn, var=var, group=group, weight=weight, pitched=pitched)
         return fn
     return deco
 

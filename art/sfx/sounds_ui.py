@@ -82,6 +82,21 @@ def pin(rng):
                  decay=1.2)
 
 
+# the level map's trail lighting up to a stop, one circle at a time (owner, 2026-12-18: "tick, tick, tick"): a small
+# bright wooden tick with a short bell under it, each variation a step higher on D major's pentatonic notes, so a run
+# of circles climbs as it goes; short enough for ten a second
+DOT_NOTES = [D5, 659.26, Fs5, A5, 987.77, D6, 1318.51, Fs6]
+
+
+@snd("dot", var=8, group="ui", weight=1, pitched=True)
+def dot(rng, k=0):
+    f = DOT_NOTES[k]
+    tk = lp(wood(rng, 2100, 0.01, hard=0.6), 7000) * 0.45
+    tone = osc(f, n_of(0.14)) * env_exp(n_of(0.14), 0.002, 0.035) * 0.3
+    ring = osc(f * 2, n_of(0.1)) * env_exp(n_of(0.1), 0.002, 0.02) * 0.08
+    return space(tame(mix(tk, tone, ring)), 0.05, decay=0.6)
+
+
 @snd("word", var=2, group="ui", weight=1)
 def word(rng):
     n = n_of(0.2)

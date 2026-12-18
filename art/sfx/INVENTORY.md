@@ -66,6 +66,7 @@ Mix layers (each has its own gain node and the settings slider in brackets):
 | kind | trigger | sound | var | type | wt |
 |---|---|---|---|---|---|
 | pop | general taps (menus, kit, profile) | soft wooden tap | 3 | one-shot | 1 |
+| dot | a bead of the level map's trail lighting up (the next stop tapped, a new stretch climbed) | a wooden tick with a bell note, rising a step each bead (D major) | 8 pitches | one-shot | 1 |
 | nav | moving through the title menu, climber arrows | lighter tick | 3 | one-shot | 1 |
 | confirm | create team, let's climb, set off | a firm tap and a rising tone | 1 | one-shot | 2 |
 | back | closing a panel | a lower tap | 1 | one-shot | 1 |

@@ -1,17 +1,24 @@
 import { asset } from "../core/base.js";
 import { RM } from "../scene/state.js";
+import { sfx } from "../audio/sfx.js";
 /* ---------- the level map's living picture (js/ui/summit-map.js lays out the card round it): the close-up of the map's
-   painting in its own big pixels, a whole number of device pixels each; the trail of pebbles from the foot of the
-   picture up through every stop to the summit, gold as far as the team has climbed, cream ahead; a glint running
+   painting in its own big pixels, a whole number of device pixels each; the trail of beads from the foot of the
+   picture up through every stop to the summit, gold beads as far as the team has climbed, grey ahead; a shine running
    along the stretch to the next stop; clouds drifting over the peaks (stars twinkling on the night map); a burst of
-   four-point sparkles where a stop is tapped; and, back from a climb, the new stretch of trail turning gold pebble by
-   pebble before the stop it reaches bursts. With reduced motion it is one still picture. Tempos from
-   ANIMATION_BIBLE.md: twinkle 4 fps, the glint 10, the fill 24 pebbles a second; sparkles are the rewards' gold. ---------- */
+   four-point sparkles where a stop is tapped; and, back from a climb, the new stretch of trail turning gold bead by
+   bead before the stop it reaches bursts; and the stretch to the next stop lighting up the same way when it is tapped. With reduced motion it is one still picture. Tempos from
+   ANIMATION_BIBLE.md: twinkle 4 fps, the shine 6, a run of beads lighting 11 a second with a tick each; sparkles are the rewards' gold. ---------- */
 
-const GAP = 9; // painting pixels between two pebbles
+// a bead is 12-16 CSS pixels across (more on a big card), 1.6 beads apart along the trail and CLEAR from a stop's mark,
+// whatever the card's scale (in whole painting pixels, so they share the painting's big pixels)
+const beadCss = F => Math.min(16, Math.max(12, (F.W / F.dpr) * 0.028)),
+  CLEAR = 22;
+const STEP = 1 / 11; // seconds a bead takes to light up, in a run of them (with a tick each)
+// a bead's colours: its shade, body and light
 const GOLD = ["#b5741c", "#ffcf33", "#fff6c8"],
-  CREAM = ["#7a6248", "#efe2c0", "#fffaf0"],
-  DIM = ["#8a7a64", "#d6cab0", "#efe6d2"],
+  GREY = ["#7f7c76", "#b4b1aa", "#e4e1d9"],
+  SHINE = ["#9c988f", "#dcd8ce", "#fbf9f3"],
+  FAR = ["#5f5d59", "#8f8c86", "#b5b2ab"],
   INK = "#2a1c14";
 
 const img = src =>
@@ -24,9 +31,9 @@ const img = src =>
 const IMG = {};
 const load = src => (IMG[src] ||= img(src));
 
-// the trail: a smooth curve (Catmull-Rom) through the start, the bends and the stops, cut into pebbles GAP apart;
-// at[i] is the pebble of the i-th stop
-export function trailOf(SM, order) {
+// the trail: a smooth curve (Catmull-Rom) through the start, the bends and the stops, cut into beads gap apart (none
+// nearer a stop than clear, where its mark sits); at[i] is the point of the i-th stop
+export function trailOf(SM, order, gap, clear) {
   const knots = [SM.start],
     isStop = [false];
   order.forEach((k, i) => {
@@ -60,10 +67,12 @@ export function trailOf(SM, order) {
     }
   }
   dense.push({ x: knots[knots.length - 1][0], y: knots[knots.length - 1][1], knot: knots.length - 1 });
-  // (pebbles every GAP along the curve; each stop gets its own pebble exactly on it)
+  // (beads every GAP along the curve; each stop gets its own bead exactly on it)
   const pts = [],
     at = [];
-  let run = GAP;
+  let run = gap;
+  const stops = order.map(k => SM.stops[k]),
+    near = d => stops.some(p => Math.hypot(p[0] - d.x, p[1] - d.y) < clear);
   for (let i = 0; i < dense.length; i++) {
     const d = dense[i];
     if (i) {
@@ -73,14 +82,17 @@ export function trailOf(SM, order) {
     if (d.knot >= 0 && isStop[d.knot]) {
       at.push(pts.length);
       pts.push([d.x, d.y]);
-      run = 0;
-    } else if (run >= GAP) {
+      run = gap / 2;
+    } else if (run >= gap && !near(d)) {
       pts.push([d.x, d.y]);
       run = 0;
     }
   }
   return { pts, at };
 }
+
+// the trail as the card shows it at framing F (the beads' spacing follows its scale)
+export const beadsOf = (SM, order, F) => trailOf(SM, order, (beadCss(F) * 1.6) / (F.k / F.dpr), CLEAR / (F.k / F.dpr));
 
 // ---------- the running picture ----------
 let cv = null,
@@ -130,11 +142,11 @@ export const SMD = {
     SMD.stop();
     cv = canvas;
     g = cv.getContext("2d");
-    const trail = trailOf(SM, order);
     M = {
       im,
       SM,
-      trail,
+      order,
+      trail: null,
       done: o.done,
       next: o.next,
       night: !!o.night,
@@ -143,14 +155,19 @@ export const SMD = {
       stars: [],
       bursts: [],
       fill: null,
+      lit: null,
+      pops: {},
       sky: skyRow(im)
     };
     SMD.resize();
-    // (a stretch climbed since the team last looked: it fills pebble by pebble, a moment after the card has come in)
+    const { trail } = M;
+    if (!trail) return null;
+    if (SMD.want >= 0) M.lit = { stop: SMD.want, cur: trail.at[SMD.want], to: trail.at[SMD.want], done: true };
+    // (a stretch climbed since the team last looked: it lights bead by bead, a moment after the card has come in)
     if (o.fillFrom != null && o.fillFrom < o.done && !RM.matches) {
       const a = o.fillFrom ? trail.at[o.fillFrom - 1] : 0,
         b = trail.at[o.done - 1];
-      M.fill = { a, b, t: 0.7, stop: o.done - 1, cb: o.onFill };
+      M.fill = { cur: a, to: b, t: -0.7, stop: o.done - 1, cb: o.onFill };
     }
     t0 = last = performance.now();
     cv.dataset.ready = "1";
@@ -172,6 +189,13 @@ export const SMD = {
     cv.width = M.W;
     cv.height = M.H;
     g.imageSmoothingEnabled = false;
+    // (the beads' size and spacing follow the scale; a run of them under way finishes at once)
+    const css = M.k / M.dpr;
+    M.bead = Math.max(5, Math.round(beadCss(M) / css));
+    M.trail = beadsOf(M.SM, M.order, M);
+    const at = M.trail.at;
+    if (M.fill) M.fill.cur = M.fill.to = at[M.fill.stop];
+    if (M.lit) M.lit.cur = M.lit.to = at[M.lit.stop];
     // (clouds across the sky above the stops; on the night map stars in the dark sky instead)
     M.drift = M.night
       ? []
@@ -190,6 +214,28 @@ export const SMD = {
   toCss(p) {
     if (!M) return [0, 0];
     return [((p[0] - M.vx) * M.k) / M.dpr, ((p[1] - M.vy) * M.k) / M.dpr];
+  },
+  // the trail from the team's place to stop i lights up bead by bead (the next stop tapped), then cb
+  light(i, cb) {
+    if (!M) return cb?.();
+    const to = M.trail.at[i],
+      gold = M.done ? M.trail.at[M.done - 1] : 0;
+    if (M.lit?.stop === i) return M.lit.done ? cb?.() : undefined; // (already lit, or lighting now)
+    if (RM.matches) {
+      M.lit = { stop: i, cur: to, to, done: true };
+      sfx("dot", { v: 3 });
+      draw(0);
+      return cb?.();
+    }
+    M.lit = { stop: i, cur: gold, to, t: STEP, cb };
+  },
+  // the lit trail as the card says it should be: to stop i (picked), or none (-1); a run under way is left alone
+  setLit(i) {
+    SMD.want = i;
+    if (!M || (M.lit && !M.lit.done)) return;
+    if (i < 0) M.lit = null;
+    else if (M.lit?.stop !== i) M.lit = { stop: i, cur: M.trail.at[i], to: M.trail.at[i], done: true };
+    if (RM.matches) draw(0);
   },
   // a burst of sparkles at a stop (tapped, or reached)
   burst(i, big) {
@@ -271,18 +317,32 @@ function step(dt) {
   }
   for (const b of M.bursts) b.t += dt;
   M.bursts = M.bursts.filter(b => b.t < 0.7);
-  const F = M.fill;
-  if (F) {
-    F.t -= dt;
-    if (F.t < 0) {
-      F.i = Math.min(F.b, F.a + Math.floor(-F.t * 24));
-      if (F.i >= F.b) {
-        M.fill = null;
-        SMD.burst(F.stop, true);
-        F.cb?.(F.stop);
-      }
-    }
+  if (M.fill && run(M.fill, dt)) {
+    const F = M.fill;
+    M.fill = null;
+    F.cb?.(F.stop);
   }
+  if (M.lit && !M.lit.done && run(M.lit, dt)) {
+    M.lit.done = true;
+    const cb = M.lit.cb;
+    M.lit.cb = null;
+    setTimeout(() => cb?.(), 160);
+  }
+}
+// a run of beads lighting up one after another, a tick each, a step higher each time; true once it reaches its stop
+function run(R, dt) {
+  R.t += dt;
+  const { at } = M.trail;
+  while (R.t >= STEP && R.cur < R.to) {
+    R.t -= STEP;
+    R.cur++;
+    if (at.includes(R.cur)) continue; // (a stop's own mark: no bead)
+    M.pops[R.cur] = performance.now();
+    sfx("dot", { v: Math.min(7, (R.n = (R.n ?? -1) + 1)) });
+  }
+  if (R.cur < R.to) return false;
+  SMD.burst(R.stop, true);
+  return true;
 }
 
 // one block of painting pixels, at the card's scale
@@ -290,18 +350,32 @@ function px(x, y, w, h, c) {
   g.fillStyle = c;
   g.fillRect(Math.round((x - M.vx) * M.k), Math.round((y - M.vy) * M.k), w * M.k, h * M.k);
 }
-// a pebble of the trail: a dark rim, its colour, a light pixel at its top left (light from the upper left)
-function pebble(x, y, C, big) {
-  x = Math.round(x) - 3;
-  y = Math.round(y) - 2;
-  const w = big ? 7 : 6,
-    h = big ? 5 : 4;
-  px(x + 1, y - 1, w - 2, 1, INK);
-  px(x, y, w, h - 1, INK);
-  px(x + 1, y + h - 1, w - 2, 1, INK);
-  px(x + 1, y, w - 2, h - 1, C[1]);
-  px(x + 1, y + h - 2, w - 2, 1, C[0]);
-  px(x + 1, y, 1, 1, C[2]);
+// a bead of the trail: a round of n pixels with a dark rim, light from the upper left; drawn once per colour, size
+// and scale, then stamped
+const BEADS = {};
+function bead(x, y, C, n) {
+  const key = C[1] + n + "/" + M.k;
+  let b = BEADS[key];
+  if (!b) {
+    b = BEADS[key] = document.createElement("canvas");
+    b.width = b.height = n * M.k;
+    const q = b.getContext("2d"),
+      r = n / 2,
+      inside = (x, y) => x >= 0 && y >= 0 && x < n && y < n && Math.hypot(x + 0.5 - r, y + 0.5 - r) <= r;
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        if (!inside(x, y)) continue;
+        const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1),
+          d = x + 0.5 - r + (y + 0.5 - r);
+        q.fillStyle = rim ? INK : d < -r * 0.55 ? C[2] : d > r * 0.45 ? C[0] : C[1];
+        q.fillRect(x * M.k, y * M.k, M.k, M.k);
+      }
+  }
+  g.drawImage(
+    b,
+    Math.round((Math.round(x) - Math.floor(n / 2) - M.vx) * M.k),
+    Math.round((Math.round(y) - Math.floor(n / 2) - M.vy) * M.k)
+  );
 }
 // a four-point star of the rewards' gold
 function spark(x, y, s) {
@@ -330,17 +404,20 @@ function draw(t) {
     if (f === 0) spark(x, y, 1);
     else if (f === 1 || f === 7) px(x, y, 1, 1, "#fffaf0");
   }
-  // the trail: gold where climbed (or filling now), cream ahead to the next stop, dimmer beyond
+  // the trail: gold beads where climbed (or lighting up now), grey to the next stop with a shine passing along it,
+  // darker beyond; a bead just lit swells for a moment
   const { pts, at } = M.trail,
-    gold = M.fill ? (M.fill.i ?? M.fill.a) : M.done ? at[M.done - 1] : -1,
+    gold = M.fill ? M.fill.cur : M.done ? at[M.done - 1] : -1,
+    lit = M.lit ? M.lit.cur : -1,
     toNext = M.next >= 0 ? at[M.next] : -1,
-    glint = toNext > 0 ? Math.floor(t * 10) % (toNext - Math.max(0, gold) + 8) : -1;
+    from = Math.max(0, gold),
+    shine = toNext > 0 && !M.lit ? from + 1 + (Math.floor(t * 6) % (toNext - from + 6)) : -1,
+    now = performance.now();
   pts.forEach((p, i) => {
     if (at.includes(i)) return; // (the stops have their own marks on the card)
-    const ahead = i > gold,
-      C = !ahead ? GOLD : toNext >= 0 && i <= toNext ? CREAM : DIM,
-      lit = ahead && i <= toNext && i - Math.max(0, gold) === glint;
-    pebble(p[0], p[1], lit ? GOLD : C, lit);
+    const C = i <= gold || i <= lit ? GOLD : i === shine ? SHINE : toNext >= 0 && i <= toNext ? GREY : FAR,
+      big = M.pops[i] && now - M.pops[i] < 150;
+    bead(p[0], p[1], C, M.bead + (big ? 2 : 0));
   });
   // sparkles flying out of a stop: four-point stars on a ring that grows and fades by shrinking
   for (const b of M.bursts) {

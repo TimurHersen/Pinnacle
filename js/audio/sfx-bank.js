@@ -74,6 +74,8 @@ export const BANK = {
   toggleon: { bus: "ui", g: 0.8, p: 0, v: 0, cd: 80, max: 1, pri: 2, syn: "pop" },
   toggleoff: { bus: "ui", g: 0.8, p: 0, v: 0, cd: 80, max: 1, pri: 2, syn: "pop" },
   page: { bus: "ui", g: 0.8, p: 0.6, v: 1, cd: 150, max: 1, pri: 2, syn: "pop" },
+  // a bead of the map's trail lighting up, a step higher each (8 pitches, chosen by the caller)
+  dot: { bus: "ui", g: 1.0, p: 0, v: 0, cd: 30, max: 3, pri: 2, syn: "dot" },
   pin: { bus: "ui", g: 0.8, p: 0.4, v: 1, cd: 120, max: 1, pri: 2, syn: "pop" },
   // the environment's spot sounds (ambience.js plays them now and then, on the ambience layer)
   bird: { bus: "amb", g: 1, p: 1.5, v: 4, cd: 5000, max: 1, pri: 1 },
