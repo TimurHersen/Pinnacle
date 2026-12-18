@@ -8,7 +8,7 @@ let failed=0;
 function test(name,fn){try{fn();console.log("ok   "+name);}catch(e){failed++;console.log("FAIL "+name+"\n     "+(e.message||e).split("\n").join("\n     "));}}
 
 // a two-climber team mid-question: a joined first, so a is player 1. The right answer is in slot 0.
-function team({pitch=0,anchor=0,up={},m="snowcap",choice=[null,null],hooks=[]}={}){
+function team({pitch=0,anchor=0,up={},m="iceblade",choice=[null,null],hooks=[]}={}){
   const exp=g.newExp(1);Object.assign(exp,{m,pitch,anchor,up,choice,hooks});
   return g.fixTeam({name:"T",code:"ABC123",members:{a:{name:"Ann",joined:1},b:{name:"Bo",joined:2}},exp,
     round:{id:5,phase:"answer",qid:QUIZ[0].id,leader:"a",order:[0,1,2,3],startedAt:0,dur:45},log:[],stats:{}});}
@@ -69,7 +69,7 @@ test("the summit: scored, counted and kept as the team's best and the mountain's
 
 test("the first maps' climbs are shorter, growing to full length by Frostreach",()=>{
   const n=m=>{const e=Object.assign(g.newExp(1),{m,choice:["A","A"]});return g.total(e);};
-  assert.ok(n("pineknoll")<n("mistgate")&&n("mistgate")<n("redbutte")&&n("redbutte")<n("snowcap"));
+  assert.ok(n("pineknoll")<n("bamboo")&&n("bamboo")<n("redbutte")&&n("redbutte")<n("iceblade"));
   assert.ok(n("pineknoll")>=8&&n("pineknoll")<=11,"Greenvale: "+n("pineknoll"));
   const e=Object.assign(g.newExp(1),{m:"pineknoll",choice:["A","A"]});
   for(let p=0;p<g.total(e);p++)assert.ok(g.tierAt(e,p)>=1);});
@@ -85,7 +85,7 @@ test("loose rock: hooks within two pitches below don't hold; a calm spell gives 
   n=play(team({pitch:4,anchor:0,hooks:[1,3,4]}),WRONG,WRONG);assert.equal(n.exp.pitch,4);
   const R=Math.random;try{
     Math.random=()=>0.01;const u=team({pitch:3});u.round={id:1,phase:"reveal"};const p=g.startPitch(u).round;
-    assert.ok(p.ev);if(p.ev==="storm")assert.ok(p.dur<g.MOUNTAINS.snowcap.secs);if(p.ev==="calm")assert.ok(p.scout);
+    assert.ok(p.ev);if(p.ev==="storm")assert.ok(p.dur<g.MOUNTAINS.iceblade.secs);if(p.ev==="calm")assert.ok(p.scout);
     const v=team({pitch:0});v.round={id:1,phase:"reveal"};Math.random=()=>0.01;assert.equal(g.startPitch(v).round.ev,undefined);
   }finally{Math.random=R;}});
 test("the relaxed timer: half as long again on every question, for the whole team",()=>{
@@ -186,7 +186,7 @@ test("every tier has enough questions for three climbs of any mountain without a
 
 test("the maps: five or six mountains each on one road (Greenvale five), opened stop by stop, and the next map once the summit is climbed",()=>{
   const {MAPS}=g,O=MAPS[0].order,L=O.length,first=MAPS[1].order[0],second=MAPS[1].order[1],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
-  assert.ok(MAPS.length>=3);assert.equal(L,4,"Greenvale: Mossback is its camp, Fernhill taken out");for(const M of MAPS.slice(1)){assert.equal(M.order.length,6);}for(const M of MAPS)assert.equal(new Set(M.order).size,M.order.length);
+  assert.ok(MAPS.length>=3);assert.equal(L,4,"Greenvale: Mossback is its camp, Fernhill taken out");for(const M of MAPS.slice(1))assert.ok(M.order.length>=3);for(const M of MAPS)assert.equal(new Set(M.order).size,M.order.length);
   assert.ok(g.isOpen(t,O[0]));assert.ok(!g.isOpen(t,O[1]));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
   for(let i=0;i<L-1;i++){done(O[i]);assert.ok(g.isOpen(t,O[i+1]),O[i+1]+" opens");if(i<L-2)assert.ok(!g.isOpen(t,O[i+2]),O[i+2]+" stays locked");assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));}
   done(O[L-1]);assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
@@ -208,7 +208,7 @@ test("progress: one place on the road, from the climbs alone; the next stop is t
   // (a map not reached has no next stop, and every stop on it is locked)
   assert.equal(g.progress(team(),1).next,null);for(const k of g.MAPS[1].order)assert.equal(g.stopState(team(),k),"locked");
   // (test.html's switch opens everything, and the next stop is still the one after the team's place)
-  g.setAllOpen(true);try{assert.ok(g.isOpen(team(),g.MAPS[3].order[4]));assert.equal(g.progress(team(),3).next,g.MAPS[3].order[0]);}finally{g.setAllOpen(false);}});
+  g.setAllOpen(true);try{assert.ok(g.isOpen(team(),g.MAPS[3].order[3]));assert.equal(g.progress(team(),3).next,g.MAPS[3].order[0]);}finally{g.setAllOpen(false);}});
 
 test("every road: one leg per stop in the map's order, joined end to end, inside its painting, never crossing itself",()=>{
   for(const [mi,M] of g.MAPS.entries())for(const sh of ["wide","tall"]){const A=M.art[sh];

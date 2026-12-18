@@ -28,21 +28,19 @@ export const SUMMIT_MAPS = {
     view: [56, 30, 256, 400],
     start: [186, 396],
     stops: {
-      mistgate: [172, 348],
       bamboo: [105, 235],
       cranepeak: [200, 214],
       jadefall: [304, 190],
       cloudpillar: [98, 94],
       jadecrown: [204, 33]
     },
-    bends: [null, [146, 310], null, [250, 250], [200, 150], [150, 70]]
+    bends: [[146, 310], null, [250, 250], [200, 150], [150, 70]]
   },
   canyon: {
     view: [64, 16, 256, 400],
     start: [200, 380],
     stops: {
       redbutte: [127, 321],
-      dustarch: [168, 176],
       mesatop: [261, 208],
       sunspire: [229, 70],
       vulturerock: [128, 116],
@@ -54,8 +52,6 @@ export const SUMMIT_MAPS = {
     view: [56, 8, 256, 400],
     start: [150, 376],
     stops: {
-      snowcap: [128, 326],
-      rimehill: [226, 281],
       iceblade: [189, 204],
       glacierdome: [84, 143],
       shardpeak: [303, 128],
@@ -68,7 +64,6 @@ export const SUMMIT_MAPS = {
     start: [160, 420],
     stops: {
       ashcone: [140, 372],
-      cinder: [214, 318],
       smokestack: [302, 241],
       basaltfang: [264, 176],
       obsidian: [92, 178],
@@ -80,9 +75,6 @@ export const SUMMIT_MAPS = {
     view: [56, 20, 256, 400],
     start: [170, 390],
     stops: {
-      starfall: [150, 340],
-      polarhorn: [76, 300],
-      driftpeak: [200, 262],
       nightglass: [315, 189],
       icewarden: [157, 125],
       auroraspire: [192, 23]

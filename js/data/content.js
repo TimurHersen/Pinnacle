@@ -63,9 +63,8 @@ export const MAPS = [
     name: "Jade Peaks",
     label: "Easy",
     blurb: "Misty limestone pillars, waterfalls and terraces.",
-    order: ["mistgate", "bamboo", "cranepeak", "jadefall", "cloudpillar", "jadecrown"],
+    order: ["bamboo", "cranepeak", "jadefall", "cloudpillar", "jadecrown"],
     names: {
-      mistgate: "Mistgate",
       bamboo: "Bamboo Spire",
       cranepeak: "Crane Peak",
       cloudpillar: "Cloud Pillar",
@@ -73,7 +72,6 @@ export const MAPS = [
       jadecrown: "Jade Crown"
     },
     desc: {
-      mistgate: "A green pillar rising out of the morning mist.",
       bamboo: "A tall spire with bamboo clinging to its ledges.",
       cranepeak: "A rounded peak where the cranes nest.",
       cloudpillar: "A pillar so tall its top is often in cloud.",
@@ -99,10 +97,9 @@ export const MAPS = [
     name: "Sunstone Canyons",
     label: "Medium",
     blurb: "Red rock towers, arches and a river deep below.",
-    order: ["redbutte", "dustarch", "mesatop", "sunspire", "vulturerock", "sunstone"],
+    order: ["redbutte", "mesatop", "sunspire", "vulturerock", "sunstone"],
     names: {
       redbutte: "Red Butte",
-      dustarch: "Dust Arch",
       mesatop: "Mesa Top",
       sunspire: "Sun Spire",
       vulturerock: "Vulture Rock",
@@ -110,7 +107,6 @@ export const MAPS = [
     },
     desc: {
       redbutte: "A flat-topped butte at the canyon's mouth.",
-      dustarch: "A tower beside a great stone arch.",
       mesatop: "A wide mesa above the river.",
       sunspire: "A slender spire that glows at sunset.",
       vulturerock: "A crooked tower where the vultures circle.",
@@ -135,18 +131,14 @@ export const MAPS = [
     name: "Frostreach",
     label: "Medium",
     blurb: "Snowfields, frozen lakes and glaciers: less time, harder questions.",
-    order: ["snowcap", "rimehill", "iceblade", "glacierdome", "shardpeak", "frostfang"],
+    order: ["iceblade", "glacierdome", "shardpeak", "frostfang"],
     names: {
-      snowcap: "Snowcap",
-      rimehill: "Rimehill",
       iceblade: "Iceblade",
       glacierdome: "Glacier Dome",
       shardpeak: "Shardpeak",
       frostfang: "Frostfang"
     },
     desc: {
-      snowcap: "A broad snowy dome above the forest.",
-      rimehill: "A small, frosted peak at the edge of the range.",
       iceblade: "A sharp ice-clad blade above the lake.",
       glacierdome: "A glacier-wrapped summit; the snow comes down low.",
       shardpeak: "A shattered ridge of ice and rock.",
@@ -171,10 +163,9 @@ export const MAPS = [
     name: "Emberlands",
     label: "Hard",
     blurb: "Volcanoes, ash and lava: the hardest questions and only two hooks.",
-    order: ["ashcone", "cinder", "smokestack", "basaltfang", "obsidian", "emberheart"],
+    order: ["ashcone", "smokestack", "basaltfang", "obsidian", "emberheart"],
     names: {
       ashcone: "Ashcone",
-      cinder: "Cinder Cone",
       smokestack: "Smokestack",
       basaltfang: "Basalt Fang",
       obsidian: "Obsidian Spire",
@@ -182,7 +173,6 @@ export const MAPS = [
     },
     desc: {
       ashcone: "A small, quiet cone on the ash plain.",
-      cinder: "A black cinder cone between the hot springs.",
       smokestack: "A smoking cone that never quite sleeps.",
       basaltfang: "A jagged tooth of basalt, cracked with glowing seams.",
       obsidian: "A needle of black glass, the steepest of them all.",
@@ -207,19 +197,13 @@ export const MAPS = [
     name: "Aurora Reach",
     label: "Expert",
     blurb: "Polar night, ice and the northern lights. The last map.",
-    order: ["starfall", "polarhorn", "driftpeak", "nightglass", "icewarden", "auroraspire"],
+    order: ["nightglass", "icewarden", "auroraspire"],
     names: {
-      starfall: "Starfall",
-      polarhorn: "Polar Horn",
-      driftpeak: "Drift Peak",
       nightglass: "Nightglass",
       icewarden: "Ice Warden",
       auroraspire: "Aurora Spire"
     },
     desc: {
-      starfall: "A snowy peak under the first stars.",
-      polarhorn: "A curved horn of ice.",
-      driftpeak: "A peak buried in wind-blown drifts.",
       nightglass: "A peak of clear blue ice that holds the aurora's light.",
       icewarden: "A great ice wall that guards the fjord.",
       auroraspire: "The colossal ice spire under the aurora. The last summit of all."

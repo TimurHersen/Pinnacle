@@ -94,6 +94,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Stops that aren't mountains taken out
+The owner: Mistgate, Dust Arch, Rimehill, Snowcap, Cinder Cone, Polar Horn, Drift Peak and Starfall are no mountains.
+They are gone from MAPS (content.js), their summit points, road pins and road knots (each leg carried on into the next
+stop's, js/data/road-paths.js retraced for the tests); the paintings are unchanged (the owner: only the cards). Maps
+now have 4, 5, 5, 4, 5 and 3 stops; old climbs of those stops no longer count. The camera re-frames each map itself.
+
 ### 2026-12-18: The map's camera frames every card above its summit
 The owner: always above the summit, centred, and move the camera so the mountain shows. js/ui/summit-map-fit.js
 (new; `framing` moved out of summit-map-draw.js) measures the cards and the plates round the edges, then picks the
