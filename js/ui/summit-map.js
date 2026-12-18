@@ -317,7 +317,7 @@ export const SMAP = {
         // (a stop further on shakes its padlock; its card still says what opens it)
         b.classList.add(lk ? "no" : "pop");
         // the next stop: the grey beads from the team's place light up to it one by one, ticking, then its card
-        if (b.classList.contains("nx") && S.mapPop !== k) return SMD.light(i, () => SMAP.open?.(k));
+        if (SMD.trail && b.classList.contains("nx") && S.mapPop !== k) return SMD.light(i, () => SMAP.open?.(k));
         if (!lk) SMD.burst(i);
         sfx(lk ? "lock" : "pin");
         setTimeout(() => SMAP.open?.(k), RM.matches ? 0 : 140);

@@ -14,6 +14,9 @@ import { sfx } from "../audio/sfx.js";
 // size (the owner, 2026-12-18: "bigger, fewer, and uniform in size")
 const beadCss = F => Math.min(21, Math.max(17, (F.W / F.dpr) * 0.04)),
   CLEAR = 22;
+// the beaded trail between the cards is off for now (the owner, 2026-12-18: "let's just keep the cards ... it is more
+// simple for us to design the maps this way"); true brings back the beads, their light-up run and its ticks
+const TRAIL = false;
 const STEP = 1 / 11; // seconds a bead takes to light up, in a run of them (with a tick each)
 // a bead's colours: its shade, body and light
 const GOLD = ["#b5741c", "#ffcf33", "#fff6c8"],
@@ -196,7 +199,12 @@ export const SMD = {
     if (!trail) return null;
     if (SMD.want >= 0) M.lit = { stop: SMD.want, cur: trail.at[SMD.want], to: trail.at[SMD.want], done: true };
     // (a stretch climbed since the team last looked: it lights bead by bead, a moment after the card has come in)
-    if (o.fillFrom != null && o.fillFrom < o.done && !RM.matches) {
+    if (o.fillFrom != null && o.fillFrom < o.done && !RM.matches && !TRAIL) {
+      // (no trail: the stop reached just bursts, a moment after the card has come in)
+      const stop = o.done - 1,
+        me = M;
+      setTimeout(() => M === me && (SMD.burst(stop, true), o.onFill?.(stop)), 700);
+    } else if (o.fillFrom != null && o.fillFrom < o.done && !RM.matches) {
       const a = o.fillFrom ? trail.at[o.fillFrom - 1] : 0,
         b = trail.at[o.done - 1];
       M.fill = { cur: a, to: b, t: -0.7, from: o.fillFrom - 1, stop: o.done - 1, cb: o.onFill };
@@ -246,7 +254,7 @@ export const SMD = {
   },
   // the trail from the team's place to stop i lights up bead by bead (the next stop tapped), then cb
   light(i, cb) {
-    if (!M) return cb?.();
+    if (!M || !TRAIL) return cb?.();
     const to = M.trail.at[i],
       gold = M.done ? M.trail.at[M.done - 1] : 0;
     if (M.lit?.stop === i) return M.lit.done ? cb?.() : undefined; // (already lit, or lighting now)
@@ -280,6 +288,7 @@ export const SMD = {
     const p = M.trail.pts[M.trail.at[i]];
     M.bursts.push({ x: p[0], y: p[1], t: 0, n: big ? 10 : 6, r: big ? 26 : 16 });
   },
+  trail: TRAIL,
   get on() {
     return M;
   }
@@ -450,12 +459,13 @@ function draw(t) {
     from = Math.max(0, gold),
     shine = toNext > 0 && !M.lit ? from + 1 + (Math.floor(t * 6) % (toNext - from + 6)) : -1,
     now = performance.now();
-  pts.forEach((p, i) => {
-    if (at.includes(i) || hidden(i)) return; // (the stops have their own marks and plaques on the card)
-    const C = i <= gold || i <= lit ? GOLD : i === shine ? SHINE : toNext >= 0 && i <= toNext ? GREY : FAR,
-      big = M.pops[i] && now - M.pops[i] < 150;
-    bead(p[0], p[1], big ? FLASH : C, M.bead);
-  });
+  if (TRAIL)
+    pts.forEach((p, i) => {
+      if (at.includes(i) || hidden(i)) return; // (the stops have their own marks and plaques on the card)
+      const C = i <= gold || i <= lit ? GOLD : i === shine ? SHINE : toNext >= 0 && i <= toNext ? GREY : FAR,
+        big = M.pops[i] && now - M.pops[i] < 150;
+      bead(p[0], p[1], big ? FLASH : C, M.bead);
+    });
   // sparkles flying out of a stop: four-point stars on a ring that grows and fades by shrinking
   for (const b of M.bursts) {
     const e = 1 - Math.pow(1 - b.t / 0.7, 3);

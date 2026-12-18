@@ -43,9 +43,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   team can climb its next stop and any stop behind it; further stops and later maps are locked. test.html's "Open
   every map" switch opens everything for testing (`setAllOpen` in `js/rules/progress.js`).
 
-- **Map trails lead into the cards (owner, 2026-12-18)**: on every map, now and future, the dotted/beaded trail runs up
-  to each stop's card and on from it to the next, entering every card at the same place (its middle); nothing stands
-  beside a card. Details in the pinnacle-map-roads skill.
+- **Map stops are cards only, no trail for now (owner, 2026-12-18)**: "let's just keep the cards ... it is more simple
+  for us to design the maps this way." Each card sits centred on its mountain top, nothing beside it. If a trail comes
+  back (`TRAIL` in js/ui/summit-map-draw.js), it must run up to each card and on to the next, entering every card at the
+  same place (its middle). Details in the pinnacle-map-roads skill.
 
 - **The rugged wall stays** (owner, 2026-12-14: "I like the new wall"). js/scene/rugged-wall.js is on by default; the
   classic wall remains as a fallback with ?wall=classic.
@@ -92,6 +93,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   pose change. These are measurement artefacts, not glitches.
 
 ## Log
+
+### 2026-12-18: The map's trail beads are off; cards only
+The owner likes the map with just the cards and finds it simpler to design maps that way. `TRAIL = false` in
+js/ui/summit-map-draw.js stops drawing the beads and their light-up run; tapping the next stop opens its card at once
+again, and a stop reached since the last look just bursts. The bead code and the "dot" tick stay for if it comes back.
 
 ### 2026-12-18: The trail runs from card to card
 The owner: more circles, and they must lead up to each card at the same place, then on to the next; a rule for every
