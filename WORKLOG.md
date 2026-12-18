@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Every map stop card is a name and three stars
+The owner: every card over a mountain like the climbed ones, grey stars when not played, a little greyed when it
+can't be played yet. The flag, padlock and "Next stop" label are gone from the cards (js/ui/summit-map.js); the next
+stop still glows gold, and a locked card is greyed lightly (css/summit-map-stops.css).
+
 ### 2026-12-18: Map stop cards back to the earlier plaque
 The owner wants the cards over the mountains as they were before the torn paper (light bevelled plaque, grey when
 locked), on every map. `.smplate` uses paper.png again; the star counter, gear, Back and name plate keep paper-small.

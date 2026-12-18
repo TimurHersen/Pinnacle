@@ -85,20 +85,16 @@ export function smapStops(t, mi) {
         cls = { done: "dn", next: "nx", open: "op", locked: "lk" }[s],
         sel = votes[S.uid]?.mtn === k || S.mapPop === k,
         picked = ids.filter(id => votes[id]?.mtn === k).length,
-        mark = s === "next" ? ICON.flag : s === "locked" ? ICON.lock || "" : "",
-        sub =
-          s === "next"
-            ? `<small>${m.final ? tt("Summit") : tt("Next stop")}</small>`
-            : s === "locked"
-              ? ""
-              : paperStars(starsOf(t, k)),
+        // (every card the same: its name and three stars, grey until won; the next stop glows, one further on is
+        // greyed a little)
+        sub = paperStars(starsOf(t, k)),
         aria =
           m.name +
           ", " +
           { done: tt("climbed"), next: tt("next stop"), open: tt("behind you"), locked: tt("further along the road") }[
             s
           ];
-      return `<button class="smstop ${cls} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smplate"><b lang="en">${mark ? `<span class="smico" aria-hidden="true">${mark}</span>` : ""}${esc(m.name)}</b>${sub}</span></button>`;
+      return `<button class="smstop ${cls} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smplate"><b lang="en">${esc(m.name)}</b>${sub}</span></button>`;
     })
     .join("");
   const faces = ids

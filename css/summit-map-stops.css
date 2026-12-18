@@ -12,17 +12,6 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-/* (the next stop's flag and a padlock further on: small, inside the card before the name, so nothing stands beside a
-   card and the trail always runs into its middle) */
-.smico {
-  display: inline-block;
-  margin-right: 5px;
-  vertical-align: -2px;
-}
-.smico .px {
-  width: 16px;
-  height: 16px;
-}
 .smplate {
   position: absolute;
   display: flex;
@@ -43,14 +32,6 @@
     800 17px/1.05 "Pinnacle Round",
     var(--wk-font);
 }
-.smplate small {
-  font:
-    800 10px/1 "Pinnacle Round",
-    var(--wk-font);
-  color: #b3261e;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
 .smplate .srow {
   display: flex;
   gap: 3px;
@@ -66,15 +47,12 @@
 .smst.off {
   background-image: url("../assets/ui/ref/star-off.png");
 }
-/* (the next stop: the loudest thing on the card, glowing, its plaque a little larger) */
+/* (the next stop: the loudest thing on the card, glowing) */
 .smstop.nx {
   z-index: 3;
 }
 .smstop.nx .smplate {
   animation: smglow 1s steps(4) infinite;
-}
-.smstop.nx .smplate b {
-  font-size: 16px;
 }
 @keyframes smglow {
   0%,
@@ -85,13 +63,12 @@
     filter: drop-shadow(0 0 7px #ffcf33) drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   }
 }
-/* (further on: a padlock, the plaque greyed) */
+/* (further on, not yet open: the same card, greyed a little) */
 .smstop.lk .smplate {
-  filter: grayscale(0.6) brightness(0.8) drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  filter: grayscale(0.55) brightness(0.86) drop-shadow(0 3px 1px rgba(20, 10, 4, 0.35));
 }
 .smstop.lk .smplate b {
-  font-size: 14px;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 /* (picked: a gold ring round the mark, the plaque in gold) */
 .smstop.sel .smplate {
