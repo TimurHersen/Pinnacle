@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T08: leaderboard rows (js/net/leaderboards.js, css/leaderboard-rows.css): faces, name, clock
+  time, stars or right answers; own team gold and pinned; "Climb it first" on an empty daily. Entries now carry "c"
+  (the climbers); **the owner must publish database.rules.json** for it to be stored (until then the write retries
+  without it).
 - 2026-12-18 · Redesign T07: settingsHtml(help) draws four groups (Game, Sound, Display, Help) under small ruled
   headings; the title passes How to play / Get the app into Help. "Sound" row renamed "Sound effects".
 - 2026-12-18 · Redesign T06: New expedition in one step. Name asked only when unknown, team name prefilled from

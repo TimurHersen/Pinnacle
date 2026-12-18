@@ -180,6 +180,9 @@
           "q": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
           },
+          "c": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}(,[a-z]{2,12})?$/)"
+          },
           "$other": {
             ".validate": false
           }
@@ -213,6 +216,9 @@
             "q": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
             },
+            "c": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}(,[a-z]{2,12})?$/)"
+            },
             "$other": {
               ".validate": false
             }
@@ -244,6 +250,9 @@
           },
           "q": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
+          },
+          "c": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}(,[a-z]{2,12})?$/)"
           },
           "$other": {
             ".validate": false

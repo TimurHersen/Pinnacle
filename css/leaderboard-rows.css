@@ -1,0 +1,92 @@
+/* Leaderboard rows (js/net/leaderboards.js, redesign T08), on the title's Leaderboards sheet, the daily climb card and
+   the daily summit: each row a cream plaque with the place, both climbers' faces, the team's name, its time and its
+   stars (or, on the daily climb, how many it got right). The player's own team is gold; one below the top rows is
+   pinned under them after a dotted rule. Loaded after the older .lbl styles. */
+.lbl.lbr {
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+.lbl.lbr li {
+  grid-template-columns: 22px auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px 7px !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wki-plaque) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  color: #3a2216 !important;
+}
+.lbl.lbr li i {
+  font: 600 var(--fs-m, 16px) / 1 var(--pn-name, sans-serif) !important;
+  color: #7a4a26 !important;
+  text-align: center;
+}
+/* (gold, silver and bronze for the first three places) */
+.lbl.lbr li:nth-child(1) i {
+  color: #c98a12 !important;
+}
+.lbl.lbr li:nth-child(2) i {
+  color: #8a8f99 !important;
+}
+.lbl.lbr li:nth-child(3) i {
+  color: #a5622c !important;
+}
+.lbl.lbr .lbf {
+  display: flex;
+}
+.lbl.lbr .lbf img {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: #e9c98f;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
+  image-rendering: pixelated;
+}
+.lbl.lbr .lbf img + img {
+  margin-left: -8px;
+}
+.lbl.lbr li b {
+  font: 600 var(--fs-m, 16px) / 1.1 var(--pn-name, sans-serif) !important;
+  color: #3a2216 !important;
+}
+.lbl.lbr li span {
+  font: 600 var(--fs-m, 16px) / 1 var(--pn-name, sans-serif) !important;
+  font-variant-numeric: tabular-nums;
+  color: #3a2216 !important;
+}
+.lbl.lbr li em {
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display, sans-serif);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #7a4a26;
+  white-space: nowrap;
+}
+.lbl.lbr li em.lbst {
+  font-size: var(--fs-s, 14px);
+  letter-spacing: -0.05em;
+  color: #e0a21a;
+  text-shadow: 0 1px 0 #7a4a26;
+}
+.lbl.lbr li.me {
+  border-image: var(--wki-gold) !important;
+}
+.lbl.lbr li.pin {
+  margin-top: 10px;
+  position: relative;
+}
+.lbl.lbr li.pin::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -10px;
+  border-top: 2px dotted #c79a62;
+}
+#lbStart {
+  width: 100%;
+  margin-top: 4px;
+}

@@ -1,6 +1,6 @@
 import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
-import { esc } from "../core/base.js";
+import { S, esc } from "../core/base.js";
 import { dayOf } from "../rules/questions.js";
 import { lbFill, weekOf } from "../net/leaderboards.js";
 import { sfx } from "../audio/sfx.js";
@@ -47,7 +47,17 @@ export function lbCardOpen(card) {
   pick.hidden = LB.tab === "day";
   if (LB.tab === "day") {
     note.textContent = tt("The fastest rope teams on today's daily climb.");
-    lbFill(box, `lbd/${dayOf()}`, tt("No one has climbed it yet today. Be the first."));
+    // (an empty daily board leads to the climb: the expedition to continue, or a new one; the daily climb is chosen
+    // on the map)
+    lbFill(box, `lbd/${dayOf()}`, tt("No one has climbed today's daily yet."), {
+      daily: true,
+      emptyHtml: `<button class="btn rope" id="lbStart" type="button">${tt("Climb it first")}</button>`
+    });
+    box.onclick = e => {
+      if (!e.target.closest("#lbStart")) return;
+      sfx("confirm");
+      S.openSec && S.openSec(document.getElementById("secCont") ? "secCont" : "secNew");
+    };
   } else {
     note.textContent = tt("Fastest three-star ascents (no falls, no hooks), by rope team.");
     lbFill(

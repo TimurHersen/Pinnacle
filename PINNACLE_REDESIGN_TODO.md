@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 7 | 19 |
+| 26 | 0 | 0 | 0 | 0 | 8 | 18 |
 
-Now reviewing: **T08**.
+Now reviewing: **T09**.
 
 ## What works and stays
 
@@ -108,7 +108,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Leaderboards
 
-- [ ] **T08 · Leaderboard rows worth looking at.**
+- [✓] **T08 · Leaderboard rows worth looking at.**
   Now: tabs and one sentence when empty; plain rows when filled.
   Change: rows with both climbers' faces, team name, time and stars, your team highlighted and pinned at the bottom
   if off the list; empty: "No one has climbed today's daily yet" with a button to start it.
@@ -254,6 +254,12 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T08 approved and built** ("Yessss"): leaderboard rows as cream plaques with place (gold, silver,
+  bronze), both climbers' faces, team name, time as a clock, ★★★ or right answers on the daily; your team gold,
+  pinned under the list when off it; an empty daily board has a green "Climb it first". The faces need the
+  database rules in database.rules.json (new optional "c" on lb, lbw, lbd entries) published by the owner; until
+  then entries are written without faces and rows show Onyx and Ember.
 
 - 2026-12-18 · **T07 approved and built** ("Yes"): settings in four groups (Game, Sound, Display, Help) with small
   ruled headings, on the title's sheet and in the team menu; How to play and Get the app moved into Help, the Profile

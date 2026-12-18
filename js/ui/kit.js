@@ -153,7 +153,9 @@ export function wireToolPop(el, k) {
     campVote("mtn", "@daily");
   });
   if (k === "@daily")
-    lbFill(el.querySelector("#lbDaily"), `lbd/${dayOf()}`, tt("No one has climbed it yet today. Be the first."));
+    lbFill(el.querySelector("#lbDaily"), `lbd/${dayOf()}`, tt("No one has climbed it yet today. Be the first."), {
+      daily: true
+    });
   el.querySelectorAll(".kitsw").forEach(b => (b.onclick = () => setLook(b.dataset.part, b.dataset.id)));
   el.querySelector("#charmTgl")?.addEventListener("change", e => setLook("charm", e.target.checked));
 }

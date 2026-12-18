@@ -64,7 +64,7 @@ export function wirePanel(t) {
   });
   P.querySelector("#padDaily")?.addEventListener("click", () => chooseDaily());
   if (t.round.phase === "summit" && t.exp.daily && typeof lbFill === "function")
-    lbFill(P.querySelector("#lbDailyTop"), `lbd/${t.exp.daily}`, tt("You're the first today."));
+    lbFill(P.querySelector("#lbDailyTop"), `lbd/${t.exp.daily}`, tt("You're the first today."), { daily: true });
   P.querySelector("#campBtn")?.addEventListener("click", () => {
     const v = (t.round.votes || {})[S.uid];
     if (v?.bonus) campPick(v.bonus);
