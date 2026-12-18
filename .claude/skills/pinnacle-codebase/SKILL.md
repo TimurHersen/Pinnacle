@@ -99,7 +99,7 @@ bar), `panels` (play column, HUD, panels, buttons, timer), `reveal-camp` (reveal
 select), `profile`, `title-look`, `sheets`, `postcard`, `postcard-map`, `postcard-phone`, `altimeter`, `motion`,
 `motion-quiz` (question, toasts, reduced motion), `bigscreen`, `reward`, `wardrobe` (the cabin, sign, climbers),
 `wardrobe-grid` (the board, shelf marks, tiles), `wardrobe-card` (the piece's card, buttons), `wardrobe-layout` (wide and
-tall), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`,
+tall), `wardrobe-merge`, `additions`, `feedback`, `map-stops`, `summit-card`, `menu-plank` (`.mplank`, the reusable wooden menu plank; `title-plank` puts it on the title),
 `controls` (the shared `.xbtn` close button, `.seg` tabs and the map's tool strip), `wood-ui` and `kit3` (the UI kit; kit3 names each material's pixel nine-slice from assets/ui/kit3, drawn by art/tools/uikit3.py, as `--wki-*`, and the type; `kit3-title`, `kit3-screens` (summit card, wardrobe), `kit3-map`, `kit3-climb` its screens: wooden
 windows, cream plaques, red/green buttons, slots, tabs, tracks, ribbons as nine-slice border images from
 assets/ui/kit, drawn by art/tools/uikit.py, now mostly smooth materials as `--wkb-<name>` background and `--wks-<name>` box-shadow tokens, with `--wk-deco` (vine and flowers) over the windows; the font is Nunito, `--wk-font`), `wood-ui-screens` (title sign and menu,

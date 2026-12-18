@@ -112,7 +112,7 @@ function titleScale() {
 addEventListener("resize", () => titleScale());
 
 // the menu's icons (assets/ui/title), by item
-const ICONS = { secNew: "mtn-blue", secCont: "play", secWard: "hanger", secSet: "gear" };
+const ICONS = { secNew: "mtn-blue", secCont: "play", secWard: "menu-hanger", secSet: "menu-gear" };
 const icon = n => `<img class="picon" src="${asset("assets/ui/title/" + n + ".png")}" alt="" aria-hidden="true">`;
 
 // the title screen; items are [{id,label,sub}], corner is {id,label} for the bottom left button, who is {name} for the
@@ -138,7 +138,7 @@ export async function showHome(items, onPick, corner, who = {}) {
   const plate = who.name
     ? `<small>${tt("Welcome back,")}</small><b>${esc(who.name)}</b>`
     : `<small>${tt("Welcome!")}</small><b>${tt("Sign in")}</b>`;
-  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav><button class="ttop tacct" type="button" data-id="secAcct" aria-label="${tt("Account")}">${icon("person")}<span>${plate}</span>${icon("caret")}</button><div class="ttop tright"><button class="tsq" type="button" data-id="secLb" aria-label="${tt("Leaderboards")}">${icon("trophy")}</button><button class="tsq" type="button" data-id="secSet" aria-label="${tt("Settings")}">${icon("gear")}</button></div>${corner ? `<button class="tcorner tplayers" type="button" data-id="${corner.id}">${icon("players-dark")}<span>${corner.label}</span>${icon("arrow")}</button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
+  home.innerHTML = `<div class="tlogo"><img src="${asset("assets/ui/title/logo.png")}" alt="Pinnacle"></div><nav class="pmenu" aria-label="${tt("Main menu")}"></nav><button class="ttop tacct mplank" type="button" data-id="secAcct" aria-label="${tt("Account")}">${icon("person")}<span>${plate}</span>${icon("caret")}</button><div class="ttop tright"><button class="tsq mplank" type="button" data-id="secLb" aria-label="${tt("Leaderboards")}">${icon("trophy")}</button><button class="tsq mplank" type="button" data-id="secSet" aria-label="${tt("Settings")}">${icon("menu-gear")}</button></div>${corner ? `<button class="tcorner tplayers mplank" type="button" data-id="${corner.id}">${icon("players-dark")}<span>${corner.label}</span>${icon("arrow")}</button>` : ""}<div class="tcorner tver"><span>${ver}</span><button class="tfull" type="button" aria-label="${tt("Fullscreen")}">${icon("full")}</button></div>`;
   const nav = home.querySelector(".pmenu");
   const pick = (b, id) => {
     sfx("nav");
@@ -147,7 +147,7 @@ export async function showHome(items, onPick, corner, who = {}) {
   };
   for (const it of items) {
     const b = document.createElement("button");
-    b.className = "pbtn";
+    b.className = "pbtn mplank";
     b.dataset.id = it.id;
     b.setAttribute("aria-label", it.sub ? it.label + ". " + it.sub : it.label);
     // (the reference's buttons carry one word each: a line such as where Continue goes is told on hover and to readers)

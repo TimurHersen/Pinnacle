@@ -94,6 +94,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · The menu plank, its own component (owner: "not quite as the paper you designed before ... design it on
+  its own to be reused as menu items"). `.mplank` (css/menu-plank.css, assets/ui/title/plank.png by art/tools/plank.py):
+  straight long edges with a chip or two, ends cut in steps, dark outline, an orange groove round the face, a brown lip
+  along the foot, burnt stains only at the ends; a nine-slice whose middle stretches to any size with square pixels.
+  The title's buttons and corner plates use it; new menu icons (gear with a round hole, thin hanger, snowy mountains).
+
 - 2026-12-18 · The main menu after the owner's reference ("the buttons exactly like this"). Every menu button is the
   same worn tan plank (art/tools/plank.py draws each plank whole at its shown size, so nothing repeats or stretches)
   with dark condensed capitals and its icon (blue snowy mountains for New expedition, no more red). The account sits

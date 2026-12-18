@@ -1,13 +1,15 @@
-"""The title's wooden planks (the owner's main-menu reference, 2026-12-18: "I want the buttons to look exactly like
-this"): a warm tan plank with rough edges, a near-black outline, a dark brown rim inside it (thicker along the foot), a
-light line under the top edge, a burnt orange band, a lighter middle, worn patches, grain and a few cracks. Each plank
-is drawn whole at the size it is shown (whole screen pixels per art pixel), so nothing repeats or stretches.
-Colours are sampled from the reference. Light from the top, hard edges, no half-transparent pixels.
+"""The menu plank (the owner's main-menu reference, 2026-12-18: "design it on its own to be reused as menu items"):
+a light tan plank with straight long edges and a chip or two, its ends cut in steps at the corners, a near-black
+outline, a thin orange groove all round the face a pixel inside the edge, a light line under the top, a brown lip and
+black line along the foot, and burnt stains only in the corners. Colours are sampled from the reference.
+
+It is a nine-slice (css/menu-plank.css, class .mplank): the ends (9 columns) and the top and foot (7 and 8 rows) are
+drawn once, and every row and column between them is alike, so css stretches the plank to any width and height
+(at least 18 x 15 of its pixels) and its pixels stay square.
 
     python3 -I art/tools/plank.py [--sheet out.png]
-      -> assets/ui/title/plank-btn*.png (the menu's four buttons, 122 x 24), plank-acct.png (the account plate),
-         plank-sq*.png (the trophy and gear squares), plank-pl.png (2 Players)
-         assets/ui/title/mtn-blue.png, trophy.png, person.png, players-dark.png, caret.png, arrow.png (its icons)
+      -> assets/ui/title/plank.png (30 x 24)
+         assets/ui/title/mtn-blue.png, menu-gear.png, menu-hanger.png, trophy.png, person.png, players-dark.png, caret.png, arrow.png (the title's icons)
 """
 
 import random
@@ -19,154 +21,92 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 CLEAR = (0, 0, 0, 0)
 
-INK = (30, 16, 18)
-RIM = (106, 60, 42)  # the dark brown just inside the outline
-RIM_TOP = (78, 52, 46)
-HI = (250, 216, 153)  # the light line under the top edge
-BURNT = (220, 150, 86)
-EDGE = (246, 184, 112)
-FILL = (252, 196, 124)
-MID = (253, 204, 138)
-FOOT = [(244, 176, 104), (226, 156, 88), (214, 144, 80)]  # the plank's lower edge, top to bottom
+# (colours sampled from the owner's reference buttons, edge inwards)
+INK = (28, 14, 17)
+BROWN = (142, 84, 52)  # the plank's thickness: its ends and its foot
+LIGHT_TOP = (250, 193, 121)
+LIGHT_BOT = (249, 200, 135)
+GROOVE = (227, 160, 93)  # the thin line all round the face, a pixel inside the edge
+WARM = (251, 195, 124)  # the face near its edges
+FACE = (253, 206, 143)  # the face's light middle
+STAIN = (243, 178, 108)
+STAIN2 = (230, 162, 96)
+
+# (the plank is a nine-slice: ends of CAP columns, top and foot of TOP / BOT rows; the middle rows and columns are
+# all alike, so css can stretch them to any size and the pixels stay square)
+CAP, TOP, BOT = 9, 7, 8
+W, H = 30, 24
+# (how far in each end stands, row by row: the ends are cut in steps at their corners and chipped halfway down, as
+# the reference's)
+LEFT = [5, 4, 4, 2, 1] + [0] * 6 + [1, 1] + [0] * 7 + [1, 2, 4, 4]
+RIGHT = [4, 4, 3, 2, 1] + [0] * 7 + [1] + [0] * 7 + [2, 2, 3, 5]
+# (a small chip in the top edge in the right end and in the foot in the left end: (column, depth))
+NICK_TOP = {W - 7: 1, W - 6: 1}
+NICK_BOT = {6: 1}
 
 
-def profile(n, seed, bumps=0.28, nicks=True):
-    """How far in an edge is at each step (0 or 1, now and then a 2-deep nick)."""
-    r = random.Random(seed)
-    e, run, v = [0] * n, 0, 0
-    for i in range(n):
-        if run <= 0:
-            v = 1 if r.random() < bumps else 0
-            run = r.randint(3, 7) if v else r.randint(5, 12)
-        e[i] = v
-        run -= 1
-    if nicks:
-        i = r.randint(14, 22)
-        while i < n - 14:
-            e[i] = e[i + 1] = 2
-            i += r.randint(26, 40)
-    return e
-
-
-def blotches(W, H, seed, cell=6):
-    """A soft value-noise field (0..1) for the worn, mottled wood."""
-    r = random.Random(seed)
-    gw, gh = W // cell + 2, H // cell + 2
-    g = [[r.random() for _ in range(gw)] for _ in range(gh)]
-    out = [[0.0] * W for _ in range(H)]
+def menu_plank(seed=3):
+    inside = [[False] * W for _ in range(H)]
     for y in range(H):
         for x in range(W):
-            fx, fy = x / cell, y / cell
-            ix, iy = int(fx), int(fy)
-            tx, ty = fx - ix, fy - iy
-            a = g[iy][ix] * (1 - tx) + g[iy][ix + 1] * tx
-            b = g[iy + 1][ix] * (1 - tx) + g[iy + 1][ix + 1] * tx
-            out[y][x] = a * (1 - ty) + b * ty
-    return out
+            if x < LEFT[y] or x > W - 1 - RIGHT[y]:
+                continue
+            if y < NICK_TOP.get(x, 0) or y > H - 1 - NICK_BOT.get(x, 0):
+                continue
+            inside[y][x] = True
+    ins = lambda x, y: 0 <= x < W and 0 <= y < H and inside[y][x]
 
+    def run(x, y, dx, dy):
+        n = 0
+        while ins(x + dx * (n + 1), y + dy * (n + 1)):
+            n += 1
+        return n
 
-# (one step darker for each band: worn patches and grain are drawn a step down, never in a new colour)
-DARKER = {MID: FILL, FILL: EDGE, EDGE: BURNT, HI: EDGE, BURNT: FOOT[2]}
-
-
-def plank(W, H, seed=5):
-    """A whole plank W x H (drawn at its size, so nothing repeats or stretches): rough edges, worn patches, grain."""
-    r = random.Random(seed * 31 + W)
-    te = profile(W, seed)
-    be = profile(W, seed + 1)
-    le = profile(H, seed + 2, 0.5, False)
-    re = profile(H, seed + 3, 0.5, False)
-    # (the corners: the plank's end boards stand a pixel proud, with a notch where they meet the long side)
-    for i in range(8):
-        for e in (te, be):
-            e[i] = e[W - 1 - i] = 0
-    for i in range(4):
-        for e in (le, re):
-            e[i] = e[H - 1 - i] = 0
-    for x, d in [(1, 1), (6, 1), (7, 1)]:
-        te[x] = d
-        te[W - 1 - x] = d
-    for x, d in [(1, 1), (5, 1), (6, 1)]:
-        be[x] = d
-        be[W - 1 - x] = d
-    for y, d in [(1, 1), (5, 1)]:
-        le[y] = d
-        re[y] = d
-    for y, d in [(2, 1), (6, 1)]:
-        le[H - 1 - y] = d
-        re[H - 1 - y] = d
-    big = H >= 20
-    foot = 5 if big else 3  # rows of the warm lower edge band, over the rim
-    worn = blotches(W, H, seed + 7)
+    # (distance to the outside over all eight neighbours, so the groove turns the stepped corners unbroken)
+    d8 = [[0] * W for _ in range(H)]
+    for y in range(H):
+        for x in range(W):
+            if not inside[y][x]:
+                continue
+            k = 0
+            while all(ins(x + i, y + j) for i in range(-k - 1, k + 2) for j in range(-k - 1, k + 2)):
+                k += 1
+            d8[y][x] = k
+    r = random.Random(seed)
     im = Image.new("RGBA", (W, H), CLEAR)
     for y in range(H):
         for x in range(W):
-            dt = y - te[x]
-            db = (H - 1 - be[x]) - y
-            dl = x - le[y]
-            dr = (W - 1 - re[y]) - x
-            if min(dt, db, dl, dr) < 0:
+            if not inside[y][x]:
                 continue
-            if (dt == 0 or db == 0) and (dl == 0 or dr == 0):
-                continue
-            ds = min(dl, dr)
-            # (the outline and the dark rim follow the rough edge; the bands inside it are level, by row and column,
-            # so a bump in the edge never shifts the shading under it)
-            ax, ay, ab = min(x, W - 1 - x), y, H - 1 - y
-            if dt == 0 or db == 0 or ds == 0:
+            db, dt = run(x, y, 0, 1), run(x, y, 0, -1)
+            ds = min(run(x, y, -1, 0), run(x, y, 1, 0))
+            d = d8[y][x]
+            if d == 0:
                 c = INK
-            elif db <= 2 and ab <= 3 and big:
-                c = RIM
-            elif db <= 1 and ab <= 2:
-                c = RIM
-            elif dt == 1:
-                c = RIM_TOP if ds > 1 else RIM
-            elif ds == 1:
-                c = RIM
-            elif ay <= 2 and ds > 2:
-                c = HI
-            elif ab <= foot:
-                c = FOOT[min(2, foot - ab)] if ax > 2 else BURNT
-            elif ax <= 2 or (ay <= 3 and big):
-                c = BURNT
-            elif ax <= 4 or ay <= (5 if big else 3):
-                c = EDGE
-            elif ay <= (7 if big else 4) or ab <= (7 if big else 5):
-                c = FILL
+            elif db == 1:
+                c = BROWN
+            elif d == 1:
+                c = BROWN if ds == 1 else LIGHT_TOP
+            elif db == 2:
+                c = LIGHT_BOT
+            elif d == 2 or db == 3:
+                c = GROOVE
+            elif dt <= 4 or db <= 5 or ds <= 4:
+                c = WARM
             else:
-                c = MID
-            # (worn patches: darker where the noise is high, more so near the ends and edges than in the middle,
-            # where the label sits)
-            if c in DARKER and c != HI:
-                edge = min(ax / 14, 1.0) * 0.6 + min(ay, ab) / H
-                if worn[y][x] > 0.58 + 0.35 * edge:
-                    c = DARKER[c]
+                c = FACE
             im.putpixel((x, y), c + (255,))
     px = im.load()
-    inside = lambda x, y: 0 <= x < W and 0 <= y < H and px[x, y][3] and px[x, y][:3] in DARKER
-    # (grain: short level streaks a step darker, a few to a plank)
-    for _ in range(max(2, W // 14)):
-        y = r.randint(4, H - 6)
-        x0 = r.randint(6, W - 14)
-        for x in range(x0, x0 + r.randint(3, 9)):
-            if inside(x, y):
-                px[x, y] = DARKER[px[x, y][:3]] + (255,)
-    # (cracks: a few dark nicks running in from the top and bottom edges)
-    for _ in range(max(1, W // 40)):
-        x = r.randint(10, W - 12)
-        down = r.random() < 0.5
-        y = te[x] + 2 if down else H - 2 - be[x] - (3 if big else 2)
-        for k in range(r.randint(2, 3)):
-            yy = y + k if down else y - k
-            if inside(x, yy):
-                px[x, yy] = RIM + (255,)
-            if r.random() < 0.4:
-                x += r.choice((-1, 1))
-    # (a few light specks)
-    for _ in range(W // 10):
-        x, y = r.randint(4, W - 5), r.randint(4, H - 6)
-        if inside(x, y) and px[x, y][:3] in (FILL, EDGE):
-            px[x, y] = HI + (255,)
+    # (burnt stains at the ends, where the reference has them: soft blobs in the corners and a few down each end;
+    # the middle columns css stretches stay clean)
+    for cx, cy, n in [(4, 4, 16), (W - 5, 4, 16), (4, H - 7, 16), (W - 5, H - 7, 16), (4, 11, 6), (W - 5, 12, 6)]:
+        for _ in range(n):
+            x, y = cx + r.randint(-3, 3), cy + r.randint(-2, 2)
+            if CAP <= x < W - CAP:
+                continue
+            if 0 <= x < W and 0 <= y < H and px[x, y][:3] in (WARM, FACE, STAIN):
+                hot = px[x, y][:3] == STAIN or r.random() < 0.2
+                px[x, y] = (STAIN2 if hot else STAIN) + (255,)
     return im
 
 
@@ -182,28 +122,85 @@ def grid(rows, pal):
 
 
 DARK = (44, 28, 26)
+ICON_INK = (52, 30, 26)  # the menu icons, the labels' dark brown
 
 
 def mtn_blue():
-    # (two snowy peaks, the right one taller, blue faces lit from the left, a dark outline, as the reference's)
+    """New expedition's icon, as the reference draws it: a big snowy peak with a smaller one in front of it at the
+    left, blue faces lit from the left, white snow caps with a jagged foot, a dark outline."""
+    w, h = 26, 16
+    big, small = (15, 0, 4, 25), (7, 5, 0, 14)  # apex x, apex y, base left x, base right x (base on the last row)
+
+    def inside(p, x, y):
+        ax, ay, l, r = p
+        if y < ay or y > h - 1:
+            return False
+        t = (y - ay) / (h - 1 - ay)
+        return ax - (ax - l) * t - 0.5 <= x <= ax + (r - ax) * t + 0.5
+
+    owner = lambda x, y: small if inside(small, x, y) else big if inside(big, x, y) else None
+    im = Image.new("RGBA", (w, h), CLEAR)
+    for y in range(h):
+        for x in range(w):
+            p = owner(x, y)
+            if not p:
+                continue
+            edge = any(owner(x + i, y + j) is None for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            seam = p is small and owner(x + 1, y) is big
+            ax, ay = p[0], p[1]
+            lit = x < ax + (y - ay) * 0.2
+            snow = y < ay + (7 if p is big else 4) + (1 if x % 3 == 1 else 0)
+            if edge or seam or y == h - 1:
+                c = DARK
+            elif snow:
+                c = (255, 255, 255) if lit else (196, 212, 236)
+            else:
+                c = (84, 138, 210) if lit else (42, 84, 164)
+            im.putpixel((x, y), c + (255,))
+    return im
+
+
+def gear():
+    """The settings gear, as the reference's: eight square teeth, a solid ring and a round hole."""
+    import math
+
+    n, c = 18, 8.5
+    im = Image.new("RGBA", (n, n), CLEAR)
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x - c, y - c
+            r = math.hypot(dx, dy)
+            # (square teeth: a short bar out along each of eight directions)
+            tooth = False
+            for k in range(8):
+                t = math.radians(k * 45)
+                u, v = dx * math.cos(t) + dy * math.sin(t), -dx * math.sin(t) + dy * math.cos(t)
+                tooth |= 5 <= u <= 8.6 and abs(v) <= 1.7
+            if (r <= 6.3 or tooth) and r > 2.9:
+                im.putpixel((x, y), ICON_INK + (255,))
+    return im
+
+
+def hanger():
+    """Wardrobe's hanger, in thin lines as the reference draws it: a curled hook, sloping shoulders and a bar."""
     return grid(
         [
-            "..............K.........",
-            ".............KWK........",
-            "............KWWsK.......",
-            "....K......KWWWssK......",
-            "...KWK....KWWbWWssK.....",
-            "..KWWsK..KWWbbbWsssK....",
-            ".KWWbssKKWWbbbbbbsssK...",
-            ".KWbbbssKWbbbbbbbbbssK..",
-            "KWbbbbbsKbbbbBbbbbbdddK.",
-            "KbbbbbbbsKbbBBbbbbbdddK.",
-            "KbbbBbbbbKbBBBBbbbbddddK",
-            "KbbBBbbbbbKBBBBBbbbddddK",
-            "KKKKKKKKKKKKKKKKKKKKKKKK",
+            "........KKK..........",
+            ".......K...K.........",
+            "...........K.........",
+            "..........K..........",
+            "..........K..........",
+            ".........K.K.........",
+            "........K...K........",
+            ".......K.....K.......",
+            "......K.......K......",
+            ".....K.........K.....",
+            "...KK...........KK...",
+            ".KK...............KK.",
+            "K...................K",
+            "KKKKKKKKKKKKKKKKKKKKK",
         ],
-        {"K": DARK, "W": (255, 255, 255), "s": (200, 214, 236), "b": (74, 128, 200), "B": (52, 98, 172),
-         "d": (34, 66, 130)},
+        {"K": ICON_INK},
     )
 
 
@@ -280,15 +277,10 @@ def arrow():
 
 def main():
     P = {
-        ROOT / "assets/ui/title/plank-btn.png": plank(122, 24, 5),
-        ROOT / "assets/ui/title/plank-btn2.png": plank(122, 24, 11),
-        ROOT / "assets/ui/title/plank-btn3.png": plank(122, 24, 17),
-        ROOT / "assets/ui/title/plank-btn4.png": plank(122, 24, 23),
-        ROOT / "assets/ui/title/plank-acct.png": plank(88, 20, 29),
-        ROOT / "assets/ui/title/plank-sq.png": plank(24, 21, 37),
-        ROOT / "assets/ui/title/plank-sq2.png": plank(24, 21, 41),
-        ROOT / "assets/ui/title/plank-pl.png": plank(70, 17, 47),
+        ROOT / "assets/ui/title/plank.png": menu_plank(),
         ROOT / "assets/ui/title/mtn-blue.png": mtn_blue(),
+        ROOT / "assets/ui/title/menu-gear.png": gear(),
+        ROOT / "assets/ui/title/menu-hanger.png": hanger(),
         ROOT / "assets/ui/title/trophy.png": trophy(),
         ROOT / "assets/ui/title/person.png": person(),
         ROOT / "assets/ui/title/caret.png": caret(),

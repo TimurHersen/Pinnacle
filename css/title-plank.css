@@ -1,8 +1,8 @@
 /* The title's wooden planks (the owner's main-menu reference, 2026-12-18: "I want the buttons to look exactly like
    this"): every menu button the same worn tan plank with dark brown condensed capitals and its icon on the left; the
    account on a plank plate in the top left, the leaderboards' trophy and the settings' gear on two square planks in
-   the top right, "2 Players" on a plank plate in the bottom left. Each plank is drawn whole at the size it is shown
-   (art/tools/plank.py), --pp screen pixels to one of its pixels, so its pixels stay square and crisp. Loaded after
+   the top right, "2 Players" on a plank plate in the bottom left. All of them are the menu plank (.mplank,
+   css/menu-plank.css), --pp screen pixels to one of its pixels. Loaded after
    css/title-ref.css and wins over it (#home#home). */
 
 #home {
@@ -27,7 +27,7 @@
 #home#home.tall .pmenu {
   left: calc(50% - 61 * var(--pp)) !important;
   top: calc(var(--ty) + var(--tw) * 0.4 + 3vh) !important;
-  gap: calc(6 * var(--pp));
+  gap: calc(3 * var(--pp));
 }
 #home#home .pmenu .pbtn {
   /* (css/title-ref.css gave the tall buttons their own pixel size; the planks take the screen's) */
@@ -38,25 +38,16 @@
   height: calc(24 * var(--pp));
   min-height: 0;
   padding: 0 calc(9 * var(--pp)) calc(2 * var(--pp)) !important;
-  border: 0 !important;
-  border-image: none !important;
-  background: url("../assets/ui/title/plank-btn.png") 0 0 / 100% 100% no-repeat !important;
+  /* (css/title-ref.css draws the older buttons with stronger selectors: the plank wins back here) */
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
   color: var(--plank-ink) !important;
-  font: 700 calc(11 * var(--pp)) / 1 var(--pn-display) !important;
-  letter-spacing: 0.01em;
+  font: 700 calc(10.5 * var(--pp)) / 1 var(--pn-display) !important;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
   text-shadow: none !important;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 var(--pp) 0 rgba(20, 24, 50, 0.3));
-}
-#home#home .pmenu .pbtn:nth-child(2) {
-  background-image: url("../assets/ui/title/plank-btn2.png") !important;
-}
-#home#home .pmenu .pbtn:nth-child(3) {
-  background-image: url("../assets/ui/title/plank-btn3.png") !important;
-}
-#home#home .pmenu .pbtn:nth-child(4) {
-  background-image: url("../assets/ui/title/plank-btn4.png") !important;
+  filter: none;
 }
 #home#home .pmenu .pbtn:active,
 #home#home .pmenu .pbtn[aria-current="true"] {
@@ -64,14 +55,26 @@
 }
 @media (hover: hover) {
   #home#home .pmenu .pbtn:hover {
-    filter: drop-shadow(0 var(--pp) 0 rgba(20, 24, 50, 0.3)) brightness(1.05);
+    filter: brightness(1.05);
   }
 }
 #home#home .pbtn .picon {
   width: calc(16 * var(--pp));
 }
+/* (the icons stand centred in one column as wide as the mountain, as the reference's) */
+#home#home .pbtn[data-id="secSet"] .picon {
+  width: calc(18 * var(--pp));
+  margin: 0 calc(4 * var(--pp));
+}
+#home#home .pbtn[data-id="secWard"] .picon {
+  width: calc(21 * var(--pp));
+  margin: 0 calc(2 * var(--pp)) 0 calc(3 * var(--pp));
+}
+#home#home .pbtn[data-id="secCont"] .picon {
+  margin: 0 calc(5 * var(--pp));
+}
 #home#home .pbtn[data-id="secNew"] .picon {
-  width: calc(24 * var(--pp));
+  width: calc(26 * var(--pp));
 }
 #home#home .pbtn .plabel {
   padding: 0;
@@ -100,14 +103,9 @@
 #home .tacct,
 #home .tsq,
 #home .tplayers {
-  border: 0;
-  background: 0 0 / 100% 100% no-repeat;
-  image-rendering: pixelated;
   color: var(--plank-ink);
-  text-shadow: none;
   cursor: pointer;
   pointer-events: auto;
-  filter: drop-shadow(0 var(--pp) 0 rgba(20, 24, 50, 0.3));
 }
 #home .tacct:active,
 #home .tsq:active,
@@ -130,7 +128,6 @@
   width: calc(88 * var(--pp));
   height: calc(20 * var(--pp));
   padding: 0 calc(6 * var(--pp)) var(--pp) calc(6 * var(--pp));
-  background-image: url("../assets/ui/title/plank-acct.png");
   text-align: left;
 }
 #home .tacct img:first-child {
@@ -165,16 +162,12 @@
   width: calc(24 * var(--pp));
   height: calc(21 * var(--pp));
   padding: 0 0 var(--pp);
-  background-image: url("../assets/ui/title/plank-sq.png");
-}
-#home .tsq + .tsq {
-  background-image: url("../assets/ui/title/plank-sq2.png");
 }
 #home .tsq img {
   width: calc(14 * var(--pp));
 }
 #home .tsq[data-id="secSet"] img {
-  width: calc(16 * var(--pp));
+  width: calc(14 * var(--pp));
 }
 
 /* ---------- 2 Players, bottom left ---------- */
@@ -185,7 +178,6 @@
   width: calc(70 * var(--pp));
   height: calc(17 * var(--pp));
   padding: 0 calc(6 * var(--pp)) var(--pp);
-  background-image: url("../assets/ui/title/plank-pl.png");
   font:
     700 calc(7.5 * var(--pp)) / 1 "Barlow Semi Condensed",
     var(--pn-display);
