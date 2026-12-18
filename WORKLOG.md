@@ -94,6 +94,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T07: settingsHtml(help) draws four groups (Game, Sound, Display, Help) under small ruled
+  headings; the title passes How to play / Get the app into Help. "Sound" row renamed "Sound effects".
 - 2026-12-18 · Redesign T06: New expedition in one step. Name asked only when unknown, team name prefilled from
   js/data/team-names.js (↻ rerolls), no keyboard popping up; after Create, js/ui/invite-sheet.js offers the code and
   Invite your partner (menu.js invite) or Later. Tested in ?test via the team menu's Leave to title.

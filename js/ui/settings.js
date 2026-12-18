@@ -77,17 +77,20 @@ export function applyTextSize() {
   else delete h.dataset.ts;
 }
 applyTextSize();
-export function settingsHtml() {
-  return `<div class="setrow"><label for="langSel">${tt("Language")}</label><select id="langSel" class="langsel">${LANGS.map(l => `<option value="${l.id}" ${l.id === LANG ? "selected" : ""}>${l.name}</option>`).join("")}</select></div>
+// (in four groups under small ruled headings, redesign T07: Game, Sound, Display, Help; the title's Settings passes
+// its links to How to play and Get the app for Help, the team menu has none)
+export function settingsHtml(help = "") {
+  const g = n => `<h4 class="sgroup">${n}</h4>`;
+  return `${g(tt("Game"))}<div class="setrow"><label for="langSel">${tt("Language")}</label><select id="langSel" class="langsel">${LANGS.map(l => `<option value="${l.id}" ${l.id === LANG ? "selected" : ""}>${l.name}</option>`).join("")}</select></div>
   <div class="setrow">${tt("Tips")} <button class="btn ghost" data-set="tips">${tt("Show again")}</button></div>
-  <div class="setrow">${tt("Sound")} <button class="btn ghost" data-set="snd"></button></div>
+  ${g(tt("Sound"))}<div class="setrow">${tt("Sound effects")} <button class="btn ghost" data-set="snd"></button></div>
   <div class="setrow">${tt("Music")} <button class="btn ghost" data-set="mus"></button></div>
   <div class="setrow vol"><label for="volFx">${tt("Effects volume")}</label><input type="range" id="volFx" min="0" max="100" step="5" value="${Math.round(LS.get("sfxVol", 1) * 100)}"></div>
   <div class="setrow vol"><label for="volMu">${tt("Music volume")}</label><input type="range" id="volMu" min="0" max="100" step="5" value="${Math.round(LS.get("musicVol", 1) * 100)}"></div>
   <div class="setrow vol"><label for="volAmb">${tt("Ambience volume")}</label><input type="range" id="volAmb" min="0" max="100" step="5" value="${Math.round(LS.get("ambVol", 1) * 100)}"></div>
-  <div class="setrow">${tt("Text size")} <span class="tsrow">${TEXT_SIZES.map((k, i) => `<button class="btn ghost" data-ts="${i}" aria-pressed="${i === textSize()}" aria-label="${tt(TS_NAME[i])}">${["A", "A+", "A++"][i]}</button>`).join("")}</span></div>
+  ${g(tt("Display"))}<div class="setrow">${tt("Text size")} <span class="tsrow">${TEXT_SIZES.map((k, i) => `<button class="btn ghost" data-ts="${i}" aria-pressed="${i === textSize()}" aria-label="${tt(TS_NAME[i])}">${["A", "A+", "A++"][i]}</button>`).join("")}</span></div>
   ${document.documentElement.requestFullscreen ? `<div class="setrow">${tt("Fullscreen")} <button class="btn ghost" data-set="fs"></button></div>` : ""}
-  <div class="setrow">${tt("Privacy")} <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">${tt("Read")}</a></div>`;
+  ${g(tt("Help"))}${help}<div class="setrow">${tt("Privacy")} <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">${tt("Read")}</a></div>`;
 }
 // (changing the language reloads the game in it; the climb carries on where it was)
 document.addEventListener("change", e => {

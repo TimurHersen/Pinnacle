@@ -128,12 +128,7 @@ export function renderLobby(invite) {
     <div class="card" id="secAcct"><h3>${tt("Profile")}</h3><div id="pcBody"></div><h4 class="srule">${tt("Account")}</h4><div id="acctBody" class="acct"></div></div>
     <div class="card" id="secApp"><h3>${tt("Get the app")}</h3><div id="appBody">${appHtml()}</div></div>
     <div class="card" id="secSet"><h3>${tt("Settings")}</h3>
-      <div class="golinks">
-        <button class="btn nav mplank" data-go="secHow">${tt("How to play")}</button>
-        <button class="btn nav mplank" data-go="secAcct">${tt("Profile")}</button>
-        ${APP.installed() ? "" : `<button class="btn nav mplank" data-go="secApp">${tt("Get the app")}</button>`}
-      </div>
-      ${settingsHtml()}
+      ${settingsHtml(`<div class="golinks"><button class="btn nav mplank" data-go="secHow">${tt("How to play")}</button>${APP.installed() ? "" : `<button class="btn nav mplank" data-go="secApp">${tt("Get the app")}</button>`}</div>`)}
     </div>
     ${lbCardHtml()}</div></div>`;
   drawTopo(null);

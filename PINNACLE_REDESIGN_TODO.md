@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 6 | 20 |
+| 26 | 0 | 0 | 0 | 0 | 7 | 19 |
 
-Now reviewing: **T07**.
+Now reviewing: **T08**.
 
 ## What works and stays
 
@@ -99,7 +99,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Settings
 
-- [ ] **T07 · Settings grouped.**
+- [✓] **T07 · Settings grouped.**
   Now: one long list (How to play, Climber profile, Account, Get the app, language, tips, sounds, volumes, text size,
   fullscreen, privacy).
   Change: four groups with small headings: Game (language, tips, relaxed timer), Sound (switches and volumes),
@@ -254,6 +254,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T07 approved and built** ("Yes"): settings in four groups (Game, Sound, Display, Help) with small
+  ruled headings, on the title's sheet and in the team menu; How to play and Get the app moved into Help, the Profile
+  link left (the plate opens it). The relaxed timer stays in the team menu's own team settings.
 
 - 2026-12-18 · **T06 approved and built** ("Yess"): New expedition asks your name only the first time (then
   "Climbing as {name} · Change"), the team name comes filled with a suggestion (↻ for another; js/data/team-names.js),

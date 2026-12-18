@@ -182,3 +182,29 @@
   padding: 0 0 4px !important;
   font-size: var(--fs-l, 20px) !important;
 }
+/* (the settings' four groups, T07: a small ruled heading over each, on the title's sheet and in the team menu) */
+#main.lobby .sgroup,
+#menu .sgroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 4px;
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6a3a;
+}
+#main.lobby .sgroup:first-of-type,
+#menu .sgroup:first-of-type {
+  margin-top: 0;
+}
+#main.lobby .sgroup::after,
+#menu .sgroup::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #dcb784;
+}
+#main.lobby #secSet .golinks {
+  margin: 4px 0 6px;
+}
