@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Map stop cards back to the earlier plaque
+The owner wants the cards over the mountains as they were before the torn paper (light bevelled plaque, grey when
+locked), on every map. `.smplate` uses paper.png again; the star counter, gear, Back and name plate keep paper-small.
+
 ### 2026-12-18: Small paper toned down further
 The owner: still a little too much. paper-small.png is now plain old paper: straight sides, softly cut corners, a
 one-pixel dark brown outline and a faint warm edge, with no wobble, nicks, corner chips or specks (`chips` and
