@@ -1,5 +1,5 @@
 // Screenshots the map screen at phone and desktop size: node tools/qa/mapshot.js <out dir> [map index] [js to run]
-// ALL=1 opens every map; PEAKS="fernhill:7,pineknoll:3" gives the team those climbs (goal bits); SIZES=phone|desk
+// ALL=1 opens every map; PEAKS="pineknoll:7,stonehorn:3" gives the team those climbs (goal bits); SIZES=phone|desk
 const { chromium } = require("playwright");
 (async () => {
   const out = process.argv[2] || "qa-out",

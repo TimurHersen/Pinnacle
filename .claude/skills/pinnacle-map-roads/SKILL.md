@@ -10,8 +10,11 @@ the jeep"). It is a close-up card (js/ui/summit-map.js), its stops placed in `js
 progression below still hold; `roads.js`, `road-paths.js` and `js/rules/road.js` are kept for their tests only.
 
 **For now the map shows the cards only, no trail between them** (the owner, 2026-12-18: simpler to design maps this
-way): `TRAIL = false` in js/ui/summit-map-draw.js. Each card is centred on its mountain top, nothing beside it. If the
-trail is turned back on, this rule holds:
+way): `TRAIL = false` in js/ui/summit-map-draw.js. Each card stands just above its summit, centred on it, the peak showing
+under it (the owner, 2026-12-18): a stop's point in `SUMMIT_MAPS` is the tip of its peak, found on the painting
+zoomed in; `placeStops` moves a card beside or under the peak only where there is no room above. Every stop is a real
+mountain (Fernhill, no mountain, was taken out on 2026-12-18; Greenvale has four). If the trail is turned back on, this
+rule holds:
 
 **The trail and cards rule (the owner, 2026-12-18; for every map, now and future):** a dotted or beaded trail always
 leads up to the stop's card and goes on from that card to the next one, entering every card at the same place (its

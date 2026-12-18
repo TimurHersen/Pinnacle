@@ -165,9 +165,10 @@ function placeStops(box, w, h) {
   const over = (a, r) =>
     Math.max(0, Math.min(a[0] + a[2], r[0] + r[2]) - Math.max(a[0], r[0])) *
     Math.max(0, Math.min(a[1] + a[3], r[1] + r[3]) - Math.max(a[1], r[1]));
-  // each plaque centred on its mountain top if it fits, else moved off it a little (up, down, to a side) where it
-  // covers least; the next stop's first, then from the summit down. The trail is then drawn into the middle of each
-  // plaque wherever it went, so the beads always lead to a card and on from it.
+  // each plaque just above its summit, centred on it, the peak showing under it (the owner, 2026-12-18); where that
+  // is taken or off the picture, a little to a side, higher, beside the peak or under it, whichever covers least and
+  // never the summit itself; the next stop's first, then from the summit down. (Were the trail turned back on, it is
+  // drawn into the middle of each plaque wherever it went.)
   const plates = [],
     mids = {},
     order = [...stops].sort((p, q) => q.b.classList.contains("nx") - p.b.classList.contains("nx") || p.y - q.y);
@@ -175,28 +176,27 @@ function placeStops(box, w, h) {
     const pl = b.querySelector(".smplate"),
       pw = pl.offsetWidth,
       ph = pl.offsetHeight,
+      up = y - GAP - ph,
       tries = [
-        [0, 0],
-        [0, -0.55],
-        [0, 0.55],
-        [-0.4, 0],
-        [0.4, 0],
-        [-0.45, -0.6],
-        [0.45, -0.6],
-        [-0.45, 0.6],
-        [0.45, 0.6],
-        [0, -1.1],
-        [0, 1.1]
-      ];
+        [x - pw / 2, up],
+        [x - pw * 0.75, up],
+        [x - pw * 0.25, up],
+        [x - pw * 1.05, up],
+        [x + pw * 0.05, up],
+        [x - pw / 2, up - ph * 0.7],
+        [x - pw - GAP * 3, y - ph / 2],
+        [x + GAP * 3, y - ph / 2],
+        [x - pw / 2, y + GAP * 3]
+      ],
+      // (the summit, kept clear)
+      peak = [x - 6, y - 2, 12, 12];
     let best = null;
-    tries.forEach(([fx, fy], n) => {
+    tries.forEach(([tx, ty], n) => {
       // (kept inside the card)
-      const cx = x + fx * pw,
-        cy = y + fy * ph,
-        rx = Math.max(4, Math.min(iw - pw - 4, cx - pw / 2)),
-        ry = Math.max(4, Math.min(ih - ph - 4, cy - ph / 2)),
+      const rx = Math.max(4, Math.min(iw - pw - 4, tx)),
+        ry = Math.max(4, Math.min(ih - ph - 4, ty)),
         r = [rx, ry, pw, ph],
-        cost = taken.reduce((c, q) => c + over(r, q), 0) + n * 25;
+        cost = taken.reduce((c, q) => c + over(r, q), 0) + (over(r, peak) ? 5000 : 0) + n * 40;
       if (!best || cost < best.cost) best = { cost, rx, ry, r };
     });
     taken.push(best.r);
@@ -230,6 +230,7 @@ function placeStops(box, w, h) {
     team.style.top = Math.round(best.ry) + "px";
   }
 }
+const GAP = 4; // between a summit's tip and the foot of its plaque
 let FRAME = 12; // the wooden frame's width (css/summit-map.css), none when the map fills a phone's screen
 
 // the maps either side: their pictures peeking in at the edges, darker, a padlock on one not reached

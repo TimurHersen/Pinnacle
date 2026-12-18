@@ -7,7 +7,6 @@ export const ROADS = {
     wide: {
       camp: [230, 330],
       stops: {
-        fernhill: { pin: [222, 98] },
         pineknoll: { pin: [343, 58] },
         stonehorn: { pin: [470, 48] },
         bramble: { pin: [640, 116] },
@@ -17,7 +16,6 @@ export const ROADS = {
     tall: {
       camp: [91, 487],
       stops: {
-        fernhill: { pin: [265, 499] },
         pineknoll: { pin: [135, 274] },
         stonehorn: { pin: [292, 188] },
         bramble: { pin: [72, 132] },

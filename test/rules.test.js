@@ -69,9 +69,9 @@ test("the summit: scored, counted and kept as the team's best and the mountain's
 
 test("the first maps' climbs are shorter, growing to full length by Frostreach",()=>{
   const n=m=>{const e=Object.assign(g.newExp(1),{m,choice:["A","A"]});return g.total(e);};
-  assert.ok(n("fernhill")<n("mistgate")&&n("mistgate")<n("redbutte")&&n("redbutte")<n("snowcap"));
-  assert.ok(n("fernhill")>=8&&n("fernhill")<=11,"Greenvale: "+n("fernhill"));
-  const e=Object.assign(g.newExp(1),{m:"fernhill",choice:["A","A"]});
+  assert.ok(n("pineknoll")<n("mistgate")&&n("mistgate")<n("redbutte")&&n("redbutte")<n("snowcap"));
+  assert.ok(n("pineknoll")>=8&&n("pineknoll")<=11,"Greenvale: "+n("pineknoll"));
+  const e=Object.assign(g.newExp(1),{m:"pineknoll",choice:["A","A"]});
   for(let p=0;p<g.total(e);p++)assert.ok(g.tierAt(e,p)>=1);});
 test("star goals: top, no falls, no hooks; each one won stays won",()=>{
   const t=team({choice:["A","A"],m:"frostfang"});t.exp.pitch=g.total(t.exp)-1;t.exp.run={falls:1,hu:0};
@@ -108,9 +108,9 @@ test("the lucky charm forgives the first fall of a climb, once",()=>{
   assert.equal(pos(n,"a"),3);assert.ok(n.round.result.pl.a.charm);assert.equal(n.exp.charm,0);assert.equal(n.exp.run.falls,0);
   n.round={...n.round,phase:"answer"};n=play(n,WRONG,RIGHT);assert.ok(pos(n,"a")<3);});
 test("profiles from two devices merge without losing anything",()=>{
-  const a={seen:{"X:1":"moss"},maps:{0:1},peaks:{moss:{g:3,ms:500}},daily:{}},b={seen:{"Y:2":"moss"},maps:{1:1},peaks:{moss:{g:4,ms:400},fernhill:{g:1}},daily:{"2026-11-19":{ms:90}}};
+  const a={seen:{"X:1":"moss"},maps:{0:1},peaks:{moss:{g:3,ms:500}},daily:{}},b={seen:{"Y:2":"moss"},maps:{1:1},peaks:{moss:{g:4,ms:400},pineknoll:{g:1}},daily:{"2026-11-19":{ms:90}}};
   const m=g.profMerge(a,b);assert.equal(Object.keys(m.seen).length,2);assert.equal(m.peaks.moss.g,7);assert.equal(m.peaks.moss.ms,400);
-  assert.deepEqual(Object.keys(m.maps).sort(),["0","1"]);assert.ok(m.daily["2026-11-19"]);assert.equal(m.peaks.fernhill.ms,undefined);
+  assert.deepEqual(Object.keys(m.maps).sort(),["0","1"]);assert.ok(m.daily["2026-11-19"]);assert.equal(m.peaks.pineknoll.ms,undefined);
   assert.equal(g.weekOf(Date.UTC(2026,10,16)),g.weekOf(Date.UTC(2026,10,22,23)));assert.notEqual(g.weekOf(Date.UTC(2026,10,16)),g.weekOf(Date.UTC(2026,10,15,23)));});
 test("choosing climbers: defaults by seat, a choice kept, never both the same",()=>{
   const t=team();assert.equal(g.charOf(t,"a"),"modcut");assert.equal(g.charOf(t,"b"),"redcat");
@@ -132,7 +132,7 @@ test("judging only counts real picks",()=>{
 
 test("each mountain shifts the difficulty a tier, within 1 to 4",()=>{
   const e=m=>Object.assign(g.newExp(1),{m});
-  assert.equal(g.tierAt(e("fernhill"),0),1);assert.equal(g.tierAt(e("sunspire"),0),1);assert.equal(g.tierAt(e("sunspire"),4),3);
+  assert.equal(g.tierAt(e("pineknoll"),0),1);assert.equal(g.tierAt(e("sunspire"),0),1);assert.equal(g.tierAt(e("sunspire"),4),3);
   assert.equal(g.tierAt(e("frostfang"),4),4);});
 
 test("a map's theme: about half its questions come from its category",()=>{
@@ -166,7 +166,7 @@ test("old saves load into today's shape",()=>{
   assert.equal(t.exp.v,2);assert.equal(t.round.phase,"map");assert.equal(t.exp.m,null);assert.deepEqual([...g.memberIds(t)],["y","z"]);
   // (the database drops empty arrays and turns sparse ones into objects)
   const u=g.fixTeam({name:"T",members:{},exp:{v:2,n:1,choice:{0:"B"},used:{0:"q1"},pitch:5},round:{id:1,phase:"camp"}});
-  assert.deepEqual([...u.exp.choice],["A",null]);assert.deepEqual([...u.exp.used],["q1"]);assert.equal(u.exp.m,"fernhill");
+  assert.deepEqual([...u.exp.choice],["A",null]);assert.deepEqual([...u.exp.used],["q1"]);assert.equal(u.exp.m,"pineknoll");
   assert.equal(g.fixTeam(null),null);});
 
 test("every question is well formed",()=>{
@@ -186,7 +186,7 @@ test("every tier has enough questions for three climbs of any mountain without a
 
 test("the maps: five or six mountains each on one road (Greenvale five), opened stop by stop, and the next map once the summit is climbed",()=>{
   const {MAPS}=g,O=MAPS[0].order,L=O.length,first=MAPS[1].order[0],second=MAPS[1].order[1],t=team(),done=k=>{t.stats.peaks={...(t.stats.peaks||{}),[k]:{n:1,pts:50}};};
-  assert.ok(MAPS.length>=3);assert.equal(L,5,"Greenvale: Mossback is its camp");for(const M of MAPS.slice(1)){assert.equal(M.order.length,6);}for(const M of MAPS)assert.equal(new Set(M.order).size,M.order.length);
+  assert.ok(MAPS.length>=3);assert.equal(L,4,"Greenvale: Mossback is its camp, Fernhill taken out");for(const M of MAPS.slice(1)){assert.equal(M.order.length,6);}for(const M of MAPS)assert.equal(new Set(M.order).size,M.order.length);
   assert.ok(g.isOpen(t,O[0]));assert.ok(!g.isOpen(t,O[1]));assert.ok(!g.isOpen(t,first));assert.equal(g.currentMap(t),0);
   for(let i=0;i<L-1;i++){done(O[i]);assert.ok(g.isOpen(t,O[i+1]),O[i+1]+" opens");if(i<L-2)assert.ok(!g.isOpen(t,O[i+2]),O[i+2]+" stays locked");assert.ok(!g.mapDone(t,0));assert.ok(!g.isOpen(t,first));}
   done(O[L-1]);assert.ok(g.mapDone(t,0));assert.ok(g.isOpen(t,first));assert.equal(g.currentMap(t),1);assert.ok(!g.isOpen(t,second));});
@@ -225,8 +225,8 @@ test("every road: one leg per stop in the map's order, joined end to end, inside
 
 test("a team's record from before the maps keeps its climbs",()=>{
   const t=g.fixTeam({name:"T",members:{},exp:{v:2,n:3,m:"frost",choice:[null,null],used:[]},round:{id:4,phase:"answer"},stats:{peaks:{moss:{n:2,pts:80},kebne:{n:1,pts:60}}}});
-  assert.equal(t.exp.m,"frostfang");assert.deepEqual({...t.stats.peaks.fernhill},{n:1,pts:60});assert.equal(t.stats.peaks.kebne,undefined);
-  assert.equal(g.progress(t,0).at,"fernhill");assert.ok(g.isOpen(t,"pineknoll"));});
+  assert.equal(t.exp.m,"frostfang");assert.deepEqual({...t.stats.peaks.pineknoll},{n:1,pts:60});assert.equal(t.stats.peaks.kebne,undefined);
+  assert.equal(g.progress(t,0).at,"pineknoll");assert.ok(g.isOpen(t,"stonehorn"));});
 
 test("every mountain on a map is harder than the one before it on the trail, and every map harder than the last",()=>{
   const {MAPS,MOUNTAINS}=g;let prev=null;
@@ -235,8 +235,8 @@ test("every mountain on a map is harder than the one before it on the trail, and
     prev=m;}});
 
 test("a summit climbed moves the team along the road, with nothing else stored",()=>{
-  const u=team({m:"fernhill",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);
-  assert.equal(g.progress(n,0).at,"fernhill");assert.equal(n.stats.trail,undefined);});
+  const u=team({m:"pineknoll",choice:["A","A"]});u.exp.pitch=g.total(u.exp)-1;const n=play(u,RIGHT,RIGHT);
+  assert.equal(g.progress(n,0).at,"pineknoll");assert.equal(n.stats.trail,undefined);});
 
 // ---------- the summit prize (js/rules/wardrobe.js) ----------
 const seq=xs=>{let i=0;return()=>xs[i++%xs.length];};   // a fixed run of "random" numbers

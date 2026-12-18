@@ -29,18 +29,17 @@ export const MAPS = [
     name: "Greenvale",
     label: "Easy",
     blurb: "Forested foothills and green summits: the place to learn the ropes.",
-    // (Mossback, the green hill by the first camp, is where the jeep starts, not a climb: owner, 2026-12-12)
-    order: ["fernhill", "pineknoll", "stonehorn", "bramble", "greycrown"],
+    // (Mossback, the green hill by the first camp, is where the jeep starts, not a climb: owner, 2026-12-12; Fernhill,
+    // no real mountain either, taken out by the owner on 2026-12-18)
+    order: ["pineknoll", "stonehorn", "bramble", "greycrown"],
     names: {
-      fernhill: "Fernhill",
       pineknoll: "Pine Knoll",
       stonehorn: "Stonehorn",
       bramble: "Bramble Peak",
       greycrown: "Greycrown"
     },
     desc: {
-      fernhill: "A low peak of ferns and slabs above the camp. Gentle questions and plenty of time.",
-      pineknoll: "A brown pyramid above the pines.",
+      pineknoll: "A brown pyramid above the pines, the first climb from the camp. Gentle questions and plenty of time.",
       stonehorn: "A dark horn of rock, steep near the top.",
       bramble: "A rocky shoulder above the lake.",
       greycrown: "Greenvale's snow-capped crown. Climb it to finish the map."
@@ -276,4 +275,4 @@ MAPS.forEach((M, mi) =>
 );
 const MOUNTAIN_ORDER = MAPS.flatMap(M => M.order);
 // (teams from before the maps: their mountains under the names they have now)
-export const OLD_MOUNTAIN = { kebne: "fernhill", frost: "frostfang" };
+export const OLD_MOUNTAIN = { kebne: "pineknoll", frost: "frostfang" };

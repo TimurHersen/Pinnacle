@@ -36,7 +36,6 @@ export const SUMMITS = {
 };
 // which summit each mountain has (the painting matches the granite of the wall it was painted onto: Greenvale's)
 const SUMMIT_OF = {
-  fernhill: "gate",
   pineknoll: "crag",
   stonehorn: "gate",
   bramble: "crag",

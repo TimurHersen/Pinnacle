@@ -35,7 +35,7 @@ export function campStops(exp) {
   return s;
 }
 // the mountain an expedition is on (Kebne Wall until one is picked)
-export const MT = e => MOUNTAINS[e && e.m] || MOUNTAINS.fernhill;
+export const MT = e => MOUNTAINS[e && e.m] || MOUNTAINS.pineknoll;
 // (where a team is on the maps, and what it may climb, is js/rules/progress.js)
 // a mountain's star rating: the best ascent of it (0 if never climbed), and a row of three stars to show it
 // (the goals a mountain's ascents have met between them: each one, once won, stays won)
@@ -171,7 +171,7 @@ export function fixTeam(t) {
   // (an expedition starts on the map; one saved before there was a map climbs the first mountain on the second step)
   if (t.round.phase === "ready") t.round = { id: t.round.id, phase: "map", votes: t.round.votes };
   if (OLD_MOUNTAIN[e.m]) e.m = OLD_MOUNTAIN[e.m];
-  if (!MOUNTAINS[e.m]) e.m = t.round.phase === "map" ? null : "fernhill";
+  if (!MOUNTAINS[e.m]) e.m = t.round.phase === "map" ? null : "pineknoll";
   // (a team's record from before the maps keeps its climbs, under the mountains' names now)
   if (t.stats.peaks)
     for (const [k, v] of Object.entries(t.stats.peaks))

@@ -34,7 +34,7 @@ const SC = {
     await p.mouse.move(195, 500); for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 250); await sleep(600); } await still(); mark('b'); } },
   deskbar: { url: 'index.html?test&as=p1&x=', vp: [1440, 900], run: async ({ p, mark, still }) => { await TOMAP(p); mark('a'); await still(); await sleep(4000); mark('b'); } },
   card: { url: 'index.html?test&as=p1&x=', vp: [390, 844], run: async ({ p, mark, still }) => {
-    await TOMAP(p); await p.evaluate(async () => { const W = await import('./js/ui/map-panel.js'); S.mapPop = 'fernhill'; S.worldKey = null; W.renderWorld(S.team); }); await sleep(800); mark('a'); await still(); await sleep(5000); mark('b'); } }
+    await TOMAP(p); await p.evaluate(async () => { const W = await import('./js/ui/map-panel.js'); S.mapPop = 'pineknoll'; S.worldKey = null; W.renderWorld(S.team); }); await sleep(800); mark('a'); await still(); await sleep(5000); mark('b'); } }
 };
 (async () => {
   const port = +(process.env.PORT || 8170), srv = await require('./serve.js')(port); const b = await chromium.launch();

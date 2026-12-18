@@ -94,6 +94,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Fernhill taken out; each map card stands just above its summit
+The owner: Fernhill is no mountain, and each card should sit right above its summit, centred, the summit visible.
+Greenvale now has four climbs from Pine Knoll (content, rules, tests, road knots retraced; an old climb of Fernhill no
+longer counts, as Mossback's didn't). Every stop's point in js/data/summit-maps.js is now the tip of its peak, found on
+the paintings zoomed in (stops with no peak, such as Mistgate or Starfall, keep their middle); `placeStops` puts the
+card's foot 4 px above it, and only where there is no room (under the title) beside or below the peak, never over it.
+
 ### 2026-12-18: The next-map arrow is gold, with no plate
 The owner: a golden arrow, no frame. The arrow at the phone map's right edge is now a pixel arrow in the rewards' gold
 (#ffcf33 / #fff6c8 / #b5741c) with a dark outline and a drop shadow, standing on the painting by itself.
