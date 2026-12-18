@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 12 | 13 |
+| 26 | 0 | 1 | 0 | 0 | 13 | 12 |
 
-Now reviewing: **T14**.
+Now reviewing: **T15**.
 
 ## What works and stays
 
@@ -155,7 +155,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Question and answer interface
 
-- [ ] **T14 · Clear answer states.**
+- [✓] **T14 · Clear answer states.**
   Now: cream answer plaques; picked, partner picked and waiting look much alike.
   Change: your pick outlined in your colour, your partner's mark shown on their pick once revealed, "waiting for
   Ember" under the card; letters A-D on the plaques.
@@ -254,6 +254,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T14 approved and built** ("Sounds good"): once locked in, "✓ Locked in · waiting for {partner}…"
+  under the answers (just "Locked in" when both are in); at the result each climber's round face sits on the answer
+  they picked (mine in a gold ring) instead of a name tag. Letters A-D left out: the owner's reference has none.
 
 - 2026-12-18 · **T13 already done** ("Yep, move on"): measured, the card is centred at the bottom, 54% of the width,
   its question 27-40 px from 1280 to 1920 wide (the climbing screen redesign sized it by the screen). No change.

@@ -991,6 +991,7 @@ I18N.tr={
  "Get ready":"Hazırlan",
  "Thinking…":"Düşünüyor…",
  "Locked in":"Kilitledi",
+ "Locked in · waiting for {name}…":"Kilitlendi · {name} bekleniyor…",
  "Pitch {i} of {n} to the summit":"Zirveye {n} etaptan {i}.",
  "Stage {s}":"Aşama {s}",
  "Waiting…":"Bekliyor…",

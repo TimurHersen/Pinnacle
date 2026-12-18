@@ -6,7 +6,8 @@ import { EVENTS, LETTERS, quizById } from "../rules/questions.js";
 import { canHook } from "../rules/actions.js";
 import { TV } from "./lobby.js";
 import { ICON } from "./icons.js";
-import { panelArt, pitchLabel, ptag, tierMarks } from "./render.js";
+import { lookOf, panelArt, pitchLabel, ptag, tierMarks } from "./render.js";
+import { portrait } from "./portraits.js";
 import { reportHtml } from "./report.js";
 import { teamStatusHtml } from "./climb-hud.js";
 import { showFeedback } from "./climb-feedback.js";
@@ -173,12 +174,19 @@ export function answerView(t, mine) {
     t,
     `<div class="qhead"><span>${pitchLabel(e, pos)} · ${esc(tt(q.cat))}</span>${gapTag(t)}</div>
    <div class="qtext">${esc(q.q)}</div><div class="${qoptsClass(q)}">${opts}</div>
-   ${mine ? "" : `<div class="qtap">${tt("Tap your answer again to lock it in")}</div>`}
+   ${mine ? lockedLine(t) : `<div class="qtap">${tt("Tap your answer again to lock it in")}</div>`}
    <div class="cq-time"><span>${tt("Time left:")}</span> <span class="qtime" id="qtime"></span></div>
    ${ev}${hint}${hooked}${tight}
    <div class="qfoot">${gear}${mine ? `<div class="wait">${tt("Locked in:")} <strong>${mine.choice == null ? tt("no answer") : LETTERS[mine.choice]}</strong></div>` : `<button class="btn rope" id="lockBtn" ${sel == null ? "disabled" : ""}>${tt("Lock in")}</button>`}<span class="note" id="partnerTxt"></span></div>
    <div class="timer"><i id="timerBar"></i></div><div class="cq-team" id="cqTeam">${teamStatusHtml(t)}</div>`
   );
+}
+// under the answers once this climber has locked in: that it is in, and who the round still waits for (the owner,
+// T14 of the redesign, 2026-12-18)
+function lockedLine(t) {
+  const pid = partnerId(t),
+    wait = pid && !S.answers[pid];
+  return `<div class="qwait${wait ? " on" : ""}" role="status"><i aria-hidden="true">✓</i>${wait ? tt("Locked in · waiting for {name}…", { name: esc(S.names[pid] || nameOf(pid)) }) : tt("Locked in")}</div>`;
 }
 // how a round went for one climber, in words: [tone, icon, headline, detail]
 function outcomeOf(t, id, o) {
@@ -264,7 +272,14 @@ export function revealView(t) {
   const opts = r.order
     .map((k, i) => {
       const who = ids.filter(id => picks[id] === i),
-        tags = who.map(id => `<em class="${id === S.uid ? "lead" : "belay"}">${ptag(t, id)}</em>`).join("");
+        // (each climber who picked it: their round face on the climb's card, css/answer-states.css; the name tag
+        // elsewhere)
+        tags = who
+          .map(
+            id =>
+              `<em class="${id === S.uid ? "lead" : "belay"}" title="${esc(S.names[id] || nameOf(id))}"><img class="qface" src="${portrait(lookOf(t, id))}" alt=""><span>${ptag(t, id)}</span></em>`
+          )
+          .join("");
       return `<div class="qopt ${sus ? (who.length ? "sel" : "") : i === o.right ? "right" : who.length ? "wrong" : ""}"><b>${LETTERS[i]}</b><span>${esc(q.o[k])}</span>${tags}</div>`;
     })
     .join("");

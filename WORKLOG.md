@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T14: answer states (panels.js `lockedLine`, the reveal's tags now hold a `.qface` portrait
+  beside the old name; css/answer-states.css shows the faces and `.qwait` on the climb's card only, older layouts keep
+  their tags and foot).
+
 - 2026-12-18 · Redesign T12: gear chips explain themselves (js/ui/gear-labels.js, css/gear-labels.css, called from
   panel-wiring.js). LS `gearLearn` counts questions; the first 8 put #gearDock in `.learn` (name + one line). After,
   a #gearTip bubble on hover, long press (450 ms; the click after it is swallowed) or keyboard focus.
