@@ -254,3 +254,19 @@
     justify-self: center;
   }
 }
+
+/* ---------- a wide screen with room: docked beside the map, not over it (js/ui/summit-map.js smapDock) ---------- */
+/* (no dimming or blur: the map stays in view and a tap on another stop opens that one's card) */
+#world.smdock .mcm {
+  left: var(--mcx);
+  right: auto;
+  width: var(--mcw);
+  --W: var(--mcw);
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+#world.smdock .mcm .mc-card {
+  pointer-events: auto;
+}

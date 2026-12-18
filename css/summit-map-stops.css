@@ -187,3 +187,36 @@
     animation: none;
   }
 }
+
+/* (a computer: the map fills the screen's height, its stop cards a size larger to match; js/ui/summit-map.js) */
+#world.smwide .smplate {
+  gap: 4px;
+  padding: 7px 14px 10px;
+}
+#world.smwide .smplate b {
+  font-size: 20px;
+}
+#world.smwide .smplate .smst {
+  width: 28px;
+  height: 28px;
+}
+#world.smwide .smstop.bdg .smplate {
+  padding-left: 16px;
+  padding-right: 22px;
+}
+/* (a phone on its side: the card is small, its stop cards a size smaller so they don't crowd) */
+#world.smshort .smplate {
+  gap: 2px;
+  padding: 5px 10px 8px;
+}
+#world.smshort .smplate b {
+  font-size: 15px;
+}
+#world.smshort .smplate .smst {
+  width: 20px;
+  height: 20px;
+}
+#world.smshort .smstop.bdg .smplate {
+  padding-left: 12px;
+  padding-right: 18px;
+}

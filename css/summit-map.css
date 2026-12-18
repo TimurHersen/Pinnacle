@@ -1,6 +1,6 @@
 /* The level map as a card (the owner's "Summit Map" reference, 2026-12-18; js/ui/summit-map.js lays it out): the
    map's close-up in a wooden frame, its name on a plaque over the top edge, the stars won top left, the menu's gear
-   top right, Back at its foot, the stops' marks and plaques on the picture, the maps either side peeking in, and
+   top right, Back at its foot, the stops' marks and plaques on the picture, the maps either side as plank arrows, and
    behind it all the same painting, soft and dark. Loaded last. */
 
 /* ---------- behind the cards ---------- */
@@ -25,7 +25,7 @@
 #world:has(.smap)::after {
   content: "";
   display: block;
-  height: calc(var(--smtop) + var(--smh) + 34px);
+  height: var(--smend);
 }
 /* (the tools along the top, the card under them) */
 body.atmap:not(.tv) #world:has(.smap) .wtools {
@@ -43,7 +43,9 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
 #world .smap {
   position: absolute;
   z-index: 2;
-  left: calc(50% - var(--smw) / 2);
+  /* (centred; moved left while the mountain's card is docked beside it, js/ui/summit-map.js smapDock) */
+  left: var(--smx, calc(50% - var(--smw) / 2));
+  transition: left 240ms var(--ease-out, ease-out);
   top: var(--smtop);
   width: var(--smw);
   height: var(--smh);
@@ -194,78 +196,139 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
   filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.35));
 }
 
-/* ---------- the maps either side, peeking in ---------- */
-.smpeek {
+/* ---------- the maps either side: plank arrows beside the card (a wide screen) ---------- */
+/* (the menu's plank, css/menu-plank.css, with the map's name and the gold arrow; a map not reached greyed, a padlock in
+   place of the arrow; hidden while the mountain's card is docked beside the map) */
+.smside {
+  --pp: 3px;
   position: absolute;
-  z-index: 1;
-  top: var(--smtop);
-  width: var(--smw);
-  height: var(--smh);
-  padding: 0;
-  border: 12px solid transparent;
-  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
-  background: #1d1410;
-  scale: 0.9;
-  filter: brightness(0.62);
+  z-index: 2;
+  top: calc(var(--smtop) + var(--smh) / 2);
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(290px, calc(var(--smx) - 32px));
+  min-height: 66px;
+  padding: 6px 20px 9px;
   cursor: pointer;
-  transition:
-    filter 0.2s,
-    scale 0.2s;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
+  font-family: "Pinnacle Round", var(--wk-font);
+  text-align: left;
+  transition: left 240ms var(--ease-out, ease-out);
 }
-.smpeek.l {
-  left: calc(50% - var(--smw) * 1.5 - 18px);
+.smside.l {
+  right: calc(100% - var(--smx) + 16px);
+  text-align: right;
 }
-.smpeek.r {
-  left: calc(50% + var(--smw) / 2 + 18px);
+.smside.r {
+  left: calc(var(--smx) + var(--smw) + 16px);
 }
-.smpeek:hover {
-  filter: brightness(0.8);
-  scale: 0.92;
+.smside span {
+  display: grid;
+  min-width: 0;
 }
-.smpic {
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: calc(384px * var(--smps)) auto;
-  background-position: calc((var(--smw) - 24px) / 2 - var(--vx) * var(--smps))
-    calc((var(--smh) - 24px) / 2 - var(--vy) * var(--smps));
-  image-rendering: pixelated;
-}
-.smpeek.lk .smpic {
-  filter: grayscale(0.6) brightness(0.6);
-}
-.smpeek b {
-  image-rendering: pixelated;
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 8px 14px;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
-  image-rendering: pixelated;
-  color: #3a2414;
+.smside b {
   font:
-    800 16px/1 "Pinnacle Round",
+    800 var(--fs-l, 20px) / 1.1 "Pinnacle Round",
     var(--wk-font);
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.smpeek i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 44px;
-  height: 44px;
+.smside small {
+  font:
+    700 var(--fs-s, 14px) / 1.2 "Pinnacle Round",
+    var(--wk-font);
+  opacity: 0.7;
+}
+.smside .px {
+  flex: none;
+  width: 36px;
+  height: 33px;
+  image-rendering: pixelated;
+}
+.smside.l .px {
+  scale: -1 1;
+}
+.smside:hover {
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) brightness(1.05);
+}
+.smside:active {
+  translate: 0 calc(-50% + 2px);
+  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.45));
+}
+.smside.lk {
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) grayscale(0.6) brightness(0.8);
+}
+.smlk {
+  flex: none;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
   background: #2c2f3a;
   color: #f2f2f2;
 }
-.smpeek i .px {
+.smlk .px {
+  width: 16px;
+  height: 16px;
+}
+#world.smfull .smside,
+#world.smdock .smside {
+  display: none;
+}
+
+/* (a phone on its side: the planks a size smaller) */
+#world.smshort .smside {
+  --pp: 2px;
+  max-width: min(210px, calc(var(--smx) - 32px - env(safe-area-inset-left, 0px)));
+  min-height: 52px;
+  padding: 4px 14px 6px;
+}
+#world.smshort .smside b {
+  font-size: var(--fs-m, 16px);
+}
+#world.smshort .smside small {
+  font-size: var(--fs-xs, 12px);
+}
+#world.smshort .smside .px {
   width: 24px;
-  height: 24px;
+  height: 22px;
+}
+
+/* ---------- a phone on its side: the card fills the height, its plates beside it (js/ui/summit-map.js) ---------- */
+/* (the name at its top left, the stars over Back at its foot, the gear at its top right; the plank arrows at the
+   middle) */
+#world.smshort .smtitle {
+  top: 0;
+  left: auto;
+  right: calc(100% + 16px);
+  transform: none;
+  width: max-content;
+  max-width: calc(var(--smx) - 28px - env(safe-area-inset-left, 0px));
+  white-space: normal;
+}
+#world.smshort .smtitle small {
+  white-space: normal;
+}
+#world.smshort .smstar {
+  top: auto;
+  bottom: 52px;
+  left: auto;
+  right: calc(100% + 28px);
+}
+#world.smshort .smback {
+  bottom: -12px;
+  left: auto;
+  right: calc(100% + 28px);
+  transform: none;
+}
+#world.smshort .smgear {
+  top: -12px;
+  right: auto;
+  left: calc(100% + 28px);
 }
 
 /* ---------- a phone held upright: the map fills the screen (js/ui/summit-map.js smapPlace) ---------- */
@@ -276,9 +339,6 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
 #world.smfull .smcard {
   border: 0;
   filter: none;
-}
-#world.smfull .smpeek {
-  display: none;
 }
 #world.smfull .smtitle {
   top: calc(12px + env(safe-area-inset-top, 0px));

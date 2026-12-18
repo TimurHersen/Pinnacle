@@ -336,6 +336,7 @@ I18N.tr={
  "{n} hooks":"{n} kanca",
  "Map {i} of {n}":"Harita {i}/{n}",
  "Next map: {m}":"Sonraki harita: {m}",
+ "Previous map: {m}":"Önceki harita: {m}",
  "{i} of {n} stars":"{n} yıldızdan {i}",
  "Set off for {m}":"Yola çık: {m}",
  "Waiting for your partner to choose {m} too.":"Partnerinin de {m} dağını seçmesi bekleniyor.",

@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T10: the map on wide screens (summit-map.js smapPlace/smapDock/placeSides). Classes smfull
+  (upright phone), smshort (phone on its side: full height, plates beside the card), smwide (computer: larger stop
+  cards). Neighbouring maps are .smside plank arrows (the peeking panels are gone); the mountain card docks beside the
+  map (#world.smdock, --smx/--mcx/--mcw) when both fit.
+
 - 2026-12-18 · Redesign T09: empty wardrobe goal (wardrobe-grid.js goalHtml/fitGoal, css/wardrobe-goal.css): the next
   unclimbed mountain's summit in its painting, the gift box bobbing on it (still under reduced motion), "Climb
   {mountain} to win it". Gone once the first piece is won.

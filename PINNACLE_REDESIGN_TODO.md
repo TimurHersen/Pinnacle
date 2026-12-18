@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 9 | 17 |
+| 26 | 0 | 0 | 0 | 0 | 10 | 16 |
 
-Now reviewing: **T10**.
+Now reviewing: **T11**.
 
 ## What works and stays
 
@@ -128,7 +128,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Mountain selection map
 
-- [ ] **T10 · The map uses a desktop screen and a sideways phone.**
+- [✓] **T10 · The map uses a desktop screen and a sideways phone.**
   Now: on desktop a narrow card with the next map dimmed beside it; sideways phones are cramped (audit UI-3).
   Change: on wide screens the map fills the height with its cards larger; the next and previous maps become plank
   arrows; the mountain card docks beside it instead of over it.
@@ -254,6 +254,12 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T10 approved and built** ("Yes"): on a computer the map card fills the height with larger stop
+  cards; the maps either side are plank arrows with their names (greyed with a padlock until reached); the mountain
+  card docks beside the map, which moves left for it, wherever both fit (1024 wide and up). A phone on its side
+  shows the whole map at full height with its name, stars, gear and Back beside it; there the mountain card still
+  opens over the map (no room beside it). The upright phone is unchanged.
 
 - 2026-12-18 · **T09 approved and built** ("Yesss"): an empty wardrobe shows "Your first prize · Climb Pine Knoll to
   win it" over the grid, with a window on that summit in its map painting and the gift box on it. Prizes are drawn

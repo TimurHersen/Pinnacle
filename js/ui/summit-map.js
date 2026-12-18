@@ -1,4 +1,4 @@
-import { tt } from "../core/i18n.js";
+import { LANG, tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { $, S, asset, esc, memberIds } from "../core/base.js";
 import { SUMMIT_MAPS } from "../data/summit-maps.js";
@@ -20,7 +20,8 @@ import { RM } from "../scene/state.js";
    tops, each a paper card with its name and three stars (the next one glowing, with its flag; a padlock further on),
    and one trail of beads (js/ui/summit-map-draw.js) runs from card to card, into each at its middle (the owner's rule,
    2026-12-18: the circles always lead up to the card, then on from it to the next). The team's faces
-   stand where it has got to. The maps either side peek in at the edges: tap one, or swipe the card, to go there.
+   stand where it has got to. The maps either side are plank arrows beside it on a wide screen (a gold arrow on a phone held
+   upright): tap one, or swipe the card, to go there.
    A tap on a stop squashes it, bursts sparkles and opens its summit card (js/ui/map-panel.js). ---------- */
 
 const PAINT = { width: 384, height: 688 }; // every tall map painting's size
@@ -111,8 +112,11 @@ export function smapStops(t, mi) {
   return `${stops}<span class="smteam" data-at="${P.pos}" aria-hidden="true">${faces}</span>`;
 }
 
-// the card's size from the room the map has: as tall as it fits under the tools, a portrait shape, the maps either
-// side peeking in at the edges; then every stop and plaque placed on the picture
+// the card's size from the room the map has: as tall as it fits, a portrait shape; then every stop and plaque placed
+// on the picture. Three layouts (the owner, T10 of the redesign, 2026-12-18): a phone held upright, the map fills the
+// screen; a phone on its side, the card fills the height and its name, stars, gear and Back stand beside it; a
+// computer, the card fills the height under its name, its stop cards larger. On both wide ones the maps either side
+// are plank arrows beside the card, and the mountain's card docks beside the map where there is room (smapDock).
 export function smapPlace() {
   // (also called once the tools are in, as the card goes under them)
   const W = $("#world"),
@@ -120,22 +124,26 @@ export function smapPlace() {
     card = box?.querySelector(".smcard");
   if (!W || !card) return;
   const R = W.getBoundingClientRect(),
-    // (a phone held upright: the map fills the screen, no frame and no maps peeking in; the owner, 2026-12-18)
+    // (a phone held upright: the map fills the screen, no frame; the owner, 2026-12-18)
     full = R.width < 600 && R.height >= 560,
+    short = !full && R.height < 560,
     tools = W.querySelector(".wtools"),
     tb = tools && tools.offsetHeight ? tools.getBoundingClientRect().bottom - R.top : 0,
-    short = R.height < 560,
-    top = Math.round(Math.max(tb + (R.width < 600 ? 40 : 0), short ? 44 : 52)),
-    foot = 34,
-    peek = R.width < 600 ? 14 : 70,
-    // (on a short screen, a phone on its side, the card keeps its upright shape and the map scrolls down it)
-    h = full ? Math.round(R.height) : Math.round(Math.max(R.height - top - foot, 560)),
-    w = full ? Math.round(R.width) : Math.round(Math.min(R.width - 2 * peek - 16, h * 0.66, 620));
+    top = full ? 0 : short ? 10 : Math.round(Math.max(tb, 52)),
+    foot = short ? 10 : 34,
+    // (a computer keeps room either side for the plank arrows; a phone on its side for the plates and planks)
+    side = short ? 190 : 250,
+    h = full ? Math.round(R.height) : Math.round(R.height - top - foot),
+    w = full ? Math.round(R.width) : Math.round(Math.min(R.width - 2 * side, h * (short ? 0.74 : 0.66), 620));
   W.classList.toggle("smfull", full);
+  W.classList.toggle("smshort", short);
+  W.classList.toggle("smwide", !full && !short);
   FRAME = full ? 0 : 12;
   W.style.setProperty("--smw", w + "px");
   W.style.setProperty("--smh", h + "px");
-  W.style.setProperty("--smtop", (full ? 0 : top) + "px");
+  W.style.setProperty("--smtop", top + "px");
+  W.style.setProperty("--smend", top + h + foot + "px");
+  smapDock();
   const mi = +box.dataset.map,
     SM = SUMMIT_MAPS[MAPS[mi].id];
   // (the camera frames the painting so every card fits just above its summit: their sizes and the plates round the
@@ -146,7 +154,7 @@ export function smapPlace() {
   W.style.setProperty("--smbg", `url("${new URL(asset(src(mi)), location.href).href}")`);
   placeStops(box, w, h);
   SMD.resize();
-  placePeeks();
+  placeSides();
 }
 
 // each stop's card size, and where the plates round the card's edges are, from the picture's top left corner
@@ -260,35 +268,64 @@ const BADGE_UP = 14,
   BADGE_OUT = 16;
 let FRAME = 12; // the wooden frame's width (css/summit-map.css), none when the map fills a phone's screen
 
-// the maps either side: their pictures peeking in at the edges, darker, a padlock on one not reached
-function placePeeks() {
+// where the map stands across the screen: centred, or, while a mountain's card is open on a wide screen with room for
+// both, moved left so the two stand side by side (the card in .mcm, js/ui/map-panel.js; css/map-card-dock.css)
+const DOCK_GAP = 24;
+export function smapDock() {
+  const W = $("#world");
+  if (!W || !S.liveMap?.querySelector(".smcard")) return;
+  const vw = W.clientWidth,
+    vh = W.clientHeight,
+    w = parseFloat(W.style.getPropertyValue("--smw")) || 0,
+    mc = W.querySelector(".mcm:not([hidden])"),
+    short = W.classList.contains("smshort"),
+    // (the mountain's card 500 wide at most, or as wide as lets it stand whole in the screen's height: it is about 1.68
+    // times as tall as it is wide; and room past its right side for its close button)
+    cw = Math.round(Math.min(500, (vh - 24) / 1.68)),
+    dock = !!mc && !W.classList.contains("smfull") && !short && vw >= w + DOCK_GAP + cw + 48;
+  W.classList.toggle("smdock", dock);
+  const x = dock ? Math.round((vw - w - DOCK_GAP - cw) / 2) : Math.round((vw - w) / 2);
+  W.style.setProperty("--smx", x + "px");
+  W.style.setProperty("--mcx", x + w + DOCK_GAP + "px");
+  W.style.setProperty("--mcw", cw + "px");
+}
+
+// the maps either side: a plank arrow beside the card with the map's name, greyed with a padlock on one not reached
+// (a phone held upright has the gold arrow on the picture instead, css/summit-map.css)
+function placeSides() {
   const W = $("#world"),
     mi = +(S.liveMap?.dataset.map ?? -1);
   if (!W || mi < 0) return;
   for (const d of [-1, 1]) {
     const j = mi + d,
       cls = d < 0 ? "l" : "r";
-    let el = W.querySelector(`.smpeek.${cls}`);
-    if (j < 0 || j >= MAPS.length) {
+    let el = W.querySelector(`.smside.${cls}`);
+    if (j < 0 || j >= MAPS.length || TV()) {
       el?.remove();
       continue;
     }
     if (!el) {
       el = document.createElement("button");
       el.type = "button";
-      el.className = `smpeek ${cls}`;
+      el.className = `smside mplank ${cls}`;
       W.insertBefore(el, W.firstChild);
     }
-    if (el.dataset.map !== String(j)) {
-      el.dataset.map = j;
-      const SM = SUMMIT_MAPS[MAPS[j].id],
-        open = S.team && mapOpen(S.team, j);
+    const open = !!S.team && mapOpen(S.team, j),
+      key = j + (open ? "o" : "l") + LANG;
+    if (el.dataset.key !== key) {
+      el.dataset.key = key;
       el.classList.toggle("lk", !open);
-      el.setAttribute("aria-label", MAPS[j].name);
-      el.innerHTML = `<span class="smpic" style="background-image:url('${asset(src(j))}');--vx:${SM.view[0] + SM.view[2] / 2}px;--vy:${SM.view[1] + SM.view[3] / 2}px"></span><b lang="en">${esc(MAPS[j].name)}</b>${open ? "" : `<i>${ICON.lock || ""}</i>`}`;
+      el.setAttribute(
+        "aria-label",
+        tt(d < 0 ? "Previous map: {m}" : "Next map: {m}", { m: MAPS[j].name }) + (open ? "" : ", " + tt("Locked"))
+      );
+      const name = `<span><b lang="en">${esc(MAPS[j].name)}</b><small>${tt("Map {i} of {n}", { i: j + 1, n: MAPS.length })}</small></span>`,
+        mark = open ? ARROW : `<i class="smlk">${ICON.lock || ""}</i>`;
+      el.innerHTML = d < 0 ? mark + name : name + mark;
     }
     el.onclick = e => {
       e.stopPropagation();
+      sfx("pop");
       SMAP.look?.(d);
     };
   }

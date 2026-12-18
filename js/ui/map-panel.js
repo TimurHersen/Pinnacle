@@ -2,7 +2,7 @@ import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { $, S, asset, esc, memberIds } from "../core/base.js";
 import { currentMap, progress } from "../rules/progress.js";
-import { SMAP, smapHtml, smapPlace } from "./summit-map.js";
+import { SMAP, smapDock, smapHtml, smapPlace } from "./summit-map.js";
 import { SMD } from "./summit-map-draw.js";
 import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
@@ -264,7 +264,7 @@ function renderPop(t, mi, shape) {
   }
   el.classList.remove("tool", "summit");
   el.hidden = true;
-  // the mountain's card (js/ui/mountain-card.js): over the whole map, the map blurred behind it
+  // the mountain's card (js/ui/mountain-card.js): beside the map on a wide screen, else over it, the map blurred
   let mc = $("#world .mcm");
   if (!mc) {
     $("#world").insertAdjacentHTML("beforeend", `<div class="mcm" hidden></div>`);
@@ -273,6 +273,7 @@ function renderPop(t, mi, shape) {
   if (!m || m.map !== mi) {
     mc.hidden = true;
     mc.innerHTML = "";
+    smapDock();
     return;
   }
   // (it eases in when it opens, not each time the map is drawn again under it: a vote, the partner's pick)
@@ -280,6 +281,8 @@ function renderPop(t, mi, shape) {
   mc.dataset.k = k;
   mc.innerHTML = mountainCard(t, k);
   mc.hidden = false;
+  // (on a wide screen it docks beside the map, the map moving aside for it: js/ui/summit-map.js)
+  smapDock();
   mc.classList.toggle("in", fresh && !RM.matches);
   const card = mc.firstElementChild;
   fitMountainCard(card);
