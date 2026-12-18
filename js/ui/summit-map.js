@@ -10,7 +10,8 @@ import { portrait } from "./portraits.js";
 import { lookOf } from "./render.js";
 import { openMenu } from "./menu.js";
 import { TV } from "./lobby.js";
-import { SMD, framing } from "./summit-map-draw.js";
+import { SMD } from "./summit-map-draw.js";
+import { GAP, framing, setNeed } from "./summit-map-fit.js";
 import { sfx } from "../audio/sfx.js";
 import { RM } from "../scene/state.js";
 /* ---------- the level map as a card (the owner's "Summit Map" reference, 2026-12-18: "zoom in on the map, forget the
@@ -135,12 +136,31 @@ export function smapPlace() {
   W.style.setProperty("--smh", h + "px");
   W.style.setProperty("--smtop", (full ? 0 : top) + "px");
   const mi = +box.dataset.map,
-    F = framing(SUMMIT_MAPS[MAPS[mi].id], PAINT, w - 2 * FRAME, h - 2 * FRAME);
+    SM = SUMMIT_MAPS[MAPS[mi].id];
+  // (the camera frames the painting so every card fits just above its summit: their sizes and the plates round the
+  // edges, measured first; js/ui/summit-map-fit.js)
+  setNeed(measure(box, SM));
+  const F = framing(SM, PAINT, w - 2 * FRAME, h - 2 * FRAME);
   W.style.setProperty("--smps", (F.k / F.dpr).toFixed(4));
   W.style.setProperty("--smbg", `url("${new URL(asset(src(mi)), location.href).href}")`);
   placeStops(box, w, h);
   SMD.resize();
   placePeeks();
+}
+
+// each stop's card size, and where the plates round the card's edges are, from the picture's top left corner
+function measure(box, SM) {
+  const card = box.querySelector(".smcard").getBoundingClientRect(),
+    cards = {};
+  for (const b of box.querySelectorAll(".smstop")) {
+    const pl = b.querySelector(".smplate");
+    cards[b.dataset.mtn] = [pl.offsetWidth, pl.offsetHeight];
+  }
+  const keep = [...box.querySelectorAll(".smtitle,.smstar,.smgear,.smback,.smnext")]
+    .map(e => e.getBoundingClientRect())
+    .filter(r => r.width)
+    .map(r => [r.left - card.left - FRAME - 3, r.top - card.top - FRAME - 3, r.width + 6, r.height + 6]);
+  return { SM, cards, keep };
 }
 
 function placeStops(box, w, h) {
@@ -230,7 +250,6 @@ function placeStops(box, w, h) {
     team.style.top = Math.round(best.ry) + "px";
   }
 }
-const GAP = 4; // between a summit's tip and the foot of its plaque
 let FRAME = 12; // the wooden frame's width (css/summit-map.css), none when the map fills a phone's screen
 
 // the maps either side: their pictures peeking in at the edges, darker, a padlock on one not reached

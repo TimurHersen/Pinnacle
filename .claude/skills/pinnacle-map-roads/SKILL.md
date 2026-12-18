@@ -12,7 +12,11 @@ progression below still hold; `roads.js`, `road-paths.js` and `js/rules/road.js`
 **For now the map shows the cards only, no trail between them** (the owner, 2026-12-18: simpler to design maps this
 way): `TRAIL = false` in js/ui/summit-map-draw.js. Each card stands just above its summit, centred on it, the peak showing
 under it (the owner, 2026-12-18): a stop's point in `SUMMIT_MAPS` is the tip of its peak, found on the painting
-zoomed in; `placeStops` moves a card beside or under the peak only where there is no room above. Every stop is a real
+zoomed in. The camera (js/ui/summit-map-fit.js `framing`) picks the scale and the part shown so every card fits
+there, clear of the title, stars, gear, Back and arrow and of each other, drawing sky on above the painting where a
+high summit needs room; near a screen side a card slides in, still above its summit. Clouds drift only on bands that
+cross no summit (`cloudLanes`). A new map needs only its summit points; check it with `ALL=1 mapshot.js` at phone
+and desktop. Every stop is a real
 mountain (Fernhill, no mountain, was taken out on 2026-12-18; Greenvale has four). If the trail is turned back on, this
 rule holds:
 

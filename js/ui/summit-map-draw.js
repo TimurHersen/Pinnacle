@@ -1,6 +1,7 @@
 import { asset } from "../core/base.js";
 import { RM } from "../scene/state.js";
 import { sfx } from "../audio/sfx.js";
+import { cloudLanes, framing } from "./summit-map-fit.js";
 /* ---------- the level map's living picture (js/ui/summit-map.js lays out the card round it): the close-up of the map's
    painting in its own big pixels, a whole number of device pixels each; the trail of beads from the foot of the
    picture up through every stop to the summit, gold beads as far as the team has climbed, grey ahead; a shine running
@@ -137,36 +138,6 @@ let cv = null,
   last = 0,
   M = null; // what is on show: { im, view, k, vx, vy, trail, done, next, clouds, stars, night, fill, bursts }
 
-// the part of the painting the card shows, at k device pixels a painting pixel: as close as the stops allow (all of
-// them, with room round them, always in; the view's sides may go on a narrow card), never past the painting's edges
-export function framing(SM, im, cw, ch) {
-  const dpr = devicePixelRatio || 1,
-    W = Math.round(cw * dpr),
-    H = Math.round(ch * dpr),
-    [x, y, w, h] = SM.view,
-    S = Object.values(SM.stops),
-    bx0 = Math.min(...S.map(p => p[0])) - 22,
-    bx1 = Math.max(...S.map(p => p[0])) + 22,
-    by0 = Math.min(...S.map(p => p[1])) - 30,
-    by1 = Math.max(...S.map(p => p[1])) + 30;
-  let k = Math.max(1, Math.floor(Math.min(W / Math.max(w * 0.78, bx1 - bx0), H / Math.max(h * 0.9, by1 - by0)) + 0.25));
-  while (k > 1 && (W / k < bx1 - bx0 - 8 || H / k < by1 - by0 - 8)) k--;
-  k = Math.max(k, Math.ceil(W / im.width), Math.ceil(H / im.height));
-  const sw = W / k,
-    sh = H / k,
-    clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
-    // (room kept round the stops in screen pixels: the title, the stars and the gear across the top, Back at the foot)
-    top = Math.min(...S.map(p => p[1])) - (78 * dpr) / k,
-    bot = Math.max(...S.map(p => p[1])) + (56 * dpr) / k,
-    // (centred on the view, moved as little as needed to keep every stop in, then kept on the painting)
-    cx = clamp(x + w / 2 - sw / 2, bx1 - sw, bx0),
-    cy = clamp(y + h / 2 - sh / 2, bot - sh, top),
-    vx = clamp(cx, 0, im.width - sw),
-    // (above the painting the sky goes on: its top row, drawn on up, so a summit near its top edge still has room)
-    vy = clamp(cy, -64, im.height - sh);
-  return { W, H, k, vx: Math.round(vx), vy: Math.round(vy), dpr };
-}
-
 export const SMD = {
   // the canvas, the map's data and the team's place on it: done = stops climbed (in order), next = the next stop's
   // index (-1 none), fillFrom = the number of stops that were gold when the team last saw this map (to fill the rest)
@@ -233,14 +204,19 @@ export const SMD = {
     const css = M.k / M.dpr;
     M.bead = Math.max(5, Math.round(beadCss(M) / css));
     retrail();
-    // (clouds across the sky above the stops; on the night map stars in the dark sky instead)
+    // (clouds across the sky, on bands that cross no summit; on the night map stars in the dark sky instead)
     M.drift = M.night
       ? []
       : M.clouds.length
-        ? [0, 1, 2].map(i => ({
+        ? cloudLanes(
+            M.SM,
+            M.vy,
+            M.H / M.k,
+            [0, 1, 2].map(i => M.clouds[i % M.clouds.length].height)
+          ).map((y, i) => ({
             n: i % M.clouds.length,
             x: M.vx + ((i * 97) % 220),
-            y: Math.max(M.vy, 0) + 6 + i * 22,
+            y,
             v: 1.6 + i * 0.7
           }))
         : [];

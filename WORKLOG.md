@@ -94,6 +94,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The map's camera frames every card above its summit
+The owner: always above the summit, centred, and move the camera so the mountain shows. js/ui/summit-map-fit.js
+(new; `framing` moved out of summit-map-draw.js) measures the cards and the plates round the edges, then picks the
+whole-pixel scale and view nearest the map's chosen one where every card stands just above its summit, inside the
+screen and clear of the plates and of each other; sky is drawn on above the painting for a summit near its top
+(Sunstone, Frostfang, Emberheart). A card whose summit is near a screen side slides in, still above it. The clouds
+now drift only on bands that cross no summit.
+
 ### 2026-12-18: Fernhill taken out; each map card stands just above its summit
 The owner: Fernhill is no mountain, and each card should sit right above its summit, centred, the summit visible.
 Greenvale now has four climbs from Pine Knoll (content, rules, tests, road knots retraced; an old climb of Fernhill no
