@@ -9,14 +9,16 @@ import { sfx } from "../audio/sfx.js";
    bead before the stop it reaches bursts; and the stretch to the next stop lighting up the same way when it is tapped. With reduced motion it is one still picture. Tempos from
    ANIMATION_BIBLE.md: twinkle 4 fps, the shine 6, a run of beads lighting 11 a second with a tick each; sparkles are the rewards' gold. ---------- */
 
-// a bead is 12-16 CSS pixels across (more on a big card), 1.6 beads apart along the trail and CLEAR from a stop's mark,
-// whatever the card's scale (in whole painting pixels, so they share the painting's big pixels)
-const beadCss = F => Math.min(16, Math.max(12, (F.W / F.dpr) * 0.028)),
+// a bead is 17-21 CSS pixels across (more on a big card), 2.3 beads apart along the trail and CLEAR from a stop's mark,
+// whatever the card's scale (in whole painting pixels, so they share the painting's big pixels); every bead the same
+// size (the owner, 2026-12-18: "bigger, fewer, and uniform in size")
+const beadCss = F => Math.min(21, Math.max(17, (F.W / F.dpr) * 0.04)),
   CLEAR = 22;
 const STEP = 1 / 11; // seconds a bead takes to light up, in a run of them (with a tick each)
 // a bead's colours: its shade, body and light
 const GOLD = ["#b5741c", "#ffcf33", "#fff6c8"],
   GREY = ["#7f7c76", "#b4b1aa", "#e4e1d9"],
+  FLASH = ["#e0a63a", "#fff3b8", "#ffffff"],
   SHINE = ["#9c988f", "#dcd8ce", "#fbf9f3"],
   FAR = ["#5f5d59", "#8f8c86", "#b5b2ab"],
   INK = "#2a1c14";
@@ -92,7 +94,15 @@ export function trailOf(SM, order, gap, clear) {
 }
 
 // the trail as the card shows it at framing F (the beads' spacing follows its scale)
-export const beadsOf = (SM, order, F) => trailOf(SM, order, (beadCss(F) * 1.6) / (F.k / F.dpr), CLEAR / (F.k / F.dpr));
+export const beadsOf = (SM, order, F) => trailOf(SM, order, (beadCss(F) * 2.3) / (F.k / F.dpr), CLEAR / (F.k / F.dpr));
+
+// the plaques on the card (CSS rectangles from the picture's top left, set by js/ui/summit-map.js): a bead under one
+// is not drawn and is passed over when the trail lights up
+let cover = [];
+function hidden(i) {
+  const [x, y] = SMD.toCss(M.trail.pts[i]);
+  return cover.some(r => x > r[0] - 4 && x < r[0] + r[2] + 4 && y > r[1] - 4 && y < r[1] + r[3] + 4);
+}
 
 // ---------- the running picture ----------
 let cv = null,
@@ -237,6 +247,11 @@ export const SMD = {
     else if (M.lit?.stop !== i) M.lit = { stop: i, cur: M.trail.at[i], to: M.trail.at[i], done: true };
     if (RM.matches) draw(0);
   },
+  // where the plaques are (see hidden)
+  cover(rects) {
+    cover = rects;
+    if (M && (RM.matches || !raf)) draw((performance.now() - t0) / 1000);
+  },
   // a burst of sparkles at a stop (tapped, or reached)
   burst(i, big) {
     if (!M || RM.matches) return;
@@ -334,9 +349,9 @@ function run(R, dt) {
   R.t += dt;
   const { at } = M.trail;
   while (R.t >= STEP && R.cur < R.to) {
-    R.t -= STEP;
     R.cur++;
-    if (at.includes(R.cur)) continue; // (a stop's own mark: no bead)
+    if (at.includes(R.cur) || hidden(R.cur)) continue; // (a stop's own point, or under a plaque: no bead, no wait)
+    R.t -= STEP;
     M.pops[R.cur] = performance.now();
     sfx("dot", { v: Math.min(7, (R.n = (R.n ?? -1) + 1)) });
   }
@@ -405,7 +420,7 @@ function draw(t) {
     else if (f === 1 || f === 7) px(x, y, 1, 1, "#fffaf0");
   }
   // the trail: gold beads where climbed (or lighting up now), grey to the next stop with a shine passing along it,
-  // darker beyond; a bead just lit swells for a moment
+  // darker beyond; a bead just lit flashes pale for a moment (its size never changes)
   const { pts, at } = M.trail,
     gold = M.fill ? M.fill.cur : M.done ? at[M.done - 1] : -1,
     lit = M.lit ? M.lit.cur : -1,
@@ -414,10 +429,10 @@ function draw(t) {
     shine = toNext > 0 && !M.lit ? from + 1 + (Math.floor(t * 6) % (toNext - from + 6)) : -1,
     now = performance.now();
   pts.forEach((p, i) => {
-    if (at.includes(i)) return; // (the stops have their own marks on the card)
+    if (at.includes(i) || hidden(i)) return; // (the stops have their own marks and plaques on the card)
     const C = i <= gold || i <= lit ? GOLD : i === shine ? SHINE : toNext >= 0 && i <= toNext ? GREY : FAR,
       big = M.pops[i] && now - M.pops[i] < 150;
-    bead(p[0], p[1], C, M.bead + (big ? 2 : 0));
+    bead(p[0], p[1], big ? FLASH : C, M.bead);
   });
   // sparkles flying out of a stop: four-point stars on a ring that grows and fades by shrinking
   for (const b of M.bursts) {

@@ -84,7 +84,7 @@ export function smapStops(t, mi) {
         cls = { done: "dn", next: "nx", open: "op", locked: "lk" }[s],
         sel = votes[S.uid]?.mtn === k || S.mapPop === k,
         picked = ids.filter(id => votes[id]?.mtn === k).length,
-        mark = s === "done" ? paperStar(true) : s === "locked" ? ICON.lock || "" : ICON.flag,
+        mark = s === "done" ? "" : s === "locked" ? ICON.lock || "" : ICON.flag,
         sub =
           s === "next"
             ? `<small>${m.final ? tt("Summit") : tt("Next stop")}</small>`
@@ -153,7 +153,8 @@ function placeStops(box, w, h) {
       const [x, y] = at(SM.stops[b.dataset.mtn]);
       b.style.left = Math.round(x) + "px";
       b.style.top = Math.round(y) + "px";
-      taken.push([x - 21, y - 21, 42, 42]);
+      // (a climbed stop has no mark: its plaque sits on the trail's end, so only the other marks are kept clear)
+      if (!b.classList.contains("dn")) taken.push([x - 21, y - 21, 42, 42]);
       return { b, x, y };
     });
   // (and the beads from the team's place to the next stop: they light up when it is tapped, so they stay in view)
@@ -171,14 +172,17 @@ function placeStops(box, w, h) {
     Math.max(0, Math.min(a[1] + a[3], r[1] + r[3]) - Math.max(a[1], r[1]));
   // each plaque where it covers least: beside its mark on the side with more room, else the other side, below or
   // above; the next stop's first, then from the summit down (the trail runs up, so a plaque hangs off its own stop)
-  const order = [...stops].sort((p, q) => q.b.classList.contains("nx") - p.b.classList.contains("nx") || p.y - q.y);
+  const plates = [],
+    order = [...stops].sort((p, q) => q.b.classList.contains("nx") - p.b.classList.contains("nx") || p.y - q.y);
   for (const { b, x, y } of order) {
     const pl = b.querySelector(".smplate"),
       pw = pl.offsetWidth,
       ph = pl.offsetHeight,
-      nr = b.classList.contains("nx") || b.classList.contains("dn") ? 21 : 16, // (the next stop's ring, a climbed stop's big star)
+      nr = b.classList.contains("nx") ? 21 : 16, // (the next stop's ring is larger)
       side = x < iw * 0.55 ? 1 : -1,
       tries = [
+        // (a climbed stop: its plaque right over the stop, the trail running into it)
+        ...(b.classList.contains("dn") ? [[-pw / 2, -ph / 2]] : []),
         [side > 0 ? nr - 4 : -pw - nr + 4, -ph / 2],
         [side > 0 ? -pw - nr + 4 : nr - 4, -ph / 2],
         [-pw / 2, nr + 2],
@@ -194,10 +198,12 @@ function placeStops(box, w, h) {
       if (!best || cost < best.cost) best = { cost, rx, ry, r, n };
     });
     taken.push(best.r);
+    plates.push(best.r);
     pl.style.left = Math.round(best.rx - x) + "px";
     pl.style.top = Math.round(best.ry - y) + "px";
     b.classList.toggle("pr", best.rx > x);
   }
+  SMD.cover(plates);
   // the team's faces by the stop it climbed last (or the trail's foot), where they cover least
   const team = box.querySelector(".smteam");
   if (team) {

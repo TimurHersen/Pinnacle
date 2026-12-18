@@ -89,6 +89,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Bigger, fewer, even trail beads; no star beside a climbed stop's plaque
+The owner: the beads should be bigger, fewer and all one size, and the extra star beside each card is not needed. Beads
+are now 17-21 px, 2.3 beads apart, and a just-lit bead flashes pale instead of swelling. A climbed stop has no mark; its
+plaque sits on the trail's end, and beads under any plaque are neither drawn nor waited for when the trail lights up.
+
 ### 2026-12-18: The map's paper and stars drawn after the Summit Map reference
 The owner: the paper and the stars must look like the reference, nothing else. art/tools/paperplaque.py now draws a soft
 peach card (thin brown outline, light top line, warm rim, a brown band along the bottom, corner curls; 9-slice, one

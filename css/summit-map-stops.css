@@ -76,15 +76,9 @@
   background-image: url("../assets/ui/ref/star-off.png");
 }
 /* (climbed: a gold star on the mark) */
-/* (climbed: the mark is a big gold star on the trail, as on the reference) */
+/* (climbed: no mark, the plaque itself sits on the trail's end; the owner, 2026-12-18) */
 .smstop.dn .smnode {
-  background: none;
-  box-shadow: none;
-  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.45));
-}
-.smstop.dn .smnode .smst {
-  width: 39px;
-  height: 39px;
+  display: none;
 }
 /* (the next stop: the loudest thing on the card, glowing, its plaque a little larger) */
 .smstop.nx {

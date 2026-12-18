@@ -40,7 +40,7 @@ const { chromium } = require("playwright");
       [process.env.PEAKS || "", mi]
     );
     if (js) await p.evaluate(js);
-    await p.waitForTimeout(1500);
+    await p.waitForTimeout(3000);
     await p.screenshot({ path: `${out}/map_${tag}${mi ? "_" + mi : ""}.png` });
     console.log(tag, errs);
     await p.close();
