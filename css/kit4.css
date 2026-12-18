@@ -60,8 +60,8 @@
 #profPanel .gs-label::after {
   background:
     url("../assets/ui/kit4/diamond.png") left center / 14px 14px no-repeat,
-    linear-gradient(var(--pn-gold-dark), var(--pn-gold-dark)) 12px calc(50% - 1px) / calc(100% - 12px) 2px no-repeat,
-    linear-gradient(var(--pn-gold-glint), var(--pn-gold-glint)) 12px calc(50% + 1px) / calc(100% - 12px) 2px no-repeat !important;
+    linear-gradient(#8a6440, #8a6440) 12px calc(50% - 1px) / calc(100% - 12px) 2px no-repeat,
+    linear-gradient(#e6cfa8, #e6cfa8) 12px calc(50% + 1px) / calc(100% - 12px) 2px no-repeat !important;
 }
 
 /* ---------- type: titles and buttons in condensed capitals, as the reference letters them ---------- */

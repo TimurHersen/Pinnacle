@@ -1,6 +1,6 @@
 import { tt } from "../core/i18n.js";
 import { ALT, FORKS } from "../data/content.js";
-import { fmt } from "../core/base.js";
+import { asset, fmt } from "../core/base.js";
 import { ascentStars, campStops, lens, mAlt, stageTiers, total } from "../rules/route.js";
 /* ============================== PIXEL UI ART ==============================
    Small pixel icons drawn from character grids (one letter per pixel), a pixel vignette for each pitch type,
@@ -205,28 +205,10 @@ export const ICON = {
     "kkk...kkk.."
   ]),
   x: pix(["c.....c", ".c...c.", "..c.c..", "...c...", "..c.c..", ".c...c.", "c.....c"]),
-  star: pix([
-    "....y....",
-    "....y....",
-    "...yyy...",
-    "yyyyyyyyy",
-    ".yyyyyyy.",
-    "..yyyyy..",
-    "..yyyyy..",
-    ".yyy.yyy.",
-    ".y.....y."
-  ]),
-  starOff: pix([
-    "....g....",
-    "....g....",
-    "...ggg...",
-    "ggggggggg",
-    ".ggggggg.",
-    "..ggggg..",
-    "..ggggg..",
-    ".ggg.ggg.",
-    ".g.....g."
-  ]),
+  // the stars: the paper look's fat outlined gold star and the flat taupe one not won (art/tools/paperplaque.py; the
+  // owner, 2026-12-18: the stars like the reference's), as pictures so they keep their pixels
+  star: `<img class="px pstar" src="${asset("assets/ui/ref/star-on.png")}" alt="" aria-hidden="true" style="image-rendering:pixelated">`,
+  starOff: `<img class="px pstar off" src="${asset("assets/ui/ref/star-off.png")}" alt="" aria-hidden="true" style="image-rendering:pixelated">`,
   radio: pix([
     "..c......",
     "..c......",

@@ -94,6 +94,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The whole UI in the reference's old paper style
+The owner, with the reference sheets: every screen's UI must be the same paper style. The shared kit pictures are
+redrawn: art/tools/refkit.py (assets/ui/ref: buttons, plaque, panel, tabs, answers, tiles) and art/tools/uikit4.py
+(assets/ui/kit4: windows, team menu frame, slots, cards, ribbon, bars) now have dark brown outlines, tan paper rims
+instead of gold, cream parchment faces, small dark nail heads and a white gleam on the red, gold and green buttons.
+Section lines are brown, the stars everywhere are the paper stars, and a disabled EQUIP stays a softer red.
+Sizes and slices are unchanged, so nothing moved.
+
 ### 2026-12-18: The map's trail beads are off; cards only
 The owner likes the map with just the cards and finds it simpler to design maps that way. `TRAIL = false` in
 js/ui/summit-map-draw.js stops drawing the beads and their light-up run; tapping the next stop opens its card at once

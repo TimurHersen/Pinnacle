@@ -131,7 +131,7 @@
   transform: translateY(2px) !important;
 }
 #wardrobe.cabin .cb-act .cb-btn[disabled] {
-  filter: grayscale(0.7) brightness(0.85) drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
+  filter: saturate(0.75) opacity(0.8) drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
   cursor: default;
 }
 #wardrobe.cabin .cb-act .cb-btn .px {

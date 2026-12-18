@@ -13,20 +13,28 @@ from PIL import Image
 
 OUT = 'assets/ui/ref/'
 
-INK = (58, 34, 18)
+# the owner's paper look (2026-12-18, the eight reference sheets: "I need the UI to be the same paper style"): dark brown
+# outlines, warm tan paper rims instead of gold ones, cream paper faces, small dark nail heads in the corners and a white
+# gleam on the coloured buttons
+INK = (61, 40, 26)
 GOLD = dict(hi=(255, 233, 150), lt=(246, 200, 82), md=(222, 156, 44), dk=(166, 96, 24), dd=(112, 60, 18))
-CREAM = dict(hi=(255, 246, 222), fill=(246, 224, 178), sh=(230, 200, 146))
-RED = dict(hi=(244, 110, 92), fill=(214, 38, 44), sh=(166, 20, 30))
-GOLDFILL = dict(hi=(255, 236, 150), fill=(250, 196, 66), sh=(226, 156, 34))
-TAN = dict(hi=(242, 214, 168), fill=(226, 190, 136), sh=(206, 164, 108))
-PALE = dict(hi=(255, 249, 232), fill=(250, 236, 204), sh=(236, 212, 168))
-GREEN = dict(hi=(156, 214, 104), fill=(96, 170, 62), sh=(62, 128, 42))
+TANRIM = ((214, 180, 132), (180, 140, 94))
+CREAM = dict(hi=(251, 239, 214), fill=(246, 228, 192), sh=(236, 212, 170))
+PARCH = dict(hi=(247, 232, 202), fill=(243, 223, 186), sh=(236, 212, 172))
+RED = dict(hi=(242, 112, 92), fill=(212, 44, 42), sh=(178, 30, 32))
+GOLDFILL = dict(hi=(255, 233, 146), fill=(247, 192, 68), sh=(232, 158, 44))
+TAN = dict(hi=(244, 228, 196), fill=(240, 222, 188), sh=(230, 208, 170))
+PALE = PARCH
+GREEN = dict(hi=(160, 214, 104), fill=(98, 170, 62), sh=(64, 128, 42))
 WOOD = dict(hi=(192, 136, 82), fill=(156, 100, 54), sh=(120, 74, 38))
 GREY = dict(hi=(214, 210, 202), fill=(184, 180, 172), sh=(150, 146, 140))
 GREYRIM = [(INK, INK), ((206, 202, 196), (128, 124, 118)), ((128, 124, 118), (96, 92, 88))]
+LIP = (168, 124, 80)
+NAIL = ((140, 104, 70), (74, 50, 32))  # a nail head: its light pixel and its dark ones
+WHITE = (255, 252, 240)
 
 
-def piece(w, h, ring, fill, cut=2, lip=0, rivet=None, lipc=None):
+def piece(w, h, ring, fill, cut=2, lip=0, rivet=None, lipc=None, gleam=None):
     """A rounded box. ring: colours from the outside in, each (top-left, bottom-right); fill: hi (the row under the
     top rim), fill, sh (the row over the bottom rim). lip: rows of darker rim under the face, so a button stands up.
     rivet: (inset, colours) for a 3x3 stud in each corner."""
@@ -45,13 +53,13 @@ def piece(w, h, ring, fill, cut=2, lip=0, rivet=None, lipc=None):
             return y > hh / 2
         return x > w / 2
 
-    # the lip: the face's silhouette pushed down, in ink and dark gold
+    # the lip: the face's silhouette pushed down, in ink and the paper's dark tan (its thickness)
     for y in range(h):
         for x in range(w):
             if lip and y >= lip:
                 d = depth(x, y - lip, fh)
                 if d >= 0:
-                    px[x, y] = INK + (255,) if d == 0 else (lipc or GOLD['dd']) + (255,)
+                    px[x, y] = INK + (255,) if d == 0 else (lipc or LIP) + (255,)
     for y in range(fh):
         for x in range(w):
             d = depth(x, y, fh)
@@ -69,22 +77,32 @@ def piece(w, h, ring, fill, cut=2, lip=0, rivet=None, lipc=None):
                     c = fill['sh']
             px[x, y] = c + (255,)
     if rivet:
-        # a round stud in each corner: a bright top-left, a dark lower-right and an ink shadow under it
-        k, (hi, lt, dk) = rivet
-        stud = [[None, lt, lt, None], [lt, hi, lt, dk], [lt, lt, dk, dk], [None, dk, dk, INK]]
-        for cx, cy in ((k, k), (w - 4 - k, k), (k, fh - 4 - k), (w - 4 - k, fh - 4 - k)):
-            for j in range(4):
-                for i in range(4):
-                    if stud[j][i]:
-                        px[cx + i, cy + j] = stud[j][i] + (255,)
+        # a small nail head in each corner (the reference's dark dots): a light pixel up and left, dark below
+        k = rivet[0]
+        for cx, cy in ((k, k), (w - 2 - k, k), (k, fh - 2 - k), (w - 2 - k, fh - 2 - k)):
+            px[cx, cy] = NAIL[0] + (255,)
+            px[cx + 1, cy] = px[cx, cy + 1] = px[cx + 1, cy + 1] = NAIL[1] + (255,)
+    if gleam:
+        # the coloured buttons' white gleam on the upper left, inside the corner (it never stretches)
+        for gx, gy in gleam:
+            px[gx, gy] = WHITE + (255,)
     return im
 
 
-def rim(edge=2):
-    # outline, a gold band (light above and left, dark below and right) and a thin dark line inside it
-    band = [(GOLD['lt'], GOLD['dk'])] * edge
-    band[0] = (GOLD['hi'], GOLD['md'])
-    return [(INK, INK)] + band + [(GOLD['dk'], GOLD['dd'])]
+def rim(edge=2, face=None):
+    # outline, the paper's tan rim (light above and left, dark below and right) and, for a coloured face, a lighter
+    # and a darker line of its own colour inside it
+    band = [TANRIM] * (edge - 1)
+    if face:
+        band.append((face['hi'], face['sh']))
+    else:
+        band.append(((236, 212, 170), (226, 198, 152)))
+    return [(INK, INK)] + band
+
+
+def colour_rim(face):
+    # a coloured button: outline, a warm golden-brown frame, then its own light and dark edge
+    return [(INK, INK), ((214, 150, 70), (164, 100, 42)), (face['hi'], face['sh'])]
 
 
 def pressed(make, w, h, lip):
@@ -96,43 +114,53 @@ def pressed(make, w, h, lip):
 
 
 def pieces():
-    rv = (GOLD['hi'], GOLD['lt'], GOLD['dk'])
     out = {}
+    nails = (1,)
+    gl = [(3, 3), (4, 3), (5, 3), (3, 4)]  # the gleam, inside the top-left corner of a button
+    cream_ring = rim(2)
     # buttons: slice 6 (7 at the bottom with the lip): css "6 6 8 6"
-    out['cream'] = piece(18, 20, rim(2), CREAM, lip=2, rivet=(2, rv))
-    out['red'] = piece(18, 20, rim(2), RED, lip=2, rivet=(2, rv))
+    out['cream'] = piece(18, 20, cream_ring, CREAM, lip=2, rivet=nails)
+    out['red'] = piece(18, 20, colour_rim(RED), RED, lip=2, rivet=nails, gleam=gl)
     # the older screens' kit (css/kit4.css): the same button in every colour, each with its pressed state
     # (css "6 6 8 6" up, "8 6 6 6" down), the window (the panel) and the cards
-    for name, fill, ring in (
-        ('cream', CREAM, rim(2)),
-        ('red', RED, rim(2)),
-        ('green', GREEN, rim(2)),
-        ('gold', GOLDFILL, rim(2)),
-        ('wood', WOOD, rim(2)),
-        ('grey', GREY, GREYRIM),
+    for name, fill, ring, g in (
+        ('cream', CREAM, cream_ring, None),
+        ('red', RED, colour_rim(RED), gl),
+        ('green', GREEN, colour_rim(GREEN), gl),
+        ('gold', GOLDFILL, colour_rim(GOLDFILL), gl),
+        ('wood', WOOD, colour_rim(WOOD), None),
+        ('grey', GREY, GREYRIM, None),
     ):
-        studs = None if name == 'grey' else (2, rv)
-        out['btn-' + name] = piece(18, 20, ring, fill, lip=2, rivet=studs)
-        out['btn-' + name + '-down'] = pressed(lambda w, h: piece(w, h, ring, fill, rivet=studs), 18, 20, 2)
-    out['card'] = piece(12, 12, [(INK, INK), (GOLD['lt'], GOLD['dk'])], PALE, cut=1)
+        studs = None if name == 'grey' else nails
+        out['btn-' + name] = piece(18, 20, ring, fill, lip=2, rivet=studs, gleam=g)
+        out['btn-' + name + '-down'] = pressed(
+            lambda w, h, ring=ring, fill=fill, studs=studs, g=g: piece(w, h, ring, fill, rivet=studs, gleam=g), 18, 20, 2
+        )
+    out['card'] = piece(12, 12, [(INK, INK), TANRIM], PARCH, cut=1)
     # the plaque (names, titles): slice 6
-    out['plaque'] = piece(18, 18, rim(2), CREAM, rivet=(2, rv))
-    # the big panel: slice 8, a wider rim and bigger studs
-    out['panel'] = piece(22, 22, rim(3), PALE, cut=3, rivet=(4, rv))
+    out['plaque'] = piece(18, 18, cream_ring, CREAM, rivet=nails)
+    # the big panel: slice 8, old paper with a wide warm rim darkening to its burnt edge, and nails in the corners
+    panel_ring = [
+        (INK, INK),
+        ((150, 108, 68), (128, 90, 56)),
+        ((204, 166, 116), (190, 150, 102)),
+        ((226, 198, 154), (220, 190, 146)),
+    ]
+    out['panel'] = piece(22, 22, panel_ring, PARCH, cut=3, rivet=(3,))
     # the tabs: slice 5 (7 at the bottom)
-    out['tab'] = piece(16, 18, rim(1), CREAM, lip=2)
-    out['tab-gold'] = piece(16, 18, rim(1), GOLDFILL, lip=2)
+    out['tab'] = piece(16, 18, cream_ring, CREAM, lip=2)
+    out['tab-gold'] = piece(16, 18, colour_rim(GOLDFILL), GOLDFILL, lip=2, gleam=[(3, 3), (4, 3)])
     # the answers: slice 4 (5 at the bottom)
-    out['ans'] = piece(14, 15, [(INK, INK), (GOLD['lt'], GOLD['dk']), (GOLD['dk'], GOLD['dd'])], PALE, cut=1, lip=1)
-    out['ans-gold'] = piece(
-        14, 15, [(INK, INK), (GOLD['hi'], GOLD['md']), (GOLD['md'], GOLD['dk'])], GOLDFILL, cut=1, lip=1
-    )
-    # the wardrobe's tiles: slice 5; a plain tan one, the picked one in gold, the empty one sunk and paler
-    tile_ring = [(INK, INK), ((150, 102, 58), (120, 78, 42)), (TAN['hi'], TAN['sh'])]
-    out['tile'] = piece(14, 15, tile_ring, TAN, cut=2, lip=1, lipc=(120, 78, 42))
-    out['tile-gold'] = piece(14, 15, rim(2), GOLDFILL, cut=2, lip=1)
-    empty_ring = [((112, 82, 54), (112, 82, 54)), ((196, 160, 116), (222, 190, 146))]
-    out['tile-empty'] = piece(14, 14, empty_ring, dict(hi=(206, 170, 124), fill=(214, 180, 134), sh=(214, 180, 134)))
+    out['ans'] = piece(14, 15, [(INK, INK), TANRIM], CREAM, cut=1, lip=1)
+    out['ans-gold'] = piece(14, 15, [(INK, INK), ((214, 150, 70), (164, 100, 42))], GOLDFILL, cut=1, lip=1)
+    # the wardrobe's tiles: slice 5; cream paper in a thin brown line, the picked one framed in orange gold, the empty
+    # one sunk in a darker taupe
+    tile_ring = [((150, 110, 70), (128, 92, 58)), ((236, 216, 180), (224, 200, 160))]
+    out['tile'] = piece(14, 15, tile_ring, TAN, cut=2, lip=1, lipc=(196, 160, 116))
+    gold_ring = [((168, 96, 28), (146, 82, 22)), ((248, 186, 64), (230, 156, 44)), ((255, 230, 160), (250, 214, 130))]
+    out['tile-gold'] = piece(14, 15, gold_ring, TAN, cut=2, lip=1, lipc=(196, 140, 70))
+    empty_ring = [((176, 150, 120), (176, 150, 120)), ((210, 188, 158), (220, 200, 172))]
+    out['tile-empty'] = piece(14, 14, empty_ring, dict(hi=(214, 194, 164), fill=(218, 198, 168), sh=(218, 198, 168)))
     # the faint mountain on an empty tile, shown over it at the same pixel size
     m = Image.new('RGBA', (16, 12), (0, 0, 0, 0))
     mp = m.load()
@@ -140,9 +168,9 @@ def pieces():
         for x in range(16):
             peak = abs(x - 6) <= y * 0.62 or abs(x - 11) <= (y - 4) * 0.7
             if peak:
-                mp[x, y] = (176, 140, 102, 255)
+                mp[x, y] = (188, 162, 132, 255)
     for x, y in ((6, 0), (5, 1), (6, 1), (7, 1), (5, 2), (6, 2)):
-        mp[x, y] = (232, 212, 182, 255)
+        mp[x, y] = (232, 216, 192, 255)
     out['tile-mtn'] = m
     return out
 

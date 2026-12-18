@@ -22,13 +22,13 @@ def hx(s, a=255):
 
 
 CLEAR = (0, 0, 0, 0)
-INK = hx("#2a1610")  # the outline round every piece
-LINE = hx("#5a2e14")  # the dark line between the rim and the parchment
-RIM = {"dk": hx("#8a4a1c"), "md": hx("#c47c30"), "lt": hx("#eab25a"), "hi": hx("#ffd98c")}
-PARCH = hx("#f7d49c")
-PARCH_SPECK = [hx("#f1c98c"), hx("#fbdcaa"), hx("#f3cd92")]
-PARCH_EDGE = [hx("#dfa86a"), hx("#e8b97c"), hx("#efc68a"), hx("#f3ce94")]
-STUD = {"ink": hx("#4a2410"), "lo": hx("#a8621e"), "md": hx("#e8a83c"), "hi": hx("#fff0b0")}
+INK = hx("#3d281a")  # the outline round every piece
+LINE = hx("#8a6440")  # the dark line between the rim and the parchment
+RIM = {"dk": hx("#9a7048"), "md": hx("#bc9466"), "lt": hx("#d8b888"), "hi": hx("#ead2aa")}
+PARCH = hx("#f3dfba")
+PARCH_SPECK = [hx("#eed8b0"), hx("#f7e6c8"), hx("#f0dbb4")]
+PARCH_EDGE = [hx("#d4b48a"), hx("#dfc39c"), hx("#e8d0ac"), hx("#efd9b6")]
+STUD = {"ink": hx("#3d281a"), "lo": hx("#5a3e28"), "md": hx("#7a5a3c"), "hi": hx("#a88a66")}
 
 
 def img(w, h):
@@ -149,10 +149,10 @@ def frame(name, W=76, s=14, hollow=False):
     save(im, name, f"slice {s}")
 
 
-# ---------- buttons: outline, a gold rim lit from above, a face, a lip below; corner dots ----------
+# ---------- buttons: outline, a tan paper rim lit from above (the owner's paper look, 2026-12-18), a face, a lip below; corner dots ----------
 FACE = {
     "red": dict(body="#c8282a", specks=["#bc2224", "#d23230"], hi="#ec5a4a", lo="#8e1a18"),
-    "cream": dict(body="#fbd08e", specks=["#f6c886", "#fdd99e"], hi="#fff0cc", lo="#e0a866"),
+    "cream": dict(body="#f6e4c0", specks=["#f2dfb8", "#f9e9c9"], hi="#fff4dc", lo="#d8bc90"),
     "gold": dict(body="#f6b236", specks=["#f0a82e", "#fabc44"], hi="#ffe08a", lo="#c07a1a"),
     "green": dict(body="#5e9a34", specks=["#56922e", "#68a43a"], hi="#a6d060", lo="#3a6a1c"),
     "wood": dict(body="#9c5a2c", specks=["#924f26", "#a66234"], hi="#d08a50", lo="#6a3418"),
@@ -203,13 +203,13 @@ def button(kind, pressed=False, W=20, H=20, T=5, B=7, S=6, tab=False):
 
 
 # ---------- item slots: a sunk cream well; picked gold, worn green, the typing gold ----------
-def slot(name, ring_c=None, fill="#f3cc92", W=18):
+def slot(name, ring_c=None, fill="#f1dcb6", W=18):
     im = img(W, W)
-    speckle(im, (0, 0, W, W), hx(fill), [hx("#eec286"), hx("#f7d6a2")], 0.06, 9, (8, 8))
-    ring(im, 0, 0, W - 1, W - 1, hx("#8a5a30"))
-    ring(im, 1, 1, W - 2, W - 2, hx("#c99458"), "tl")  # in shadow under the top and left edge (sunk)
-    ring(im, 2, 2, W - 3, W - 3, hx("#e2b072"), "tl")
-    ring(im, 1, 1, W - 2, W - 2, hx("#fde6bc"), "br")
+    speckle(im, (0, 0, W, W), hx(fill), [hx("#ecd5ac"), hx("#f6e4c4")], 0.06, 9, (8, 8))
+    ring(im, 0, 0, W - 1, W - 1, hx("#96704a"))
+    ring(im, 1, 1, W - 2, W - 2, hx("#cdb08a"), "tl")  # in shadow under the top and left edge (sunk)
+    ring(im, 2, 2, W - 3, W - 3, hx("#e2cba6"), "tl")
+    ring(im, 1, 1, W - 2, W - 2, hx("#fbefd8"), "br")
     if ring_c:
         a, b = ring_c
         ring(im, 0, 0, W - 1, W - 1, hx(a))
@@ -346,11 +346,11 @@ if __name__ == "__main__":
     button("cream", W=18, H=16, T=5, B=3, S=5, tab=True)
     button("gold", W=18, H=16, T=5, B=3, S=5, tab=True)
     slot("slot")
-    slot("slot-sel", ("#a8621e", "#ffd04a"))
+    slot("slot-sel", ("#a8601c", "#f6b840"))
     slot("slot-on", ("#2e5a16", "#7cc040"))
-    slot("slot-gold", ("#a8621e", "#ffe08a"), fill="#fbdc9a")
-    card("card")
-    card("card-dark", fill="#ecc08a", edge="#a87040", hi="#f6d4a0", lo="#dcae74")
+    slot("slot-gold", ("#a8601c", "#f6c050"), fill="#f8e6c4")
+    card("card", fill="#f6e6c6", edge="#c4a274", hi="#fff6e2", lo="#ead6b0")
+    card("card-dark", fill="#e8d0a8", edge="#a88058", hi="#f2dfbc", lo="#d8bc92")
     plank()
     ribbon()
     bar()
