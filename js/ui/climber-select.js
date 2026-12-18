@@ -175,7 +175,7 @@ export function charScreen(t, open) {
           <button class="cs-arrow r" type="button" aria-label="${tt("Next climber")}">▶</button></div>
         <div class="cs-name" lang="en"></div><div class="cs-sub"></div>
         <div class="cs-roster" role="listbox" aria-label="${tt("Climbers")}"></div>
-        <div class="cs-btns">${PRIZES_ON ? `<button class="btn cs-ward" id="cpWard">${tt("Wardrobe")}</button>` : ""}<button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div></div>`;
+        <div class="cs-btns">${PRIZES_ON ? `<button class="btn nav mplank cs-ward" id="cpWard">${tt("Wardrobe")}</button>` : ""}<button class="btn rope cs-go" id="cpDone">${tt("Let's climb")}</button></div></div>`;
     gsOpen(el);
     const step = d => {
       sfx("nav");

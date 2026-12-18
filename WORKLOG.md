@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T01 + T02 built (the owner: "merge these two"). Every panel the title opens is one paper sheet
+  with its name on a plank, a plank Back and the painting blurred behind (css/menu-sheet.css; lobby.js wraps the
+  cards and moves the opened card's heading onto the plank). Buttons come in three kinds (css/buttons.css): green =
+  the screen's main action, plank with ▶ = goes to another screen (`.btn.nav`), cream = the rest. The climb's
+  cards are left as they are.
 - 2026-12-18 · Redesign review started (owner's brief): PINNACLE_REDESIGN_TODO.md in the root holds the analysis, 26
   tasks in review order and every decision. The owner approves one task at a time; nothing is built until the whole
   list is reviewed and the owner says to start. Keep it current in every session.

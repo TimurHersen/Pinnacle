@@ -1,0 +1,80 @@
+/* Three kinds of button (redesign T02, the owner's yes on 2026-12-18), the same on every screen:
+   - green (.btn.rope, the mountain card's .mc-go): the one main action of a screen;
+   - the wooden plank (.btn.nav, with .mplank from css/menu-plank.css): takes you to another screen, with a small ▶;
+   - cream paper (any other .btn): secondary actions and switches.
+   All three letter in the display face. The climb's own cards (#main.game2) keep the look made after the owner's
+   reference there; ":not(#main.game2 .btn)" leaves them out, and its id keeps these rules ahead of the older layers. */
+.btn:not(#main.game2 .btn) {
+  font: 700 16px/1.05 var(--pn-display) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+.btn.rope:not(#main.game2 .btn),
+.mc-card .mc-go {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  text-shadow:
+    0 2px 0 #1f4a17,
+    1px 0 0 #1f4a17,
+    -1px 0 0 #1f4a17 !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wki-green) !important;
+  background: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  outline: 0;
+  filter: drop-shadow(0 3px 0 rgba(20, 14, 30, 0.3));
+}
+.btn.rope:not(#main.game2 .btn) {
+  font-size: 18px !important;
+  min-height: 50px;
+  padding: 6px 18px 10px !important;
+}
+.btn.rope:not(#main.game2 .btn):not(:disabled):active,
+.mc-card .mc-go:active {
+  border-image: var(--wki-green-down) !important;
+}
+.mc-card .mc-go {
+  justify-content: center;
+  font-family: var(--pn-display) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mc-card .mc-go i {
+  display: none;
+}
+.mc-card .mc-go span {
+  flex: none;
+}
+.btn.nav:not(#main.game2 .btn) {
+  --pp: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 2px 16px 4px !important;
+  color: #3a2216 !important;
+  -webkit-text-fill-color: #3a2216;
+  text-shadow: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.btn.nav:not(#main.game2 .btn)::after {
+  content: "▶" !important;
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  background: none !important;
+  font-size: 11px;
+  opacity: 0.7;
+}
+.btn.nav:not(#main.game2 .btn):not(:disabled):active {
+  border-image: var(--mplank) !important;
+  filter: brightness(0.94);
+}

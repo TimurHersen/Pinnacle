@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 1 | 0 | 0 | 0 | 0 | 25 |
+| 26 | 0 | 0 | 0 | 0 | 2 | 24 |
 
-Now reviewing: **T02**.
+Now reviewing: **T03**.
 
 ## What works and stays
 
@@ -50,7 +50,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Overall visual identity and UI consistency
 
-- [x] **T01 · One menu sheet for every panel.**
+- [✓] **T01 · One menu sheet for every panel.**
   Now: the panels are older cream cards docked at the bottom of the phone, over an empty far-peak painting; on
   desktop small cards in the middle; the Account panel is cut off at the bottom.
   Change: one shared "menu sheet": a parchment sheet with a plank header for its title and a plank Back button,
@@ -60,7 +60,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
   Complexity: Large. Depends on: none (the `.mplank` component exists). Affects: css of those panels and the
   lobby's panel opening (js/ui/lobby.js); no game logic.
 
-- [ ] **T02 · Three kinds of button, used the same everywhere.**
+- [✓] **T02 · Three kinds of button, used the same everywhere.**
   Now: red, green, cream, plank and gold buttons doing the same jobs on different screens.
   Change: plank = moving between screens (menu items, Back); one bold colour for the screen's main action (green
   "go": Create rope team, Let's climb, Choose Mountain, Make camp); cream paper = secondary actions. One css file
@@ -254,6 +254,14 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T01 and T02 built** at the owner's word ("merge these two", ahead of the rest of the review):
+  css/menu-sheet.css (the sheet, plank title, plank Back, blurred title behind) and css/buttons.css (green
+  `.btn.rope` and the mountain card's button, plank `.btn.nav`, cream for the rest, all in the display face).
+  The climb's own cards (`#main.game2`: Lock in, Next, Make camp) keep the look made after the owner's reference
+  there; say if they should follow too. "Continue with Google" stays white.
+- 2026-12-18 · **T02 approved** after a prototype and before/after of six phone screens (New expedition, Settings,
+  Account, climber select, mountain card, team menu).
 
 - 2026-12-18 · **T01 approved** ("Go ahead") after a prototype and before/after of New expedition, Settings, Account
   and Leaderboards (the real panels restyled in the browser: paper-big sheet, plank title, plank Back, the title

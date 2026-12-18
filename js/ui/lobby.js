@@ -76,7 +76,8 @@ export function renderLobby(invite) {
   // the title screen (js/ui/title.js) holds the menu; each menu item opens its own panel here, over the painting.
   // The name card shows with every panel that needs it (data-for)
   main.innerHTML = `
-    <button class="linkbtn back" id="backBtn">◀ ${tt("Back")}</button>
+    <button class="linkbtn back mplank" id="backBtn">◀ ${tt("Back")}</button>
+    <div class="msheet"><div class="mplank mtitle" id="sheetTitle"></div><div class="mbody">
     ${
       invite
         ? invite.pad
@@ -94,7 +95,7 @@ export function renderLobby(invite) {
       <div class="row"><input type="text" id="jcode" maxlength="6" placeholder="${tt("Team code")}" autocomplete="off" style="text-transform:uppercase" value="${invite ? esc(invite.code) : ""}"><button class="btn ${invite ? "rope" : ""}" id="joinBtn">${tt("Join")}</button></div>
       <div class="err" id="joinErr"></div><div id="seats"></div>
       <p class="note" style="margin-top:14px">${tt("Both of you in one room? Play on a big screen.")}</p>
-      <button class="btn" data-go="secTv">${tt("Play on a big screen")}</button>
+      <button class="btn nav mplank" data-go="secTv">${tt("Play on a big screen")}</button>
     </div>
     <div class="card" id="secNew"><h3>${tt("New expedition")}</h3>
       <label class="note" for="tname">${tt("Rope team name")}</label>
@@ -124,14 +125,14 @@ export function renderLobby(invite) {
     <div class="card" id="secApp"><h3>${tt("Get the app")}</h3><div id="appBody">${appHtml()}</div></div>
     <div class="card" id="secSet"><h3>${tt("Settings")}</h3>
       <div class="golinks">
-        <button class="btn" data-go="secHow">${tt("How to play")}</button>
-        <button class="btn" data-go="secProf">${tt("Climber profile")}</button>
-        <button class="btn" data-go="secAcct">${tt("Account")}</button>
-        ${APP.installed() ? "" : `<button class="btn" data-go="secApp">${tt("Get the app")}</button>`}
+        <button class="btn nav mplank" data-go="secHow">${tt("How to play")}</button>
+        <button class="btn nav mplank" data-go="secProf">${tt("Climber profile")}</button>
+        <button class="btn nav mplank" data-go="secAcct">${tt("Account")}</button>
+        ${APP.installed() ? "" : `<button class="btn nav mplank" data-go="secApp">${tt("Get the app")}</button>`}
       </div>
       ${settingsHtml()}
     </div>
-    ${lbCardHtml()}`;
+    ${lbCardHtml()}</div></div>`;
   drawTopo(null);
   $("#myname").onchange = readName;
   $("#createBtn").onclick = () => {
@@ -174,6 +175,12 @@ export function renderLobby(invite) {
     main
       .querySelectorAll(".card")
       .forEach(c => (c.hidden = !(c.id === id || (c.dataset.for || "").split(" ").includes(id))));
+    // (one sheet for every panel: the opened card's heading moves onto the sheet's plank; the invite keeps its own)
+    const lead = main.querySelector("#" + id),
+      title = id === "secInv" ? "" : lead?.querySelector(":scope > h3")?.textContent || "";
+    main.querySelectorAll(".card").forEach(c => c.classList.toggle("lead", c === lead && !!title));
+    $("#sheetTitle").textContent = title;
+    $("#sheetTitle").hidden = !title;
     clearTimeout(S.lobbyT);
     main.classList.remove("leaving");
     main.hidden = false;

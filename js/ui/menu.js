@@ -32,7 +32,7 @@ export function openMenu() {
       <section><h3>${tt("Settings")}</h3>${settingsHtml()}</section>
       ${simHtml(t)}
     </div>
-    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two ? tt("Share invite link") : tt("Invite partner")}</button><button class="btn ghost" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
+    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two ? tt("Share invite link") : tt("Invite partner")}</button><button class="btn nav mplank" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
   el.hidden = false;
   syncSettings();
   sfx("pop");
