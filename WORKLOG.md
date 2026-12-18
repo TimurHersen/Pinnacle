@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · The big paper's tears toned down (owner: "too blocky and too much"). qcard.png and paper-big.png now
+  have no nicks or corner chips, only a rare one-pixel step, and the burnt band follows the edge with a round measure
+  so a step no longer cuts a hard wedge through it (art/tools/qpaper.py `calm`). The dark outline and warm band stay.
+
 - 2026-12-18 · Map cards get corner badges: a green tick in a gold ring on a climbed stop, a padlock on a locked one
   (the owner's pictures). 15 px art drawn by art/tools/stopbadge.py (assets/ui/ref/badge-done.png, badge-lock.png),
   shown at 30 px on the card's top-right corner; the card fit keeps room for it at the screen edge.

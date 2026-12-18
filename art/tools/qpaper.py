@@ -64,7 +64,7 @@ def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3), wobble=0.3):
 
 def card(
     W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=True, lip=True, specks=70, deep=(1, 2, 2, 3),
-    wobble=0.3, nicks=True, chips=True
+    wobble=0.3, nicks=True, chips=True, smooth=False
 ):
     """A sheet of the torn paper, W x H, its nine-slice corners SL (sides), ST (top), SB (bottom). rim: the colours
     from the outline inward; seeds: the four sides' tears and the lower lip's wave."""
@@ -96,7 +96,11 @@ def card(
         inside[y, x] = False
     # distance from the edge, in steps (a square measure, as pixel art draws a rim)
     # (padded, so the picture's own border counts as outside)
-    d = ndimage.distance_transform_cdt(np.pad(inside, 1), metric="chessboard")[1:-1, 1:-1]
+    if smooth:
+        # (a round measure: a step in the edge fades into the band instead of drawing a hard wedge through it)
+        d = np.ceil(ndimage.distance_transform_edt(np.pad(inside, 1))[1:-1, 1:-1] - 0.25)
+    else:
+        d = ndimage.distance_transform_cdt(np.pad(inside, 1), metric="chessboard")[1:-1, 1:-1]
     im = np.zeros((H, W, 4), np.uint8)
     for y in range(H):
         for x in range(W):
@@ -106,7 +110,7 @@ def card(
             c = rim[k] if k < len(rim) else PAPER
             im[y, x] = (*c, 255)
     # the torn lower lip: a wavy fold line a few pixels above the bottom, the paper below it darker and burnt
-    wave = edge_profile(W - 2 * SL, 3, seeds[4], nicks=False)
+    wave = edge_profile(W - 2 * SL, 3, seeds[4], nicks=False, wobble=wobble)
     for x in range(W if lip else 0):
         i = x - SL
         yy = H - 7 - (wave[i] if 0 <= i < len(wave) else 0)
@@ -176,11 +180,14 @@ def plaque(c):
 
 
 def main():
-    pieces = {"qcard": card()}
+    # (owner, 2026-12-18, the big papers too: "too blocky and too much". No nicks or corner chips, and only now and then
+    # a one-pixel step in the edge and the lower lip, so the sides read as worn rather than torn)
+    calm = dict(wobble=0.06, nicks=False, chips=False, specks=25, smooth=True)
+    pieces = {"qcard": card(**calm)}
     # the same paper for every other window and card in the game (owner, 2026-12-18: "let's use this paper style
     # everywhere"): a large square sheet for windows, whose sides repeat as well up as across, and a small one for
     # plaques and cards, with a narrow band, shallow tears and no tacks
-    pieces["paper-big"] = card(216, 216, seeds=(11, 12, 13, 14, 17))
+    pieces["paper-big"] = card(216, 216, seeds=(11, 12, 13, 14, 17), **calm)
     pieces["paper-small"] = card(
         120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=0, wobble=0,
         nicks=False, chips=False
