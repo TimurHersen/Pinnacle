@@ -94,6 +94,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T03 built: two type families, five sizes (css/type.css, loaded last). Words in Barlow
+  (Condensed for labels and buttons, Semi Condensed for text), names and numbers in Fredoka; the climber select's
+  pixel font is gone. Scaled pieces (mountain card, map plates, title planks) keep their sizes; the climb is untouched.
 - 2026-12-18 · Redesign T01 + T02 built (the owner: "merge these two"). Every panel the title opens is one paper sheet
   with its name on a plank, a plank Back and the painting blurred behind (css/menu-sheet.css; lobby.js wraps the
   cards and moves the opened card's heading onto the plank). Buttons come in three kinds (css/buttons.css): green =

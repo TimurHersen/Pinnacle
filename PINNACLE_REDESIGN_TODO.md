@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 2 | 24 |
+| 26 | 0 | 0 | 0 | 0 | 3 | 23 |
 
-Now reviewing: **T03**.
+Now reviewing: **T04**.
 
 ## What works and stays
 
@@ -67,7 +67,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
   defines them; screens use the classes.
   Why: players learn once what a button does by how it looks. Complexity: Medium. Depends on: T01.
 
-- [ ] **T03 · Two type faces, fixed sizes.**
+- [✓] **T03 · Two type faces, fixed sizes.**
   Now: Barlow Condensed, Fredoka, a serif and Nunito mixed, sizes picked per screen.
   Change: Barlow Condensed for labels, buttons and headings (as the planks); Fredoka for names and numbers on paper
   (as the map cards); the question keeps one readable face. Five sizes as tokens.
@@ -254,6 +254,12 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T03 approved and built** ("Ok looks good go") after a before/after of six phone screens:
+  css/type.css holds five sizes as tokens (--fs-xs 12, -s 14, -m 16, -l 20, -xl 26) and the families: Barlow
+  Condensed for words, Semi Condensed for running text, Fredoka (--pn-name) for names and numbers. The mountain
+  card, the map plates and the title's planks keep their own scaled sizes (only the family changes there); the
+  climb's cards are untouched.
 
 - 2026-12-18 · **T01 and T02 built** at the owner's word ("merge these two", ahead of the rest of the review):
   css/menu-sheet.css (the sheet, plank title, plank Back, blurred title behind) and css/buttons.css (green
