@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| 26 | 1 | 0 | 0 | 0 | 0 | 25 |
 
-Now reviewing: **T01**.
+Now reviewing: **T02**.
 
 ## What works and stays
 
@@ -50,7 +50,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Overall visual identity and UI consistency
 
-- [ ] **T01 · One menu sheet for every panel.**
+- [x] **T01 · One menu sheet for every panel.**
   Now: the panels are older cream cards docked at the bottom of the phone, over an empty far-peak painting; on
   desktop small cards in the middle; the Account panel is cut off at the bottom.
   Change: one shared "menu sheet": a parchment sheet with a plank header for its title and a plank Back button,
@@ -254,3 +254,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T01 approved** ("Go ahead") after a prototype and before/after of New expedition, Settings, Account
+  and Leaderboards (the real panels restyled in the browser: paper-big sheet, plank title, plank Back, the title
+  scene blurred and dimmed behind, the sheet scrolling inside itself).
