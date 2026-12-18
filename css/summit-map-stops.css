@@ -17,15 +17,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 1px 6px 2px;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  gap: 3px;
+  /* (room inside the paper's rough edge for the name and the three stars; the owner, 2026-12-18: the stars sat on the
+     edge) */
+  padding: 6px 12px 9px;
   color: #24170f;
   white-space: nowrap;
-  image-rendering: pixelated;
   filter: drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   z-index: 1;
+  isolation: isolate;
+}
+/* (the paper is a layer of its own, so a locked card can grey it while its padlock stays bright) */
+.smplate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  image-rendering: pixelated;
 }
 .smplate b {
   font:
@@ -47,10 +57,13 @@
 .smst.off {
   background-image: url("../assets/ui/ref/star-off.png");
 }
-/* (the corner badge: a tick on a mountain climbed, a padlock on one not open yet; art/tools/stopbadge.py, placed by
-   js/ui/summit-map.js at the card's top right) */
+/* (the corner badge: a tick on a mountain climbed, a padlock on one not open yet; art/tools/stopbadge.py. It is in
+   the card, pinned to the same spot on its top right corner on every card; js/ui/summit-map.js keeps BADGE_UP and
+   BADGE_OUT, how far it sticks out, in step with top and right here) */
 .smbadge {
   position: absolute;
+  top: -14px;
+  right: -16px;
   z-index: 2;
   width: 30px;
   height: 30px;
@@ -63,11 +76,8 @@
   background-image: url("../assets/ui/ref/badge-lock.png");
 }
 .smstop.bdg .smplate {
-  padding-left: 12px;
+  padding-left: 14px;
   padding-right: 20px;
-}
-.smstop:active .smbadge {
-  scale: 0.94;
 }
 /* (the next stop: the loudest thing on the card, glowing) */
 .smstop.nx {
@@ -86,8 +96,10 @@
   }
 }
 /* (further on, not yet open: the same card, greyed a little) */
-.smstop.lk .smplate {
-  filter: grayscale(0.55) brightness(0.86) drop-shadow(0 3px 1px rgba(20, 10, 4, 0.35));
+.smstop.lk .smplate::before,
+.smstop.lk .smplate > b,
+.smstop.lk .smplate > .srow {
+  filter: grayscale(0.55) brightness(0.86);
 }
 .smstop.lk .smplate b {
   opacity: 0.8;

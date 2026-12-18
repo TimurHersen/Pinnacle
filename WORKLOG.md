@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Map stop cards bigger, badges always in the same corner spot (owner). The cards have room inside the
+  paper's rough edge for the name and stars. The tick or padlock now sits inside the card, pinned to its top right
+  corner in css/summit-map-stops.css (it was placed by script from a width measured before the font loaded, so it
+  drifted); the paper is a layer of its own, so a locked card greys it and the padlock stays bright.
+
 - 2026-12-18 · Title on a phone zoomed out (owner: the climbers were still too close). js/ui/title-scene.js shows an
   upright phone at two CSS pixels per art pixel (about 195 across) instead of three, so the snowy peak stands behind
   the menu and the forest, river and bridge show below it; a phone taller than the painting lowers it to the screen's
