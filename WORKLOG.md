@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The next-map arrow is gold, with no plate
+The owner: a golden arrow, no frame. The arrow at the phone map's right edge is now a pixel arrow in the rewards' gold
+(#ffcf33 / #fff6c8 / #b5741c) with a dark outline and a drop shadow, standing on the painting by itself.
+
 ### 2026-12-18: The phone map fills the screen; an arrow to the next open map
 The owner: no frame. On a phone held upright (`full` in smapPlace, js/ui/summit-map.js) the map is edge to edge with
 no wooden frame and no maps peeking in; the name plate, stars, gear and Back sit on the picture (`#world.smfull`,

@@ -40,8 +40,9 @@ function mapState(t, mi) {
   };
 }
 
-// the arrow to the next map (a phone, once that map is open): Back's arrow turned round
-const ARROW = `<svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1H5zM5 1h2v1H5zM5 2h3v1H5zM0 3h9v3H0zM5 6h3v1H5zM5 7h2v1H5zM5 8h1v1H5z" fill="currentColor"/></svg>`;
+// the arrow to the next map (a phone, once that map is open): Back's arrow turned round, in the rewards' gold with
+// a dark outline so it reads on any painting
+const ARROW = `<svg class="px" viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1H5zM6 0h1v1H6zM7 0h1v1H7zM5 1h1v1H5zM7 1h1v1H7zM8 1h1v1H8zM5 2h1v1H5zM8 2h1v1H8zM9 2h1v1H9zM0 3h1v1H0zM1 3h1v1H1zM2 3h1v1H2zM3 3h1v1H3zM4 3h1v1H4zM5 3h1v1H5zM9 3h1v1H9zM10 3h1v1H10zM0 4h1v1H0zM10 4h1v1H10zM0 5h1v1H0zM10 5h1v1H10zM0 6h1v1H0zM10 6h1v1H10zM0 7h1v1H0zM1 7h1v1H1zM2 7h1v1H2zM3 7h1v1H3zM4 7h1v1H4zM5 7h1v1H5zM9 7h1v1H9zM10 7h1v1H10zM5 8h1v1H5zM8 8h1v1H8zM9 8h1v1H9zM5 9h1v1H5zM7 9h1v1H7zM8 9h1v1H8zM5 10h1v1H5zM6 10h1v1H6zM7 10h1v1H7z" fill="#3b1f07"/><path d="M6 2h1v1H6zM6 3h1v1H6zM7 3h1v1H7zM6 4h1v1H6zM7 4h1v1H7zM8 4h1v1H8zM1 5h1v1H1zM2 5h1v1H2zM3 5h1v1H3zM4 5h1v1H4zM5 5h1v1H5zM6 5h1v1H6zM7 5h1v1H7zM8 5h1v1H8zM9 5h1v1H9zM6 6h1v1H6zM7 6h1v1H7zM8 6h1v1H8zM6 7h1v1H6zM7 7h1v1H7zM6 8h1v1H6z" fill="#ffcf33"/><path d="M6 1h1v1H6zM7 2h1v1H7zM8 3h1v1H8zM1 4h1v1H1zM2 4h1v1H2zM3 4h1v1H3zM4 4h1v1H4zM5 4h1v1H5zM9 4h1v1H9z" fill="#fff6c8"/><path d="M1 6h1v1H1zM2 6h1v1H2zM3 6h1v1H3zM4 6h1v1H4zM5 6h1v1H5zM9 6h1v1H9zM8 7h1v1H8zM7 8h1v1H7zM6 9h1v1H6z" fill="#b5741c"/></svg>`;
 
 // the menu's gear, in the icons' pixels
 const GEAR = pix([

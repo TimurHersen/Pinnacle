@@ -289,32 +289,31 @@ body.atmap:not(.tv) #world:has(.smap) .wtools {
 #world.smfull .smback {
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
-/* (the next map open: only an arrow at the right edge, nudging, to say there is more that way) */
+/* (the next map open: only a gold arrow at the right edge, no plate, nudging, to say there is more that way) */
 .smnext {
   display: none;
 }
 #world.smfull .smnext {
   position: absolute;
   z-index: 3;
-  right: 6px;
+  right: 2px;
   top: 50%;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 48px;
   height: 58px;
-  padding: 0 0 3px 2px;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
-  image-rendering: pixelated;
-  color: #3a2414;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
   cursor: pointer;
   translate: 0 -50%;
   animation: smnudge 1.2s steps(2) infinite;
 }
 #world.smfull .smnext .px {
-  width: 22px;
-  height: auto;
+  width: 36px;
+  height: 33px;
+  image-rendering: pixelated;
 }
 #world.smfull .smnext:active {
   scale: 0.92;
