@@ -3,7 +3,7 @@
 .gscreen {
   background:
     linear-gradient(rgba(36, 44, 110, 0.55), rgba(26, 31, 74, 0.82)),
-    url("../assets/title-day.png") 50% 50% / cover no-repeat,
+    url("../assets/themes/green/valley.png") 50% 60% / cover no-repeat,
     #4a64c4;
   image-rendering: pixelated;
 }
@@ -11,7 +11,7 @@
   .gscreen {
     background:
       linear-gradient(rgba(36, 44, 110, 0.55), rgba(26, 31, 74, 0.82)),
-      url("../assets/title-day.png") 95% 50% / cover no-repeat,
+      url("../assets/themes/green/valley.png") 52% 60% / cover no-repeat,
       #4a64c4;
   }
 }

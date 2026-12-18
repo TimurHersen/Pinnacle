@@ -1,15 +1,15 @@
 import { LANG, tt } from "../core/i18n.js";
 import { asset } from "../core/base.js";
 import { sfx } from "../audio/sfx.js";
-import { TFX } from "./title-fx.js";
+import { TSC } from "./title-scene.js";
 import { RM } from "../scene/state.js";
 /* ============================== TITLE SCREEN ==============================
-   The home screen as the owner's reference picture draws it (docs/redesign/references/00): a bright day valley with
-   the peak and its red flag, the rope team on a cliff at the right (assets/title-day.png, made from the reference with
-   PixelLab), the PINNACLE sign (assets/ui/title/logo.png) at the top left, and under it the four big buttons with an
-   icon each, New expedition in red first. "2 Players" (joining a team) sits in the bottom left corner, the version
-   and the fullscreen button in the bottom right. Everything else (how to play, the app, the account, the profile,
-   the big screen) is reached from Settings and Join. Also here: PF, the small 5-pixel font the climb's canvas uses. */
+   The home screen: the game's own living scene behind (js/ui/title-scene.js: Greenvale's valley, the snowy peak with
+   its flag, the waterfall, and the small Onyx and Ember on a ledge looking out at it), the PINNACLE sign
+   (assets/ui/title/logo.png) at the top, and under it the big buttons with an icon each, New expedition in red first.
+   "2 Players" (joining a team) sits in the bottom left corner, the version and the fullscreen button in the bottom
+   right. Everything else (how to play, the app, the account, the profile, the big screen) is reached from Settings
+   and Join. Also here: PF, the small 5-pixel font the climb's canvas uses. */
 
 // a 5-pixel-high font: each glyph is five rows of "#" and "."
 export const PF = (() => {
@@ -102,17 +102,12 @@ export const PF = (() => {
   };
 })();
 
-// the painting, and whether the screen is tall (a phone held upright: the sign and menu centred, css/title-ref.css)
+// whether the screen is tall (a phone held upright: the sign and menu centred, css/title-ref.css); the scene refits
 function titleScale() {
   const home = document.getElementById("home");
   if (!home) return;
-  const bg = document.getElementById("menubg"),
-    src = asset("assets/title-day.png");
-  if (bg && bg.dataset.src !== src) {
-    bg.dataset.src = src;
-    bg.src = src;
-  }
   home.classList.toggle("tall", innerHeight > innerWidth * 1.1);
+  TSC.resize();
 }
 addEventListener("resize", () => titleScale());
 
@@ -131,18 +126,10 @@ export async function showHome(items, onPick, corner) {
     home = document.createElement("div");
     home.id = "home";
     document.body.appendChild(home);
-    const bg = document.createElement("img");
+    const bg = document.createElement("canvas");
     bg.id = "menubg";
-    bg.alt = "";
+    bg.setAttribute("aria-hidden", "true");
     document.querySelector(".scene").appendChild(bg);
-    bg.addEventListener("load", () => {
-      bg.classList.add("in");
-      if (document.body.classList.contains("home")) TFX.start(bg);
-      afterBoot(() => {
-        const h = document.getElementById("home");
-        if (h) requestAnimationFrame(() => h.classList.add("ready"));
-      });
-    });
   }
   home.hidden = false;
   const ver = "v1.0." + String(window.V || "").replace(/\D/g, "");
@@ -172,11 +159,11 @@ export async function showHome(items, onPick, corner) {
   // (the menu's items rise in one after another, once the painting is there; seen before, straight away)
   nav.querySelectorAll(".pbtn").forEach((b, i) => b.style.setProperty("--i", i));
   const bg = document.getElementById("menubg");
-  if (bg && bg.complete && bg.naturalWidth) {
+  TSC.start(bg, () => {
+    if (n !== HOME_N) return;
     bg.classList.add("in");
-    TFX.start(bg);
-    afterBoot(() => home.classList.add("ready"));
-  }
+    afterBoot(() => requestAnimationFrame(() => home.classList.add("ready")));
+  });
   setTimeout(
     () =>
       afterBoot(() => {
@@ -238,7 +225,7 @@ export function homeMenu(on) {
 }
 export function hideHome() {
   HOME_N++;
-  TFX.stop();
+  TSC.stop();
   document.body.classList.remove("home");
   const h = document.getElementById("home");
   if (h) {

@@ -89,6 +89,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The title is the game's own living scene
+The owner: the title looked copied from the reference picture, its two children aren't in the game, and nothing moved.
+The copied picture (assets/title-day.png) is gone. js/ui/title-scene.js draws the title from the game's own art:
+Greenvale's valley, its camp ledge, and the real small Onyx and Ember (Ash on her pack) looking out at the peak. They
+breathe and now and then look up or drink; the summit flag flutters, snow blows off the peak, the waterfall pours,
+clouds drift, birds cross. Phones frame the waterfall and lake (the menu covers the summit), desktops the summit.
+Replaces title-fx/-survey/-sky; climber select and profile show the valley behind them too.
+
 ### 2026-12-17: Crisp frames on iPhones and Safari
 The owner's iPhone showed every kit frame (title buttons, lobby windows, the map's plate and arrows) smeared and
 blurry: Safari smooths CSS border-images whatever image-rendering says (WebKit bug 169440), and the kit's pictures are

@@ -123,7 +123,7 @@ $("#pauseBtn").onclick = () => S.team && openMenu();
     ready = () => {
       if (document.body.classList.contains("home")) {
         const bg = $("#menubg");
-        return !!(bg && bg.complete && bg.naturalWidth && $("#home .tlogo img")?.complete);
+        return !!(bg && bg.dataset.ready === "1" && $("#home .tlogo img")?.complete);
       }
       return S.code ? artReady() : false;
     };

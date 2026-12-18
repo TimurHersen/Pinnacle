@@ -125,14 +125,14 @@
 .gscreen {
   background:
     linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
-    url("../assets/title-day.png") 50% 50% / cover no-repeat,
+    url("../assets/themes/green/valley.png") 50% 60% / cover no-repeat,
     #4a64c4 !important;
 }
 @media (orientation: portrait) {
   .gscreen {
     background:
       linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
-      url("../assets/title-day.png") 95% 50% / cover no-repeat,
+      url("../assets/themes/green/valley.png") 52% 60% / cover no-repeat,
       #4a64c4 !important;
   }
 }

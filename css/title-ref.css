@@ -5,8 +5,7 @@
    the music hint stay off the title (account, sound and privacy are in Settings). Loaded last, so it wins over the
    older title layers (title, title-look, wood-ui-screens, kit3-title, kit4, title-menu). */
 
-/* (the painting: whole and the right way round; on a tall phone it is anchored on the peak and the rope team, and
-   fills the screen from the top) */
+/* (the scene behind, js/ui/title-scene.js: a canvas the size of the screen; the old painting's mirroring is off) */
 body.home #menubg,
 body.home .tfx {
   transform: none !important;
@@ -161,9 +160,13 @@ body.home #privLink,
   pointer-events: auto;
   color: #fff;
   font: 700 max(13px, calc(14 * var(--f))) / 1 var(--wk-font);
+  /* (a dark outline all round, so the words read over the scene's white water and snow too) */
   text-shadow:
-    0 2px 0 rgba(12, 18, 40, 0.75),
-    0 0 6px rgba(12, 18, 40, 0.5);
+    2px 0 0 #141a33,
+    -2px 0 0 #141a33,
+    0 2px 0 #141a33,
+    0 -2px 0 #141a33,
+    0 3px 0 #141a33;
   opacity: 0;
   transition: opacity var(--t-base) var(--ease-out) 400ms;
 }
@@ -178,7 +181,8 @@ body.home #privLink,
   width: max(22px, calc(22 * var(--f)));
   height: auto;
   image-rendering: pixelated;
-  filter: drop-shadow(0 2px 0 rgba(12, 18, 40, 0.7));
+  filter: drop-shadow(2px 0 0 #141a33) drop-shadow(-2px 0 0 #141a33) drop-shadow(0 2px 0 #141a33)
+    drop-shadow(0 -2px 0 #141a33);
 }
 #home .tplayers {
   left: calc(10 * var(--f));
