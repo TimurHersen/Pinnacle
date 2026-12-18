@@ -37,48 +37,54 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 9px 14px 10px;
+  gap: 4px;
+  padding: 1px 6px 2px;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 7 fill / 14px round;
-  color: #3a2414;
+  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  color: #24170f;
   white-space: nowrap;
   image-rendering: pixelated;
-  filter: drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
+  filter: drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   z-index: 1;
 }
 .smplate b {
-  font: 800 15px/1 var(--wk-font);
+  font:
+    800 17px/1.05 "Pinnacle Round",
+    var(--wk-font);
 }
 .smplate small {
-  font: 800 10px/1 var(--wk-font);
+  font:
+    800 10px/1 "Pinnacle Round",
+    var(--wk-font);
   color: #b3261e;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .smplate .srow {
   display: flex;
-  gap: 1px;
+  gap: 3px;
 }
-.smplate .srow .px {
-  width: 16px;
-  height: 16px;
+/* (the reference's stars: fat outlined gold when won, flat taupe in the paper when not; art/tools/paperplaque.py) */
+.smst {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url("../assets/ui/ref/star-on.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
-/* (a star not won yet: faded into the paper) */
-.smplate .srow .px.off {
-  filter: sepia(1) saturate(0.7) brightness(1.15) opacity(0.55);
+.smst.off {
+  background-image: url("../assets/ui/ref/star-off.png");
 }
 /* (climbed: a gold star on the mark) */
+/* (climbed: the mark is a big gold star on the trail, as on the reference) */
 .smstop.dn .smnode {
-  background: #fff6c8;
-  box-shadow:
-    0 0 0 2px #2a1c14,
-    inset 0 0 0 2px #b5741c,
-    0 3px 0 2px rgba(20, 10, 4, 0.45);
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.45));
 }
-.smstop.dn .smnode .px {
-  width: 22px;
-  height: 22px;
+.smstop.dn .smnode .smst {
+  width: 39px;
+  height: 39px;
 }
 /* (the next stop: the loudest thing on the card, glowing, its plaque a little larger) */
 .smstop.nx {

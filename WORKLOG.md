@@ -89,6 +89,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The map's paper and stars drawn after the Summit Map reference
+The owner: the paper and the stars must look like the reference, nothing else. art/tools/paperplaque.py now draws a soft
+peach card (thin brown outline, light top line, warm rim, a brown band along the bottom, corner curls; 9-slice, one
+pixel a CSS pixel) and two stars: fat rounded gold with a dark outline, light upper left and orange lower right, and a
+flat taupe one for stars not won. The plaques are larger, with the names in Fredoka (self-hosted, "Pinnacle Round"),
+and a climbed stop's mark is now the big gold star itself, as on the reference.
+
 ### 2026-12-18: The map's trail is round beads that light up, ticking, to the next stop
 The owner wanted the small trail dots as bigger circles between the cards, and a tap on the next stop to light the grey
 ones from the team's place up to it one by one in yellow, with a tick each. The trail is now 12-16 px pixel beads (gold

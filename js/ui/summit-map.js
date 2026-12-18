@@ -4,7 +4,7 @@ import { $, S, asset, esc, memberIds } from "../core/base.js";
 import { SUMMIT_MAPS } from "../data/summit-maps.js";
 import { starsOf } from "../rules/route.js";
 import { mapOpen, progress, stopState } from "../rules/progress.js";
-import { ICON, pix, starRow } from "./icons.js";
+import { ICON, pix } from "./icons.js";
 import { portrait } from "./portraits.js";
 import { lookOf } from "./render.js";
 import { openMenu } from "./menu.js";
@@ -53,11 +53,11 @@ const GEAR = pix([
   "....kkk...."
 ]);
 
-// three stars on a paper plaque: won in gold, the rest faded into the paper (as on the owner's reference)
-const paperStars = n => {
-  let j = 0;
-  return starRow(n).replace(/<svg class="px"/g, m => (j++ < n ? m : '<svg class="px off"'));
-};
+// three stars on a paper plaque: won in fat outlined gold, the rest flat taupe sunk into the paper (the owner's
+// reference; art/tools/paperplaque.py draws them)
+const paperStar = on => `<i class="smst ${on ? "on" : "off"}"></i>`;
+const paperStars = n =>
+  `<span class="srow" role="img" aria-label="${tt("{n} of 3 stars", { n })}">${[0, 1, 2].map(i => paperStar(i < n)).join("")}</span>`;
 
 // the card's frame and fixed parts; the stops go in .smstops (smapStops), the picture in the canvas
 export function smapHtml(t, mi) {
@@ -65,7 +65,7 @@ export function smapHtml(t, mi) {
   return `<div class="smcard">
     <canvas class="smart" aria-hidden="true"></canvas>
     <div class="smstops"></div>
-    <div class="smstar" role="img" aria-label="${tt("{i} of {n} stars", { i: got, n: all })}">${ICON.star}<b>${got}</b><small>/${all}</small></div>
+    <div class="smstar" role="img" aria-label="${tt("{i} of {n} stars", { i: got, n: all })}">${paperStar(true)}<b>${got}</b><small>/${all}</small></div>
     ${TV() ? "" : `<button class="smgear" type="button" aria-label="${tt("Menu")}">${GEAR}</button>`}
     ${TV() ? "" : `<button class="smback" id="mapBack" type="button"><svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h9v3H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z" fill="currentColor"/></svg>${tt("Back")}</button>`}
   </div>
@@ -84,7 +84,7 @@ export function smapStops(t, mi) {
         cls = { done: "dn", next: "nx", open: "op", locked: "lk" }[s],
         sel = votes[S.uid]?.mtn === k || S.mapPop === k,
         picked = ids.filter(id => votes[id]?.mtn === k).length,
-        mark = s === "done" ? ICON.star : s === "locked" ? ICON.lock || "" : ICON.flag,
+        mark = s === "done" ? paperStar(true) : s === "locked" ? ICON.lock || "" : ICON.flag,
         sub =
           s === "next"
             ? `<small>${m.final ? tt("Summit") : tt("Next stop")}</small>`
@@ -176,7 +176,7 @@ function placeStops(box, w, h) {
     const pl = b.querySelector(".smplate"),
       pw = pl.offsetWidth,
       ph = pl.offsetHeight,
-      nr = b.classList.contains("nx") ? 20 : 16,
+      nr = b.classList.contains("nx") || b.classList.contains("dn") ? 21 : 16, // (the next stop's ring, a climbed stop's big star)
       side = x < iw * 0.55 ? 1 : -1,
       tries = [
         [side > 0 ? nr - 4 : -pw - nr + 4, -ph / 2],

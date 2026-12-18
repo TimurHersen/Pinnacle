@@ -53,6 +53,25 @@
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F,
     U+A720-A7FF;
 }
+/* (the level map's paper labels: a round, friendly face like the owner's Summit Map reference; Fredoka, OFL) */
+@font-face {
+  font-family: "Pinnacle Round";
+  src: url("../assets/fonts/fredoka-600-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Round";
+  src: url("../assets/fonts/fredoka-600-latin-ext.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 /* Pinnacle UI kit: 16-bit mountain adventure, after the concept sheet.
    Near-black navy panels with a cream pixel line and a hard drop shadow; one bitmap face (Press Start 2P, used at
    multiples of 8px so it stays on its grid) for labels and headings, one readable pixel face (Pixelify Sans) for
@@ -307,4 +326,3 @@ body:has(#main.lobby) .brand {
     0 0 0 2px var(--navy),
     2px 2px 0 2px rgba(5, 7, 13, 0.75);
 }
-
