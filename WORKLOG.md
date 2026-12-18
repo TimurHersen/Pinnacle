@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign review started (owner's brief): PINNACLE_REDESIGN_TODO.md in the root holds the analysis, 26
+  tasks in review order and every decision. The owner approves one task at a time; nothing is built until the whole
+  list is reviewed and the owner says to start. Keep it current in every session.
+
 - 2026-12-18 · Map stop cards bigger, badges always in the same corner spot (owner). The cards have room inside the
   paper's rough edge for the name and stars. The tick or padlock now sits inside the card, pinned to its top right
   corner in css/summit-map-stops.css (it was placed by script from a width measured before the font loaded, so it
