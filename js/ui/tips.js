@@ -35,6 +35,8 @@ const TIPS = [
       now() > t.round.startedAt + 600 &&
       !S.answers[S.uid] &&
       !$("#hookBtn")?.disabled &&
+      // (the climb's gear dock spells its chips out itself for a new player: js/ui/gear-labels.js)
+      !$("#gearDock .qgear") &&
       S.tipsSeen.has("answer"),
     at: "#panel .qgear",
     text: tt(

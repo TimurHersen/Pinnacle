@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T12: gear chips explain themselves (js/ui/gear-labels.js, css/gear-labels.css, called from
+  panel-wiring.js). LS `gearLearn` counts questions; the first 8 put #gearDock in `.learn` (name + one line). After,
+  a #gearTip bubble on hover, long press (450 ms; the click after it is swallowed) or keyboard focus.
+
 - 2026-12-18 · Redesign T10: the map on wide screens (summit-map.js smapPlace/smapDock/placeSides). Classes smfull
   (upright phone), smshort (phone on its side: full height, plates beside the card), smwide (computer: larger stop
   cards). Neighbouring maps are .smside plank arrows (the peeking panels are gone); the mountain card docks beside the

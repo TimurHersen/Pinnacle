@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 10 | 15 |
+| 26 | 0 | 1 | 0 | 0 | 11 | 14 |
 
-Now reviewing: **T12**.
+Now reviewing: **T13**.
 
 ## What works and stays
 
@@ -143,7 +143,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Climbing gameplay interface
 
-- [ ] **T12 · Gear chips that explain themselves.**
+- [✓] **T12 · Gear chips that explain themselves.**
   Now: three icons with counts (hook x3, chalk x1, hint x1) and no words; the first-question tip is open (FTUE-3).
   Change: the first time, each chip has a short label and a one-line tip; afterwards a long press or hover names it.
   Why: players don't use gear they don't understand. Complexity: Medium.
@@ -254,6 +254,12 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T12 approved and built** ("Yeah, this is a great idea"): for a player's first 8 questions on a
+  device the gear chips show their name and one line ("Hook · Stops a fall where you hang", "Chalk · Wipes out two
+  wrong answers", "Hint · A clue for this question"). After that, hovering, a long press (which does not use the
+  piece) or keyboard focus names the chip in a small bubble. The old first-climb gear tip, which could not find the
+  chips since they moved into the dock, no longer tries.
 
 - 2026-12-18 · **T11 skipped** ("Yep, let's move on"): the ledge climbers are tiny and hidden on a sideways phone, and
   worn pieces already show on the climb, the summit and in the wardrobe. Revisit only if the mismatch is noticed.

@@ -23,6 +23,7 @@ import { renderWorld } from "./map-panel.js";
 import { shareSummit } from "./camp-summit.js";
 import { updateRadio } from "./radio.js";
 import { wireReport } from "./report.js";
+import { gearLabels, hide as hideGearTip } from "./gear-labels.js";
 import { lbFill } from "../net/leaderboards.js";
 import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
@@ -82,6 +83,7 @@ export function wirePanel(t) {
     document.body.appendChild(dock);
   }
   dock.replaceChildren();
+  hideGearTip();
   if (r.phase !== "answer") return;
   // (once any gear has been used, the gear row stops bobbing for attention: see answerView)
   P.querySelector("#hookBtn")?.addEventListener("click", () => {
@@ -123,7 +125,11 @@ export function wirePanel(t) {
     }
   });
   const g = P.querySelector(".qgear");
-  if (g) dock.appendChild(g);
+  if (g) {
+    dock.appendChild(g);
+    // (spelled out for a new player's first questions, named on hover or a long press after: js/ui/gear-labels.js)
+    gearLabels(dock, r.id);
+  }
 }
 export function updateDynamic(t) {
   const r = t.round;
