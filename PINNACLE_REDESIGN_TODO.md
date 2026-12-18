@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 11 | 14 |
+| 26 | 0 | 1 | 0 | 0 | 12 | 13 |
 
-Now reviewing: **T13**.
+Now reviewing: **T14**.
 
 ## What works and stays
 
@@ -148,7 +148,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
   Change: the first time, each chip has a short label and a one-line tip; afterwards a long press or hover names it.
   Why: players don't use gear they don't understand. Complexity: Medium.
 
-- [ ] **T13 · The question card sized for desktop.**
+- [✓] **T13 · The question card sized for desktop.**
   Now: on desktop the question card is small at the bottom left of a big screen.
   Change: centred at the bottom, wider, larger type, the scene still filling most of the screen.
   Why: easier to read at desk distance. Complexity: Small.
@@ -254,6 +254,9 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T13 already done** ("Yep, move on"): measured, the card is centred at the bottom, 54% of the width,
+  its question 27-40 px from 1280 to 1920 wide (the climbing screen redesign sized it by the screen). No change.
 
 - 2026-12-18 · **T12 approved and built** ("Yeah, this is a great idea"): for a player's first 8 questions on a
   device the gear chips show their name and one line ("Hook · Stops a fall where you hang", "Chalk · Wipes out two
