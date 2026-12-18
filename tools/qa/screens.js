@@ -10,7 +10,7 @@ for(const [w,h,dsf,tag] of [[390,844,3,'phone'],[844,390,3,'land'],[1440,900,1,'
   for(const id of await p.$$eval('.pbtn,.pmini',bs=>bs.map(b=>b.dataset.id))){await p.click(`#home [data-id="${id}"]`).catch(()=>{});await shot('2menu_'+id);await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.back')?.click()).catch(()=>{});await p.waitForTimeout(600);}
   await p.goto(U+'?test&as=p1&x='+Date.now());await p.waitForTimeout(5000);await shot('3charpick');
   await p.evaluate(()=>document.querySelector('#cpDone')?.click());await p.waitForTimeout(2000);await p.evaluate(()=>{S.tipsOff=true;document.querySelector('.cskip')?.click();});await shot('4map');
-  await p.evaluate(()=>document.querySelector('.wpin.nx')?.click());await p.waitForTimeout(8000);await shot('5mappop'); // (the jeep drives to the mountain before its card opens)
+  await p.evaluate(()=>document.querySelector('.smstop.nx')?.click());await p.waitForTimeout(1500);await shot('5mappop'); // (the next stop's card)
   await p.evaluate(()=>openMenu());await shot('6menu');await p.close();}
 console.log(JSON.stringify(errs.filter(e=>!/TUNNEL/.test(e))));await b.close();srv.close();
 try{require('child_process').execFileSync('python3',['-c',`

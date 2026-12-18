@@ -89,6 +89,19 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The level map is a close-up card, after the owner's "Summit Map" reference
+The owner: redesign the maps that show the levels so they feel alive and impactful; zoom in on a part of the map with
+a few mountaintops, forget the jeep and most of the rest. The map is now one card (js/ui/summit-map.js): a close-up
+of the map's painting in a wooden frame, in whole pixels (js/ui/summit-map-draw.js), the map's name on a plaque over
+it, its stars top left, the menu's gear top right, Back on its foot. The stops sit on the mountain tops along one
+trail of pebbles (gold as far as climbed, a glint running to the next stop), each with a round mark (gold star,
+glowing flag, padlock) and a plaque with its name and three stars, placed clear of each other; the team's faces stand
+where it got to. A tap squashes the mark, bursts sparkles and opens the summit card as before. Back from a climb, the
+new stretch of trail fills gold pebble by pebble. The maps either side peek in; tap or swipe to turn. Each map's view
+and stop spots: js/data/summit-maps.js. Gone: the jeep, pins, map fit and map effects (map-road, map-pins, map-fit,
+map-fx, map-ground) and the bottom name plate; roads.js and rules/road.js stay for their tests. A short screen (a
+phone on its side) scrolls the card. Screenshots: `ALL=1 PEAKS=fernhill:7 node tools/qa/mapshot.js qa-out <map>`.
+
 ### 2026-12-18: The title is the game's own living scene
 The owner: the title looked copied from the reference picture, its two children aren't in the game, and nothing moved.
 The copied picture (assets/title-day.png) is gone. js/ui/title-scene.js draws the title from the game's own art:

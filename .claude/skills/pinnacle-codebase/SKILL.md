@@ -44,13 +44,14 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   1-4/A-D, Enter, H/C/T, and the desktop keys bar). css: `climb-hud`, `climb-panel` (parchment base, banners),
   `climb-card` (peak, serif question, plaques, clock bar, status cards, keys bar), `climb-feedback`, `climb-camp`,
   `climb-summit` (the gift, prize and summit cards), `climb-prize` (the prize card over the scene), `climb-paper` + `climb-paper-text` (the old-paper look over all of them: sheet, torn edge via #paperEdge in index.html, ink plaques).
-- Map: `map-panel.js` (`renderWorld`, `renderPop`), `map-pins.js` (the stop cards), wardrobe (the Cozy Basecamp cabin): `wardrobe-panel.js` (`openWardrobe`, `CABIN` the
+- Map: `map-panel.js` (`renderWorld`, `renderPop`, `lookMap`), the level map as a card after the owner's "Summit Map"
+  reference: `summit-map.js` (`SMAP`, the card, stops, plaques placed clear of each other, the maps either side, swipe),
+  `summit-map-draw.js` (`SMD`, `framing`: the close-up of the painting in whole pixels, the pebble trail, clouds,
+  sparkles, the new stretch filling gold), data in `js/data/summit-maps.js` (each map's view and stop spots; css/summit-map.css;
+  screenshots: `ALL=1 PEAKS=fernhill:7 node tools/qa/mapshot.js qa-out <map index>`). Wardrobe (the Cozy Basecamp cabin): `wardrobe-panel.js` (`openWardrobe`, `CABIN` the
   painting's measures, `place` the layout, `putOn`/`takeOff`/`tryOn`), `wardrobe-grid.js` (shelf marks, tiles, `infoHtml`
   the piece's card), `merge-panel.js` (the merge bench), `wardrobe-state.js` (art: art/wardrobe/README.md), `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
-  the phone steering the TV; `mayGo`, `cardState`; css/summit-card.css), `map-road.js` (the
-  PixelLab jeep driving the painted road), `map-fx.js` (`MAPFX`: clouds and weather, calls map-road), `map-ground.js` (the little climbers' frames, reading
-  the painting), `map-fit.js`
-  (`fitWorld`, `placePins`, drag).
+  the phone steering the TV; `mayGo`, `cardState`; css/summit-card.css).
 - `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, `starRow`, route map), `portraits.js`,
   `radio.js`, `report.js`, `tips.js` (`TIPS`, `coach`), `join-notice.js`.
 - Profile and kit: `profile-panel.js`, `profile-summary.js`, `climber-select.js` (`charScreen`, `CHARS`), `kit.js`.

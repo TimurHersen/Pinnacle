@@ -1,11 +1,9 @@
 import { tt } from "../core/i18n.js";
 import { MAPS, MOUNTAINS } from "../data/content.js";
 import { $, S, asset, esc, memberIds } from "../core/base.js";
-import { starsOf } from "../rules/route.js";
-import { climbed, currentMap, mapOpen, progress } from "../rules/progress.js";
-import { roadOf } from "../rules/road.js";
-import { pinsHtml } from "./map-pins.js";
-import { roadBusy, roadGo } from "./map-road.js";
+import { currentMap, progress } from "../rules/progress.js";
+import { SMAP, smapHtml, smapPlace } from "./summit-map.js";
+import { SMD } from "./summit-map-draw.js";
 import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
@@ -13,8 +11,6 @@ import { mayGo, summitCard } from "./summit-card.js";
 import { ICON } from "./icons.js";
 import { renderPanel } from "./render.js";
 import { frameQ } from "./panels.js";
-import { MAPFX } from "./map-fx.js";
-import { fitWorld, mapShape } from "./map-fit.js";
 import { lbFill, weekOf } from "../net/leaderboards.js";
 import { toolPopHtml, toolsHtml, wireToolPop, wireTools } from "./kit.js";
 import { sfx } from "../audio/sfx.js";
@@ -73,9 +69,8 @@ export function mapView(t) {
    ${(t.stats?.daily || {})[dayOf()] ? "" : `<button class="btn" id="padDaily">${tt("Daily climb: {m}", { m: esc(MOUNTAINS[dailyMtn(dayOf())].name) })}</button>`}`
   );
 }
-/* the map itself, while the team chooses: one painting filling the whole screen (the part of it the question box
-   leaves, when that is a column down the side), a pin on each mountain (its name, its difficulty, who picked it, a
-   flag once climbed), the road from the team's camp and its jeep */
+/* the map itself, while the team chooses: a card with a close-up of the map's painting, its stops on the mountain
+   tops along one trail (js/ui/summit-map.js), the maps either side peeking in */
 // every map painting, loaded and decoded once (on the first visit to the map), so switching maps never waits on one
 const MAPIMG = {};
 export function mapImg(src) {
@@ -89,7 +84,7 @@ export function mapImg(src) {
   return im;
 }
 function preloadMaps() {
-  for (const M of MAPS) for (const sh of ["wide", "tall"]) mapImg(M.art[sh].src);
+  for (const M of MAPS) mapImg(M.art.tall.src);
 }
 export function renderWorld(t) {
   const el = $("#world");
@@ -106,7 +101,7 @@ export function renderWorld(t) {
     el.innerHTML = "";
     S.worldKey = null;
     S.mapPop = null;
-    MAPFX.stop();
+    SMD.stop();
   };
   if (!on) {
     if (!el.hidden) {
@@ -126,7 +121,7 @@ export function renderWorld(t) {
   const votes = r.votes || {},
     ids = memberIds(t),
     pk = t.stats?.peaks || {},
-    shape = mapShape(),
+    shape = "tall",
     mi = viewMap(t),
     key = JSON.stringify([votes, pk, ids, shape, mi, S.mapPop, t.look || {}, t.stats?.daily || {}, S.popTab]);
   if (el.hidden) {
@@ -137,121 +132,71 @@ export function renderWorld(t) {
     preloadMaps();
   }
   if (S.worldKey !== key) {
-    const fresh = S.worldMap !== mi || S.worldShape !== shape;
+    const fresh = S.worldMap !== mi || !el.querySelector(".wmap");
     S.worldKey = key;
     S.worldMap = mi;
     S.worldShape = shape;
     const M = MAPS[mi],
-      A = M.art[shape],
-      road = roadOf(mi, shape),
       PR = progress(t, mi),
-      open = PR.open,
-      done = PR.done;
-    if (fresh || !el.querySelector(".wmap")) {
-      // (sliding to another map: the old one is kept for a moment as a picture, frozen, and slides away)
-      // (only the map on show is kept to slide out: any other left from a quick run of switches goes at once)
+      open = PR.open;
+    if (fresh) {
+      // (sliding to another map: the old card is kept for a moment, frozen, and slides away; only the card on show
+      // is kept to slide out: any other left from a quick run of switches goes at once)
       const dir = S.mapSlide || 0,
         old = S.liveMap && S.liveMap.isConnected ? S.liveMap : el.querySelector(".wmap:last-of-type");
       el.querySelectorAll(".wmap").forEach(g => {
         if (g !== old) g.remove();
       });
-      const dx0 = S.mapDragX || 0;
-      S.mapDragX = 0;
-      el.querySelector(".wpeek")?.remove();
-      // (the slide is the whole transition: neither map keeps the fade-in it came with, which as a CSS animation would
-      // override the slide's own fade, so the old map blinked out at once and the new one came in see-through)
       let ghost = null;
       if (dir && old && !RM.matches) {
         ghost = old;
         ghost.classList.add("wghost");
-        ghost.querySelector(".wpins")?.remove();
+        ghost.querySelector(".smstops")?.remove();
         ghost.style.animation = "none";
         ghost.style.transition = "none";
-        ghost.style.transform = `translate3d(${dx0}px,0,0)`;
       } else old?.remove();
-      if (!el.querySelector(".wnav"))
+      if (!el.querySelector(".wtools"))
         el.insertAdjacentHTML(
           "beforeend",
-          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wnav"></div><div class="wpop" hidden></div>${TV() ? "" : `<button class="wback" id="mapBack" type="button"><svg class="px" viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h2v1H3zM2 2h3v1H2zM1 3h9v3H1zM2 6h3v1H2zM3 7h2v1H3zM4 8h1v1H4z" fill="currentColor"/></svg>${tt("Back")}</button><h2 class="wtitle">${tt("Mountain selection")}</h2>`}`
+          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wpop" hidden></div>`
         );
-      // (the reference's Back: to the title, the team kept under Continue, as the menu's Leave to title)
-      const bk = el.querySelector("#mapBack");
-      if (bk)
-        bk.onclick = e => {
-          e.stopPropagation();
-          sfx("back");
-          goLobby();
-        };
-      const im = mapImg(A.src).cloneNode();
-      im.alt = `A painted map of ${M.name}: six mountains along one road`;
       const box = document.createElement("div");
-      box.className = `wmap ${open ? "" : "locked"}`;
+      box.className = `wmap smap ${open ? "" : "locked"}`;
       box.dataset.shape = shape;
       box.dataset.map = mi;
-      box.append(im);
-      box.insertAdjacentHTML(
-        "beforeend",
-        `<canvas class="wfx" width="${A.w}" height="${A.h}" aria-hidden="true"></canvas><span class="wcamp" style="left:${(100 * road.fire[0]) / A.w}%;top:${(100 * road.fire[1]) / A.h}%">${tt("Camp")}</span><div class="wpins"></div>`
-      );
+      box.innerHTML = smapHtml(t, mi);
       el.insertBefore(box, el.querySelector(".wlock"));
       S.liveMap = box;
-      S.mapPan = null;
       if (!(S.mapPop || "").startsWith("@")) S.mapPop = null;
       S.mapSlide = 0;
+      SMAP.start(box, t, mi);
       if (ghost) {
-        const W = dx0 ? ghost.offsetWidth : el.getBoundingClientRect().width;
+        const W = box.offsetWidth + 40;
         box.style.animation = "none";
         box.style.transition = "none";
-        box.style.transform = `translate3d(${dir * W + dx0}px,0,0)`;
-        const go = () =>
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => {
-              const ease = "transform .5s cubic-bezier(.22,.8,.25,1)";
-              box.style.transition = ease;
-              box.style.transform = "translate3d(0,0,0)";
-              ghost.style.transition = ease;
-              ghost.style.transform = `translate3d(${-dir * W * 0.6}px,0,0)`;
-              ghost.style.opacity = "0";
-              ghost.style.transitionProperty = "transform,opacity";
-              setTimeout(() => {
-                ghost.remove();
-                box.style.transition = "";
-                box.style.transform = "";
-              }, 520);
-            })
-          );
-        mapImg(A.src).ready.then(go);
+        box.style.transform = `translate3d(${dir * W}px,0,0)`;
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            const ease = "transform .45s cubic-bezier(.22,.8,.25,1)";
+            box.style.transition = ease;
+            box.style.transform = "translate3d(0,0,0)";
+            ghost.style.transition = ease + ",opacity .45s";
+            ghost.style.transform = `translate3d(${-dir * W}px,0,0) scale(.9)`;
+            ghost.style.opacity = "0";
+            setTimeout(() => {
+              ghost.remove();
+              box.style.transition = "";
+              box.style.transform = "";
+            }, 470);
+          })
+        );
       } else {
         el.classList.remove("in");
         void el.offsetWidth;
         el.classList.add("in");
       }
     }
-    S.liveMap.querySelector(".wpins").innerHTML = pinsHtml(t, mi, shape);
-    // the map's own plate along the bottom: its name and place, the stops climbed, and arrows to the maps either side
-    const n = M.order.length,
-      reached = M.order.filter(k => climbed(t, k)).length,
-      got = M.order.reduce((a, k) => a + starsOf(t, k), 0);
-    el.querySelector(".wnav").innerHTML =
-      `<button class="wnarrow" id="mapPrev" ${mi > 0 ? "" : "disabled"} aria-label="${tt("Previous map")}">◀</button>
-      <div class="wnplate"><b lang="en" class="${M.name.length > 12 ? "long" : ""}">${esc(M.name)}</b><small>${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })} · ${M.label}${done ? " · " + tt("Collected") : ""}</small><small class="wntheme">${M.theme ? tt(M.theme + " questions") : tt("Every kind of question")}</small>
-        <span class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${reached}" aria-label="${tt("{i} of {n} stops", { i: reached, n })}"><i style="width:${(100 * reached) / n}%"></i></span>
-        <span class="wpline"><span>${tt("{i}/{n} stops", { i: reached, n })}</span><span>${ICON.star}${got}/${n * 3}</span></span>
-        <span class="wndots">${MAPS.map((X, k) => `<i class="${k === mi ? "on" : ""} ${progress(t, k).done ? "dn" : mapOpen(t, k) ? "op" : ""}"></i>`).join("")}</span></div>
-      <button class="wnarrow" id="mapNext" ${mi < MAPS.length - 1 ? "" : "disabled"} aria-label="${tt("Next map")}">▶</button>`;
-    if (fresh && !RM.matches) {
-      const pl = el.querySelector(".wnplate"),
-        d = S.mapSlideSeen || 0;
-      pl?.animate(
-        [
-          { opacity: 0, transform: `translateX(${d * 14}px)` },
-          { opacity: 1, transform: "none" }
-        ],
-        { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" }
-      );
-    }
-    el.querySelector("#mapPrev").onclick = () => lookMap(-1);
-    el.querySelector("#mapNext").onclick = () => lookMap(1);
+    SMAP.stops(S.liveMap, t, mi);
     // a map not reached yet: seen through, darker, under a lock
     const lk = el.querySelector(".wlock");
     lk.hidden = open;
@@ -264,27 +209,26 @@ export function renderWorld(t) {
       lk.innerHTML = `<div class="wlplate tvnote"><b>${tt("Choose on your phones")}</b><span>${PR.next ? tt("Next stop: {m}", { m: esc(MOUNTAINS[PR.next].name) }) : tt("Climb any mountain again.")}</span></div>`;
       lk.classList.add("tv");
     } else lk.classList.remove("tv");
-    el.querySelectorAll(".wpin").forEach(
-      b =>
-        (b.onclick = e => {
-          e.stopPropagation();
-          // (the next mountain's card sends the jeep there first; it opens when the jeep has parked)
-          const k = b.dataset.mtn;
-          if (S.mapPop === k || TV() || !roadGo(k, () => S.liveMap?.isConnected && openPop(k))) openPop(k);
-        })
-    );
     {
       const tl = el.querySelector(".wtools");
       tl.classList.toggle("fresh", !!fresh);
       tl.innerHTML = typeof toolsHtml === "function" ? toolsHtml(t) : "";
       if (typeof wireTools === "function") wireTools(tl);
     }
+    if (fresh) {
+      smapPlace();
+      // (a short screen scrolls the card: it opens on the next stop)
+      const nx = S.liveMap.querySelector(".smstop.nx");
+      if (nx && el.scrollHeight > el.clientHeight + 4)
+        el.scrollTop =
+          nx.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - el.clientHeight / 2;
+    }
     renderPop(t, mi, shape);
-    MAPFX.set(t, mi, shape, S.liveMap.querySelector(".wfx"), S.liveMap.querySelector("img"));
-    if (roadBusy()) S.liveMap.querySelector(".wpin.nx")?.classList.add("wait");
   }
-  fitWorld();
 }
+// (the card's turns, taps and Back, wired from here: js/ui/summit-map.js can't import this file back; the rules tests
+// load this file without it)
+if (typeof SMAP !== "undefined") Object.assign(SMAP, { look: lookMap, open: k => openPop(k), back: () => goLobby() });
 // the confirm card on a banner: the mountain, its numbers and what it is, and the way to set off (or to choose it, if
 // the partner leads this choice); a tap anywhere else on the map closes it
 function openPop(k) {
@@ -378,7 +322,7 @@ export function popAway() {
 }
 /* where the mountain's card goes (the redesign, Phase 4, after the owner's reference): docked down the right of the
    map on a computer and on a phone on its side, the map sliding so the mountain sits in the part left of it; a sheet
-   along the foot on a phone held upright, the mountain above it (fitWorld, js/ui/map-fit.js, reads both) */
+   along the foot on a phone held upright, the mountain above it */
 export const popMode = () => (innerWidth >= 900 || innerHeight <= 520 ? "dock" : "sheet");
 function placeSummit(el, W) {
   const mode = popMode(),
@@ -403,7 +347,7 @@ function placeSummit(el, W) {
 export function placePop() {
   const el = $("#world .wpop"),
     tool = (S.mapPop || "")[0] === "@",
-    b = S.mapPop && $(tool ? `#world .wtool[data-k="${S.mapPop}"]` : `#world .wpin[data-mtn="${S.mapPop}"]`);
+    b = S.mapPop && $(tool ? `#world .wtool[data-k="${S.mapPop}"]` : `#world .smstop[data-mtn="${S.mapPop}"]`);
   if (!el || el.hidden || !b) return;
   if (!tool && el.classList.contains("summit")) return placeSummit(el, $("#world").getBoundingClientRect());
   delete el.dataset.mode;

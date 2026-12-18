@@ -1,0 +1,236 @@
+/* The level map as a card (the owner's "Summit Map" reference, 2026-12-18; js/ui/summit-map.js lays it out): the
+   map's close-up in a wooden frame, its name on a plaque over the top edge, the stars won top left, the menu's gear
+   top right, Back at its foot, the stops' marks and plaques on the picture, the maps either side peeking in, and
+   behind it all the same painting, soft and dark. Loaded last. */
+
+/* ---------- behind the cards ---------- */
+#world:has(.smap) {
+  overflow: hidden auto;
+  background: #120c0a;
+  cursor: default;
+  touch-action: pan-y;
+}
+#world:has(.smap)::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  background: var(--smbg) center / cover no-repeat;
+  filter: blur(7px) brightness(0.5) saturate(1.1);
+  z-index: 0;
+}
+/* (what stays on the screen when a short screen scrolls the card: the tools, the summit card, a lock's note) */
+#world:has(.smap) :is(.wtools, .wpop, .wlock) {
+  position: fixed;
+}
+#world:has(.smap)::after {
+  content: "";
+  display: block;
+  height: calc(var(--smtop) + var(--smh) + 34px);
+}
+/* (the tools along the top, the card under them) */
+body.atmap:not(.tv) #world:has(.smap) .wtools {
+  top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+  left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+}
+@media (max-width: 599px) {
+  body.atmap:not(.tv) #world:has(.smap) .wtools {
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- the card ---------- */
+#world .smap {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - var(--smw) / 2);
+  top: var(--smtop);
+  width: var(--smw);
+  height: var(--smh);
+}
+.smcard {
+  position: absolute;
+  inset: 0;
+  border: 12px solid transparent;
+  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
+  background: #1d1410;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 rgba(10, 6, 4, 0.45));
+  touch-action: pan-y;
+}
+.smart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.smap.locked .smart {
+  filter: grayscale(0.55) brightness(0.55);
+}
+.smstops {
+  position: absolute;
+  inset: 0;
+}
+
+/* (the name plaque across the top edge) */
+.smtitle {
+  position: absolute;
+  z-index: 3;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 12px 28px 13px;
+  border: 0 solid transparent;
+  border-image: var(--wr-plaque);
+  color: var(--pn-ink, #2a1c14);
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  pointer-events: none;
+}
+.smtitle b {
+  display: block;
+  font: 800 clamp(20px, 2.2vw, 30px) / 1.05 var(--wk-display, var(--wk-font));
+}
+.smtitle small {
+  display: block;
+  margin-top: 2px;
+  font: 700 11px/1.1 var(--wk-font);
+  opacity: 0.75;
+}
+
+/* (the stars won here, top left; the gear, top right; Back, at the foot) */
+.smstar,
+.smgear,
+.smback {
+  position: absolute;
+  z-index: 3;
+  border: 0 solid transparent;
+  border-image: var(--wr-plaque);
+  background: none;
+  color: var(--pn-ink, #2a1c14);
+  font: 800 16px/1 var(--wk-font);
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+}
+.smstar {
+  top: 34px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 14px 12px 11px;
+}
+.smstar .px {
+  width: 20px;
+  height: 20px;
+}
+.smstar small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.smgear {
+  top: 30px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+.smgear .px {
+  width: 22px;
+  height: 22px;
+}
+.smback {
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px 14px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.smback .px {
+  width: 20px;
+  height: auto;
+}
+.smgear:active,
+.smback:active {
+  translate: 0 2px;
+  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.35));
+}
+
+/* ---------- the maps either side, peeking in ---------- */
+.smpeek {
+  position: absolute;
+  z-index: 1;
+  top: var(--smtop);
+  width: var(--smw);
+  height: var(--smh);
+  padding: 0;
+  border: 12px solid transparent;
+  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
+  background: #1d1410;
+  scale: 0.9;
+  filter: brightness(0.62);
+  cursor: pointer;
+  transition:
+    filter 0.2s,
+    scale 0.2s;
+}
+.smpeek.l {
+  left: calc(50% - var(--smw) * 1.5 - 18px);
+}
+.smpeek.r {
+  left: calc(50% + var(--smw) / 2 + 18px);
+}
+.smpeek:hover {
+  filter: brightness(0.8);
+  scale: 0.92;
+}
+.smpic {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: calc(384px * var(--smps)) auto;
+  background-position: calc((var(--smw) - 24px) / 2 - var(--vx) * var(--smps))
+    calc((var(--smh) - 24px) / 2 - var(--vy) * var(--smps));
+  image-rendering: pixelated;
+}
+.smpeek.lk .smpic {
+  filter: grayscale(0.6) brightness(0.6);
+}
+.smpeek b {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  border: 0 solid transparent;
+  border-image: var(--wr-plaque);
+  color: var(--pn-ink, #2a1c14);
+  font: 800 16px/1 var(--wk-font);
+  white-space: nowrap;
+}
+.smpeek i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #2c2f3a;
+  color: #f2f2f2;
+}
+.smpeek i .px {
+  width: 24px;
+  height: 24px;
+}

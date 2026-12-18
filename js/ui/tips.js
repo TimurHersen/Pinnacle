@@ -17,7 +17,7 @@ const TIPS = [
   {
     id: "map",
     when: t => t.round.phase === "map" && !PAD() && mapOpen(t, viewMap(t)),
-    at: "#world .wpin.nx, #world .wnav",
+    at: "#world .smstop.nx",
     text: tt(
       "Tap a mountain's banner to choose it. Use the arrows (or swipe) to see the maps ahead: finish one to unlock the next."
     )

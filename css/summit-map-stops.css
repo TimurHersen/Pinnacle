@@ -1,0 +1,209 @@
+/* The level map's stops (js/ui/summit-map.js): each a round mark on its mountain top and a plaque with its name and
+   three stars; the next stop glowing; a tap squashes it; the team's faces where it has got to. */
+
+/* ---------- the stops: a round mark on the mountain top, a plaque beside it ---------- */
+.smstop {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.smnode {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3a2a1e;
+  box-shadow:
+    0 0 0 2px #2a1c14,
+    inset 0 0 0 2px #7a6248,
+    0 3px 0 2px rgba(20, 10, 4, 0.45);
+  z-index: 2;
+}
+.smnode .px {
+  width: 18px;
+  height: 18px;
+}
+.smplate {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 14px 12px;
+  border: 0 solid transparent;
+  border-image: var(--wr-plaque);
+  color: var(--pn-ink, #2a1c14);
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  z-index: 1;
+}
+.smplate b {
+  font: 800 14px/1 var(--wk-font);
+}
+.smplate small {
+  font: 800 10px/1 var(--wk-font);
+  color: #b3261e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.smplate .srow {
+  display: flex;
+  gap: 1px;
+}
+.smplate .srow .px {
+  width: 14px;
+  height: 14px;
+}
+/* (climbed: a gold star on the mark) */
+.smstop.dn .smnode {
+  background: #fff6c8;
+  box-shadow:
+    0 0 0 2px #2a1c14,
+    inset 0 0 0 2px #b5741c,
+    0 3px 0 2px rgba(20, 10, 4, 0.45);
+}
+.smstop.dn .smnode .px {
+  width: 22px;
+  height: 22px;
+}
+/* (the next stop: the loudest thing on the card, glowing, its plaque a little larger) */
+.smstop.nx {
+  z-index: 3;
+}
+.smstop.nx .smnode {
+  left: -19px;
+  top: -19px;
+  width: 38px;
+  height: 38px;
+  background: #fff6c8;
+  box-shadow:
+    0 0 0 2px #2a1c14,
+    inset 0 0 0 3px #ffcf33,
+    0 3px 0 2px rgba(20, 10, 4, 0.45),
+    0 0 0 6px rgba(255, 207, 51, 0.35);
+  animation: smglow 1s steps(4) infinite;
+}
+.smstop.nx .smplate b {
+  font-size: 16px;
+}
+@keyframes smglow {
+  50% {
+    box-shadow:
+      0 0 0 2px #2a1c14,
+      inset 0 0 0 3px #ffcf33,
+      0 3px 0 2px rgba(20, 10, 4, 0.45),
+      0 0 0 10px rgba(255, 207, 51, 0.2);
+  }
+}
+/* (further on: a padlock on a dark mark, the plaque greyed) */
+.smstop.lk .smnode {
+  background: #2c2f3a;
+  color: #f2f2f2;
+  box-shadow:
+    0 0 0 2px #15161c,
+    inset 0 0 0 2px #4e5262,
+    0 3px 0 2px rgba(10, 10, 14, 0.45);
+}
+.smstop.lk .smplate {
+  filter: grayscale(0.7) brightness(0.82) drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+}
+.smstop.lk .smplate b {
+  font-size: 12px;
+  opacity: 0.85;
+}
+/* (picked: a gold ring round the mark, the plaque in gold) */
+.smstop.sel .smplate {
+  border-image: var(--wr-ans-gold);
+}
+.smstop.sel .smnode {
+  outline: 3px solid #ffcf33;
+  outline-offset: 2px;
+}
+.smstop:focus-visible .smplate {
+  outline: 3px solid #fff6c8;
+}
+
+/* a tap: the mark squashes and springs back, the plaque with it; a stop further on shakes */
+.smstop:active .smnode {
+  scale: 0.86;
+}
+.smstop.pop .smnode,
+.smstop.pop .smplate {
+  animation: smpop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes smpop {
+  0% {
+    scale: 0.8 1.15;
+  }
+  45% {
+    scale: 1.18 0.88;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.smstop.no .smnode,
+.smstop.no .smplate {
+  animation: smno 0.3s steps(6);
+}
+@keyframes smno {
+  20%,
+  60% {
+    translate: -3px 0;
+  }
+  40%,
+  80% {
+    translate: 3px 0;
+  }
+}
+
+/* ---------- the team's faces where it has got to ---------- */
+.smteam {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  pointer-events: none;
+  animation: smbob 1s steps(2) infinite;
+}
+.smteam img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff6c8;
+  box-shadow:
+    0 0 0 2px #2a1c14,
+    0 2px 0 2px rgba(20, 10, 4, 0.4);
+  image-rendering: pixelated;
+}
+.smteam img + img {
+  margin-left: -6px;
+}
+.smteam img.me {
+  position: relative;
+  z-index: 1;
+}
+@keyframes smbob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smstop.nx .smnode,
+  .smteam,
+  .smstop.pop .smnode,
+  .smstop.pop .smplate,
+  .smstop.no .smnode,
+  .smstop.no .smplate {
+    animation: none;
+  }
+}

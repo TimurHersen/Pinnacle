@@ -5,6 +5,10 @@ description: How Pinnacle's world map progression works (each map one road of st
 
 # Map roads and progression
 
+**Since 2026-12-18 the map screen no longer draws the painted road or the jeep** (the owner: "zoom in on the map, forget
+the jeep"). It is a close-up card (js/ui/summit-map.js), its stops placed in `js/data/summit-maps.js`. The order and
+progression below still hold; `roads.js`, `road-paths.js` and `js/rules/road.js` are kept for their tests only.
+
 Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connections). One source of truth each:
 
 - **Order** (rules): `MAPS[].order` in `js/data/content.js`, the mountain ids (six; Greenvale five, as Mossback became

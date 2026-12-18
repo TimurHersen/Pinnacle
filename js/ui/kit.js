@@ -51,8 +51,7 @@ export function toolsHtml(t) {
     done = (t.stats?.daily || {})[day];
   return `<button class="wtool ${S.mapPop === "@daily" ? "on" : ""}" data-k="@daily">${ICON.flag}<span>${tt("Daily climb")}</span>${done ? "" : `<i class="dot"></i>`}</button>
     <button class="wtool ${S.mapPop === "@kit" ? "on" : ""}" data-k="@kit">${ICON.hook}<span>${tt("Kit")}</span></button>
-    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait === "function" ? portrait(lookOf(t, S.uid)) : ""}" alt=""><span>${tt("Climber")}</span></button>
-    <button class="wtool" data-k="@menu"><svg class="px" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h7v1H1zM1 3.5h7v1H1zM1 6h7v1H1z" fill="currentColor"/></svg><span>${tt("Menu")}</span></button>`;
+    <button class="wtool" data-k="@char"><img class="wtface" src="${typeof portrait === "function" ? portrait(lookOf(t, S.uid)) : ""}" alt=""><span>${tt("Climber")}</span></button>`;
 }
 export function wireTools(el) {
   el.querySelectorAll(".wtool").forEach(

@@ -16,7 +16,7 @@ Play it at **https://timurhersen.github.io/Pinnacle/**
     the profile, points and badges.
   - `js/core/`: state, storage (`store.js`), the database, languages (`i18n.js`) and the game's tick. `js/net/`: the team
     session, accounts and leaderboards.
-  - `js/ui/`: the title screen, the lobby, the panels, the living map (`map-fx.js`), the menu, radio, tips and profile.
+  - `js/ui/`: the title screen, the lobby, the panels, the level map (`summit-map.js`), the menu, radio, tips and profile.
   - `js/scene/`: the pixel-art climb on a `<canvas>` (one canvas pixel per art pixel, scaled up by a whole number):
     backdrop, cliff, climbers, rope, camera, camp and the director that plays each round out.
   - `js/audio/`: synthesised sound effects and the music. `js/lang/`: the Turkish translation. `js/main.js`: boot.

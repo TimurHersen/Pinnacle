@@ -2,6 +2,7 @@ import { tt } from "./core/i18n.js";
 import { LS } from "./core/store.js";
 import { $, S, fb, memberIds, toast } from "./core/base.js";
 import { fixTeam, lens, posOf, stageOf } from "./rules/route.js";
+import { renderWorld } from "./ui/map-panel.js";
 import { setAllOpen } from "./rules/progress.js";
 import { startPitch } from "./rules/actions.js";
 import { renderLobby } from "./ui/lobby.js";
@@ -162,5 +163,6 @@ Object.assign(window, {
   lens,
   stageOf,
   startPitch,
-  setAllOpen
+  setAllOpen,
+  renderWorld
 });
