@@ -50,8 +50,10 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   sparkles, the new stretch filling gold), data in `js/data/summit-maps.js` (each map's view and stop spots; css/summit-map.css;
   screenshots: `ALL=1 PEAKS=fernhill:7 node tools/qa/mapshot.js qa-out <map index>`). Wardrobe (the Cozy Basecamp cabin): `wardrobe-panel.js` (`openWardrobe`, `CABIN` the
   painting's measures, `place` the layout, `putOn`/`takeOff`/`tryOn`), `wardrobe-grid.js` (shelf marks, tiles, `infoHtml`
-  the piece's card), `merge-panel.js` (the merge bench), `wardrobe-state.js` (art: art/wardrobe/README.md), `summit-card.js` (`summitCard`: the mountain's card, on the map and compact on
-  the phone steering the TV; `mayGo`, `cardState`; css/summit-card.css).
+  the piece's card), `merge-panel.js` (the merge bench), `wardrobe-state.js` (art: art/wardrobe/README.md), `mountain-card.js` (`mountainCard`, `fitMountainCard`: the card a tapped mountain opens over the
+  blurred map, after the owner's Pine Knoll reference; css/mountain-card.css + mountain-card-foot.css, pictures
+  assets/ui/ref/mc-*.png by art/tools/mcard.py), `summit-card.js` (`summitCard`: the compact card on the phone steering
+  the TV; `mayGo`, `cardState`, `unlockText`; css/summit-card.css).
 - `menu.js` (team menu, simulated partner, invite), `icons.js` (`ICON`, `pix`, `starRow`, route map), `portraits.js`,
   `radio.js`, `report.js`, `tips.js` (`TIPS`, `coach`), `join-notice.js`.
 - Profile and kit: `profile-panel.js`, `profile-summary.js`, `climber-select.js` (`charScreen`, `CHARS`), `kit.js`.

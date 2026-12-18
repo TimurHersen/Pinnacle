@@ -39,10 +39,17 @@ export const MAPS = [
       greycrown: "Greycrown"
     },
     desc: {
-      pineknoll: "A brown pyramid above the pines, the first climb from the camp. Gentle questions and plenty of time.",
-      stonehorn: "A dark horn of rock, steep near the top.",
-      bramble: "A rocky shoulder above the lake.",
-      greycrown: "Greenvale's snow-capped crown. Climb it to finish the map."
+      pineknoll:
+        "A gentle first climb from camp, through old pine woods and rocky trails. Easy questions and plenty of time.",
+      stonehorn: "A dark horn of rock above the meadows. The path is easy until the steep last pitch near the top.",
+      bramble: "A rocky shoulder high above the lake, its ledges tangled with brambles. Watch your footing.",
+      greycrown: "The snow-capped crown of Greenvale, the highest peak in the valley. Climb it to finish the map."
+    },
+    subs: {
+      pineknoll: "The First Steps",
+      stonehorn: "The Dark Horn",
+      bramble: "Over the Lake",
+      greycrown: "Greenvale's Crown"
     },
     art: {
       wide: {
@@ -72,11 +79,18 @@ export const MAPS = [
       jadecrown: "Jade Crown"
     },
     desc: {
-      bamboo: "A tall spire with bamboo clinging to its ledges.",
-      cranepeak: "A rounded peak where the cranes nest.",
-      cloudpillar: "A pillar so tall its top is often in cloud.",
-      jadefall: "A cliff with a waterfall pouring off its edge.",
-      jadecrown: "The great mist-wrapped pillar. Climb it to finish Jade Peaks."
+      bamboo: "A tall spire with bamboo clinging to every ledge. This is where the mist begins.",
+      cranepeak: "A rounded peak where the cranes come to nest. Climb quietly and you may see them.",
+      cloudpillar: "A stone pillar so tall that its top is often hidden in the clouds.",
+      jadefall: "A sheer cliff with a waterfall pouring off its edge. The rock is wet and the spray is cold.",
+      jadecrown: "The great pillar wrapped in mist, the highest of the Jade Peaks. Climb it to finish the map."
+    },
+    subs: {
+      bamboo: "Green Ledges",
+      cranepeak: "Where Cranes Nest",
+      cloudpillar: "Above the Clouds",
+      jadefall: "The Waterfall Cliff",
+      jadecrown: "The Misty Crown"
     },
     art: {
       wide: {
@@ -106,11 +120,18 @@ export const MAPS = [
       sunstone: "Sunstone"
     },
     desc: {
-      redbutte: "A flat-topped butte at the canyon's mouth.",
-      mesatop: "A wide mesa above the river.",
-      sunspire: "A slender spire that glows at sunset.",
-      vulturerock: "A crooked tower where the vultures circle.",
-      sunstone: "The towering red spire. Climb it to finish the canyons."
+      redbutte: "A flat-topped butte at the canyon's mouth, red as rust. The heat begins here.",
+      mesatop: "A wide mesa high above the winding river. Its top is flat; its sides are not.",
+      sunspire: "A slender spire that glows like fire at sunset. Narrow holds and a long way down.",
+      vulturerock: "A crooked tower where the vultures circle. Keep moving and don't look down.",
+      sunstone: "The towering red spire that rules the canyons. Climb it to finish the map."
+    },
+    subs: {
+      redbutte: "The Canyon Gate",
+      mesatop: "High Above the River",
+      sunspire: "The Sunset Glow",
+      vulturerock: "Circling Wings",
+      sunstone: "The Red Giant"
     },
     art: {
       wide: {
@@ -139,10 +160,16 @@ export const MAPS = [
       frostfang: "Frostfang"
     },
     desc: {
-      iceblade: "A sharp ice-clad blade above the lake.",
-      glacierdome: "A glacier-wrapped summit; the snow comes down low.",
-      shardpeak: "A shattered ridge of ice and rock.",
-      frostfang: "An ice-clad giant. Climb it to finish Frostreach."
+      iceblade: "A sharp blade of ice above a frozen lake. The cold sets in and time grows short.",
+      glacierdome: "A round summit wrapped in a glacier, where the snow comes down low.",
+      shardpeak: "A shattered ridge of ice and rock. Test every hold before you trust it.",
+      frostfang: "An ice-clad giant above the snowfields. Climb it to finish Frostreach."
+    },
+    subs: {
+      iceblade: "The Ice Edge",
+      glacierdome: "The Glacier's Dome",
+      shardpeak: "The Broken Ridge",
+      frostfang: "The Frozen Giant"
     },
     art: {
       wide: {
@@ -172,11 +199,18 @@ export const MAPS = [
       emberheart: "Emberheart"
     },
     desc: {
-      ashcone: "A small, quiet cone on the ash plain.",
-      smokestack: "A smoking cone that never quite sleeps.",
-      basaltfang: "A jagged tooth of basalt, cracked with glowing seams.",
-      obsidian: "A needle of black glass, the steepest of them all.",
-      emberheart: "The great volcano. Climb it to finish the Emberlands."
+      ashcone: "A small, quiet cone on the ash plain. The ground is warm under your boots.",
+      smokestack: "A smoking cone that never quite sleeps. Climb while it rests.",
+      basaltfang: "A jagged tooth of black basalt, cracked with glowing seams of lava.",
+      obsidian: "A needle of black volcanic glass, the steepest climb of all.",
+      emberheart: "The great volcano at the heart of the Emberlands. Climb it to finish the map."
+    },
+    subs: {
+      ashcone: "The Quiet Cone",
+      smokestack: "Never Asleep",
+      basaltfang: "Glowing Seams",
+      obsidian: "The Glass Needle",
+      emberheart: "The Great Volcano"
     },
     art: {
       wide: {
@@ -204,9 +238,14 @@ export const MAPS = [
       auroraspire: "Aurora Spire"
     },
     desc: {
-      nightglass: "A peak of clear blue ice that holds the aurora's light.",
-      icewarden: "A great ice wall that guards the fjord.",
-      auroraspire: "The colossal ice spire under the aurora. The last summit of all."
+      nightglass: "A peak of clear blue ice that holds the aurora's light through the polar night.",
+      icewarden: "A great wall of ice that has guarded the fjord for ages.",
+      auroraspire: "The colossal ice spire under the northern lights. The last summit of all."
+    },
+    subs: {
+      nightglass: "Light in the Ice",
+      icewarden: "Guardian of the Fjord",
+      auroraspire: "The Last Summit"
     },
     art: {
       wide: {
@@ -229,6 +268,7 @@ for (const M of MAPS) {
   M.label = tt(M.label);
   M.blurb = tt(M.blurb);
   for (const k in M.desc) M.desc[k] = tt(M.desc[k]);
+  for (const k in M.subs) M.subs[k] = tt(M.subs[k]);
 }
 // each mountain's numbers, from how far along the maps it is (d: 0 at the first mountain of the first map, 11 at the
 // last one of the last map, in even steps between; counted along every map's order, whatever its length)
@@ -242,6 +282,7 @@ MAPS.forEach((M, mi) =>
       id,
       name: M.names[id],
       desc: M.desc[id],
+      sub: M.subs[id],
       map: mi,
       step: si,
       diff: Math.min(3, 1 + Math.floor(mi / 2)),

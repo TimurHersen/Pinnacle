@@ -8,10 +8,10 @@ import { dailyMtn, dayOf } from "../rules/questions.js";
 import { chooseMountain, mapPick, pickMountain } from "../rules/actions.js";
 import { PAD, TV } from "./lobby.js";
 import { mayGo, summitCard } from "./summit-card.js";
+import { fitMountainCard, mountainCard } from "./mountain-card.js";
 import { ICON } from "./icons.js";
 import { renderPanel } from "./render.js";
 import { frameQ } from "./panels.js";
-import { lbFill, weekOf } from "../net/leaderboards.js";
 import { toolPopHtml, toolsHtml, wireToolPop, wireTools } from "./kit.js";
 import { sfx } from "../audio/sfx.js";
 import { goLobby } from "../net/session.js";
@@ -60,7 +60,7 @@ export function mapView(t) {
     m = pick && MOUNTAINS[pick],
     can = m && mayGo(t, pick);
   const card = k =>
-    `<button class="route mcard ${mine === k ? "sel" : ""}" data-mtn="${k}">${summitCard(t, k, { pad: true })}</button>`;
+    `<button class="route mcard ${mine === k ? "sel" : ""}" data-mtn="${k}">${summitCard(t, k)}</button>`;
   return frameQ(
     t,
     `<div class="qhead"><span>${esc(M.name)} · ${tt("Map {i} of {n}", { i: mi + 1, n: MAPS.length })}</span></div>
@@ -124,7 +124,7 @@ export function renderWorld(t) {
     pk = t.stats?.peaks || {},
     shape = "tall",
     mi = viewMap(t),
-    key = JSON.stringify([votes, pk, ids, shape, mi, S.mapPop, t.look || {}, t.stats?.daily || {}, S.popTab]);
+    key = JSON.stringify([votes, pk, ids, shape, mi, S.mapPop, t.look || {}, t.stats?.daily || {}]);
   if (el.hidden) {
     el.hidden = false;
     el.classList.remove("in");
@@ -159,7 +159,7 @@ export function renderWorld(t) {
       if (!el.querySelector(".wtools"))
         el.insertAdjacentHTML(
           "beforeend",
-          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wpop" hidden></div>`
+          `<div class="wlock" hidden></div><div class="wtools"></div><div class="wpop" hidden></div><div class="mcm" hidden></div>`
         );
       const box = document.createElement("div");
       box.className = `wmap smap ${open ? "" : "locked"}`;
@@ -262,112 +262,68 @@ function renderPop(t, mi, shape) {
     placePop();
     return;
   }
-  el.classList.remove("tool");
+  el.classList.remove("tool", "summit");
+  el.hidden = true;
+  // the mountain's card (js/ui/mountain-card.js): over the whole map, the map blurred behind it
+  let mc = $("#world .mcm");
+  if (!mc) {
+    $("#world").insertAdjacentHTML("beforeend", `<div class="mcm" hidden></div>`);
+    mc = $("#world .mcm");
+  }
   if (!m || m.map !== mi) {
-    el.hidden = true;
-    el.classList.remove("summit");
+    mc.hidden = true;
+    mc.innerHTML = "";
     return;
   }
-  const tab = S.popTab === "all" || S.popTab === "week" ? S.popTab : null;
-  el.innerHTML = summitCard(t, k, { tab });
-  el.classList.add("summit");
-  el.hidden = false;
-  el.querySelector(".wpx").onclick = () => popAway();
-  el.querySelector("#popGo")?.addEventListener("click", () => {
+  // (it eases in when it opens, not each time the map is drawn again under it: a vote, the partner's pick)
+  const fresh = mc.hidden || mc.dataset.k !== k;
+  mc.dataset.k = k;
+  mc.innerHTML = mountainCard(t, k);
+  mc.hidden = false;
+  mc.classList.toggle("in", fresh && !RM.matches);
+  const card = mc.firstElementChild;
+  fitMountainCard(card);
+  mc.onclick = e => e.target === mc && popAway();
+  card.querySelector(".mc-x").onclick = () => popAway();
+  card.querySelector(".mc-back").onclick = () => popAway();
+  card.querySelector("#popGo")?.addEventListener("click", () => {
     pickMountain(k);
     chooseMountain(k);
     S.mapPop = null;
   });
-  el.querySelector("#popPick")?.addEventListener("click", () => {
-    pickMountain(k);
-  });
-  // (the records view and back, and the road's other stops: the same card, moved to that mountain)
-  const again = () => {
-    S.worldKey = null;
-    renderWorld(S.team);
-  };
-  el.querySelectorAll("[data-tab]").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        S.popTab = b.dataset.tab;
-        again();
-      })
-  );
-  el.querySelectorAll("[data-go]").forEach(
-    b =>
-      (b.onclick = e => {
-        e.stopPropagation();
-        sfx("page");
-        S.mapPop = b.dataset.go;
-        S.popTab = null;
-        again();
-      })
-  );
-  if (tab && typeof lbFill === "function")
-    lbFill(
-      el.querySelector("#lbMtn"),
-      tab === "week" ? `lbw/${weekOf()}/${k}` : `lb/${k}`,
-      tab === "week" ? tt("No three-star ascent this week yet.") : tt("No three-star ascent yet. Be the first.")
-    );
-  placePop();
+  card.querySelector("#popPick")?.addEventListener("click", () => pickMountain(k));
 }
 // the card eases out (a short fade and drop) before the map forgets it; a tap meanwhile just finishes it
 export function popAway() {
-  const el = $("#world .wpop");
-  if (!el || el.hidden || RM.matches) {
-    S.mapPop = null;
-    S.worldKey = null;
-    if (S.team) renderWorld(S.team);
-    return;
-  }
+  const mc = $("#world .mcm"),
+    el = mc && !mc.hidden ? mc : $("#world .wpop"),
+    done = () => {
+      el?.classList.remove("out");
+      S.mapPop = null;
+      S.worldKey = null;
+      if (S.team) renderWorld(S.team);
+    };
+  if (!el || el.hidden || RM.matches) return done();
   if (el.classList.contains("out")) return;
+  sfx("back");
   el.classList.add("out");
-  setTimeout(() => {
-    el.classList.remove("out");
-    S.mapPop = null;
-    S.worldKey = null;
-    if (S.team) renderWorld(S.team);
-  }, 140);
+  setTimeout(done, el === mc ? 180 : 140);
 }
-/* where the mountain's card goes (the redesign, Phase 4, after the owner's reference): docked down the right of the
-   map on a computer and on a phone on its side, the map sliding so the mountain sits in the part left of it; a sheet
-   along the foot on a phone held upright, the mountain above it */
-export const popMode = () => (innerWidth >= 900 || innerHeight <= 520 ? "dock" : "sheet");
-function placeSummit(el, W) {
-  const mode = popMode(),
-    // (under the bar where there is one; on the reference's map, with no bar, under the Back and title row)
-    bar = Math.max(innerHeight <= 520 ? 8 : 70, $("#bar").getBoundingClientRect().bottom - W.top + 8);
-  el.dataset.mode = mode;
-  if (mode === "dock") {
-    const w = Math.round(Math.min(innerHeight <= 520 ? 290 : 340, W.width * 0.44));
-    $("#world").style.setProperty("--dockw", w + 24 + "px");
-    Object.assign(el.style, {
-      width: w + "px",
-      left: W.width - w - 12 + "px",
-      top: bar + "px",
-      maxHeight: W.height - bar - 12 + "px"
-    });
-    return;
-  }
-  Object.assign(el.style, { width: W.width + "px", left: "0px", maxHeight: Math.round(W.height * 0.6) + "px" });
-  el.style.top = W.height - el.offsetHeight + "px";
-}
+// (the mountain's card keeps its picture and climbers in whole screen pixels when the window changes size)
+addEventListener("resize", () => fitMountainCard($("#world .mcm:not([hidden]) .mc-card")));
+// (Escape closes the mountain's card)
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#world .mcm:not([hidden])")) popAway();
+});
 // (next to its banner: below it if there's room, else above; kept on the screen)
 export function placePop() {
   const el = $("#world .wpop"),
     tool = (S.mapPop || "")[0] === "@",
     b = S.mapPop && $(tool ? `#world .wtool[data-k="${S.mapPop}"]` : `#world .smstop[data-mtn="${S.mapPop}"]`);
   if (!el || el.hidden || !b) return;
-  if (!tool && el.classList.contains("summit")) return placeSummit(el, $("#world").getBoundingClientRect());
-  delete el.dataset.mode;
   const W = $("#world").getBoundingClientRect(),
     r = b.getBoundingClientRect(),
-    // (the summit card is a column on a phone, two columns side by side on a short screen: a phone on its side)
-    w = Math.min(
-      el.classList.contains("summit") ? (matchMedia("(max-height: 520px)").matches ? 600 : 328) : 300,
-      W.width - 24
-    );
+    w = Math.min(300, W.width - 24);
   el.style.width = w + "px";
   // (never taller than the map below the top bar: on a short screen, a phone on its side, it scrolls inside instead of
   // running off the bottom with its button out of reach)

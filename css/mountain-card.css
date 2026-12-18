@@ -1,0 +1,223 @@
+/* The mountain card (js/ui/mountain-card.js), after the owner's reference picture of Pine Knoll's card (2026-12-18):
+   over the blurred map, a sheet of the torn paper with the name on a plaque between two pines, a red close button on
+   its corner, the mountain's picture, three facts, the description, the rewards under a wooden ribbon with the rope
+   team on their ledge beside them, a red button with gold studs and a Back tab on the foot. Every size is a share of
+   the card's width (--u, a hundredth of it); the pixel pictures are drawn at whole screen pixels (--px, --fpx). */
+#world .mcm {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: max(16px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+  background: rgba(20, 14, 30, 0.34);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  --W: min(92vw, 500px, calc((100dvh - 44px) / 1.5));
+  --u: calc(var(--W) / 100);
+  /* (the icons' and boxes' pixels, and the card's torn frame's, in whole screen pixels) */
+  --px: max(1px, round(down, calc(var(--W) / 170), 1px));
+  --fpx: max(1px, round(calc(var(--W) / 300), 1px));
+  --ink: #3a2414;
+  font-family: "Pinnacle Round", var(--wk-font);
+  color: var(--ink);
+}
+#world .mcm[hidden] {
+  display: none;
+}
+.mc-card {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--W);
+  margin: calc(var(--u) * 7) 0 calc(var(--u) * 6);
+  padding: calc(var(--u) * 9) calc(var(--u) * 4.6) calc(var(--u) * 8.5);
+  display: grid;
+  grid-template-areas: "art" "facts" "desc" "foot";
+  gap: calc(var(--u) * 2.4);
+  border: 0;
+  border-image: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / calc(14 * var(--fpx)) calc(14 * var(--fpx))
+    calc(16 * var(--fpx)) round;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 10px 18px rgba(10, 6, 20, 0.45));
+  text-align: center;
+}
+.mc-card :where(h3, h4, p, ul, small) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mc-card button:focus {
+  outline: none;
+}
+.mc-card button:focus-visible {
+  outline: calc(var(--px) * 1.5) solid #fff6c8;
+  outline-offset: 2px;
+}
+.mc-card button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* (an icon: its picture at --ip screen pixels per pixel) */
+.mc-i {
+  --ip: var(--px);
+  display: inline-block;
+  flex: none;
+  width: calc(var(--iw) * var(--ip));
+  height: calc(var(--ih) * var(--ip));
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+/* ---------- the plaque: the name and the subtitle between two pines ---------- */
+.mc-head {
+  position: absolute;
+  top: calc(var(--u) * -6.5);
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: calc(var(--u) * 66);
+  max-width: calc(var(--u) * 90);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1.5);
+  padding: calc(var(--u) * 2) calc(var(--u) * 3.4) calc(var(--u) * 2.2);
+  border-image: url("../assets/ui/ref/mc-box.png") 7 fill / calc(7 * var(--px));
+  filter: drop-shadow(0 3px 0 rgba(90, 56, 24, 0.35));
+  z-index: 2;
+}
+.mc-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.mc-card .mc-head h3 {
+  font-family: "Pinnacle Round", var(--wk-font) !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  text-shadow: none !important;
+  font-size: calc(var(--u) * 7.6) !important;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+.mc-card .mc-head small {
+  color: var(--ink);
+  text-transform: none;
+  display: block;
+  margin-top: calc(var(--u) * 0.8);
+  font-size: calc(var(--u) * 4);
+  font-weight: 800;
+  line-height: 1.05;
+}
+/* ---------- the close button, over the card's corner ---------- */
+.mc-x {
+  position: absolute;
+  top: calc(var(--u) * -3.2);
+  right: calc(var(--u) * -3.2);
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  padding: 0;
+  border: 0;
+  background: url("../assets/ui/ref/mc-x.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(40, 20, 8, 0.4));
+  z-index: 3;
+}
+.mc-x:active {
+  transform: translateY(1px);
+}
+/* ---------- the picture: the map's painting round the summit, the flag on its top ---------- */
+.mc-art {
+  grid-area: art;
+  position: relative;
+  height: calc(var(--u) * 46);
+  overflow: hidden;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  border-radius: calc(var(--px) * 2);
+  box-shadow:
+    0 0 0 var(--px) var(--ink),
+    0 0 0 calc(var(--px) * 2) #f8e4bc;
+}
+.mc-flag,
+.mc-bird {
+  position: absolute;
+  background: url("../assets/ui/ref/mc-flag.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  width: calc(10 * var(--s, 2px));
+  height: calc(13 * var(--s, 2px));
+}
+.mc-bird {
+  background-image: url("../assets/ui/ref/mc-bird.png");
+  width: calc(5 * var(--s, 2px));
+  height: calc(3 * var(--s, 2px));
+  left: 20%;
+  top: 12%;
+}
+.mc-bird + .mc-bird {
+  left: 27%;
+  top: 22%;
+}
+/* ---------- the three facts: how hard, how high, the questions' theme ---------- */
+.mc-facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 2.4);
+}
+.mc-facts li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+  min-width: 0;
+  min-height: calc(var(--u) * 9.5);
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.6);
+  border-image: url("../assets/ui/ref/mc-box.png") 7 fill / calc(7 * var(--px));
+  font-size: calc(var(--u) * 4.7);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* ---------- the description, faint pines in its lower corners ---------- */
+.mc-desc {
+  grid-area: desc;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--u) * 17);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 7);
+  border-image: url("../assets/ui/ref/mc-inset.png") 7 fill / calc(7 * var(--px));
+  font-size: calc(var(--u) * 4.1);
+  font-weight: 700;
+  line-height: 1.32;
+  color: #4a3020;
+}
+.mc-desc::before,
+.mc-desc::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--px) * 3);
+  width: calc(34 * var(--px) * 0.5);
+  height: calc(22 * var(--px) * 0.5);
+  background: url("../assets/ui/ref/mc-pines.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.mc-desc::before {
+  left: calc(var(--px) * 3);
+}
+.mc-desc::after {
+  right: calc(var(--px) * 3);
+  transform: scaleX(-1);
+}
+.mc-desc span {
+  position: relative;
+  z-index: 1;
+}

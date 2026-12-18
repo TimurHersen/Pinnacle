@@ -94,6 +94,14 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · The mountain card after the owner's Pine Knoll reference. A tapped mountain opens js/ui/mountain-card.js
+  over the blurred map: the name and a new subtitle on a plaque between pines, a red close button, the summit cut from
+  the map's painting with a flag on its tip, three facts (how hard, height, the questions' theme), a longer description
+  (all 26 rewritten, with Turkish), "Expedition Rewards" on a wooden ribbon over the real rewards (the goals' stars, the
+  summit's points as a crystal, the treasure), the team standing on their map's ledge, a red button and a Back tab.
+  Pixel pieces by art/tools/mcard.py. The old docked card and its "Fastest climbs" link are gone from the map (the
+  mountain leaderboard is no longer reachable from it: open). A phone on its side gets two columns.
+
 - 2026-12-18 · The big paper's tears toned down (owner: "too blocky and too much"). qcard.png and paper-big.png now
   have no nicks or corner chips, only a rare one-pixel step, and the burnt band follows the edge with a round measure
   so a step no longer cuts a hard wedge through it (art/tools/qpaper.py `calm`). The dark outline and warm band stay.
