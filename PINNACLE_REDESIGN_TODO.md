@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 0 | 0 | 0 | 4 | 22 |
+| 26 | 0 | 0 | 0 | 0 | 5 | 21 |
 
-Now reviewing: **T05**.
+Now reviewing: **T06**.
 
 ## What works and stays
 
@@ -82,7 +82,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Account and player profile
 
-- [ ] **T05 · The account plate opens a profile, not only a sign-in form.**
+- [✓] **T05 · The account plate opens a profile, not only a sign-in form.**
   Now: Account shows sign-in fields; the climber profile is a separate button inside Settings.
   Change: one Profile sheet behind the plate: your name (editable), climber, stars, summits, rank; signed out it
   shows what signing in keeps (teams, stars) above the sign-in buttons.
@@ -254,6 +254,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T05 approved and built** ("Yes"): the account plate opens a Profile sheet: your name, your climber's
+  face with rank, points and who you climb as, stars / summits / maps, a plank to the full profile, then the
+  account (sign-in when a guest). Settings links to it as "Profile" (Climber profile and Account were two links).
 
 - 2026-12-18 · **T04 approved and built** ("Yes sure"): the bottom left plank says "Join a team" (Turkish "Takıma
   katıl") with a gold key icon (assets/ui/title/key.png, drawn in art/tools/plank.py).

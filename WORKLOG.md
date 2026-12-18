@@ -94,6 +94,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T05: the account plate opens one Profile sheet (js/ui/profile-card.js, css/profile-card.css):
+  name, climber face, rank and points, stars/summits/maps, "Full profile" plank (the old profile panel), then the
+  account. Settings has one "Profile" link. The sheet's body now starts at the top each time it opens.
 - 2026-12-18 · Redesign T04: the title's bottom left plank says "Join a team" with a gold key (key.png, drawn by
   art/tools/plank.py) instead of "2 Players"; it still opens the team-code panel.
 - 2026-12-18 · Redesign T03 built: two type families, five sizes (css/type.css, loaded last). Words in Barlow

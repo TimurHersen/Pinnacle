@@ -15,6 +15,7 @@ import { profileHtml } from "./profile-summary.js";
 import { openCharTitle } from "./climber-select.js";
 import { openWardrobe } from "./wardrobe-panel.js";
 import { openProfile } from "./profile-panel.js";
+import { renderProfileCard } from "./profile-card.js";
 import { sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { AMB } from "../audio/ambience.js";
@@ -87,7 +88,7 @@ export function renderLobby(invite) {
         <input type="text" id="invName" maxlength="24" placeholder="${tt("Your name")}" value="${esc(S.myName)}" autocomplete="nickname" aria-label="${tt("Your name")}"><button class="btn rope invgo" id="invJoin">${invite.by ? tt("Join {name}", { name: esc(invite.by) }) : tt("Join the rope team")}</button><div class="err" id="invErr"></div></div>`
         : ""
     }
-    <div class="card" data-for="secNew secJoin secCont"><h3>${tt("Your name")}</h3>
+    <div class="card" data-for="secNew secJoin secCont secAcct"><h3>${tt("Your name")}</h3>
       <input type="text" id="myname" maxlength="24" placeholder="${tt("What your partner sees")}" value="${esc(S.myName)}" autocomplete="nickname">
     </div>
     ${S.myTeams.length ? `<div class="card" id="secCont"><h3>${tt("Continue expedition")}</h3><div class="teams">${S.myTeams.map(x => `<button class="teamrow" data-code="${esc(x.code)}"><b>${esc(x.name)}</b><span>${esc(x.code)}</span></button>`).join("")}</div></div>` : ""}
@@ -121,13 +122,12 @@ export function renderLobby(invite) {
         <li>${tt("<b>Camps</b> restock your gear, and you pick one extra piece of gear for the climb on.")}</li>
         <li>${tt("<b>The rope radio</b> lets you talk when you're apart. Side by side, just talk.")}</li></ul></div>
     <div class="card" id="secProf"><h3>${tt("Climber profile")}</h3><div id="profBody">${typeof profileHtml === "function" ? profileHtml() : ""}</div></div>
-    <div class="card" id="secAcct"><h3>${tt("Account")}</h3><div id="acctBody" class="acct"></div></div>
+    <div class="card" id="secAcct"><h3>${tt("Profile")}</h3><div id="pcBody"></div><h4 class="srule">${tt("Account")}</h4><div id="acctBody" class="acct"></div></div>
     <div class="card" id="secApp"><h3>${tt("Get the app")}</h3><div id="appBody">${appHtml()}</div></div>
     <div class="card" id="secSet"><h3>${tt("Settings")}</h3>
       <div class="golinks">
         <button class="btn nav mplank" data-go="secHow">${tt("How to play")}</button>
-        <button class="btn nav mplank" data-go="secProf">${tt("Climber profile")}</button>
-        <button class="btn nav mplank" data-go="secAcct">${tt("Account")}</button>
+        <button class="btn nav mplank" data-go="secAcct">${tt("Profile")}</button>
         ${APP.installed() ? "" : `<button class="btn nav mplank" data-go="secApp">${tt("Get the app")}</button>`}
       </div>
       ${settingsHtml()}
@@ -185,11 +185,14 @@ export function renderLobby(invite) {
     main.classList.remove("leaving");
     main.hidden = false;
     main.scrollTop = 0;
+    const mb = main.querySelector(".mbody");
+    if (mb) mb.scrollTop = 0;
     homeMenu(false);
     main.classList.remove("arrive");
     void main.offsetWidth;
     main.classList.add("arrive");
     if (id === "secLb") lbCardOpen($("#secLb"));
+    if (id === "secAcct") renderProfileCard($("#pcBody"));
     const f = { secNew: "tname", secJoin: "jcode" }[id];
     if (f) setTimeout(() => $("#" + f)?.focus({ preventScroll: true }), 60);
   };

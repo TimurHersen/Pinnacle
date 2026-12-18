@@ -618,6 +618,8 @@ I18N.tr={
  "Let's climb":"Hadi tırmanalım",
  "email":"e-posta",
  "Your profile":"Profilin",
+ "Profile":"Profil",
+ "Full profile":"Tüm profil",
  "Guest climber":"Misafir tırmanıcı",
  "Your avatar":"Avatarın",
  "Signed in":"Giriş yapıldı",
