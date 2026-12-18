@@ -93,7 +93,8 @@ export function smapStops(t, mi) {
         sel = votes[S.uid]?.mtn === k || S.mapPop === k,
         picked = ids.filter(id => votes[id]?.mtn === k).length,
         // (every card the same: its name and three stars, grey until won; the next stop glows, one further on is
-        // greyed a little)
+        // greyed a little; a badge at the top right corner, a tick once climbed, a padlock until open: the owner's
+        // reference, 2026-12-18)
         sub = paperStars(starsOf(t, k)),
         aria =
           m.name +
@@ -101,7 +102,7 @@ export function smapStops(t, mi) {
           { done: tt("climbed"), next: tt("next stop"), open: tt("behind you"), locked: tt("further along the road") }[
             s
           ];
-      return `<button class="smstop ${cls} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smplate"><b lang="en">${esc(m.name)}</b>${sub}</span></button>`;
+      return `<button class="smstop ${cls} ${s === "done" || s === "locked" ? "bdg" : ""} ${sel ? "sel" : ""} ${m.final ? "fin" : ""} ${picked ? "pk" : ""}" data-mtn="${k}" data-i="${i}" ${TV() ? "disabled" : ""} aria-label="${esc(aria)}"><span class="smplate"><b lang="en">${esc(m.name)}</b>${sub}</span>${s === "done" || s === "locked" ? `<i class="smbadge ${s === "done" ? "ok" : "lk"}" aria-hidden="true"></i>` : ""}</button>`;
     })
     .join("");
   const faces = ids
@@ -154,7 +155,9 @@ function measure(box, SM) {
     cards = {};
   for (const b of box.querySelectorAll(".smstop")) {
     const pl = b.querySelector(".smplate");
-    cards[b.dataset.mtn] = [pl.offsetWidth, pl.offsetHeight];
+    // (a card with a badge needs the badge's room too: above it, and past its right side)
+    const bd = b.querySelector(".smbadge") ? 1 : 0;
+    cards[b.dataset.mtn] = [pl.offsetWidth, pl.offsetHeight + bd * BADGE * 0.45, bd * BADGE * 0.58];
   }
   const keep = [...box.querySelectorAll(".smtitle,.smstar,.smgear,.smback,.smnext")]
     .map(e => e.getBoundingClientRect())
@@ -213,7 +216,7 @@ function placeStops(box, w, h) {
     let best = null;
     tries.forEach(([tx, ty], n) => {
       // (kept inside the card)
-      const rx = Math.max(4, Math.min(iw - pw - 4, tx)),
+      const rx = Math.max(4, Math.min(iw - pw - 4 - (b.querySelector(".smbadge") ? BADGE * 0.58 : 0), tx)),
         ry = Math.max(4, Math.min(ih - ph - 4, ty)),
         r = [rx, ry, pw, ph],
         cost = taken.reduce((c, q) => c + over(r, q), 0) + (over(r, peak) ? 5000 : 0) + n * 40;
@@ -224,6 +227,12 @@ function placeStops(box, w, h) {
     mids[b.dataset.i] = [best.rx + pw / 2, best.ry + ph / 2];
     pl.style.left = Math.round(best.rx - x) + "px";
     pl.style.top = Math.round(best.ry - y) + "px";
+    // (the badge on the card's top right corner, outside it so a locked card's grey leaves the padlock bright)
+    const bd = b.querySelector(".smbadge");
+    if (bd) {
+      bd.style.left = Math.round(best.rx - x + pw - BADGE * 0.42) + "px";
+      bd.style.top = Math.round(best.ry - y - BADGE * 0.45) + "px";
+    }
   }
   SMD.cover(plates, mids, SM);
   // the team's faces by the stop it climbed last (or the trail's foot), where they cover least
@@ -250,6 +259,7 @@ function placeStops(box, w, h) {
     team.style.top = Math.round(best.ry) + "px";
   }
 }
+const BADGE = 30; // the corner badge's size in css px (css/summit-map-stops.css)
 let FRAME = 12; // the wooden frame's width (css/summit-map.css), none when the map fills a phone's screen
 
 // the maps either side: their pictures peeking in at the edges, darker, a padlock on one not reached

@@ -10,7 +10,7 @@ const SKY = 120; // painting px of sky that may be drawn on above the painting
 const EDGE = 16; // css px a summit keeps from the screen's sides (a card there slides in, still above it)
 
 // the cards' sizes and the plates to keep clear of, measured by js/ui/summit-map.js before it frames the card:
-// { SM, cards: {id: [w, h]}, keep: [[x, y, w, h], ...] } in css px from the picture's top left corner
+// { SM, cards: {id: [w, h, room past its right side]}, keep: [[x, y, w, h], ...] } in css px from the picture's top left corner
 let need = null,
   memo = null;
 export const setNeed = n => {
@@ -73,8 +73,8 @@ function fit(SM, im, cw, ch) {
     if (sw > im.width) continue;
     const cards = ids.map(id => {
       const [x, y] = SM.stops[id],
-        [w, h] = need.cards[id];
-      return { x, y, w, h };
+        [w, h, right = 0] = need.cards[id];
+      return { x, y, w, h, right };
     });
     // (the view's corners where every summit is on the screen, away from its sides, with room above it for its card)
     let x0 = 0,
@@ -104,8 +104,8 @@ function fit(SM, im, cw, ch) {
         for (const p of cards) {
           const sx = p.x * c - ox,
             sy = p.y * c - oy,
-            rx = Math.max(4, Math.min(cw - p.w - 4, sx - p.w / 2)),
-            r = [rx, sy - GAP - p.h, p.w, p.h],
+            rx = Math.max(4, Math.min(cw - p.w - p.right - 4, sx - p.w / 2)),
+            r = [rx, sy - GAP - p.h, p.w + p.right, p.h],
             tip = [sx - 5, sy - 2, 10, 10];
           cost += 6 * ((rx - (sx - p.w / 2)) / c) ** 2;
           if (

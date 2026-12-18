@@ -47,6 +47,28 @@
 .smst.off {
   background-image: url("../assets/ui/ref/star-off.png");
 }
+/* (the corner badge: a tick on a mountain climbed, a padlock on one not open yet; art/tools/stopbadge.py, placed by
+   js/ui/summit-map.js at the card's top right) */
+.smbadge {
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  background: url("../assets/ui/ref/badge-done.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.45));
+  pointer-events: none;
+}
+.smbadge.lk {
+  background-image: url("../assets/ui/ref/badge-lock.png");
+}
+.smstop.bdg .smplate {
+  padding-left: 12px;
+  padding-right: 20px;
+}
+.smstop:active .smbadge {
+  scale: 0.94;
+}
 /* (the next stop: the loudest thing on the card, glowing) */
 .smstop.nx {
   z-index: 3;

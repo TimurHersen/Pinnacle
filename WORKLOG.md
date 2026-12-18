@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Map cards get corner badges: a green tick in a gold ring on a climbed stop, a padlock on a locked one
+  (the owner's pictures). 15 px art drawn by art/tools/stopbadge.py (assets/ui/ref/badge-done.png, badge-lock.png),
+  shown at 30 px on the card's top-right corner; the card fit keeps room for it at the screen edge.
+
 ### 2026-12-18: Stops that aren't mountains taken out
 The owner: Mistgate, Dust Arch, Rimehill, Snowcap, Cinder Cone, Polar Horn, Drift Peak and Starfall are no mountains.
 They are gone from MAPS (content.js), their summit points, road pins and road knots (each leg carried on into the next
