@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Title on a phone zoomed out (owner: the climbers were still too close). js/ui/title-scene.js shows an
+  upright phone at two CSS pixels per art pixel (about 195 across) instead of three, so the snowy peak stands behind
+  the menu and the forest, river and bridge show below it; a phone taller than the painting lowers it to the screen's
+  foot, plain sky above, so nothing shows past it beside the ledge.
+
 - 2026-12-18 · The menu plank, its own component (owner: "not quite as the paper you designed before ... design it on
   its own to be reused as menu items"). `.mplank` (css/menu-plank.css, assets/ui/title/plank.png by art/tools/plank.py):
   straight long edges with a chip or two, ends cut in steps, dark outline, an orange groove round the face, a brown lip

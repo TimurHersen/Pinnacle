@@ -106,10 +106,11 @@ function layout() {
     H = cv.clientHeight || innerHeight,
     dpr = devicePixelRatio || 1,
     tall = H > W * 1.1,
-    // (a close view: an upright phone shows about 130 art pixels across, three CSS pixels to one; a desktop about
-    // 360-400, four or five; a phone on its side keeps two, its height being short)
+    // (an upright phone shows about 195 art pixels across, two CSS pixels to one (the owner, 2026-12-18: the
+    // climbers were too close at three); a desktop about 360-400, four or five; a phone on its side keeps two, its
+    // height being short)
     s = tall
-      ? Math.max(2, Math.floor(Math.min(W / 130, H / 280)))
+      ? Math.max(2, Math.floor(Math.min(W / 195, H / 420)))
       : Math.max(2, Math.floor(Math.min(W / 190, H / 300)), Math.min(Math.ceil(W / 400), Math.floor(H / 200))),
     k = Math.max(1, Math.round(s * dpr)),
     w = Math.ceil((W * dpr) / k),
@@ -119,8 +120,10 @@ function layout() {
     // foothills and the forest; elsewhere the summit and its flag, the painting's foot sinking under the ledge on a
     // short screen. Never as far left as the waterfall.)
     free = tall ? Math.round(h * 0.43) : 0,
+    // (a phone taller than the painting lowers it to the screen's foot, plain sky above, so nothing shows past its
+    // bottom beside the ledge's rounded end)
     vy = tall
-      ? Math.min(0, Math.max(h - V.height, free - PAINT.vale[1]))
+      ? Math.max(h - V.height, Math.min(0, free - PAINT.vale[1]))
       : Math.max(h - V.height, Math.min(0, 18 - PAINT.tip[1])),
     vx = Math.min(
       -PAINT.left,
