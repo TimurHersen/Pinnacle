@@ -30,9 +30,9 @@ PAPER = (246, 210, 150)
 RIM = [(22, 13, 6), (64, 38, 14), (150, 98, 56), (196, 142, 88), (216, 158, 94), (224, 166, 98), (227, 172, 104),
        (231, 180, 112), (235, 188, 122), (239, 196, 132), (243, 203, 141)]
 # (a small piece, a plaque or a card: the same outline, a narrower burnt band)
-# (owner, 2026-12-18: on small papers the tears and burn read as too torn, so they are toned down: a one-pixel dark
-# outline, a short warm band, only a gentle wobble along the edge)
-RIM_SMALL = [(44, 26, 10), (186, 132, 80), (226, 172, 104), (239, 197, 134)]
+# (owner, 2026-12-18, twice: on small papers the tears and burn read as too torn, so they are toned right down: a
+# one-pixel dark brown outline, a faint warm edge, straight sides and plain rounded corners)
+RIM_SMALL = [(74, 46, 22), (226, 180, 118), (241, 203, 142)]
 SPECK = (150, 96, 50)
 TACK = ((252, 240, 214), (92, 60, 32))
 
@@ -64,7 +64,7 @@ def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3), wobble=0.3):
 
 def card(
     W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=True, lip=True, specks=70, deep=(1, 2, 2, 3),
-    wobble=0.3, nicks=True
+    wobble=0.3, nicks=True, chips=True
 ):
     """A sheet of the torn paper, W x H, its nine-slice corners SL (sides), ST (top), SB (bottom). rim: the colours
     from the outline inward; seeds: the four sides' tears and the lower lip's wave."""
@@ -92,7 +92,7 @@ def card(
         if d:
             inside[ST + i, W - d :] = False
     # (chips in the corner pieces, the same in all four so the card reads as one sheet)
-    for x, y in [(6, 0), (7, 0), (0, 7), (W - 8, 0), (W - 1, 8), (5, H - 1), (6, H - 1), (W - 7, H - 1), (0, H - 8), (W - 1, H - 9)]:
+    for x, y in [(6, 0), (7, 0), (0, 7), (W - 8, 0), (W - 1, 8), (5, H - 1), (6, H - 1), (W - 7, H - 1), (0, H - 8), (W - 1, H - 9)] if chips else []:
         inside[y, x] = False
     # distance from the edge, in steps (a square measure, as pixel art draws a rim)
     # (padded, so the picture's own border counts as outside)
@@ -182,8 +182,8 @@ def main():
     # plaques and cards, with a narrow band, shallow tears and no tacks
     pieces["paper-big"] = card(216, 216, seeds=(11, 12, 13, 14, 17))
     pieces["paper-small"] = card(
-        120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=0, wobble=0.12,
-        nicks=False
+        120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=0, wobble=0,
+        nicks=False, chips=False
     )
     for k, c in PLAQUES.items():
         pieces[k] = plaque(c)

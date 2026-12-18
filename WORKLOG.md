@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Small paper toned down further
+The owner: still a little too much. paper-small.png is now plain old paper: straight sides, softly cut corners, a
+one-pixel dark brown outline and a faint warm edge, with no wobble, nicks, corner chips or specks (`chips` and
+`wobble=0` in art/tools/qpaper.py). The map's stop cards, star counter and small boxes read calm; big paper unchanged.
+
 ### 2026-12-18: Small paper toned down
 The owner: on small papers (the cards over the mountains most of all) the torn, burnt edge looks too torn.
 paper-small.png now has a one-pixel dark outline, a short warm band, a gentle wobble and no nicks or specks; the big
