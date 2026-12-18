@@ -37,17 +37,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 11px 14px 12px;
+  gap: 3px;
+  padding: 9px 14px 10px;
   border: 0 solid transparent;
-  border-image: var(--wr-plaque);
-  color: var(--pn-ink, #2a1c14);
+  border-image: url("../assets/ui/ref/paper.png") 7 fill / 14px round;
+  color: #3a2414;
   white-space: nowrap;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
   z-index: 1;
 }
 .smplate b {
-  font: 800 14px/1 var(--wk-font);
+  font: 800 15px/1 var(--wk-font);
 }
 .smplate small {
   font: 800 10px/1 var(--wk-font);
@@ -60,8 +61,12 @@
   gap: 1px;
 }
 .smplate .srow .px {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+}
+/* (a star not won yet: faded into the paper) */
+.smplate .srow .px.off {
+  filter: sepia(1) saturate(0.7) brightness(1.15) opacity(0.55);
 }
 /* (climbed: a gold star on the mark) */
 .smstop.dn .smnode {
@@ -114,7 +119,7 @@
     0 3px 0 2px rgba(10, 10, 14, 0.45);
 }
 .smstop.lk .smplate {
-  filter: grayscale(0.7) brightness(0.82) drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  filter: grayscale(0.6) brightness(0.8) drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
 }
 .smstop.lk .smplate b {
   font-size: 12px;
@@ -122,7 +127,8 @@
 }
 /* (picked: a gold ring round the mark, the plaque in gold) */
 .smstop.sel .smplate {
-  border-image: var(--wr-ans-gold);
+  filter: drop-shadow(2px 0 0 #ffcf33) drop-shadow(-2px 0 0 #ffcf33) drop-shadow(0 2px 0 #ffcf33)
+    drop-shadow(0 -2px 0 #ffcf33) drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
 }
 .smstop.sel .smnode {
   outline: 3px solid #ffcf33;

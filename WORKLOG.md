@@ -89,6 +89,12 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The level map's plaques are old paper
+The owner: the mountains' cards in the reference are more like old paper. The stop plaques, and with them the map's
+title, star count, gear and Back, are now a parchment card with a burnt brown edge and round corners
+(assets/ui/ref/paper.png, drawn by art/tools/paperplaque.py; its middle repeats so the mottling never stretches). Stars
+not won yet are faded into the paper instead of grey.
+
 ### 2026-12-18: The level map is a close-up card, after the owner's "Summit Map" reference
 The owner: redesign the maps that show the levels so they feel alive and impactful; zoom in on a part of the map with
 a few mountaintops, forget the jeep and most of the rest. The map is now one card (js/ui/summit-map.js): a close-up

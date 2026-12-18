@@ -53,6 +53,12 @@ const GEAR = pix([
   "....kkk...."
 ]);
 
+// three stars on a paper plaque: won in gold, the rest faded into the paper (as on the owner's reference)
+const paperStars = n => {
+  let j = 0;
+  return starRow(n).replace(/<svg class="px"/g, m => (j++ < n ? m : '<svg class="px off"'));
+};
+
 // the card's frame and fixed parts; the stops go in .smstops (smapStops), the picture in the canvas
 export function smapHtml(t, mi) {
   const { M, got, all } = mapState(t, mi);
@@ -84,7 +90,7 @@ export function smapStops(t, mi) {
             ? `<small>${m.final ? tt("Summit") : tt("Next stop")}</small>`
             : s === "locked"
               ? ""
-              : starRow(starsOf(t, k)),
+              : paperStars(starsOf(t, k)),
         aria =
           m.name +
           ", " +
