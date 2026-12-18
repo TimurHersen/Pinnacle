@@ -217,7 +217,7 @@ export function renderPanel(t) {
     r.phase,
     !!mine,
     memberIds(t).length,
-    r.phase === "camp" || r.phase === "map" ? JSON.stringify(r.votes || {}) : "",
+    r.phase === "camp" || r.phase === "map" ? JSON.stringify(r.votes || {}) + JSON.stringify(r.draw || "") : "",
     JSON.stringify(t.stats?.peaks || {}),
     r.resolvedAt || "",
     String(r.cut),

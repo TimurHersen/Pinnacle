@@ -3,8 +3,7 @@ import { $, S, memberIds, nameOf, now, partnerId, say } from "../core/base.js";
 import { LETTERS, quizById } from "../rules/questions.js";
 import {
   advance,
-  campPick,
-  campVote,
+  campChoose,
   chooseDaily,
   chooseMountain,
   mapPick,
@@ -24,6 +23,7 @@ import { shareSummit } from "./camp-summit.js";
 import { updateRadio } from "./radio.js";
 import { wireReport } from "./report.js";
 import { gearLabels, hide as hideGearTip } from "./gear-labels.js";
+import { campTick } from "./camp-draw.js";
 import { lbFill } from "../net/leaderboards.js";
 import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
@@ -39,10 +39,11 @@ export function wirePanel(t) {
   P.querySelector("#newExpBtn")?.addEventListener("click", newExpedition);
   P.querySelector("#shareBtn")?.addEventListener("click", shareSummit);
   P.querySelector("#inviteBtn")?.addEventListener("click", invite);
-  P.querySelectorAll(".route[data-part]").forEach(b =>
+  // (camp: this climber's piece of gear; js/rules/camp.js decides when both are in)
+  P.querySelectorAll(".route[data-camp]").forEach(b =>
     b.addEventListener("click", () => {
       sfx("pop");
-      campVote(b.dataset.part, b.dataset.k);
+      campChoose(b.dataset.camp);
     })
   );
   P.querySelectorAll(".route[data-mtn]").forEach(b => b.addEventListener("click", () => pickMountain(b.dataset.mtn)));
@@ -66,14 +67,6 @@ export function wirePanel(t) {
   P.querySelector("#padDaily")?.addEventListener("click", () => chooseDaily());
   if (t.round.phase === "summit" && t.exp.daily && typeof lbFill === "function")
     lbFill(P.querySelector("#lbDailyTop"), `lbd/${t.exp.daily}`, tt("You're the first today."), { daily: true });
-  P.querySelector("#campBtn")?.addEventListener("click", () => {
-    const v = (t.round.votes || {})[S.uid];
-    if (v?.bonus) campPick(v.bonus);
-  });
-  P.querySelector("#campSkip")?.addEventListener("click", () => {
-    sfx("pop");
-    campPick("skip");
-  });
   // the gear in the climb's bottom left corner, as the reference's gear chip: the row is moved out of the card into
   // its own dock (its buttons keep their wiring), and the dock is emptied whenever no question is open
   let dock = $("#gearDock");
@@ -136,6 +129,7 @@ export function updateDynamic(t) {
   updateRadio(t);
   if (r.phase !== "answer") {
     if (typeof MUSIC !== "undefined") MUSIC.tension(false);
+    if (r.phase === "camp") campTick(t);
     return;
   }
   // the count before the clock starts, a tick for each number

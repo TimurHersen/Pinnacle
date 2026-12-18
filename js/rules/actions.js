@@ -21,6 +21,7 @@ import {
   tierAt
 } from "./questions.js";
 import { applyOutcome, judge } from "./judge.js";
+import { campState, drawDone, newDraw } from "./camp.js";
 import { logLine } from "../ui/settings.js";
 import { TV } from "../ui/lobby.js";
 import { profile } from "./profile.js";
@@ -161,32 +162,63 @@ export function useScout() {
     return { ...t, round: { ...r, scout: true } };
   });
 }
-// at camp: everything is restocked and the team picks one extra piece of gear (each votes, the leader confirms), or
-// the leader skips the extra piece ("skip": restocked, nothing more); then the next stage, on the one route up from
-// that camp, starts straight away
+// at camp: everything is restocked and the team picks one extra piece of gear: both tap a piece, and two different
+// pieces are drawn between by chance (js/rules/camp.js); then the next stage, on the one route up from that camp,
+// starts straight away
 export const BONUS = {
   hook: { name: tt("Extra hook"), en: "extra hook", desc: tt("One more hook for the next stage.") },
   chalk: { name: tt("Extra chalk"), en: "extra chalk", desc: tt("Wipe out two wrong answers once more.") },
   scout: { name: tt("Extra hint"), en: "extra hint", desc: tt("A second hint.") }
 };
-export function campPick(k) {
-  const rid = S.team.round.id,
+// the camp's gear given out and the next stage begun (k a BONUS key, or "skip" for nothing extra)
+function applyCamp(t, k) {
+  const s = t.round.stage ?? needsChoice(t.exp),
     route = "A";
+  if (t.round.phase !== "camp" || !(BONUS[k] || k === "skip") || !FORKS[s]?.[route]?.tiers) return null;
+  Object.assign(t.exp, { rope: MT(t.exp).hooks, chalk: 1, scout: 1, anchors: 1 });
+  if (k === "hook") t.exp.rope++;
+  else if (BONUS[k]) t.exp[k]++;
+  t.exp.choice[s] = route;
+  t.log = t.log.slice(-39);
+  t.log.push(
+    BONUS[k]
+      ? logLine("Rested at {camp}. Gear restocked, plus {gear}.", { camp: FORKS[s].camp, gear: BONUS[k].en })
+      : logLine("Rested at {camp}. Gear restocked.", { camp: FORKS[s].camp })
+  );
+  return startPitch(t);
+}
+export function campPick(k) {
+  const rid = S.team.round.id;
+  guarded(t => (t.round.id === rid ? applyCamp(t, k) : null));
+}
+// this climber's piece at camp (when it was tapped counts for the partner's wait)
+export async function campChoose(k) {
+  if (TV() || !BONUS[k]) return;
+  try {
+    await fb.patch(`teams/${S.code}/round/votes/${S.uid}`, { bonus: k, at: now() });
+  } catch (e) {
+    toast(tt("Couldn't save your vote."));
+  }
+}
+// once the picks say so: the piece given out, or a draw between two different ones begun (whoever's device gets there
+// first writes it; the other finds it done)
+export function campSettle() {
+  const rid = S.team.round.id;
   guarded(t => {
-    const s = t.round.stage ?? needsChoice(t.exp);
-    if (t.round.id !== rid || t.round.phase !== "camp" || !(BONUS[k] || k === "skip") || !FORKS[s]?.[route]?.tiers)
-      return null;
-    Object.assign(t.exp, { rope: MT(t.exp).hooks, chalk: 1, scout: 1, anchors: 1 });
-    if (k === "hook") t.exp.rope++;
-    else if (BONUS[k]) t.exp[k]++;
-    t.exp.choice[s] = route;
-    t.log = t.log.slice(-39);
-    t.log.push(
-      BONUS[k]
-        ? logLine("Rested at {camp}. Gear restocked, plus {gear}.", { camp: FORKS[s].camp, gear: BONUS[k].en })
-        : logLine("Rested at {camp}. Gear restocked.", { camp: FORKS[s].camp })
-    );
-    return startPitch(t);
+    if (t.round.id !== rid || t.round.phase !== "camp") return null;
+    const st = campState(t, now());
+    if (st.kind === "pick") return applyCamp(t, st.k);
+    if (st.kind === "differ") return { ...t, round: { ...t.round, draw: newDraw(st.o, now()) } };
+    return null;
+  });
+}
+// the draw over: its winner given out
+export function campFinish() {
+  const rid = S.team.round.id;
+  guarded(t => {
+    const d = t.round.draw;
+    if (t.round.id !== rid || !d || !drawDone(d, now())) return null;
+    return applyCamp(t, d.o[d.w]);
   });
 }
 // a camp vote is the bonus gear

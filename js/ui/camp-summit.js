@@ -1,12 +1,13 @@
 import { LANG, tt, upper } from "../core/i18n.js";
 import { ALT, FORKS, MAPS } from "../data/content.js";
-import { S, asset, esc, fmt, memberIds, nameOf, toast } from "../core/base.js";
+import { S, asset, esc, fmt, memberIds, nameOf, now, partnerId, toast } from "../core/base.js";
 import { GOALS, MT, ascentStars, fmtDur, goalsOf, mAlt, needsChoice, stageTiers } from "../rules/route.js";
 import { BONUS } from "../rules/actions.js";
 import { TV } from "./lobby.js";
 import { ICON, stars } from "./icons.js";
-import { SIM } from "./menu.js";
-import { leaderOf } from "./render.js";
+import { lookOf } from "./render.js";
+import { portrait } from "./portraits.js";
+import { campState, drawAt } from "../rules/camp.js";
 import { frameQ } from "./panels.js";
 import { PF } from "./title.js";
 import { FX, TOPY } from "../scene/state.js";
@@ -16,7 +17,8 @@ import { SX } from "../scene/cliff.js";
 import { LOOK, boxOf } from "../scene/climber-art.js";
 import { pennant } from "../scene/camp-art.js";
 import { paintView } from "../scene/paint.js";
-// at camp: a row of cards, the extra gear; each climber's pick is shown under the cards
+// at camp: a row of cards, the extra gear. Each climber taps one, their face shows on it; the same piece is taken,
+// two different ones are drawn between (js/rules/camp.js, shown by js/ui/camp-draw.js)
 export function campView(t) {
   const r = t.round,
     s = r.stage ?? needsChoice(t.exp),
@@ -24,25 +26,50 @@ export function campView(t) {
     votes = r.votes || {},
     ids = memberIds(t),
     solo = ids.length < 2,
-    lead = solo || leaderOf(t) === S.uid || leaderOf(t) === SIM,
-    my = votes[S.uid] || {};
-  const who = (part, k) =>
+    drawing = !!r.draw;
+  const faces = k =>
     ids
-      .filter(i => votes[i]?.[part] === k)
-      .map(i => esc(nameOf(i)))
-      .join(", ") || "&nbsp;";
-  const bonus = k =>
-    `<button class="route ${my.bonus === k ? "sel" : ""}" data-part="bonus" data-k="${k}"><i class="gslot"><img class="gimg" src="${asset(`assets/ui/gear-${k === "scout" ? "hint" : k}.png`)}" alt=""></i><h4>${BONUS[k].name}</h4><span>${BONUS[k].desc}</span><span class="votes">${who("bonus", k)}</span></button>`;
-  const ready = !!my.bonus,
-    n = stageTiers(t.exp, s + 1, "A").length;
+      .filter(i => votes[i]?.bonus === k)
+      .map(
+        i => `<img class="cpface ${i === S.uid ? "me" : ""}" src="${portrait(lookOf(t, i))}" alt="${esc(nameOf(i))}">`
+      )
+      .join("");
+  const card = k =>
+    `<button class="route ${votes[S.uid]?.bonus === k ? "sel" : ""} ${drawing && r.draw.o.includes(k) ? "indraw" : ""}" data-camp="${k}" ${TV() || drawing ? "disabled" : ""}><i class="gslot"><img class="gimg" src="${asset(`assets/ui/gear-${k === "scout" ? "hint" : k}.png`)}" alt=""></i><h4>${BONUS[k].name}</h4><span>${BONUS[k].desc}</span><span class="votes cpfaces">${faces(k)}</span></button>`;
+  const n = stageTiers(t.exp, s + 1, "A").length;
   return frameQ(
     t,
     `<div class="qhead"><span>${tt(F.camp)} · ${fmt(mAlt(t.exp, s ? ALT.c2 : ALT.c1))} m</span></div>
    <div class="qtitle">${tt("Rest at {camp}", { camp: tt(F.camp) })}</div>
-   <p class="qsub">${tt("Camp is up and your gear is restocked. Pick one extra piece of gear for the {n} pitches to {next}.", { n, next: tt(F.next) })}${solo || TV() ? "" : " " + (lead ? tt("You make the call.") : tt("Your partner makes the call."))}</p>
-   <div class="clabel">${tt("Extra gear")}</div><div class="routes bonus">${bonus("hook")}${bonus("chalk")}${bonus("scout")}</div>
-   ${TV() ? `<p class="note">${tt("Choose on your phones.")}</p>` : lead ? `<div class="campacts"><button class="btn rope" id="campBtn" ${ready ? "" : "disabled"}>${ready ? tt("Climb on to {next}", { next: tt(F.next) }) : tt("Pick a piece of gear")}</button><button class="btn" id="campSkip" title="${tt("Climb on with your gear restocked, no extra piece")}">${tt("Skip")}</button></div>` : `<p class="note">${tt("Waiting for your partner to decide.")}</p>`}`
+   <p class="qsub">${tt("Camp is up and your gear is restocked. Pick one extra piece of gear for the {n} pitches to {next}.", { n, next: tt(F.next) })}</p>
+   <div class="clabel">${tt("Extra gear")}</div><div class="routes bonus${drawing ? " drawing" : ""}">${card("hook")}${card("chalk")}${card("scout")}</div>
+   <p class="campline" id="campLine" role="status">${TV() ? tt("Choose on your phones.") : campLine(t, solo)}</p>`
   );
+}
+// the line under the gear: what the choice waits on (the seconds left are kept up to date by js/ui/camp-draw.js)
+export function campLine(t, solo = memberIds(t).length < 2) {
+  const st = campState(t, now()),
+    pid = partnerId(t),
+    pn = pid ? esc(nameOf(pid)) : "",
+    mine = (t.round.votes || {})[S.uid]?.bonus;
+  if (st.kind === "draw") {
+    const d = st.draw;
+    return drawAt(d, now() - d.at).landed
+      ? tt("{gear} it is!", { gear: BONUS[d.o[d.w]].name })
+      : tt("Different picks: drawing one of the two…");
+  }
+  if (st.kind === "differ") return tt("Different picks: drawing one of the two…");
+  if (st.kind === "pick") return tt("{gear} it is!", { gear: BONUS[st.k].name });
+  if (st.kind === "wait")
+    return mine
+      ? `${tt("Waiting for {name} to pick…", { name: pn })} <b class="campleft">${Math.ceil(st.left / 1000)}</b>`
+      : tt("{name} picked {gear}. Tap the same to agree, or another to draw for it.", {
+          name: pn,
+          gear: BONUS[(t.round.votes || {})[st.by].bonus].name
+        });
+  return solo
+    ? tt("Tap a piece of gear to take it.")
+    : tt("Both tap a piece. Pick different ones and it's drawn between them.");
 }
 // the end of the expedition: the summit, how the team climbed (a grade in stars, the numbers behind it), and a way
 // to tell someone

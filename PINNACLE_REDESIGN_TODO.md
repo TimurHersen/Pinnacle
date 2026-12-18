@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 14 | 11 |
+| 26 | 0 | 1 | 0 | 0 | 15 | 10 |
 
-Now reviewing: **T16**.
+Now reviewing: **T17**.
 
 ## What works and stays
 
@@ -171,7 +171,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Camp and resting screens
 
-- [ ] **T16 · Camp: tap the gear to choose it.**
+- [✓] **T16 · Camp: tap the gear to choose it.**
   Now: three gear cards and a greyed "Pick a piece of gear" button plus Skip.
   Change: tapping a gear card chooses it (the partner's vote shows on it); the button disappears; Skip stays.
   Why: one tap less, no dead button. Complexity: Small. Depends on: T01.
@@ -254,6 +254,13 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ## Decisions log
 
 (Each decision with its date, newest first.)
+
+- 2026-12-18 · **T16 changed by the owner and built**: "they actually have to agree on what to pick. If they ... pick
+  two different things, then it gets randomized ... we need to visualize this". Both climbers tap a piece (their face
+  shows on it); the same piece is taken; two different ones are drawn between, a gold light flicking between the two
+  cards on both screens, slowing and landing on the winner. A lone pick stands after 20 s so a quiet partner can't
+  block the camp; a climber alone picks alone. The greyed button and Skip are gone (taking a free extra piece is
+  never worse). The simulated partner now picks its own piece, half the time a different one.
 
 - 2026-12-18 · **T15 already done** ("Yeah, you can mark that as done"): a miss already has its red "Missed!" ribbon
   in the same shape as "Correct!", the rope holding you back an amber one beside the ROPE JERK! pop and caption

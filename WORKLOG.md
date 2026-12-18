@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-18 · Redesign T16: camp gear by agreement or a draw. Rules in js/rules/camp.js (`campState`, `newDraw`,
+  `drawAt`, CAMP_WAIT 20 s, DRAW_MS 2.6 s + DRAW_HOLD 1.1 s; tested), actions.js `campChoose`/`campSettle`/
+  `campFinish` (round.draw = {o, w, at}), js/ui/camp-draw.js (tick + the light's frames), css/camp-draw.css. Skip
+  removed. Sim partner picks its own piece at camp (menu.js simTick).
+
 - 2026-12-18 · Redesign T14: answer states (panels.js `lockedLine`, the reveal's tags now hold a `.qface` portrait
   beside the old name; css/answer-states.css shows the faces and `.qwait` on the climb's card only, older layouts keep
   their tags and foot).

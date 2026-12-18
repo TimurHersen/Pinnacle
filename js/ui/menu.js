@@ -1,7 +1,7 @@
 import { tt } from "../core/i18n.js";
 import { $, S, esc, fb, memberIds, now, toast } from "../core/base.js";
 import { fmtDur } from "../rules/route.js";
-import { RELAXED, guarded } from "../rules/actions.js";
+import { BONUS, RELAXED, guarded } from "../rules/actions.js";
 import { logLine, logText, settingsHtml, syncSettings } from "./settings.js";
 import { TV, inviteLink } from "./lobby.js";
 import { goLobby, updateOnline } from "../net/session.js";
@@ -173,7 +173,23 @@ export function simTick(t) {
     }).catch(() => {
       S._simSent = null;
     });
-  } else if (r.phase === "map" || r.phase === "camp") {
+  } else if (r.phase === "camp") {
+    // (at camp the stand-in picks its own piece a moment after this climber: half the time the same, else another,
+    // so the draw between two different picks can be tried alone)
+    const mine = (r.votes || {})[S.uid]?.bonus;
+    if (!mine || (r.votes || {})[SIM]?.bonus || S._simCamp === r.id) return;
+    if (S._simCampFor !== r.id) {
+      S._simCampFor = r.id;
+      S._simCampAt = Date.now() + 1200;
+    }
+    if (Date.now() < S._simCampAt) return;
+    S._simCamp = r.id;
+    const other = Object.keys(BONUS).filter(k => k !== mine),
+      k = Math.random() < 0.5 ? mine : other[Math.floor(Math.random() * other.length)];
+    fb.put(`teams/${S.code}/round/votes/${SIM}`, { bonus: k, at: now() }).catch(() => {
+      S._simCamp = null;
+    });
+  } else if (r.phase === "map") {
     const mine = (r.votes || {})[S.uid],
       its = (r.votes || {})[SIM],
       k = JSON.stringify(mine || null);

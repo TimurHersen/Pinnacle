@@ -365,4 +365,22 @@ test("words: innocent names and words pass",()=>{
 test("words: a message keeps its words with the rude ones starred out",()=>{
   assert.equal(g.cleanText("go shit now"),"go ★★★★ now");assert.equal(g.cleanText("nice climb"),"nice climb");
   assert.ok(!/fuck/i.test(g.cleanText("f u c k you")));});
+// camp (T16): both pick; the same piece is taken, two different ones are drawn between, a lone pick waits a while
+const campT=(votes,draw)=>{const t=team();t.round={id:9,phase:"camp",stage:0,votes,...(draw?{draw}:{})};return t;};
+test("camp: nobody picked, then one pick waits for the partner, then stands",()=>{
+  assert.equal(g.campState(campT({}),0).kind,"open");
+  const w=g.campState(campT({a:{bonus:"hook",at:1000}}),5000);assert.equal(w.kind,"wait");assert.equal(w.left,g.CAMP_WAIT-4000);
+  const late=g.campState(campT({a:{bonus:"hook",at:1000}}),1000+g.CAMP_WAIT);assert.deepEqual([late.kind,late.k],["pick","hook"]);});
+test("camp: the same piece is taken, two different ones go to a draw",()=>{
+  const s=g.campState(campT({a:{bonus:"chalk",at:1},b:{bonus:"chalk",at:2}}),3);assert.deepEqual([s.kind,s.k],["pick","chalk"]);
+  const d=g.campState(campT({a:{bonus:"chalk",at:1},b:{bonus:"scout",at:2}}),3);assert.equal(d.kind,"differ");assert.equal(d.o.join(),"chalk,scout");});
+test("camp: the draw's light alternates between the two picks and lands on the winner",()=>{
+  for(const w of [0,1]){const d={o:["hook","chalk"],w,at:0};
+    assert.equal(g.drawAt(d,-1).lit,null);
+    let prev=null,flips=0;for(let ms=0;ms<=g.DRAW_MS+50;ms+=5){const x=g.drawAt(d,ms);if(x.lit!==prev){flips++;prev=x.lit;}assert.ok(d.o.includes(x.lit));}
+    assert.ok(flips>=10,"it flicks back and forth");
+    const end=g.drawAt(d,g.DRAW_MS+500);assert.ok(end.landed);assert.equal(end.lit,d.o[w]);
+    assert.ok(!g.drawDone(d,g.DRAW_MS));assert.ok(g.drawDone(d,g.DRAW_MS+g.DRAW_HOLD));}
+  assert.equal(g.newDraw(["a","b"],0,()=>0.2).w,0);assert.equal(g.newDraw(["a","b"],0,()=>0.7).w,1);
+  assert.equal(g.campState(campT({},{o:["a","b"],w:0,at:0}),0).kind,"draw");});
 console.log(failed?`\n${failed} failed`:"\nall passed");process.exit(failed?1:0);
