@@ -277,12 +277,17 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   max-height: none !important;
   overflow: visible !important;
   padding: max(16px, calc(9 * var(--cf))) max(14px, calc(14 * var(--cf))) max(14px, calc(10 * var(--cf))) !important;
-  /* (the reference's own card: cream, a gold rim with rivets; css/ref-kit.css) */
+  /* (the reference's own card: warm yellow paper, a burnt orange band, a dark torn edge; css/ref-kit.css) */
   border: 0 solid transparent !important;
-  border-image: var(--wr-panel) !important;
+  border-image: var(--wr-qcard) !important;
+  image-rendering: pixelated;
   background: none !important;
   box-shadow: none !important;
   filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
+}
+/* (the kit's cream frame, drawn on the card's ::before by css/wood-ui-climb.css, would cover the torn paper) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main.game2 > .panel::before {
+  display: none !important;
 }
 /* (no peak over the card: the reference's card is plain) */
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit):has(#main.game2)
@@ -315,9 +320,11 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   gap: calc(8 * var(--cf));
   margin: 0 0 calc(6 * var(--cf)) !important;
   padding: 0 calc(4 * var(--cf)) !important;
-  color: var(--pn-ink) !important;
+  color: #1d1108 !important;
   font: 800 max(15px, calc(15 * var(--cf))) / 1.2 var(--wk-font) !important;
   text-align: left !important;
+  /* (no rule under the question: the reference has none) */
+  background: none !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtext::before {
   content: "?";
@@ -327,11 +334,13 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   width: calc(19 * var(--cf));
   height: calc(19 * var(--cf));
   border-radius: 50%;
-  background: #3a3340;
+  /* (a dark badge in a gold-brown ring, as the reference) */
+  background: #3c2d3e;
   box-shadow:
-    0 0 0 calc(1.5 * var(--cf)) #fbf3e0,
-    0 0 0 calc(2.5 * var(--cf)) #3a3340;
-  color: #fbf3e0;
+    0 0 0 calc(1 * var(--cf)) #3b1f07,
+    0 0 0 calc(2.5 * var(--cf)) #c9a166,
+    0 0 0 calc(3.5 * var(--cf)) #6b4300;
+  color: #fffaf0;
   font: 900 calc(12 * var(--cf)) / 1 var(--wk-font);
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopts {
@@ -348,10 +357,11 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   margin: 0 !important;
   padding: calc(2 * var(--cf)) calc(10 * var(--cf)) calc(4 * var(--cf)) !important;
   border: 0 solid transparent !important;
-  border-image: var(--wr-ans) !important;
+  border-image: var(--wr-qans) !important;
+  image-rendering: pixelated;
   background: none !important;
   box-shadow: none !important;
-  color: var(--pn-ink) !important;
+  color: #1d1108 !important;
   font: 800 max(14px, calc(13.5 * var(--cf))) / 1.15 var(--wk-font) !important;
   text-align: center !important;
 }
@@ -360,34 +370,44 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel,
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel:disabled {
-  border-image: var(--wr-ans-gold) !important;
-  color: var(--pn-ink) !important;
+  border-image: var(--wr-qans-gold) !important;
+  color: #1d1108 !important;
   opacity: 1 !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.sel::before {
+  /* (the white pointer of the reference, over the chosen plaque's left edge) */
   content: "";
   position: absolute;
-  left: calc(-7 * var(--cf));
+  z-index: 2;
+  left: calc(-0.5 * max(13px, 12 * var(--cf)));
   top: 50%;
-  width: calc(11 * var(--cf));
-  height: calc(11 * var(--cf));
+  width: max(13px, calc(12 * var(--cf)));
+  height: max(13px, calc(12 * var(--cf)));
+  border-radius: 2px;
   transform: translateY(-50%) rotate(45deg);
-  background: #fff;
+  background: linear-gradient(135deg, #fff 55%, #e4ddd2 56%) !important;
   box-shadow:
-    0 0 0 calc(1.5 * var(--cf)) #3a3340,
-    calc(1 * var(--cf)) calc(1 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(10, 14, 30, 0.3);
+    0 0 0 2px #2a1808,
+    2px 2px 0 2px rgba(42, 24, 8, 0.35) !important;
+  opacity: 1 !important;
+  /* (the older card's triangle pointer: its clip, its bob and its outline filters) */
+  clip-path: none !important;
+  filter: none !important;
+  animation: none !important;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.cut {
   opacity: 0.35;
 }
 /* (the answers' result after the round: right in green, a wrong pick in red) */
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.right {
-  border-image: var(--wki-green) !important;
+  border-image: var(--wr-qans-green) !important;
   color: #fff !important;
+  text-shadow: 0 2px 0 #2e4a12;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt.wrong {
-  border-image: var(--wr-red) !important;
+  border-image: var(--wr-qans-red) !important;
   color: #fff !important;
+  text-shadow: 0 2px 0 #5a1a10;
 }
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qtap {
   display: none;

@@ -10,4 +10,11 @@
   --wr-cream: url("../assets/ui/ref/cream.png") 6 6 8 fill / 12px 12px 16px stretch;
   --wr-ans: url("../assets/ui/ref/ans.png") 4 4 5 fill / 8px 8px 10px stretch;
   --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 4 4 5 fill / 8px 8px 10px stretch;
+  /* (the question card's own torn paper, from the owner's picture of it: art/tools/qpaper.py. The card's torn edges
+     repeat along its sides, so they go round; the answers' plaques stretch) */
+  --wr-qcard: url("../assets/ui/ref/qcard.png") 14 14 16 fill / 28px 28px 32px round;
+  --wr-qans: url("../assets/ui/ref/qans.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-gold: url("../assets/ui/ref/qans-gold.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-green: url("../assets/ui/ref/qans-green.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-red: url("../assets/ui/ref/qans-red.png") 6 6 8 fill / 12px 12px 16px stretch;
 }

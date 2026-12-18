@@ -94,6 +94,13 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: The question card in the reference's torn, warm paper
+The owner, with a picture of the question card: match its paper exactly (a yellow-orange hue, the tears and edges, a
+little black round them). art/tools/qpaper.py draws assets/ui/ref/qcard.png (warm paper, a burnt orange band, a dark
+torn outline with nicks, a torn lower lip, corner tacks; its edges repeat, css `round`) and the answers qans*.png
+(cream, amber picked, green right, red wrong; brown outline, light rim, shaded bottom). css/climb-ref.css uses them,
+hides the kit frame drawn on the card's ::before, gives the "?" badge a gold ring and the pick a white diamond pointer.
+
 ### 2026-12-18: Title view without the waterfall, small life in the valley; Ember's feet held still
 The owner: the waterfall needs movement or it looks dead, so use another place in the painting and add small
 animations; and Ember steps in place with one foot. The title now shows a closer view right of the waterfall (phone:
