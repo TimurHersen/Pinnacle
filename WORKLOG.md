@@ -94,6 +94,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+### 2026-12-18: Small paper toned down
+The owner: on small papers (the cards over the mountains most of all) the torn, burnt edge looks too torn.
+paper-small.png now has a one-pixel dark outline, a short warm band, a gentle wobble and no nicks or specks; the big
+windows and the question card keep the full tears.
+
 ### 2026-12-18: The torn warm paper everywhere
 The owner: use the question card's paper everywhere there is paper. art/tools/qpaper.py also draws paper-big.png (a
 square sheet for windows) and paper-small.png (a narrow band, shallow tears, no tacks: plaques and cards). The kit's

@@ -30,12 +30,14 @@ PAPER = (246, 210, 150)
 RIM = [(22, 13, 6), (64, 38, 14), (150, 98, 56), (196, 142, 88), (216, 158, 94), (224, 166, 98), (227, 172, 104),
        (231, 180, 112), (235, 188, 122), (239, 196, 132), (243, 203, 141)]
 # (a small piece, a plaque or a card: the same outline, a narrower burnt band)
-RIM_SMALL = [(22, 13, 6), (64, 38, 14), (176, 122, 72), (216, 158, 94), (228, 176, 108), (238, 194, 128)]
+# (owner, 2026-12-18: on small papers the tears and burn read as too torn, so they are toned down: a one-pixel dark
+# outline, a short warm band, only a gentle wobble along the edge)
+RIM_SMALL = [(44, 26, 10), (186, 132, 80), (226, 172, 104), (239, 197, 134)]
 SPECK = (150, 96, 50)
 TACK = ((252, 240, 214), (92, 60, 32))
 
 
-def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3)):
+def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3), wobble=0.3):
     """How far in the edge is at each step along one side (0 or 1, now and then a nick 2-3 deep): a slow wobble plus
     nicks. `ends`: steps at each end kept at 0, so a strip meets its corners and repeats without a seam."""
     r = random.Random(seed)
@@ -43,7 +45,7 @@ def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3)):
     run = 0
     for i in range(n):
         if run <= 0:
-            v = 1 if r.random() < 0.3 else 0
+            v = 1 if r.random() < wobble else 0
             run = r.randint(4, 12) if v else r.randint(6, 16)
         e[i] = v
         run -= 1
@@ -60,7 +62,10 @@ def edge_profile(n, ends, seed, nicks=True, deep=(1, 2, 2, 3)):
     return [int(x) for x in e]
 
 
-def card(W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=True, lip=True, specks=70, deep=(1, 2, 2, 3)):
+def card(
+    W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=True, lip=True, specks=70, deep=(1, 2, 2, 3),
+    wobble=0.3, nicks=True
+):
     """A sheet of the torn paper, W x H, its nine-slice corners SL (sides), ST (top), SB (bottom). rim: the colours
     from the outline inward; seeds: the four sides' tears and the lower lip's wave."""
     inside = np.zeros((H, W), bool)
@@ -72,10 +77,10 @@ def card(W=W, H=H, SL=SL, ST=ST, SB=SB, rim=RIM, seeds=(1, 2, 3, 4, 7), tacks=Tr
                 continue
             inside[y, x] = True
     # the torn edges: each side's middle strip gets its own repeating profile; corners keep a few small chips
-    top = edge_profile(W - 2 * SL, 3, seeds[0], deep=deep)
-    bot = edge_profile(W - 2 * SL, 3, seeds[1], deep=deep)
-    lef = edge_profile(H - ST - SB, 3, seeds[2], deep=deep)
-    rig = edge_profile(H - ST - SB, 3, seeds[3], deep=deep)
+    top = edge_profile(W - 2 * SL, 3, seeds[0], deep=deep, wobble=wobble, nicks=nicks)
+    bot = edge_profile(W - 2 * SL, 3, seeds[1], deep=deep, wobble=wobble, nicks=nicks)
+    lef = edge_profile(H - ST - SB, 3, seeds[2], deep=deep, wobble=wobble, nicks=nicks)
+    rig = edge_profile(H - ST - SB, 3, seeds[3], deep=deep, wobble=wobble, nicks=nicks)
     for i, d in enumerate(top):
         inside[:d, SL + i] = False
     for i, d in enumerate(bot):
@@ -177,7 +182,8 @@ def main():
     # plaques and cards, with a narrow band, shallow tears and no tacks
     pieces["paper-big"] = card(216, 216, seeds=(11, 12, 13, 14, 17))
     pieces["paper-small"] = card(
-        120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=14, deep=(1, 1, 2)
+        120, 48, 7, 7, 8, rim=RIM_SMALL, seeds=(21, 22, 23, 24, 27), tacks=False, lip=False, specks=0, wobble=0.12,
+        nicks=False
     )
     for k, c in PLAQUES.items():
         pieces[k] = plaque(c)
