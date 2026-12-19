@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 19 | 6 |
+| 26 | 0 | 1 | 0 | 0 | 20 | 5 |
 
-Now reviewing: **T21**.
+Now reviewing: **T22**.
 
 ## What works and stays
 
@@ -211,7 +211,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Language
 
-- [ ] **T21 · Turkish fits.**
+- [✓] **T21 · Turkish fits.**
   Now: new UI checked mostly in English; Turkish words are often longer.
   Change: capture every screen in Turkish and fix overflowing labels.
   Why: half of the game's language. Complexity: Small.
@@ -219,7 +219,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 ### Performance and technical improvements
 
 - [ ] **T22 · Retire the old style layers.**
-  Now: 85 stylesheets; each screen's look is several layers overriding each other, up to 131 `!important`s in one
+  Now: 98 stylesheets (2,345 `!important`s); each screen's look is several layers overriding each other, up to 131 `!important`s in one
   file.
   Change: for each screen, keep only the rules that are actually seen, in one file per screen; delete the dead
   layers. No visual change, checked by before/after screenshots.
@@ -255,6 +255,9 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T21 marked done** ("Yes"). Checked in Turkish: title, team menu, question, result and camp at phone,
+  sideways, desktop and the three small phones; nothing Turkish-only overflows. The camp line on the smallest upright
+  phones was fixed with T20 (both languages).
 - 2026-12-19 · **T20 approved and built** ("Yes"). Checked at 360x640, 375x667 (iPhone SE) and 667x375 / 640x360
   sideways, every screen and the climb (question, result, camp). Fixed: the climber select's buttons off screen; the
   wardrobe's board collapsed on a sideways small phone (now the wide layout); Make camp out of reach sideways (the
