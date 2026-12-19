@@ -2,6 +2,7 @@
 
 A two-player pixel-art quiz climb (see README.md). Before any work:
 
+0. Read `HANDOFF.md`: how the owner likes to work, the game's visual identity, and where the work stands.
 1. Read `WORKLOG.md`: what has been done, standing decisions (e.g. the rope jerk stays strong), and what is open.
 2. Use the project skills in `.claude/skills/` instead of re-deriving things:
    `pinnacle-codebase` (where things are), `pinnacle-qa` (ready-made visual and glitch checks),
