@@ -64,6 +64,8 @@ and showed children who aren't in the game. Draw everything ourselves, in the re
   touched files, raise `window.V` (code) or `window.AV` (art) in index.html, a WORKLOG.md Log entry, the TODO's
   decisions log for redesign tasks, then commit to `main` and push.
 - Dead css: any QA script with `CSSUSE=<file>` records which rules apply and which win; `node tools/qa/css-usage.js`.
+- A css change that should show nothing different: `tools/qa/stylediff.js` (every element's final style in 116
+  states; `SWAP` compares old and new sheets on the same page). css/ is one sheet per screen since T22.
 - **PixelLab**: reached through the connected service at api.pixellab.ai (the proxy adds the key) with
   `art/tools/px.py`; downloads via `https://api.pixellab.ai/mcp/images/<job>/download`. Never ask for, paste or store
   the owner's PixelLab token. Few generations remain until the monthly reset (about 13 on 2026-12-19, reset
@@ -76,11 +78,11 @@ and showed children who aren't in the game. Draw everything ourselves, in the re
 Redesign review (PINNACLE_REDESIGN_TODO.md): 20 tasks done, 1 skipped, T22 under way, 4 left.
 
 - **T22 · Retire the old style layers (under way).** Done: windows no longer show what's behind them (pictures loaded
-  behind the loading screen, windows solid in ~90 ms); 994 dead rules deleted in two proven cuts (no visual change,
-  checked in 88 states). Left, as the owner approves: (1) properties inside live rules that never win; (2) merging the
-  remaining layers into one stylesheet per screen (the most invasive step: before/after checks per screen); (3) 522
-  rules only seen in states the QA runs never reach (TV, daily climb, merge with items): keep unless shown dead.
-  The owner was asked "continue with merging into one file per screen?" and had not answered yet.
+  behind the loading screen, windows solid in ~90 ms); 994 dead rules deleted in two proven cuts; the remaining
+  layers merged into one sheet per screen (98 files → 20, proven identical in 116 states with tools/qa/stylediff.js
+  SWAP). Left, as the owner approves: (1) properties inside live rules that never win; (2) the screen files over
+  ~450 lines split by part; (3) rules only seen in states the QA runs never reach (TV, daily climb): keep unless
+  shown dead.
 - **T23 · New-version prompt:** already built (js/ui/update-check.js: checks every ten minutes, offers a reload bar,
   never reloads by itself). Check it looks like the paper kit and never shows during a question, then ask to mark it.
 - **T24 · Faster first load:** needs the owner's decision (a release script that bundles the files).

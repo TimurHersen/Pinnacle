@@ -1,0 +1,654 @@
+/* The result (js/ui/panels.js revealView, js/ui/climb-feedback.js): the ribbon over the scene, the lines saying who
+   answered what, the fact, Next.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+.rhead span {
+  color: var(--muted);
+}
+.lines {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 14px;
+}
+@keyframes hl-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    background: var(--goldD);
+  }
+}
+/* the result: for a beat only "the rope goes tight", then how it went, with a line about the answer under it */
+.result span {
+  display: block;
+  font: 600 14px/1.3 var(--body);
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  margin-top: 3px;
+}
+.fact {
+  margin: 0;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--gold);
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 70ch;
+  color: #5d649c !important;
+}
+.rhead {
+  width: 100%;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 2px 0 0;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.rhead #rstate {
+  color: var(--muted);
+  margin-left: auto;
+}
+.mbody .lines {
+  margin: 0;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .fact {
+    font-size: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .qmain > .qafter > .actions {
+    position: static;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  #main.game2 .qmain > .qafter > .actions {
+    position: sticky;
+    bottom: -18px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 8px 0 10px;
+    margin-bottom: -10px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+}
+@media (max-width: 600px) {
+  body.ph-reveal .qgrab {
+    display: flex;
+    align-self: flex-end;
+    justify-self: end;
+    width: auto;
+    flex: none;
+    height: 26px;
+    margin: -4px 0 -8px;
+    padding: 0 12px;
+    align-items: center;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(20, 32, 46, 0.9);
+    color: var(--cream);
+    font: 400 13px/1 var(--head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  body.qmin.ph-reveal #panel .qtext,
+  body.qmin.ph-reveal #panel .qopts,
+  body.qmin.ph-reveal #panel .fact,
+  body.qmin.ph-reveal #panel p.note:not(:has(#nextIn)),
+  body.qmin.ph-reveal #panel .result ~ .result,
+  body.qmin.ph-reveal #panel .qhead {
+    display: none !important;
+  }
+  body.ph-reveal:not(.pad) #panel .qsum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .qwhy {
+    flex: none;
+    margin-left: auto;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(20, 32, 46, 0.9);
+    color: #fff;
+    font: 400 13px/1 var(--head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* (the partner's name on the line under the result was navy on the dark scene) */
+  .qwhy .w1::after {
+    content: " \25B4";
+  }
+  .qwhy .w2::after {
+    content: " \25BE";
+  }
+  body.qfold .qwhy .w2,
+  body:not(.qfold) .qwhy .w1 {
+    display: none;
+  }
+  body.qfold #panel .fact,
+  body.qfold #panel .qreport {
+    display: none !important;
+  }
+}
+body.ph-reveal #main .panel {
+  --gold: #e8584a;
+  --pcRed: #e8584a;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body.qmin.ph-reveal #panel .qopts {
+    display: none !important;
+  }
+}
+.autonext {
+  font: 400 11px/1 var(--head);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+body.ph-reveal #main .actions {
+  margin-top: 2px;
+}
+body.ph-reveal .hud .hearts * {
+  color: #fff !important;
+}
+body.ph-reveal #main .qfoot,
+body.ph-reveal #main .actions {
+  background: none !important;
+  box-shadow: none !important;
+}
+.qpanel.cont .result,
+.qpanel.cont .fact,
+.qpanel.cont .autonext {
+  animation: m-rise var(--t-base) var(--ease-out) both !important;
+}
+.qpanel.cont .result {
+  animation-delay: 60ms !important;
+}
+.qpanel.cont .fact {
+  animation-delay: 160ms !important;
+}
+.qpanel.cont .autonext {
+  animation-delay: 220ms !important;
+}
+
+/* "Report this question" under the answer's fact: quiet until opened */
+.qreport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.qreport button {
+  font: 600 13px/1.2 var(--body);
+  padding: 6px 9px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.qreport .qrep-open {
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.7;
+}
+.qreport .qrep-x {
+  border: 0;
+  padding: 6px;
+}
+.qreport .qrep-x .px {
+  width: 10px;
+  height: 10px;
+}
+.qreport button:hover,
+.qreport button:focus-visible {
+  opacity: 1;
+}
+
+/* a right answer: the headline is the loudest thing on the card and arrives with a bounce; the points sit under it */
+.result.good .px {
+  animation: res-icon 0.6s 0.1s var(--ease-pop, ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .result.good,
+  .result.good .px {
+    animation: none !important;
+  }
+}
+.st-wrong .ch-st {
+  background: var(--cu-red);
+}
+.st-right {
+  animation: chpop 0.3s steps(3) both;
+}
+.st-wrong {
+  animation: chshake 0.36s steps(6) both;
+}
+body.ph-reveal #main .qopt.right b {
+  background: var(--cu-green) !important;
+}
+body.ph-reveal #main .qopt.wrong b {
+  background: var(--cu-red) !important;
+}
+body.ph-reveal #main .result .px {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+body.ph-reveal #main .result b {
+  display: block;
+}
+body.ph-reveal #main .qsum * {
+  color: var(--cu-ink);
+}
+body.ph-reveal #main .qsum em.good {
+  background: var(--cu-green) !important;
+  color: #fff !important;
+}
+body.ph-reveal #main .qsum em.bad {
+  background: var(--cu-red) !important;
+  color: #fff !important;
+}
+body.ph-reveal #main .autonext {
+  color: #6a4a2a;
+}
+/* (who picked it, after the answers: tags on the plaque's right) */
+body.ph-reveal #main .qopt em {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+body.ph-reveal #main .cq-time {
+  display: none;
+}
+#cfb {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  z-index: 40;
+  display: grid;
+  justify-items: center;
+  width: min(420px, 92vw);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: cfbin 2.3s steps(1, end) both;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  #cfb {
+    left: calc((100% - min(470px, 40vw) - 18px) / 2);
+    top: 36%;
+  }
+}
+.cfb-rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 214, 102, 0.55) 0 9deg, transparent 9deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
+  mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: cfbspin 6s steps(30) infinite;
+}
+/* (the whole: drops in, holds, lifts away) */
+@keyframes cfbin {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scale(0.9);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(1.04);
+  }
+  10%,
+  86% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  93% {
+    opacity: 0.5;
+    transform: translate(-50%, -56%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+}
+.cfb-rib {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 260px;
+  margin-top: -14px;
+  padding: 22px 46px 14px;
+  background: linear-gradient(#fbf0d4, var(--cu-parch) 55%, var(--cu-parchD));
+  color: #3a2410;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%, 20px 50%);
+  box-shadow: inset 0 -5px 0 rgba(138, 90, 38, 0.35);
+  text-align: center;
+}
+@keyframes cfbspin {
+  to {
+    transform: rotate(90deg);
+  }
+}
+/* (the dark keyline just inside the ribbon's edge) */
+.cfb-rib::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border-top: 2px solid #8a5a26;
+  border-bottom: 2px solid #8a5a26;
+  pointer-events: none;
+}
+.cfb-emb {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 40px;
+  margin-bottom: 2px;
+  background: var(--cu-peak) center / contain no-repeat;
+  filter: drop-shadow(0 3px 0 rgba(8, 10, 24, 0.35));
+}
+.cfb-emb .px {
+  display: none;
+}
+#cfb b {
+  font: 800 38px/1 var(--cu-serif);
+  letter-spacing: 0.04em;
+  color: #2f7e46;
+  text-shadow: 0 2px 0 #fff3dc;
+}
+#cfb.bad b {
+  color: var(--cu-red);
+}
+#cfb.warn b {
+  color: var(--cu-goldD);
+  font-size: 24px;
+}
+#cfb small {
+  max-width: 300px;
+  font: 700 15px/1.25 var(--cu-serif);
+  color: #5a3a1e;
+}
+.cfb-chip {
+  margin-top: 8px;
+  padding: 6px 14px 5px;
+  border-radius: 6px;
+  background: linear-gradient(#3b4590, var(--cu-ink));
+  color: #ffd770;
+  box-shadow:
+    0 0 0 2px var(--cu-gold),
+    0 3px 0 2px rgba(8, 10, 24, 0.45);
+  font: 400 16px/1 var(--head);
+  letter-spacing: 0.06em;
+  animation: cfbchip 0.4s steps(4) 0.25s both;
+}
+#cfb.bad .cfb-rib {
+  animation: chshake 0.4s steps(6) 0.2s both;
+}
+@keyframes cfbchip {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.8);
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  #cfb b {
+    font-size: 28px;
+  }
+  .cfb-rib {
+    min-width: 220px;
+    padding: 20px 36px 10px;
+  }
+  .cfb-rays {
+    width: 280px;
+    height: 280px;
+    margin: -140px 0 0 -140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cfb,
+  #cfb * {
+    animation: none !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  /* (a phone on its side: the card fills the middle of the short screen once the answers are out, so the ribbon would
+   sit over the question; it goes smaller into the strip of scene left of the card instead) */
+  #cfb {
+    /* (the centre of the strip; scale also shrinks the animation's -50% shift, so the box's left is set 34% of its
+       half-width, 71px, short of the centre) */
+    width: 420px;
+    left: calc(max(90px, (100% - 400px) / 4) - 71px);
+    top: 58%;
+    scale: 0.66;
+  }
+}
+/* (a right answer: a glint runs across the banner, once) */
+body.ph-reveal #main .result.good::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 240, 180, 0.55) 50%, transparent 65%) -100% 0 / 200%
+    100% no-repeat;
+  animation: cqglint 0.7s steps(7) 0.3s both;
+  display: none;
+}
+body.ph-reveal #main .qsum {
+  border-radius: 5px;
+  color: var(--cu-ink) !important;
+  background: none !important;
+}
+body.ph-reveal #main .fact {
+  border-left: 3px solid rgba(43, 52, 116, 0.3) !important;
+  font: italic 600 15px/1.35 var(--cu-serif) !important;
+  color: #3a2414 !important;
+  border-left-color: rgba(58, 36, 20, 0.35) !important;
+}
+body.ph-reveal #main .qwhy,
+body.ph-reveal #main #nextBtn {
+  background: var(--pp-grain), #2c231f !important;
+  box-shadow:
+    inset 0 0 0 2.5px #120b07,
+    inset 0 0 0 4.5px #4a3d35 !important;
+  border-radius: 8px !important;
+  font: 800 16px/1 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: #f6e8c8 !important;
+}
+body.ph-reveal #main .result.wait {
+  background: var(--pp-grain), #2c231f !important;
+  box-shadow:
+    inset 0 0 0 2.5px #120b07,
+    inset 0 0 0 4.5px #4a3d35,
+    0 2px 0 rgba(58, 36, 20, 0.3) !important;
+}
+body.ph-reveal #main .result,
+body.ph-reveal #main .result * {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+body.ph-reveal #main .result:is(.good, .bad, .warn, .wait) b {
+  color: #fff4dc !important;
+}
+body:is(.ph-camp, .ph-summit) #main .note,
+body:is(.ph-answer, .ph-reveal) #main .fact {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+}
+.st-right .ch-st {
+  color: #f6ffe6;
+  background: var(--wkb-green);
+  border-image: var(--wki-green);
+  box-shadow: var(--wks-green);
+}
+body.ph-reveal #main .result,
+#main .result.wait {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-wood) !important;
+  image-rendering: pixelated;
+  padding-bottom: 14px !important;
+}
+body.ph-reveal #main .result.good {
+  border-image: var(--wki-green) !important;
+}
+body.ph-reveal #main .result.bad {
+  border-image: var(--wki-red) !important;
+}
+body.ph-reveal #main .result.warn {
+  border-image: var(--wki-plaque) !important;
+}
+body.ph-reveal #main .result.warn b,
+body.ph-reveal #main .result.warn span {
+  color: var(--wk-ink) !important;
+  text-shadow: none !important;
+}
+body.ph-reveal #main .result b,
+#main .result.wait b {
+  font-family: var(--wk-display) !important;
+  font-weight: 900 !important;
+  text-shadow:
+    1px 0 0 #2a1006,
+    -1px 0 0 #2a1006,
+    0 1px 0 #2a1006,
+    0 2px 0 #2a1006 !important;
+}
+body.ph-reveal #main .qwhy {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-plaque) !important;
+  color: var(--wk-ink) !important;
+  image-rendering: pixelated;
+}
+
+/* (the result's side of the card, js/ui/panels.js revealView: no box of its own except in the docked card below) */
+.qafter {
+  display: contents;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (the result: the answers stay where they were, the outcome, points, fact and the next step in the right column,
+     so the card keeps its height and the climb its room) */
+  body:not(.tv):not(.pad).ph-reveal #main .qmain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 18px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qmain > * {
+    grid-column: 1;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qmain > .qafter {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: stretch;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qafter > * {
+    margin: 0 !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qafter > .actions {
+    position: static;
+    margin-top: auto !important;
+    padding: 0 !important;
+    background: none;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qsum {
+    display: none !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qhead {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qtext {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* (folded while the two are too far apart to fit above the card, as after a fall (js/scene/camera.js): only the
+     outcome and the next step, in one row, so the camera has the room for both) */
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qmain > :not(.qafter),
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qafter > :is(.fact, .qreport, .mateline) {
+    display: none !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qmain > .qafter {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qafter > .result {
+    flex: 1;
+  }
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qafter > .actions {
+    margin-top: 0 !important;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) .ch-time i {
+  width: 100% !important;
+  opacity: 0.35;
+}
+/* (the result's buttons are pinned on the card's own cream, css/climb-card.css, not the older card's darker paper) */
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .actions {
+  background: linear-gradient(rgba(250, 236, 204, 0), #faeccc 10px) !important;
+}
+/* (the result's banner is the pixel button piece, css/kit3-climb.css; the older inked strip's colour and inner lines
+   from css/climb-paper-text.css showed round its rim) */
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .result:is(.good, .bad, .warn) {
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* (the partner's line under the result: the name was white for the old dark scene, unreadable on the cream card) */
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .mateline strong {
+  color: var(--pn-ink) !important;
+}
+/* (the "Why?" button on the result's strip: the answer plaque's thinner rim, so the word has room in a small button) */
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .qwhy {
+  height: auto;
+  min-height: 30px;
+  padding: 2px 10px 4px !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-qans) !important;
+  image-rendering: pixelated;
+  font: 800 max(12px, calc(9 * var(--cf))) / 1 var(--wk-font) !important;
+  letter-spacing: 0.04em;
+}

@@ -29,7 +29,7 @@ import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
 import { LS } from "../core/store.js";
-// a phone on its side: the result's button can sit below the climb's column (it scrolls, css/small-phones.css), so
+// a phone on its side: the result's button can sit below the climb's column (it scrolls, css/climb.css), so
 // once the result has landed the column scrolls to it, once a round, so a player reading back up isn't pulled down
 // again (redesign T20)
 let shownNext = null;

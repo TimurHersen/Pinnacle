@@ -255,6 +255,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T22: the layers merged** ("Yes, merge them"). 98 stylesheets → 20, one per screen (plus kit,
+  controls, TV, motion); every cascade outcome kept and proven: tools/qa/stylediff.js read every element's final
+  style in 116 states at 4 sizes with the old sheets and the new on the same page: identical. Left of T22: properties
+  inside live rules that never win, and the screen files over ~450 lines split by part.
 - 2026-12-19 · **T22 approved** ("Yes, … behind new components you can actually see the old ones still when
   rendering"). Recorded frame by frame: a window opened the first time showed its words over the screen behind until
   its paper loaded, and every window stayed see-through for its 240 ms entrance. Fixed (pictures loaded behind the

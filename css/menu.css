@@ -1,0 +1,571 @@
+/* The team menu over the climb (js/ui/menu.js): Route, Record, Log, Settings in tabs, Back and Leave.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+.teamrow:active {
+  background: var(--panel3);
+}
+.teamrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--navy);
+  border: 2px solid var(--line);
+  color: var(--cream);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+@media (hover: hover) {
+  .teamrow:hover {
+    border-color: var(--gold);
+  }
+}
+.teamrow span {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.setrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mrow {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.mrow .px {
+  width: 22px;
+  height: 22px;
+}
+.mstop {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.mstop small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.mstop.here {
+  color: var(--gold);
+}
+.pit {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  border: 2px solid var(--line);
+  background: var(--navy);
+  color: var(--muted);
+}
+.pit.done {
+  background: var(--goodD);
+  border-color: var(--good);
+  color: var(--cream);
+}
+.pit.now {
+  background: var(--gold);
+  border-color: var(--goldL);
+  color: #1b1408;
+  animation: blink 1s steps(2) infinite;
+}
+.pit .px {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pit.now {
+    animation: none;
+  }
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  background: rgba(2, 8, 14, 0.74);
+  padding: max(12px, env(safe-area-inset-top, 0px)) var(--edgeR) max(12px, env(safe-area-inset-bottom, 0px)) var(--edge);
+}
+.mhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mbody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.mbody h3 {
+  margin: 0 0 8px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.mbody .setrow + .setrow {
+  margin-top: 8px;
+}
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .mbody {
+    gap: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .teamrow {
+    min-height: 48px;
+  }
+  .setrow .btn {
+    min-width: 64px;
+  }
+}
+#menuX {
+  box-shadow: inset 0 0 0 2px var(--pcInk) !important;
+  background: var(--pc) !important;
+}
+#menuX svg,
+#menuX .px {
+  filter: brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(2000%) hue-rotate(220deg);
+}
+
+/* ---------- the title screen: the painting, then the name, then the menu, one after the other ---------- */
+#menubg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+  image-rendering: pixelated;
+  display: none;
+  opacity: 0;
+  transition: opacity var(--t-screen) var(--ease-std);
+}
+#menubg.in {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #menubg {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.setrow.vol {
+  gap: 12px;
+}
+.setrow.vol input[type="range"] {
+  flex: 1;
+  max-width: 180px;
+  accent-color: #f2b233;
+  height: 28px;
+}
+#menu .msheet {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  padding: 34px 32px 30px !important;
+  border-image: var(--wk-deco) !important;
+}
+
+/* ---------- the team menu's route map and record ---------- */
+.msheet :is(.mstop, .mstage, .mlegend, .line, .line *, .setrow, .log li, .mhead) {
+  font-family: var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.msheet :is(.mstop, .line .who, .setrow) {
+  font-weight: 800 !important;
+  color: var(--wk-ink) !important;
+}
+.msheet :is(.mstage, .mlegend, .log li, .mopt > b) {
+  color: var(--wk-muted) !important;
+}
+.msheet .pit {
+  background: #f4e4c2 !important;
+  border: 2px solid #8a6238 !important;
+  border-radius: 3px;
+  color: var(--wk-ink) !important;
+}
+.msheet .pit.done {
+  background: var(--wk-green) !important;
+  border-color: #2f4a1c !important;
+  color: #fff !important;
+}
+.msheet .pit.now {
+  background: var(--wk-red) !important;
+  border-color: #3a140d !important;
+  color: #fff !important;
+}
+
+/* (the scene behind, js/ui/title-scene.js: a canvas the size of the screen; the old painting's mirroring is off) */
+body.home #menubg {
+  display: block;
+  transform: none !important;
+  object-position: 50% 50%;
+}
+body.home:has(#home.tall) #menubg {
+  top: 0;
+  height: 100%;
+  object-position: 95% 50%;
+}
+
+/* ---------- the bar goes; Back and the title take its place ---------- */
+body.atmap:not(.tv):not(.pad) #bar {
+  display: none !important;
+}
+/* (the tools under Back) */
+body.atmap:not(.tv) .wtools {
+  top: calc(clamp(60px, 5vw, 84px) + env(safe-area-inset-top, 0px)) !important;
+  bottom: auto !important;
+}
+@media (max-width: 420px) {
+  /* (an upright phone: the tools are icon over label, on the plaque whose pixel rim is 12px round and 16px under, so
+   each is tall enough for both inside the rim; the label a little larger than the 10px it was squeezed to) */
+  body.atmap:not(.tv) .wtools .wtool {
+    height: 62px;
+    padding: 11px 11px 15px;
+    gap: 3px;
+  }
+  body.atmap:not(.tv) .wtools .wtool span {
+    font-size: 11px !important;
+  }
+  body.atmap:not(.tv) .wtools .wtool .dot {
+    top: 8px;
+    right: 8px;
+  }
+}
+/* (the tools along the top, the card under them) */
+body.atmap:not(.tv) #world:has(.smap) .wtools {
+  top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+  left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+}
+@media (max-width: 599px) {
+  body.atmap:not(.tv) #world:has(.smap) .wtools {
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+}
+/* (the gear's menu on the map: the daily climb, the kit and the climber in a row at its top; js/ui/map-panel.js) */
+#menu .mtools {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+#menu .mtools .wtool {
+  flex: 1;
+  justify-content: center;
+}
+#menu .sgroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 4px;
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6a3a;
+}
+#menu .sgroup:first-of-type {
+  margin-top: 0;
+}
+#menu .sgroup::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #dcb784;
+}
+#menu .setrow {
+  font: 700 var(--fs-m) / 1.15 var(--pn-display) !important;
+  letter-spacing: 0.035em;
+}
+
+/* ---- the team menu ---- */
+#menu .clabel {
+  font-size: var(--fs-m) !important;
+}
+#menu .line .who,
+#menu .mstop,
+#menu .mstop small {
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+}
+#menu .line .who,
+#menu .mstop {
+  font-size: var(--fs-s) !important;
+}
+#menu .mstop small {
+  font-size: var(--fs-xs) !important;
+}
+#menu .line .what {
+  font-family: var(--pn-name) !important;
+  font-weight: 600 !important;
+  font-size: var(--fs-m) !important;
+}
+#menu ol.log li {
+  font-size: var(--fs-s) !important;
+}
+#menu .mtabs {
+  border-color: #6a4a2a;
+  background: #fbf1d8;
+}
+#menu .mtabs > button {
+  min-height: 40px;
+  padding: 0 6px;
+  color: #6a4a2a;
+  font: 700 var(--fs-s) / 1 var(--pn-display);
+  letter-spacing: 0.05em;
+}
+#menu .mtabs > button + button {
+  border-left-color: #6a4a2a;
+}
+#menu .mtabs > button[aria-selected="true"] {
+  background: #6a4a2a;
+  color: #fbf1d8;
+}
+#menu .mtabs > button:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: -5px;
+}
+#menu .mpane > h3,
+#menu .msec > h3 {
+  font-size: var(--fs-m) !important;
+}
+#menu .msec + .msec {
+  margin-top: 20px;
+}
+#menu .msec #menuInvite {
+  margin-top: 10px;
+}
+#menu .mfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+#menu .mfoot #menuBack {
+  flex: 1 1 auto;
+}
+
+/* ---- the route as the climb ---- */
+#menu .rmap {
+  position: relative;
+  margin: 6px 0 4px 6px;
+  padding-left: 4px;
+}
+/* the rope, behind the stops and dots */
+#menu .rmap::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 14px;
+  bottom: 14px;
+  border-left: 3px dotted #8a6a44;
+}
+#menu .rs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+#menu .rs .ic {
+  flex: none;
+  width: 34px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+#menu .rs .ic > :is(svg, .px) {
+  width: 26px;
+  height: 26px;
+}
+#menu .rs b {
+  font: 700 var(--fs-m) / 1.1 var(--pn-display);
+  color: #3a2414;
+}
+#menu .rs small {
+  font: 600 var(--fs-xs) / 1.2 var(--pn-name);
+  color: #6a4a2a;
+}
+#menu .rg {
+  position: relative;
+  padding: 2px 0;
+}
+/* the stage's name beside its dots, in the middle of them */
+#menu .rn {
+  position: absolute;
+  left: 84px;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 var(--fs-xs) / 1.1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6a44;
+}
+#menu .rp {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+#menu .rp .dot {
+  position: relative;
+  margin-left: 11px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fbf1d8;
+  box-shadow: 0 0 0 2.5px #6a4a2a;
+  z-index: 1;
+}
+#menu .rp.done .dot {
+  background: #f2c94c;
+  box-shadow: 0 0 0 2.5px #7c430e;
+}
+#menu .rp.now {
+  height: 40px;
+}
+#menu .rfaces {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+#menu .rfaces img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f6e7c2;
+  box-shadow:
+    0 0 0 2px #f6e7c2,
+    0 0 0 3.5px #3b1f07;
+  image-rendering: pixelated;
+}
+#menu .rfaces img.me {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px #f2c94c,
+    0 0 0 3.5px #3b1f07;
+}
+#menu .rfaces img + img {
+  margin-left: -8px;
+}
+#menu .rs .ic .rfaces {
+  margin-left: 2px;
+}
+#menu .rp .hk {
+  position: relative;
+  z-index: 1;
+  margin-left: 8px;
+  display: grid;
+  place-items: center;
+}
+#menu .rp .hk > :is(svg, .px) {
+  width: 18px;
+  height: 18px;
+}
+/* one height for every tab, so the sheet doesn't grow or shrink as the tabs change */
+#menu .msheet.mtabbed {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 12px;
+  height: min(100%, 780px);
+}
+
+/* the team menu over the climb (js/ui/menu.js) */
+/* (the veil holds the sheet, so it fades in as fast as the sheet turns solid) */
+#menu:not([hidden]) {
+  animation: m-fade var(--t-tap) var(--ease-out) both;
+}
+#menu:not([hidden]) .msheet,
+#menu:not([hidden]) > * {
+  animation: m-card var(--t-base) var(--ease-out) both;
+}
+#menu.out {
+  animation: m-veil-out var(--t-close) var(--ease-in) both;
+  pointer-events: none;
+}
+#menu.out .msheet,
+#menu.out > * {
+  animation: m-leave var(--t-close) var(--ease-in) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu,
+  #menu > * {
+    animation: none !important;
+  }
+}
+@media (max-height: 480px) {
+  /* ---- the team menu on a short screen (a phone on its side): its head on one line, so the tabs' page has room ---- */
+  #menu .msheet.mtabbed {
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  #menu .mtabbed .mhead {
+    align-items: center;
+  }
+  #menu .mtabbed .mhead > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  #menu .mtabs > button {
+    min-height: 32px;
+  }
+  #menu .mfoot .btn {
+    min-height: 40px !important;
+  }
+}

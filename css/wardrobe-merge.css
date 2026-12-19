@@ -1,5 +1,56 @@
-/* The wardrobe's merge bench (js/ui/merge-panel.js): the sockets, the chances, the confirmation, and the merge
-   itself: the pieces spiralling into a core of light, then the new piece in its rarity's rays, or dust. */
+/* The wardrobe's merge bench (js/ui/merge-panel.js): sockets, chances, confirmation, the merge.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+
+/* ---------- the merge bench on the board (css/wardrobe-merge.css), its spares as small tiles ---------- */
+.cabin .mg-spares {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.cabin .mg-spares .wd-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--parchD);
+  box-shadow:
+    inset 0 0 0 2px #b98d5c,
+    inset 0 -6px 0 var(--rc);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-slot) !important;
+  image-rendering: pixelated;
+}
+.cabin .mg-spares .wd-item i.n {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 400 13px/1 var(--head);
+  font-style: normal;
+}
+.cabin .mg-spares .wd-pic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.cabin .mg-spares .wd-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.cabin .mg-spares .wd-nm {
+  font: 600 11px/1.2 var(--body);
+  text-align: center;
+}
 /* ---------- the merge bench ---------- */
 /* (redone in the owner's design audit, 2026-12-13: the spares first, then three square slots, the chances and the
    button, printed on the cream card; it opened on a paragraph, three empty circles and a grey disabled button) */
@@ -8,12 +59,6 @@
   font: 400 16px/1.2 var(--head);
   letter-spacing: 0.04em;
   color: var(--pcInk);
-}
-.mg-fine,
-.mg-hint {
-  margin: 0;
-  font: 500 12px/1.35 var(--body);
-  color: var(--muted);
 }
 .mg-bench {
   display: grid;
@@ -42,16 +87,16 @@ button.mg-socket {
   cursor: pointer;
   animation: mgin 0.16s steps(3) both;
 }
-@keyframes mgin {
-  from {
-    transform: translateY(-8px);
-  }
-}
 .mg-socket img {
   width: 48px;
   height: 48px;
   object-fit: contain;
   image-rendering: pixelated;
+}
+@keyframes mgin {
+  from {
+    transform: translateY(-8px);
+  }
 }
 .mg-hint {
   text-align: center;
@@ -62,21 +107,6 @@ button.mg-socket {
   padding: 0;
   display: grid;
   gap: 4px;
-}
-.mg-odds li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 8px 8px;
-  border: 2px solid var(--pcInk);
-  border-radius: 4px;
-  font: 600 12px/1.3 var(--body);
-  overflow: hidden;
-}
-.mg-odds li b {
-  font: 400 15px/1 var(--head);
 }
 .mg-odds li i {
   position: absolute;
@@ -96,9 +126,6 @@ button.mg-socket {
 .mg-spares .wd-item:disabled {
   opacity: 0.4;
   cursor: default;
-}
-.mg-btn {
-  justify-self: stretch;
 }
 .mg-confirm {
   padding: 10px 12px 12px;
@@ -170,18 +197,6 @@ button.mg-socket {
   image-rendering: pixelated;
   animation: mgfuse 1.5s cubic-bezier(0.6, 0, 0.9, 0.5) both;
 }
-@keyframes mgfuse {
-  0% {
-    transform: rotate(calc(var(--i) * 120deg)) translateY(-70px) rotate(calc(var(--i) * -120deg));
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(calc(var(--i) * 120deg + 420deg)) translateY(0) scale(0.2);
-    opacity: 0;
-  }
-}
 .mg-core {
   position: absolute;
   left: 50%;
@@ -199,6 +214,24 @@ button.mg-socket {
   );
   animation: mgcore 1.6s ease-in both;
 }
+@keyframes mgfuse {
+  0% {
+    transform: rotate(calc(var(--i) * 120deg)) translateY(-70px) rotate(calc(var(--i) * -120deg));
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--i) * 120deg + 420deg)) translateY(0) scale(0.2);
+    opacity: 0;
+  }
+}
+.mg-new {
+  width: 96px !important;
+  height: 96px !important;
+  margin: -48px !important;
+  animation: mgpop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) both !important;
+}
 @keyframes mgcore {
   0% {
     transform: scale(0.1);
@@ -213,17 +246,6 @@ button.mg-socket {
     opacity: 1;
   }
 }
-.mg-new {
-  width: 96px !important;
-  height: 96px !important;
-  margin: -48px !important;
-  animation: mgpop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) both !important;
-}
-@keyframes mgpop {
-  from {
-    transform: scale(0.2);
-  }
-}
 .mg-rays {
   position: absolute;
   inset: 0;
@@ -233,9 +255,9 @@ button.mg-socket {
   mask: radial-gradient(circle, #000 20%, transparent 70%);
   animation: mgrays 6s linear infinite;
 }
-@keyframes mgrays {
-  to {
-    transform: rotate(360deg);
+@keyframes mgpop {
+  from {
+    transform: scale(0.2);
   }
 }
 .mg-dust {
@@ -249,14 +271,9 @@ button.mg-socket {
   background: radial-gradient(circle, rgba(160, 150, 140, 0.6) 0 2px, transparent 3px) 0 0 / 14px 14px;
   animation: mgdust 1s ease-out both;
 }
-@keyframes mgdust {
-  from {
-    transform: scale(0.4);
-    opacity: 1;
-  }
+@keyframes mgrays {
   to {
-    transform: scale(1.6) translateY(30px);
-    opacity: 0;
+    transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -268,6 +285,142 @@ button.mg-socket {
     animation: none !important;
   }
 }
+@keyframes mgdust {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6) translateY(30px);
+    opacity: 0;
+  }
+}
 .mg-run small {
   color: var(--muted);
+}
+/* (the merge bench: sockets as slots, the odds on cards, its button red) */
+.mg-odds li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px 8px;
+  font: 600 12px/1.3 var(--body);
+  overflow: hidden;
+  border: 0 solid transparent !important;
+  border-radius: 10px;
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+.mg-odds li b {
+  font: 400 15px/1 var(--head);
+  font-family: var(--wk-font) !important;
+}
+.mg-rule,
+.mg-hint,
+.mg-confirm p,
+.mg-empty p,
+.mg-run p {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+}
+.mg-confirm h3,
+.mg-empty h3,
+.mg-run h3 {
+  color: var(--wk-ink) !important;
+  font: 800 21px/1.1 var(--wk-font) !important;
+}
+.mg-btn {
+  justify-self: stretch;
+  font-family: var(--wk-display) !important;
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+  border: 0 solid transparent !important;
+  color: #fff4e0 !important;
+  font: 800 19px/1 var(--wk-font) !important;
+  text-shadow: 0 2px 0 #5a1c13;
+  background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
+  box-shadow: var(--wks-red) !important;
+}
+/* (titles and buttons in the black weight, as the reference's lettering) */
+.btn {
+  font-weight: 900 !important;
+}
+.mg-btn {
+  font-weight: 900 !important;
+}
+#wardrobe.cabin .cb-tabs [data-tab="merge"] {
+  width: calc(122 * var(--wf)) !important;
+}
+#wardrobe.cabin[data-tab="merge"] .cb-act {
+  display: none;
+}
+
+/* (the merge bench on the same board: its spare pieces and its three sockets on the reference's tiles) */
+#wardrobe.cabin .mg-spares .wd-item,
+#wardrobe.cabin .mg-socket {
+  background: none !important;
+  border: 0 !important;
+  border-image: var(--wr-tile) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#wardrobe.cabin .mg-spares .wd-item.sel,
+#wardrobe.cabin .mg-socket.on {
+  border-image: var(--wr-tile-gold) !important;
+  border-image-outset: var(--wpp) !important;
+}
+#wardrobe.cabin .mg-rule,
+#wardrobe.cabin .mg-hint,
+#wardrobe.cabin .mg-fine {
+  color: var(--wink) !important;
+}
+#wardrobe.cabin[data-mode="tall"][data-tab="merge"] .wd-body {
+  overflow-y: auto !important;
+}
+#wardrobe.cabin[data-mode="tall"][data-tab="merge"] .cb-board {
+  bottom: var(--wfoot) !important;
+}
+.btn.rope:not(#main.game2 .btn) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  text-shadow:
+    0 2px 0 #1f4a17,
+    1px 0 0 #1f4a17,
+    -1px 0 0 #1f4a17 !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wki-green) !important;
+  background: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  outline: 0;
+  filter: drop-shadow(0 3px 0 rgba(20, 14, 30, 0.3));
+}
+.btn.nav:not(#main.game2 .btn) {
+  --pp: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 2px 16px 4px !important;
+  color: #3a2216 !important;
+  -webkit-text-fill-color: #3a2216;
+  text-shadow: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
+  box-shadow: none !important;
 }

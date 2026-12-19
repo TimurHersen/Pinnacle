@@ -1,0 +1,261 @@
+/* The map's small windows: the daily climb and the kit (js/ui/kit.js), the goals and events.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+
+/* the three goals of an ascent, a star each */
+.goals {
+  display: grid;
+  gap: 4px;
+}
+.goals span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.2 var(--body);
+  color: var(--dim);
+}
+.goals .px {
+  width: 16px;
+  height: 16px;
+}
+
+/* a wall event on this pitch: storm, loose rock or a calm spell */
+.wev {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin: 6px 0;
+  font: 600 14px/1.25 var(--body);
+  background: rgba(120, 140, 170, 0.18);
+  border: 1px solid rgba(160, 180, 210, 0.35);
+}
+.wev b {
+  font-family: var(--head);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wev.loose {
+  background: rgba(190, 120, 60, 0.18);
+  border-color: rgba(220, 150, 80, 0.4);
+}
+.wev.calm {
+  background: rgba(90, 170, 120, 0.18);
+  border-color: rgba(110, 200, 140, 0.4);
+}
+@media (max-width: 420px) {
+  .wtool .wtface {
+    width: 22px;
+    height: 22px;
+  }
+}
+/* leaderboards */
+.lbbox {
+  min-height: 40px;
+}
+/* the kit */
+.kitrow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+.kitsw {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.kitsw i {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+.kitsw:disabled {
+  opacity: 0.45;
+}
+.kitsw:disabled i {
+  filter: grayscale(0.6);
+}
+.kitcharm {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 600 14px/1.3 var(--body);
+}
+
+.wtface {
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+@keyframes bubpulse {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+  }
+}
+.kitsw,
+.goals span {
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  border: 2px dashed var(--pcInk) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+.dyday {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  /* (the day straight on the strip, css/kit3-map.css: a cream plaque inside the strip's own frame crowded it) */
+  color: var(--wk-ink);
+  font: 900 17px/1.1 var(--wk-font);
+  text-align: center;
+}
+.dyday .px {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* (the route as task cards) */
+.dytasks {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dytasks li > .px {
+  width: 30px;
+  height: 28px;
+}
+.dytasks b {
+  display: block;
+  color: var(--wk-ink);
+  font: 900 16px/1.15 var(--wk-font);
+}
+.wpop .dytasks small {
+  display: block;
+  margin-top: 2px;
+  color: var(--wk-muted);
+  font: 800 13px/1.2 var(--wk-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- progress bars: a dark wooden track, a gold fill ---------- */
+/* (a gold pill in a dark rounded track, the count over it) */
+.dybar {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-track) !important;
+  image-rendering: pixelated;
+  position: relative;
+  display: block;
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 99px;
+  background: #d9c29a;
+  box-shadow: inset 0 0 0 2px #b8955f;
+}
+.dybar i {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-fill) !important;
+  image-rendering: pixelated;
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 18px;
+  border-radius: 99px;
+  background: linear-gradient(#ffe08a, #f0b43a 60%, #d99a22);
+  box-shadow:
+    inset 0 0 0 2px #8a5a12,
+    inset 0 3px 0 2px rgba(255, 250, 220, 0.5);
+}
+.dybox .px {
+  width: 28px;
+  height: 28px;
+}
+.dytasks li:not(.on) .dybox .px {
+  opacity: 0.6;
+}
+/* (the day: a plaque with a flag on a wooden strip) */
+.dyhead {
+  display: flex;
+  justify-content: center;
+  margin: 2px -6px 0;
+  padding: 8px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-plank);
+  image-rendering: pixelated;
+}
+.dytasks li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-cardb);
+  image-rendering: pixelated;
+}
+.dybar em {
+  position: relative;
+  display: block;
+  font: 900 12px/18px var(--wk-font);
+  font-style: normal;
+  text-align: center;
+  color: #fff4dc;
+  text-shadow:
+    1px 0 0 #2a1610,
+    -1px 0 0 #2a1610,
+    0 1px 0 #2a1610,
+    0 -1px 0 #2a1610;
+}
+.dybox {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  background: transparent;
+  border-image: var(--wki-slot);
+  image-rendering: pixelated;
+}
+.dytasks li.on .dybox {
+  border-image: var(--wki-slot-worn);
+}
+.dylb {
+  padding: 8px 10px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-cardb);
+  image-rendering: pixelated;
+}

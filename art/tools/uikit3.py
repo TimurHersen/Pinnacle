@@ -5,7 +5,7 @@
 # parchment card, buttons (red, green, cream, each with its pressed state), item slots (plain, picked, worn), tabs,
 # the wooden title plank, the cream plaque and ribbon, the progress bar's track and fill, the section rule's diamond.
 # The colours were sampled from the reference picture. Wood grain is drawn with a period that divides the tile, so a
-# beam repeats without a seam. The slices each piece is cut at are printed (and kept in css/kit3.css).
+# beam repeats without a seam. The slices each piece is cut at are printed (and kept in css/kit.css).
 import os, random
 from PIL import Image
 

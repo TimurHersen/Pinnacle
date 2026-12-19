@@ -3,7 +3,7 @@ a light tan plank with straight long edges and a chip or two, its ends cut in st
 outline, a thin orange groove all round the face a pixel inside the edge, a light line under the top, a brown lip and
 black line along the foot, and burnt stains only in the corners. Colours are sampled from the reference.
 
-It is a nine-slice (css/menu-plank.css, class .mplank): the ends (9 columns) and the top and foot (7 and 8 rows) are
+It is a nine-slice (css/controls.css, class .mplank): the ends (9 columns) and the top and foot (7 and 8 rows) are
 drawn once, and every row and column between them is alike, so css stretches the plank to any width and height
 (at least 18 x 15 of its pixels) and its pixels stay square.
 

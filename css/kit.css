@@ -1,0 +1,1250 @@
+/* The UI kit: the design tokens (colours, type, spacing, borders, motion durations, the pictures of the materials as
+   --wki-* nine-slices from assets/ui/ref, drawn by art/tools/refkit.py and art/tools/qpaper.py), the self-hosted
+   fonts, the page's base and the kit's own pieces: windows, plaques, slots, tracks, the type scale.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-500-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Head";
+  src: url("../assets/fonts/jersey10-latin.woff2") format("woff2");
+  size-adjust: 180%;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Head";
+  src: url("../assets/fonts/jersey10-ext.woff2") format("woff2");
+  size-adjust: 180%;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pinnacle Pixel";
+  src: url("../assets/fonts/jersey10-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Pixel";
+  src: url("../assets/fonts/jersey10-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pinnacle Body";
+  src: url("../assets/fonts/jersey15-latin.woff2") format("woff2");
+  size-adjust: 118%;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Body";
+  src: url("../assets/fonts/jersey15-ext.woff2") format("woff2");
+  size-adjust: 118%;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+/* (the level map's paper labels: a round, friendly face like the owner's Summit Map reference; Fredoka, OFL) */
+@font-face {
+  font-family: "Pinnacle Round";
+  src: url("../assets/fonts/fredoka-600-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pinnacle Round";
+  src: url("../assets/fonts/fredoka-600-latin-ext.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- notices: a toast, a dialog's buttons ---------- */
+@keyframes pn-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* Pinnacle UI kit: 16-bit mountain adventure, after the concept sheet.
+   Near-black navy panels with a cream pixel line and a hard drop shadow; one bitmap face (Press Start 2P, used at
+   multiples of 8px so it stays on its grid) for labels and headings, one readable pixel face (Pixelify Sans) for
+   questions and explanations; gold for the main action, red for the leader. Square corners everywhere.
+   Layout: the climb fills the window; the play column sits on the left over the valley, the HUD floats over the
+   open part of the scene, the cliff stays clear on the right. On phones the column becomes a bottom sheet. */
+:root {
+  /* colour: parchment and ink */
+  --pn-parch: #f7d49c;
+  --pn-parch-light: #fbe0b0;
+  --pn-parch-dark: #e8b97c;
+  --pn-ink: #2a1610;
+  --pn-ink-soft: #5a3420;
+  --pn-line: #5a2e14;
+  /* colour: the gold rim and studs */
+  --pn-gold-dark: #8a4a1c;
+  --pn-gold: #c47c30;
+  --pn-gold-light: #eab25a;
+  --pn-gold-glint: #ffd98c;
+  /* colour: actions and states */
+  --pn-red: #c8282a;
+  --pn-red-dark: #8e1a18;
+  --pn-select: #f6b236;
+  --pn-ok: #5e9a34;
+  --pn-bad: #c8282a;
+  --pn-locked: #a89c94;
+  --pn-on-dark: #fff4dc;
+  /* type: a condensed face for titles and buttons (capitals, as the reference letters them), a semi-condensed one
+     for reading, the game's pixel face for small tags */
+  --pn-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --pn-body: "Barlow Semi Condensed", "Trebuchet MS", sans-serif;
+  --pn-pixel: "Pinnacle Head", monospace;
+  --pn-size-xs: 12px;
+  --pn-size-s: 14px;
+  --pn-size-m: 16px;
+  --pn-size-l: 20px;
+  --pn-size-xl: 26px;
+  --pn-track-display: 0.02em;
+  /* spacing: multiples of 4, the kit's art pixel being 2 screen pixels */
+  --pn-space-1: 4px;
+  --pn-space-2: 8px;
+  --pn-space-3: 12px;
+  --pn-space-4: 16px;
+  --pn-space-5: 24px;
+  --pn-space-6: 32px;
+  /* borders: the depth each piece's rim takes (nine-slice widths, in screen pixels) */
+  --pn-rim-window: 28px;
+  --pn-rim-button: 10px 12px 14px 12px;
+  --pn-rim-slot: 10px;
+  --pn-rim-card: 8px;
+  /* shadows: one under a window, one under a button, nothing else */
+  --pn-shadow-window: 0 10px 22px rgba(16, 8, 4, 0.4);
+  --pn-shadow-lift: 0 3px 0 rgba(16, 8, 4, 0.35);
+  /* states */
+  --pn-hover-bright: brightness(1.07);
+  --pn-press-shift: 2px;
+  --pn-disabled-opacity: 0.55;
+  --pn-focus: 0 0 0 3px rgba(255, 217, 140, 0.9);
+  /* motion: durations and the easing every UI transition uses */
+  --pn-fast: 120ms;
+  --pn-mid: 220ms;
+  --pn-slow: 360ms;
+  --pn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pn-ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  /* near-black teal panels, a pale frame line and warm gold labels, picked from the concept sheet */
+  /* (the title painting's colours: dusk indigo for panels, periwinkle lines, cream lettering, the flag's gold and red) */
+  /* (the summit postcard: cream card stock, navy ink, the flag's red for labels, a sky blue for highlights) */
+  --navy: #ece2c6;
+  --panel: #f7efdc;
+  --panel2: #f1e7cf;
+  --panel3: #e6d9b8;
+  --line: #2b3474;
+  --cream: #2b3474;
+  --ink: #2b3474;
+  --muted: #5d649c;
+  --dim: #8f93b8;
+  --gold: #e8584a;
+  --goldD: #b03a30;
+  --goldL: #fff3df;
+  --orange: #e8792b;
+  --red: #e8584a;
+  --redD: #9a2e2a;
+  --good: #3f8a5a;
+  --goodD: #2a6040;
+  --warn: #c88a20;
+  --bad: #d64535;
+  --ice: #3c78d8;
+  --head: "Pinnacle Head", "Trebuchet MS", sans-serif;
+  --body: "Pinnacle Body", "Trebuchet MS", system-ui, sans-serif;
+  --edge: max(12px, env(safe-area-inset-left, 0px));
+  --edgeR: max(12px, env(safe-area-inset-right, 0px));
+  --colW: min(440px, 38vw);
+  /* the frame: a black keyline outside the pale line, a dark gap and a dim teal line inside it, and a hard shadow */
+  --frame: 0 5px 0 rgba(30, 36, 90, 0.28);
+  color-scheme: light;
+  --t-tap: 90ms;
+  --t-quick: 140ms;
+  --t-base: 240ms;
+  --t-panel: 320ms;
+  --t-screen: 420ms;
+  --t-close: 180ms;
+  --stagger: 40ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.85, 0.35);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.45, 0.6, 1);
+  --wk-line: #cfb187;
+  --wk-gold: #e9b949;
+  --wk-red: #b9473a;
+  --wk-green: #6f9d48;
+  --wk-wood: url("../assets/ui/kit/wood.png") 10 / 20px round;
+  /* (the main windows: the same wood with ivy over the top left corner and meadow flowers at the bottom right) */
+  --wk-wood-deco: url("../assets/ui/kit/wood-deco.png") 36 44 24 36 / 72px 88px 48px 72px round;
+  --wk-plaque: url("../assets/ui/kit/plaque.png") 6 fill / 12px stretch;
+  --wk-plaque-down: url("../assets/ui/kit/plaque-down.png") 6 fill / 12px stretch;
+  --wk-red-b: url("../assets/ui/kit/red.png") 6 fill / 12px stretch;
+  --wk-red-down: url("../assets/ui/kit/red-down.png") 6 fill / 12px stretch;
+  --wk-green-b: url("../assets/ui/kit/green.png") 6 fill / 12px stretch;
+  --wk-green-down: url("../assets/ui/kit/green-down.png") 6 fill / 12px stretch;
+  --wk-slot: url("../assets/ui/kit/slot.png") 6 fill / 12px stretch;
+  --wk-slot-on: url("../assets/ui/kit/slot-on.png") 6 fill / 12px stretch;
+  --wk-cardb: url("../assets/ui/kit/card.png") 6 fill / 12px stretch;
+  --wk-track: url("../assets/ui/kit/track.png") 5 fill / 10px stretch;
+  /* the materials (smooth, after the owner's reference pictures): a background and a box-shadow each */
+  /* (the vines and flowers alone, over a main window's frame: art/tools/uikit.py) */
+  /* (the old postcard tokens, which many screens still read, moved to the kit's parchment and brown ink) */
+  --pc: #f4e4c2;
+  --pcInk: #33200f;
+  --pcRed: #a8321f;
+  --k3: "../assets/ui/kit3/";
+  /* the pictures: slices in art pixels, widths in screen pixels (twice) */
+  /* (the smooth materials, now only see-through: the pictures above draw everything) */
+  --wkb-frame: transparent;
+  --wkb-plaque: transparent;
+  --wkb-plaque-down: transparent;
+  --wkb-red: transparent;
+  --wkb-red-down: transparent;
+  --wkb-green: transparent;
+  --wkb-green-down: transparent;
+  --wkb-slot: transparent;
+  --wkb-slot-on: transparent;
+  --wkb-cardb: transparent;
+  --wkb-track: transparent;
+  --wks-plaque: none;
+  --wks-plaque-down: none;
+  --wks-red: none;
+  --wks-red-down: none;
+  --wks-green: none;
+  --wks-green-down: none;
+  --wks-slot: none;
+  --wks-slot-on: none;
+  --wks-cardb: none;
+  --wks-track: none;
+  --cu-navy: rgba(22, 26, 60, 0.9);
+  --cu-navyS: #0d1030;
+  --cu-parch: #f4e6c6;
+  --cu-parchD: #e3cf9f;
+  --cu-ink: #2b3474;
+  --cu-gold: #f2b233;
+  --cu-goldD: #b5741c;
+  --cu-red: #d9463b;
+  --cu-green: #3f9e5a;
+  --cu-cream: #fff3dc;
+  --cu-serif: "Alegreya", Georgia, "Times New Roman", serif;
+  /* (the peak: rock with a snow cap, outlined dark, drawn in pixels) */
+  /* (fine grain and slow mottling, as SVG noise) */
+  --pp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.1 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pp-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.36 0 0 0 0 0.14 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --pp-paper: #ecd6a6;
+  --pp-plaque: #f3e3bf;
+  --pp-ink: #3a2414;
+  /* (the peak: charcoal rock, a big snow cap, a dark outline) */
+  --cu-peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M1 29.5 24 1.5 47 29.5Z' fill='%231c1410'/%3E%3Cpath d='M4.6 27.8 24 4.8 43.4 27.8Z' fill='%234a4652'/%3E%3Cpath d='M24 4.8 43.4 27.8H24Z' fill='%2333303b'/%3E%3Cpath d='M12 23 16.5 18 15.5 23Z M33 21 36 24 31.5 24.5Z' fill='%23686472'/%3E%3Cpath d='M24 4.8 16.6 13.6 19.6 12.6 21.8 15.4 24.3 12.2 26.9 14.9 29.4 12.7 31.4 13.6Z' fill='%23f8f5ee'/%3E%3Cpath d='M24 4.8 31.4 13.6 29.4 12.7 26.9 14.9 24.3 12.2Z' fill='%23c9cede'/%3E%3C/svg%3E");
+  /* (the same peak standing on a tab of paper, for the top of a card) */
+  --pp-peak-tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M0 40 36 2 72 40Z' fill='%23ecd6a6'/%3E%3Cpath d='M1.5 40 36 3.5 70.5 40' fill='none' stroke='%233a2414' stroke-width='2.2'/%3E%3Cg transform='translate(14 11) scale(0.92)'%3E%3Cpath d='M1 29.5 24 1.5 47 29.5Z' fill='%231c1410'/%3E%3Cpath d='M4.6 27.8 24 4.8 43.4 27.8Z' fill='%234a4652'/%3E%3Cpath d='M24 4.8 43.4 27.8H24Z' fill='%2333303b'/%3E%3Cpath d='M12 23 16.5 18 15.5 23Z M33 21 36 24 31.5 24.5Z' fill='%23686472'/%3E%3Cpath d='M24 4.8 16.6 13.6 19.6 12.6 21.8 15.4 24.3 12.2 26.9 14.9 29.4 12.7 31.4 13.6Z' fill='%23f8f5ee'/%3E%3Cpath d='M24 4.8 31.4 13.6 29.4 12.7 26.9 14.9 24.3 12.2Z' fill='%23c9cede'/%3E%3C/g%3E%3C/svg%3E");
+  --wk-font: var(--pn-body);
+  --wk-display: var(--pn-display);
+  --wk-pixel: var(--pn-pixel);
+  --wk-ink: var(--pn-ink);
+  --wk-muted: var(--pn-ink-soft);
+  --wk-paper: var(--pn-parch);
+  --wk-card: var(--pn-parch-light);
+  /* (every window, the torn paper of the question card: art/tools/qpaper.py; owner, 2026-12-18) */
+  --wki-frame: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
+  /* (no leaves or flowers on the slim kit: the decorated windows use the plain frame) */
+  --wk-deco: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
+  --wki-flowers: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
+  --wki-plaque: url("../assets/ui/ref/btn-cream.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-plaque-down: url("../assets/ui/ref/btn-cream-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-red: url("../assets/ui/ref/btn-red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-red-down: url("../assets/ui/ref/btn-red-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-green: url("../assets/ui/ref/btn-green.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-green-down: url("../assets/ui/ref/btn-green-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-wood: url("../assets/ui/ref/btn-wood.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-wood-down: url("../assets/ui/ref/btn-wood-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-gold: url("../assets/ui/ref/btn-gold.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-gold-down: url("../assets/ui/ref/btn-gold-down.png") 8 6 6 fill / 16px 12px 12px stretch;
+  --wki-grey: url("../assets/ui/ref/btn-grey.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wki-slot: url("../assets/ui/ref/tile.png") 5 5 6 fill / 10px 10px 12px stretch;
+  --wki-slot-on: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / 10px 10px 12px stretch;
+  --wki-slot-worn: url("../assets/ui/kit4/slot-on.png") 5 fill / 10px round;
+  --wki-slot-gold: url("../assets/ui/kit4/slot-gold.png") 5 fill / 10px round;
+  --wki-cardb: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
+  --wki-card-dark: url("../assets/ui/kit4/card-dark.png") 4 fill / 8px round;
+  --wki-track: url("../assets/ui/kit4/bar-track.png") 3 fill / 6px round;
+  --wki-fill: url("../assets/ui/kit4/bar-fill.png") 3 fill / 6px round;
+  --wki-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / 10px 10px 14px stretch;
+  --wki-tab-on: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / 10px 10px 14px stretch;
+  --wki-plank: url("../assets/ui/kit4/plank.png") 6 7 6 7 fill / 12px 14px 12px 14px round;
+  --wki-ribbon: url("../assets/ui/kit4/ribbon.png") 4 9 4 9 fill / 8px 18px 8px 18px round;
+  --wk-ribbon: var(--wki-ribbon);
+  --wks-frame: var(--pn-shadow-window);
+  /* (the panel and the plaques in the torn paper of the question card, as every paper in the game: owner, 2026-12-18) */
+  --wr-plaque: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
+  --wr-panel: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px round;
+  --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-cream: url("../assets/ui/ref/cream.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-ans: url("../assets/ui/ref/ans.png") 4 4 5 fill / 8px 8px 10px stretch;
+  --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 4 4 5 fill / 8px 8px 10px stretch;
+  /* (the question card's own torn paper, from the owner's picture of it: art/tools/qpaper.py. The card's torn edges
+     repeat along its sides, so they go round; the answers' plaques stretch) */
+  --wr-qcard: url("../assets/ui/ref/qcard.png") 14 14 16 fill / 28px 28px 32px round;
+  --wr-qans: url("../assets/ui/ref/qans.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-gold: url("../assets/ui/ref/qans-gold.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-green: url("../assets/ui/ref/qans-green.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-qans-red: url("../assets/ui/ref/qans-red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --cf: min(calc(100vw / 725), calc(100vh / 375));
+  --fs-xs: 12px;
+  --fs-s: 14px;
+  --fs-m: 16px;
+  --fs-l: 20px;
+  --fs-xl: 26px;
+  --pn-name: "Pinnacle Round", var(--pn-body);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--ink);
+  font: 400 17px/1.4 var(--body);
+  -webkit-font-smoothing: none;
+}
+.bar .team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px 6px 12px;
+}
+.teamname {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.climbers {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.climber {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--line);
+}
+.dot.on {
+  background: var(--good);
+}
+.ibtn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+.port {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  border: 2px solid var(--cream);
+  background: #4479c6;
+  flex: none;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 22px auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+}
+.stat + .stat {
+  border-top: 2px solid var(--line);
+}
+.stat .px {
+  width: 20px;
+  height: 16px;
+}
+.stat .k {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.stat .v {
+  color: var(--cream);
+  text-align: right;
+  font: 400 16px/1 var(--head);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* ---------- windows: a carved wooden frame, parchment inside ---------- */
+
+/* ---------- windows: room inside the beams (the frame is 28 px deep) ---------- */
+.card {
+  padding: 18px;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+  padding: 20px 20px 18px !important;
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  padding: 34px 32px 30px !important;
+}
+.eyebrow {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.note {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0;
+  max-width: 62ch;
+  color: #5d649c !important;
+}
+.note strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.err {
+  color: var(--bad);
+  font-size: 15px;
+  margin-top: 6px;
+  min-height: 1em;
+}
+.opt:active:not(:disabled) {
+  background: var(--panel3);
+}
+
+/* roles never rely on colour alone: they carry a word and a mark */
+.role {
+  display: inline-block;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 6px;
+}
+.role.lead {
+  background: var(--red);
+  color: #fff;
+  border: 2px solid var(--cream);
+}
+.role.lead::before {
+  content: "▲ ";
+}
+.role.belay {
+  background: var(--navy);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+}
+.role.belay::before {
+  content: "⚓ ";
+}
+.wait {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 2px dashed var(--line);
+  background: var(--navy);
+  color: var(--muted);
+  font-size: 16px;
+}
+.wait strong {
+  color: var(--cream);
+}
+/* the rope radio's messages */
+.msg {
+  justify-self: start;
+  max-width: 88%;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  padding: 4px 10px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--cream);
+}
+.msg.me {
+  justify-self: end;
+  background: #2a2412;
+  border-color: #6b5420;
+}
+.tsrow {
+  display: flex;
+  gap: 6px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--line);
+}
+.line .who {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line .what {
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.teams {
+  display: grid;
+  gap: 6px;
+}
+
+/* route map, as in the concept: summit at the top, camps as stops, every pitch as a block */
+.map {
+  display: grid;
+  gap: 4px;
+}
+/* (title cards sit in the top of the open scene, clear of the climbers) */
+.tcard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5%;
+  gap: 14px;
+  animation: tc-out 0.3s var(--ease-in, ease-in) 2.2s forwards;
+}
+.tcard b {
+  font: 400 min(6cqw, 40px)/1 var(--head);
+  color: var(--gold);
+  text-shadow:
+    0 4px 0 var(--goldD),
+    4px 8px 0 var(--navy);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.tcard.bad b {
+  color: #ff8a6a;
+  text-shadow:
+    0 4px 0 var(--redD),
+    4px 8px 0 var(--navy);
+}
+.tcard.good b {
+  color: #9be36d;
+  text-shadow:
+    0 4px 0 #2f6a2a,
+    4px 8px 0 var(--navy);
+}
+.tcard b span {
+  display: inline-block;
+  animation: tc-letter 0.42s var(--ease-pop, ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.tcard small {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  animation: tc-sub 0.32s 0.3s var(--ease-out, ease-out) both;
+}
+.cap {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  /* (wraps on a narrow screen: one line ran off both edges of a phone, the rope jerk's reason with it) */
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  text-wrap: balance;
+  animation: cap 2.8s linear forwards;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard b span,
+  .tcard small,
+  .cap,
+  .count {
+    animation: none;
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 14px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 20;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  :root {
+    --colW: auto;
+  }
+  body {
+    font-size: 16px;
+  }
+  .bar .team {
+    display: none;
+  }
+  #fsBtn {
+    display: none;
+  }
+  .ibtn {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* a clipped hook, said in words (on a phone the gear buttons are icons only) */
+.hooked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 2px solid var(--gold);
+  background: #2a2412;
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.25;
+}
+.hooked .px {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.mateline {
+  font-size: 15px;
+}
+.hint {
+  border: 2px dashed var(--gold);
+  padding: 8px 10px;
+  color: var(--cream);
+  font-size: 16px;
+  background: #2a2412;
+}
+.hint b {
+  color: var(--gold);
+}
+.tier {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.tier i {
+  font-style: normal;
+  color: var(--line);
+}
+/* the count before a question's clock starts: what it's about, how hard, and 3, 2, 1 */
+.getready {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--navy);
+  border: 2px solid var(--line);
+}
+.getready .tier {
+  display: block;
+  margin-top: 8px;
+}
+.count {
+  font: 400 32px/1 var(--head);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--goldD);
+  min-width: 1.2em;
+  text-align: center;
+}
+.dots::after {
+  content: "";
+  animation: dots 1s steps(1) infinite;
+}
+.stars {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: -3px;
+}
+.stars .px {
+  width: 22px;
+  height: 22px;
+}
+.line .stars .px {
+  width: 14px;
+  height: 14px;
+}
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 6px;
+}
+.calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.call {
+  font: 600 14px/1.2 var(--body);
+  padding: 5px 8px;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  color: var(--cream);
+  cursor: pointer;
+}
+/* the leader's portrait is framed in red (on phones the role tags beside the portraits are hidden); a lost heart
+   cracks away */
+.who.lead .port {
+  border-color: var(--red);
+}
+/* the connection note */
+.conn {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  background: var(--red);
+  color: #fff;
+  border: 2px solid var(--cream);
+  box-shadow: var(--frame);
+  font: 600 14px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .hint {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  #lockBtn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .stars .px {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* text for screen readers only */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (pointer: coarse) {
+  .ibtn {
+    width: 40px;
+    height: 40px;
+  }
+  .rclose {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  /* ---------- a phone on its side: the window is too short for a bottom sheet, so the sheet becomes a column down
+   the left edge, and the climb, the bar and the HUD share the rest (js/scene/camera.js frames the climb beside it) ---------- */
+  :root {
+    --side: calc(min(52vw, 480px) + env(safe-area-inset-left, 0px));
+  }
+  .conn {
+    left: calc(var(--side) + (100% - var(--side)) / 2);
+    top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* the simulated partner's hit-rate buttons in the menu */
+.simnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.simrow {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.tv #panel {
+  pointer-events: none;
+}
+body.tv .tvres {
+  padding: 8px 12px;
+}
+body.tv .tvres + .tvres {
+  margin-top: -2px;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body.tv .qtext {
+    font-size: 26px;
+  }
+  body.tv #partnerTxt {
+    font-size: 17px;
+  }
+}
+body.pad #hud,
+body.pad #fx {
+  display: none !important;
+}
+body.pad {
+  background: var(--panel);
+}
+body.pad .qtext {
+  font-size: 18px;
+}
+body.pad #lockBtn {
+  min-height: 54px;
+  font-size: 18px;
+  flex: 1 1 100%;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .mateline {
+    font-size: 14px;
+    color: var(--cream);
+  }
+}
+
+/* the map plate keeps one size on every map; a progress bar for the stops and the stars won there */
+.srow {
+  display: flex;
+  gap: 1px;
+  justify-content: center;
+}
+.srow .px {
+  width: 10px;
+  height: 10px;
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font: 600 12px/1 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.lbl {
+  list-style: none;
+  margin: 6px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.sgrid.p4 {
+  grid-template-columns: 1fr 1fr;
+}
+#acctBtn {
+  position: relative;
+  overflow: visible;
+}
+/* (the flag's red, deepened on the cream stock so its small labels read: the bright red is 3.1:1 there, this 5.2:1;
+   on the dark question panel the bright red stays) */
+.panel,
+.toast {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.wpop,
+.wlplate {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+
+/* first-climb tips: a small card with an arrow pointing at the thing it's about */
+.coach {
+  position: fixed;
+  z-index: 9;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: var(--frame);
+  padding: 12px 14px 10px;
+  font: 500 15px/1.4 var(--body);
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.tvqr {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.msheet {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+h3,
+.clabel,
+.k {
+  color: var(--pcRed) !important;
+  font-family: var(--head) !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+.wphead b {
+  color: var(--pcInk) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+.qsub,
+.qrules {
+  color: #5d649c !important;
+}
+.px {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  image-rendering: pixelated;
+}
+:focus-visible {
+  outline: 2px solid #ffd36b !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* ---------- reduced motion: everything still changes, nothing travels ---------- */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+/* (a gleam sweeping over the card now and then) */
+.rc-box::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: rc-gleam 3.2s 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.mg-fine,
+.mg-hint {
+  margin: 0;
+  font: 500 12px/1.35 var(--body);
+  color: var(--muted);
+}
+.card.invite h3 {
+  font-size: clamp(22px, 5vw, 30px) !important;
+  line-height: 1.1;
+}
+/* (inside: the pixel face throughout) */
+:is(.card, .wpop, .msheet, .coach, .toast, .wlplate, .wnplate, .wtools, .cb-board, .cb-card, .acct, .tvqr, .lobby) {
+  --head: var(--wk-font);
+  --body: var(--wk-font);
+  --cu-serif: var(--wk-font);
+  --gold: var(--pcRed);
+  font-family: var(--wk-font);
+}
+/* section labels: dark ink with a carved line and a diamond each side ("Rewards", "Route info") */
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .k, .gs-eyebrow, .gs-label, .lbl-h) {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  color: var(--wk-ink) !important;
+  font: 800 18px/1.2 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+:where(.card, .wpop, .msheet, .acct, .coach) :is(.qtitle, .pf-name, .wphead b) {
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- type: a serif for what you read first, a clean sans for the rest ---------- */
+:where(.card, .wpop, .msheet, .acct, .coach) :is(.qtitle, .pf-name, .wphead b),
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .k, .gs-eyebrow, .gs-label, .lbl-h) {
+  font-family: var(--wk-display) !important;
+}
+:where(.card, .wpop, .msheet, .acct, .coach, .lobby) :is(.note, .qsub, .pf-meta, .qrules, .fact, p) {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 700;
+}
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after {
+  transform: scaleX(-1) !important;
+}
+#backBtn {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  color: var(--wk-ink) !important;
+  font: 800 17px/1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow:
+    var(--wks-plaque),
+    0 3px 0 rgba(20, 10, 4, 0.35) !important;
+}
+.st-none {
+  animation: chshake 0.36s steps(6) both;
+}
+
+/* ---------- section headings: a carved rule each side, a wooden diamond at its outer end ---------- */
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::before,
+:where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  background:
+    linear-gradient(45deg, transparent 2.5px, #a07a4e 2.5px 5px, transparent 5px) left center / 8px 8px no-repeat,
+    linear-gradient(45deg, transparent 2.5px, #a07a4e 2.5px 5px, transparent 5px) right center / 8px 8px no-repeat,
+    linear-gradient(#a07a4e, #a07a4e) center / calc(100% - 16px) 2px no-repeat;
+  height: 14px !important;
+  image-rendering: pixelated;
+  background:
+    url("../assets/ui/kit4/diamond.png") left center / 14px 14px no-repeat,
+    linear-gradient(#8a6440, #8a6440) 12px calc(50% - 1px) / calc(100% - 12px) 2px no-repeat,
+    linear-gradient(#e6cfa8, #e6cfa8) 12px calc(50% + 1px) / calc(100% - 12px) 2px no-repeat !important;
+}
+
+/* ---------- the row of small buttons: an icon over a short label, in the slim kit's cream ---------- */
+.prow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+  width: 84%;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid rgba(110, 62, 24, 0.35);
+}
+@media (max-height: 520px) {
+  /* (a phone on its side: two rows of two, each label on one line beside its icon, so all the menu fits) */
+  .prow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2px;
+    padding-top: 6px;
+    gap: 6px;
+  }
+}
+@media (orientation: portrait) and (max-width: 899px) {
+  /* (an upright phone: the reference's pieces a little smaller against the narrow screen) */
+  :root {
+    --cf: calc(100vw / 520);
+  }
+}

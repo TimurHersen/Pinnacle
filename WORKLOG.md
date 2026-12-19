@@ -95,6 +95,20 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · T22: the style layers merged, one sheet per screen. css/ went from 98 files to 20 (kit, controls, title,
+  title-sheets, select, profile, map, map-windows, mountain-card, menu, wardrobe, wardrobe-merge, climb, climb-hud,
+  climb-card, climb-result, camp, summit, tv, motion; the list in index.html), 2,202 rules to 2,084, 16,241 lines to
+  15,616. Each rule went to the file of what its selector styles; a selector list naming pieces of several screens was
+  split per screen; a selector written again in one file (one copy per old layer) became one rule (271 folded); 451
+  declarations a later copy of the same selector always overrode were dropped. Order kept wherever it decides: every
+  pair of rules that could tie (same element, same strength, same property) keeps its winner; which rules meet on one
+  element was measured in 116 states (tools/qa/stylediff.js MATCHES=1), judged from the code only for rules never seen
+  on screen; 112 rules sit in a neighbouring file (mostly between the climb's files) because they must come after a
+  rule there. Proof: new tools/qa/stylediff.js reads every element's final style (and ::before/::after) in 116 states
+  (title and each window, select, map, card, menu tabs, wardrobe, merge, profile, the climb's question, radio, result,
+  room, camp, wrong, summit, and with body.tv / body.pad) at 4 sizes; with SWAP=css-old it reads them on the same page
+  at the same moment with the old 98 sheets and the new 20: no difference in any state. The one-off merge script
+  (postcss) is not in the repository. Files over ~450 lines remain (tools/check.js warns): split per part later.
 - 2026-12-19 · T22: 510 more style rules deleted (another 2,347 lines; css now ~16,100 lines, !important 2,345 → 1,790).
   The QA recorder now also works out the cascade per element: these rules matched but every property they set was
   beaten by a later layer wherever they matched (`beaten` in css-usage.js). Checked by deleting them all at once in 88

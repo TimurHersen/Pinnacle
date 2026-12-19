@@ -1,7 +1,7 @@
 # uikit4.py: the redesign's slim parchment kit (owner's brief and decision, 2026-12-16: "slim parchment with small
 # gold studs replaces the wooden, leafy frames; the kit's structure stays").
 #   python3 art/tools/uikit4.py   ->  assets/ui/kit4/*.png
-# Every piece keeps the size and nine-slice cut of its kit3 namesake (art/tools/uikit3.py), so css/kit4.css only
+# Every piece keeps the size and nine-slice cut of its kit3 namesake (art/tools/uikit3.py), so css/kit.css only
 # points the kit's material names (--wki-*) at the new pictures and nothing that places a box has to move. Drawn at
 # 2 screen pixels per art pixel. Colours sampled from docs/redesign/references/00 and 01: cream parchment, a thin
 # gold rim between dark brown lines, round gold studs at the corners, a few worn chips in the rim.

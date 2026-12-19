@@ -202,7 +202,7 @@ function place(el) {
   let w, top, left;
   if (tall) {
     // (from well above the climber's head, room for the WARDROBE plaque, to just under the rug; the climber right of
-    // the middle, the name plaque on the left: css/wardrobe-ref-phone.css)
+    // the middle, the name plaque on the left: css/wardrobe.css)
     const h = Math.round(Math.min(vh * 0.44, 400)),
       k = h / (CABIN.under - (HEAD - 50));
     w = CABIN.w * k;
@@ -214,7 +214,7 @@ function place(el) {
     w = Math.max(vw, (vh * CABIN.w) / CABIN.h);
     const h = (w * CABIN.h) / CABIN.w;
     const k = w / CABIN.w;
-    // (where the reference wardrobe stands its climber, css/wardrobe-ref.css: one of its pixels is wf, the floor line
+    // (where the reference wardrobe stands its climber, css/wardrobe.css: one of its pixels is wf, the floor line
     // at its y 335 and the climber at its x 150, unless that would cut off the climber's head)
     const wf = Math.min(vw / 607, vh / 413),
       fx = vw / 2 + (150 - 303.5) * wf,

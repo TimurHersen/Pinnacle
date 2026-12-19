@@ -1,42 +1,905 @@
-/* ---------- the title screen (js/ui/title.js): the dusk painting, a pixel-art logo and a pixel-art menu ----------
-   --u is the size of one of the painting's pixels on screen, so every frame and label lines up with it */
-#menubg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 70%;
-  image-rendering: pixelated;
-  display: none;
-}
-body.home #menubg {
-  display: block;
+/* The title (js/ui/title.js, js/ui/title-scene.js): Greenvale's valley painting, the logo, the menu of planks on the
+   left, the account and the corner buttons, the title's entrance.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+@media (max-width: 899px), (max-height: 520px) {
+  .brand {
+    display: none;
+  }
 }
 /* the animation layers over the painting (TFX in js/ui/title-fx.js): light is screen-blended so it only ever brightens */
 body.home #topo {
   visibility: hidden;
+}
+#home canvas.pix {
+  display: block;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- the title: a wooden sign with the name in gold, the slogan on a ribbon, the menu on a board ---------- */
+.tlogo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-items: center;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  border: 0 solid transparent;
+  gap: 0;
+  top: var(--tl) !important;
+  z-index: 2;
+  width: calc(183px * var(--ts));
+  height: calc(82px * var(--ts));
+  padding: 0;
+  display: block;
+  border-image: none !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("../assets/ui/kit3/title.png") center bottom / calc(183px * var(--ts)) calc(82px * var(--ts))
+    no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 calc(3px * var(--ts)) 0 rgba(20, 10, 4, 0.35));
+}
+.pbtn {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.12s,
+    transform 0.12s;
+}
+.pbtn::before,
+.pbtn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 10px;
+  margin-top: -5px;
+  background: #ffd36b;
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    transform 0.12s;
+  clip-path: polygon(
+    0 0,
+    34% 0,
+    34% 20%,
+    67% 20%,
+    67% 40%,
+    100% 40%,
+    100% 60%,
+    67% 60%,
+    67% 80%,
+    34% 80%,
+    34% 100%,
+    0 100%
+  );
+  filter: drop-shadow(0 2px 0 rgba(36, 44, 104, 0.55));
+}
+.pbtn::before {
+  left: 6px;
+}
+.pbtn::after {
+  right: 6px;
+  transform: scaleX(-1);
+}
+.pbtn:focus-visible::before,
+.pbtn:focus-visible::after,
+.pbtn[aria-current="true"]::before,
+.pbtn[aria-current="true"]::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .pbtn:hover::before,
+  .pbtn:hover::after {
+    opacity: 1;
+  }
+  .pbtn:hover::before {
+    transform: translateX(2px);
+  }
+  .pbtn:hover::after {
+    transform: scaleX(-1) translateX(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pmenu,
+  .tlogo,
+  .pbtn {
+    transition: none;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  /* (phones held upright: the painting sits a little lower, its sky carried on above it, so the peak's flag clears the title) */
+  body.home .scene {
+    background: #537ed7;
+  }
+}
+.brand {
+  margin: 0;
+  font: 400 16px/1 var(--head);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 12px 8px;
+  color: var(--cream);
+  flex: none;
+  text-shadow: 2px 2px 0 var(--goldD);
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+#homeBtn {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  padding: 8px 12px !important;
+  font: 400 15px/1 var(--head) !important;
+  letter-spacing: 0.14em !important;
+}
+#home.ready .tlogo {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#home .pbtn {
+  opacity: 0;
+  transform: translateY(10px);
+}
+#home.ready .pbtn {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger)),
+    transform var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger)),
+    color var(--t-quick);
+}
+#home.ready .pbtn:active {
+  transform: translateY(2px);
+}
+/* (the menu steps aside quickly for a panel, then the panel rises in; on the way back, the reverse) */
+#home.away .pmenu,
+#home.away .tlogo {
+  pointer-events: none;
+  opacity: 0 !important;
+  transition: opacity var(--t-quick) var(--ease-in) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .tlogo,
+  #home .pbtn {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #home .tlogo {
+    transform: translateX(-50%) !important;
+  }
+}
+#home:not(.away) .pmenu {
+  transition: opacity var(--t-base) var(--ease-out) 150ms;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child {
+  color: #ffe08a;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::before {
+  opacity: 1;
+  animation: pnudge 1.4s steps(2, jump-none) infinite;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::after {
+  opacity: 1;
+  animation: pnudger 1.4s steps(2, jump-none) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .pbtn::before,
+  #home .pbtn::after {
+    animation: none !important;
+  }
+}
+#home.ready:not(.away) .tlogo {
+  transition:
+    opacity var(--t-base) var(--ease-out) 150ms,
+    transform var(--t-screen) var(--ease-out);
+  animation: tland 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+@keyframes tland {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -24px);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, 4px);
+  }
+  75% {
+    transform: translate(-50%, -1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes tfadeup {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0.8;
+    transform: none;
+  }
+}
+@keyframes prise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#home.ready:not(.away) .pbtn {
+  animation: prise 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(1.2s + var(--i, 0) * 0.3s);
+}
+#home .tlogo.hit canvas {
+  animation: thit 0.9s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+/* the theme's first downbeat: a flash of light through the lettering and a small bounce */
+@keyframes thit {
+  0% {
+    filter: brightness(1.9) drop-shadow(0 0 10px rgba(255, 236, 170, 0.9));
+    translate: 0 -4px;
+  }
+  40% {
+    filter: brightness(1.25) drop-shadow(0 0 4px rgba(255, 236, 170, 0.5));
+    translate: 0 1px;
+  }
+  100% {
+    filter: none;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .tlogo,
+  #home .pbtn,
+  #home .tlogo.hit canvas {
+    animation: none !important;
+  }
+}
+/* the hint to tap for music: a small line at the foot of the screen, breathing on the beat, gone once the music plays */
+@keyframes tbreath {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.tlogo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -38px;
+  width: 72px;
+  height: 46px;
+  transform: translateX(-50%);
+  background: var(--cu-peak) center bottom / contain no-repeat;
+  filter: drop-shadow(0 2px 0 #2b170c);
+}
+.tlogo canvas {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(28, 36, 84, 0.35));
+  display: none !important;
+}
+/* (the name in gold, a chunky serif with a dark outline, as on the reference's sign) */
+.tlogo::after {
+  content: "PINNACLE";
+  order: -1;
+  color: #ffcf4d;
+  font:
+    800 clamp(40px, 11vw, 72px)/1.05 "Alegreya",
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 -2px 0 #fff0a8,
+    3px 0 0 #3a1c0a,
+    -3px 0 0 #3a1c0a,
+    0 3px 0 #3a1c0a,
+    0 -3px 0 #3a1c0a,
+    3px 3px 0 #3a1c0a,
+    -3px 3px 0 #3a1c0a,
+    3px -3px 0 #3a1c0a,
+    -3px -3px 0 #3a1c0a,
+    0 6px 0 #2b170c;
+}
+.pbtn:first-child {
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+  color: #fff4e0;
+  text-shadow: 0 2px 0 #5a1c13;
+  background: var(--wkb-red);
+  border-image: var(--wki-red);
+  box-shadow: var(--wks-red);
+}
+.pbtn:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+.pbtn:first-child:active {
+  background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
+  box-shadow: var(--wks-red-down);
+}
+.pbtn:focus-visible,
+.pbtn[aria-current="true"] {
+  color: var(--wk-ink);
+  outline: 3px solid var(--wk-gold);
+  outline-offset: 2px;
+}
+.pbtn:first-child:focus-visible,
+.pbtn:first-child[aria-current="true"] {
+  color: #fff4e0;
+}
+@media (hover: hover) {
+  .pbtn:hover {
+    color: var(--wk-ink);
+    filter: brightness(1.06);
+  }
+  .pbtn:first-child:hover {
+    color: #fff4e0;
+  }
+}
+.linkbtn#homeBtn,
+.brand {
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.linkbtn#homeBtn {
+  text-decoration: none;
+  font: 800 16px/1 var(--wk-font) !important;
+  padding: 8px 12px 10px !important;
+}
+@media (max-height: 520px) {
+  /* (short screens, a phone on its side: the sign and the menu tighter, so the whole menu fits under the sign) */
+  .tlogo::before {
+    top: -26px;
+    width: 50px;
+    height: 32px;
+  }
+  .tlogo::after {
+    font-size: 38px;
+  }
 } /* (the game's own scene; the painting and its animation layers stay) */
+
+/* ---------- the sign, top left ----------
+   --f is one pixel of the reference's 640 x 413 title, so the sign, the buttons and the corners keep its proportions
+   on any screen wider than tall */
 #home {
   position: fixed;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   --u: 3px;
+  --ts: 2;
+  --tl: calc(env(safe-area-inset-top, 0px) + 76px);
+  --f: min(calc(100vw / 640), calc(100vh / 413));
+  --tx: calc(90 * var(--f));
+  --tw: calc(330 * var(--f));
+  --ty: calc(14 * var(--f));
+  /* (one art pixel of the buttons' rims: whole screen pixels, so they stay crisp) */
+  --pp: 2px;
+  --plank-ink: #3a2216;
 }
-#home canvas.pix {
-  display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+.tlogo::before,
+.tlogo::after {
+  display: none !important;
 }
-#main.lobby .back {
-  justify-self: start;
-}
-@media (min-width: 900px) and (min-height: 521px) {
-  #main.lobby {
-    left: calc(50% - 120px);
-    width: min(460px, calc(100% - 2 * var(--edge)));
-    bottom: auto;
-    max-height: calc(100% - 100px);
+@media (min-width: 760px) and (min-height: 760px) {
+  #home {
+    --ts: 3;
+    --tl: 26px;
   }
+}
+@media (max-height: 520px) {
+  /* (a short screen, a phone on its side: the board alone, the peaks above it left off, so all the menu fits) */
+  #home {
+    --tl: 4px;
+  }
+}
+/* (the slogan on a cream plaque across the sign's foot, a diamond each side) */
+/* (the menu: pixel buttons, an icon at the left of each label) */
+/* (the window's inside a darker honey parchment, lighter in the middle and shaded toward the wood, fine specks over
+   it, so the cream buttons stand out against it as on the concept; the frame is drawn hollow over it) */
+.pmenu {
+  border: 0 solid transparent;
+  min-width: min(280px, 74vw);
+  box-shadow: var(--wks-frame);
+  gap: 10px;
+  padding: 36px 30px 34px;
+  justify-items: center !important;
+  border-radius: 10px;
+  border-image: url("../assets/ui/kit3/frame-flowers-hollow.png") 38 / 76px / 16px round !important;
+  background:
+    url("../assets/ui/kit3/specks.png") 0 0 / 64px 64px repeat,
+    radial-gradient(ellipse 75% 60% at 50% 42%, #ecb878 0%, #dea062 55%, #c98648 100%) !important;
+  image-rendering: pixelated;
+}
+/* (the old title's little arrows lived in ::before and ::after: the icon takes ::before, ::after goes) */
+.pbtn::before,
+.pbtn:hover::before,
+.pbtn:focus-visible::before,
+.pbtn[aria-current="true"]::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  opacity: 1;
+  clip-path: none;
+  filter: none;
+  transform: none;
+  animation: none;
+  background: center / 32px 32px no-repeat;
+  image-rendering: pixelated;
+}
+.pbtn[data-id="secCont"]::before {
+  background-image: url("../assets/ui/kit3/icons/play.png");
+}
+.pbtn[data-id="secNew"]::before {
+  background-image: url("../assets/ui/kit3/icons/mtn.png");
+}
+.pbtn[data-id="secTv"]::before {
+  background-image: url("../assets/ui/kit3/icons/tv.png");
+}
+.pbtn[data-id="secJoin"]::before {
+  background-image: url("../assets/ui/kit3/icons/rope.png");
+}
+.pbtn[data-id="secHow"]::before {
+  background-image: url("../assets/ui/kit3/icons/book.png");
+}
+.pbtn[data-id="secApp"]::before {
+  background-image: url("../assets/ui/kit3/icons/phone.png");
+}
+.pbtn[data-id="secSet"]::before {
+  background-image: url("../assets/ui/kit3/icons/gear.png");
+}
+@media (max-height: 520px) {
+  .pbtn::before {
+    width: 24px;
+    height: 24px;
+    background-size: 24px 24px;
+  }
+}
+/* (the buttons narrower than the window, with honey either side of them, and a little shorter) */
+.pbtn {
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+  font-family: var(--wk-display) !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  min-height: 46px;
+  padding: 8px 18px 13px !important;
+  font: 800 clamp(18px, min(3vh, 5.2vw), 23px)/1.05 var(--wk-display) !important;
+  font-weight: 900 !important;
+}
+/* (a narrow phone: the longest labels, Turkish ones above all, still fit their button's width) */
+.pbtn[data-id="secWard"]::before {
+  background-image: url("../assets/ui/kit3/icons/hanger.png");
+}
+@media (orientation: landscape) {
+  /* ---------- a screen wider than tall: sign and menu at the left, the painting mirrored ---------- */
+  #home {
+    /* (the column's middle: far enough in that the sign clears the rank chip in the corner) */
+    --tcol: max(calc(91.5px * var(--ts) + 112px), 24vw);
+  }
+}
+@media (orientation: landscape) {
+  @media (min-height: 521px) and (max-height: 759px), (max-width: 759px) and (min-height: 521px) {
+    /* (a mid-size screen, where the sign is drawn at 2: the menu as wide as the sign, so the longest label keeps to
+     one line) */
+    #home .pmenu {
+      width: calc(180px * var(--ts));
+    }
+    #home .pmenu .pbtn,
+    #home .prow {
+      width: 90%;
+    }
+  }
+}
+body.home #bar {
+  display: none !important;
+}
+#home .tlogo {
+  opacity: 0;
+  transition:
+    opacity var(--t-screen) var(--ease-out),
+    transform var(--t-screen) var(--ease-out);
+  position: absolute;
+  left: var(--tx) !important;
+  top: max(env(safe-area-inset-top, 0px), var(--ty)) !important;
+  width: var(--tw);
+  height: auto;
+  padding: 0;
+  background: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 0 rgba(20, 24, 50, 0.3));
+  transform: translateY(-10px);
+}
+#home.ready .tlogo,
+#home.ready:not(.away) .tlogo {
+  transform: none;
+}
+#home .tlogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+#home .tlogo.hit img {
+  animation: tlogo-hit 0.5s var(--ease-out);
+}
+/* (the menu's top beam goes behind the board's foot) */
+
+/* ---------- the menu: four big buttons under the sign, no window ---------- */
+#home .pmenu {
+  z-index: 1;
+  padding-top: 46px;
+  position: absolute;
+  left: calc(142 * var(--f)) !important;
+  top: calc(162 * var(--f)) !important;
+  transform: none !important;
+  width: calc(212 * var(--f));
+  display: grid;
+  gap: calc(5 * var(--f));
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  border-image: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+}
+@keyframes tlogo-hit {
+  30% {
+    transform: translateY(-4px) scale(1.02);
+    filter: brightness(1.12);
+  }
+}
+#home .pmenu .pbtn {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 calc(16 * var(--f));
+  width: 100%;
+  min-height: calc(43 * var(--f));
+  margin: 0;
+  padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(4 * var(--f)) !important;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/cream.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp))
+    calc(8 * var(--pp)) stretch !important;
+  background: none !important;
+  color: var(--pn-ink);
+  font: 800 max(14px, calc(19 * var(--f))) / 1.05 var(--wk-display) !important;
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+  text-align: left;
+  text-shadow: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35));
+}
+#home .pmenu .pbtn::before,
+#home .pmenu .pbtn::after {
+  display: none !important;
+}
+#home .pmenu .pbtn:active,
+#home .pmenu .pbtn[aria-current="true"] {
+  transform: translateY(2px);
+}
+@media (hover: hover) {
+  /* (the buttons' rims and rivets: the owner's component sheet, drawn clean by art/tools/refkit.py) */
+  #home .pmenu .pbtn:hover {
+    filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35)) brightness(1.06);
+  }
+}
+#home .picon {
+  flex: none;
+  width: max(22px, calc(28 * var(--f)));
+  height: auto;
+  image-rendering: pixelated;
+}
+#home .plabel {
+  flex: 1;
+  min-width: 0;
+  padding-right: calc(10 * var(--f));
+  text-align: center;
+}
+
+/* ---------- the corners: 2 Players at the bottom left, the version and fullscreen at the bottom right ---------- */
+#home .tcorner {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom, 0px), calc(10 * var(--f)));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  color: #fff;
+  font: 700 max(13px, calc(14 * var(--f))) / 1 var(--wk-font);
+  /* (a dark outline all round, so the words read over the scene's white water and snow too) */
+  text-shadow:
+    2px 0 0 #141a33,
+    -2px 0 0 #141a33,
+    0 2px 0 #141a33,
+    0 -2px 0 #141a33,
+    0 3px 0 #141a33;
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out) 400ms;
+}
+#home.ready:not(.away) .tcorner {
+  opacity: 1;
+}
+#home.away .tcorner {
+  opacity: 0;
+  pointer-events: none;
+}
+#home .tcorner img {
+  width: max(22px, calc(22 * var(--f)));
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 0 0 #141a33) drop-shadow(-2px 0 0 #141a33) drop-shadow(0 2px 0 #141a33)
+    drop-shadow(0 -2px 0 #141a33);
+}
+#home .tver {
+  right: calc(14 * var(--f));
+}
+#home .tfull {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#home .tcorner:focus-visible,
+#home .tfull:focus-visible {
+  outline: 3px solid var(--pn-select);
+}
+#home.tall .picon {
+  width: 30px;
+}
+#home.tall .tcorner {
+  font-size: 15px;
+}
+#home.tall .tcorner img {
+  width: 26px;
+}
+#home:not(.tall) {
+  --pp: max(2px, round(calc(var(--f) * 1.15), 1px));
+  /* (the sign moves right of the account plate, and the menu stays centred under it) */
+  --tx: max(calc(90 * var(--f)), calc(88 * var(--pp) + 36px));
+}
+
+/* ---------- a tall phone: the sign centred at the top, the menu centred under it, the rope team below ---------- */
+#home.tall {
+  --tw: min(86vw, 420px);
+  --tx: calc((100vw - var(--tw)) / 2);
+  --ty: calc(max(env(safe-area-inset-top, 0px), 8px) + 54px);
+}
+
+/* ---------- the menu's buttons ---------- */
+#home#home .pmenu {
+  width: calc(122 * var(--pp));
+  left: calc(var(--tx) + var(--tw) / 2 - 61 * var(--pp)) !important;
+  gap: calc(4 * var(--pp));
+}
+#home#home.tall .pmenu {
+  left: calc(50% - 61 * var(--pp)) !important;
+  top: calc(var(--ty) + var(--tw) * 0.4 + 3vh) !important;
+  gap: calc(3 * var(--pp));
+}
+#home#home .pmenu .pbtn {
+  /* (css/title-ref.css gave the tall buttons their own pixel size; the planks take the screen's) */
+  --pp: inherit;
+  justify-content: flex-start;
+  gap: 0 calc(5 * var(--pp));
+  width: calc(122 * var(--pp));
+  height: calc(24 * var(--pp));
+  min-height: 0;
+  padding: 0 calc(9 * var(--pp)) calc(2 * var(--pp)) !important;
+  /* (css/title-ref.css draws the older buttons with stronger selectors: the plank wins back here) */
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
+  color: var(--plank-ink) !important;
+  font: 700 calc(10.5 * var(--pp)) / 1 var(--pn-display) !important;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  filter: none;
+}
+#home#home .pmenu .pbtn:active,
+#home#home .pmenu .pbtn[aria-current="true"] {
+  transform: translateY(var(--pp));
+}
+@media (hover: hover) {
+  #home#home .pmenu .pbtn:hover {
+    filter: brightness(1.05);
+  }
+}
+/* (the icons stand centred in one column as wide as the mountain, as the reference's) */
+#home#home .pbtn[data-id="secSet"] .picon {
+  width: calc(18 * var(--pp));
+  margin: 0 calc(4 * var(--pp));
+}
+#home#home .pbtn[data-id="secWard"] .picon {
+  width: calc(21 * var(--pp));
+  margin: 0 calc(2 * var(--pp)) 0 calc(3 * var(--pp));
+}
+#home#home .pbtn[data-id="secCont"] .picon {
+  margin: 0 calc(5 * var(--pp));
+}
+#home#home .pbtn[data-id="secNew"] .picon {
+  width: calc(26 * var(--pp));
+}
+#home#home .pbtn .plabel {
+  padding: 0;
+  white-space: nowrap;
+}
+/* (a button without an icon keeps its label in the plank's middle) */
+#home#home .pbtn .plabel:only-child {
+  text-align: center;
+}
+
+/* ---------- the top corners: the account plate, the trophy and the gear ---------- */
+#home .ttop {
+  position: absolute;
+  top: max(env(safe-area-inset-top, 0px), 10px);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out) 400ms;
+}
+#home.ready:not(.away) .ttop {
+  opacity: 1;
+}
+#home.away .ttop {
+  opacity: 0;
+  pointer-events: none;
+}
+#home .tacct,
+#home .tsq,
+#home .tplayers {
+  color: var(--plank-ink);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#home .tacct:active,
+#home .tsq:active,
+#home .tplayers:active {
+  transform: translateY(var(--pp));
+}
+#home .tacct img,
+#home .tsq img,
+#home .tplayers img {
+  flex: none;
+  height: auto;
+  filter: none;
+  image-rendering: pixelated;
+}
+#home .tacct {
+  left: max(env(safe-area-inset-left, 0px), 10px);
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--pp));
+  width: calc(88 * var(--pp));
+  height: calc(20 * var(--pp));
+  padding: 0 calc(6 * var(--pp)) var(--pp) calc(6 * var(--pp));
+  text-align: left;
+}
+#home .tacct img:first-child {
+  width: calc(14 * var(--pp));
+}
+#home .tacct img:last-child {
+  width: calc(7 * var(--pp));
+  margin-left: auto;
+}
+#home .tacct span {
+  display: grid;
+  min-width: 0;
+  font:
+    700 calc(6.5 * var(--pp)) / 1.08 "Barlow Semi Condensed",
+    var(--pn-display);
+}
+#home .tacct small,
+#home .tacct b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: inherit;
+}
+#home .tright {
+  right: max(env(safe-area-inset-right, 0px), 10px);
+  display: flex;
+  gap: calc(4 * var(--pp));
+}
+#home .tsq {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--pp));
+  height: calc(21 * var(--pp));
+  padding: 0 0 var(--pp);
+}
+#home .tsq img {
+  width: calc(14 * var(--pp));
+}
+#home .tsq[data-id="secSet"] img {
+  width: calc(14 * var(--pp));
+}
+
+/* ---------- Join a team, bottom left ---------- */
+#home#home .tplayers {
+  left: max(env(safe-area-inset-left, 0px), 10px);
+  bottom: max(env(safe-area-inset-bottom, 0px), 10px);
+  gap: calc(4 * var(--pp));
+  width: calc(70 * var(--pp));
+  height: calc(17 * var(--pp));
+  padding: 0 calc(6 * var(--pp)) var(--pp);
+  font:
+    700 calc(7.5 * var(--pp)) / 1 "Barlow Semi Condensed",
+    var(--pn-display);
+  text-shadow: none;
+  white-space: nowrap;
+}
+#home#home .tplayers img:first-child {
+  width: calc(20 * var(--pp) * 0.5);
+}
+#home#home .tplayers img:last-child {
+  width: calc(8 * var(--pp) * 0.5);
+  margin-left: auto;
+}
+#home#home .tplayers span {
+  flex: 1;
+}
+#home .tacct:focus-visible,
+#home .tsq:focus-visible,
+#home#home .tplayers:focus-visible {
+  outline: 3px solid var(--pn-select);
+  outline-offset: 2px;
+}
+
+/* ---- the title's corners: drawn at the planks' own pixel scale, so only the family changes ---- */
+#home .tacct span,
+#home#home .tplayers,
+#home .tver span {
+  font-family: var(--pn-display) !important;
+  letter-spacing: 0.03em;
 }

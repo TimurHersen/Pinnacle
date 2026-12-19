@@ -13,7 +13,7 @@ import { sfx } from "../audio/sfx.js";
 /* ---------- the profile panel: the account and the climber's numbers ----------
    Opened from the account button in the corner (and Profile in the menu). Same stage as the climber select: the
    climber they last chose as the avatar, their name and account, and tiles of numbers. Laid out as the owner's
-   profile reference (css/wood-ui-profile.css): the name on a ribbon, the climber they climb as standing in a framed
+   profile reference (css/profile.css): the name on a ribbon, the climber they climb as standing in a framed
    landscape, the rank and its bar, the numbers as rows with an icon each. A climb played is one whose
    first question came up; a summit is a win; one not (yet) finished counts as unfinished. */
 // (a time as a clock: 5:12, or 1:02:09 past an hour)

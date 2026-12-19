@@ -1,26 +1,7 @@
-/* =========================================================================================================
-   MOTION SYSTEM
-   One rhythm for the whole interface. Durations: instant feedback 90ms (press), quick 140ms (hover, exits,
-   small swaps), base 240ms (an element entering, and every window: css/sheet-motion.css), close 180ms (a window
-   leaving), panel 320ms (a larger card), screen 420ms (a whole view). A button pressed sinks one sprite pixel.
-   Easing: things arriving decelerate (out), things leaving accelerate (in), things changing in place use the
-   standard curve; one gentle overshoot (pop) is kept for the moment something is chosen. Groups enter in a
-   stagger of 40ms, so a list reads top to bottom; exits are never staggered (leaving should be quick).
-   Distances are short: 6-16px. Nothing loops except what shows state (the next stop, a pulse on new info).
-   ========================================================================================================= */
-:root {
-  --t-tap: 90ms;
-  --t-quick: 140ms;
-  --t-base: 240ms;
-  --t-panel: 320ms;
-  --t-screen: 420ms;
-  --t-close: 180ms;
-  --stagger: 40ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.55, 0, 0.85, 0.35);
-  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-pop: cubic-bezier(0.3, 1.45, 0.6, 1);
-}
+/* The motion system: one rhythm for everything that moves (durations from css/kit.css), every window coming and going
+   the same way (js/ui/sheet-motion.js), and reduced motion respected.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
 @keyframes m-rise {
   from {
     opacity: 0;
@@ -97,137 +78,6 @@
     box-shadow: 0 0 0 10px rgba(143, 227, 154, 0);
   }
 }
-
-/* ---------- buttons, everywhere: lift on hover, settle on press, a clear ring on keyboard focus ---------- */
-.btn,
-.ibtn,
-.wtool,
-.cs-arrow,
-.gbtn,
-.qopt,
-.route,
-.chip,
-.pbtn,
-.cs-tile,
-.linkbtn {
-  transition:
-    transform var(--t-quick) var(--ease-out),
-    background-color var(--t-quick) var(--ease-std),
-    color var(--t-quick) var(--ease-std),
-    box-shadow var(--t-quick) var(--ease-std),
-    border-color var(--t-quick) var(--ease-std),
-    opacity var(--t-quick) var(--ease-std),
-    filter var(--t-quick) var(--ease-std);
-}
-@media (hover: hover) {
-  .btn:not(:disabled):hover,
-  .ibtn:hover,
-  .wtool:hover,
-  .cs-arrow:hover,
-  .route:hover,
-  .chip:hover {
-    transform: translateY(-2px);
-  }
-  .qopt:not(:disabled):not(div):hover,
-  .gbtn:not(:disabled):hover {
-    transform: translateY(-1px);
-  }
-}
-.btn:not(:disabled):active,
-.ibtn:active,
-.wtool:active,
-.cs-arrow:active,
-.route:active,
-.chip:active,
-.gbtn:not(:disabled):active,
-.qopt:not(:disabled):active {
-  transform: translateY(var(--pp, 2px)) !important;
-  transition-duration: var(--t-tap);
-}
-:focus-visible {
-  outline: 2px solid #ffd36b !important;
-  outline-offset: 3px;
-}
-
-/* ---------- the title screen: the painting, then the name, then the menu, one after the other ---------- */
-#menubg {
-  opacity: 0;
-  transition: opacity var(--t-screen) var(--ease-std);
-}
-#menubg.in {
-  opacity: 1;
-}
-#home .tlogo {
-  opacity: 0;
-  transform: translate(-50%, -10px);
-  transition:
-    opacity var(--t-screen) var(--ease-out),
-    transform var(--t-screen) var(--ease-out);
-}
-#home.ready .tlogo {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-#home .pbtn {
-  opacity: 0;
-  transform: translateY(10px);
-}
-#home.ready .pbtn {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger)),
-    transform var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger)),
-    color var(--t-quick);
-}
-#home.ready .pbtn:active {
-  transform: translateY(2px);
-}
-/* (the menu steps aside quickly for a panel, then the panel rises in; on the way back, the reverse) */
-#home.away .pmenu,
-#home.away .tlogo {
-  opacity: 0 !important;
-  transition: opacity var(--t-quick) var(--ease-in) !important;
-}
-#main.lobby.arrive > .card:not([hidden]),
-#main.lobby.arrive > .back,
-#main.lobby.arrive > #backBtn {
-  animation: m-card var(--t-panel) var(--ease-out) both;
-}
-#main.lobby.arrive > .card:not([hidden]) ~ .card:not([hidden]) {
-  animation-delay: calc(var(--stagger) * 1.5);
-}
-#main.lobby.arrive > #backBtn,
-#main.lobby.arrive > .back {
-  animation-name: m-drop;
-  animation-delay: 80ms;
-}
-#main.lobby.leaving {
-  animation: m-leave var(--t-quick) var(--ease-in) both;
-  pointer-events: none;
-}
-.acctbub {
-  animation: bubpulse2 2.4s var(--ease-std) infinite;
-} /* (leaving: quicker than arriving, and settling to nothing rather than cutting off; GS_FADE in js/ui/climber-select.js) */
-.gscreen.in .cs-tile {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-.gscreen.in .cs-tile:nth-child(2) {
-  animation-delay: 40ms;
-}
-.gscreen.in .cs-tile:nth-child(3) {
-  animation-delay: 80ms;
-}
-.gscreen.in .cs-tile:nth-child(4) {
-  animation-delay: 120ms;
-}
-.gscreen.in .pf-tile {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-  animation-delay: calc(120ms + var(--k, 0) * 20ms);
-}
-.cs-tile.on {
-  animation: m-pop var(--t-base) var(--ease-pop);
-}
 /* (what can be pressed says so: a soft breath on the next stop's sign, nothing on the rest) */
 @keyframes nxbreathe {
   0%,
@@ -242,23 +92,8 @@
       0 0 0 5px rgba(255, 211, 107, 0.45);
   }
 }
-.wpop:not([hidden]) {
-  animation: m-card var(--t-base) var(--ease-out) both;
-  transform-origin: 50% 0;
-}
-.wpop.out {
-  animation: m-leave var(--t-quick) var(--ease-in) both !important;
-  pointer-events: none;
-}
-.wtools.fresh .wtool {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-.wtools.fresh .wtool:nth-child(2) {
-  animation-delay: 40ms;
-}
-.wtools.fresh .wtool:nth-child(3) {
-  animation-delay: 80ms;
-}
-.wlock:not([hidden]) .wlplate {
-  animation: m-card var(--t-panel) var(--ease-out) both;
+@keyframes m-veil-out {
+  to {
+    opacity: 0;
+  }
 }

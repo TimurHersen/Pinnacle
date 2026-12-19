@@ -1,9 +1,22 @@
-/* The wardrobe: the Cozy Basecamp (js/ui/wardrobe-panel.js). A log cabin painted in pixels (assets/wardrobe/cabin.png)
-   with the climber on its rug and its lanterns flickering; a hanging wooden sign, the climbers to dress, the pieces
-   found and close over it; the equipment board (css/wardrobe-grid.css) and the piece's card. Two layouts, chosen by
-   the panel (data-mode): wide, the cabin covering the screen with the board standing on the right and the card on
-   the floor; tall (a phone), the cabin a window at the top and the board below it, the card at the foot.
-   The owner's design, 2026-12-13, from their reference picture. */
+/* The wardrobe (js/ui/wardrobe-panel.js, js/ui/wardrobe-grid.js): the cabin with the climber, the equipment board of
+   tiles, the piece's card, Try on and Equip, the empty wardrobe's goal; wide and tall (phone) layouts.
+   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
+   changed on screen; checked with tools/qa/stylediff.js.)  */
+.wghost {
+  pointer-events: none;
+  z-index: 0;
+}
+.wpop .wpx {
+  padding: 4px;
+}
+.wpop .wpx .px {
+  width: 12px;
+  height: 12px;
+}
+.wpx svg,
+.wpx .px {
+  filter: brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(2000%) hue-rotate(220deg);
+}
 .wardrobe.cabin {
   --wood: #8a4a26;
   --woodD: #3b1c16;
@@ -21,19 +34,6 @@
 }
 .wardrobe.cabin::after {
   display: none;
-}
-/* (each rarity's colour, deep enough to read on parchment) */
-.r-common {
-  --rc: #8b91a6;
-}
-.r-rare {
-  --rc: #3c82dc;
-}
-.r-epic {
-  --rc: #9a46d2;
-}
-.r-legendary {
-  --rc: #d99a12;
 }
 .wardrobe .sr {
   position: absolute;
@@ -87,6 +87,11 @@
   animation: cbflick 2.6s steps(1) infinite;
   animation-delay: calc(var(--i) * -0.9s);
 }
+.wd-fig {
+  position: absolute;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
 @keyframes cbflick {
   0% {
     opacity: 0.85;
@@ -110,20 +115,9 @@
     opacity: 0.9;
   }
 }
-.wd-fig {
-  position: absolute;
-  aspect-ratio: 1;
-  image-rendering: pixelated;
-}
 /* (another climber steps onto the rug) */
 .wd-fig.swap {
   animation: wdswap 0.24s steps(4) both;
-}
-@keyframes wdswap {
-  0% {
-    transform: translateY(8%);
-    opacity: 0.2;
-  }
 }
 /* "Trying on: …" and "Wearing it", on the rug at the climber's feet (over the head it ran off the top of a phone) */
 .wd-prev {
@@ -141,21 +135,18 @@
   opacity: 0;
   pointer-events: none;
 }
+@keyframes wdswap {
+  0% {
+    transform: translateY(8%);
+    opacity: 0.2;
+  }
+}
 .wd-prev.keep {
   opacity: 1;
   background: #d9463b;
 }
 .wd-prev.go {
   animation: wdflash 1.6s steps(1) both;
-}
-@keyframes wdflash {
-  0%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
 }
 
 /* ---------- the sign, the pieces found, close ---------- */
@@ -170,15 +161,264 @@
   z-index: 3;
   pointer-events: none;
 }
+@keyframes wdflash {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* (the climber being played: a red corner) */
+  .cb-glow,
+  .wd-fig.swap,
+  .wd-prev.go {
+    animation: none;
+  }
+}
+/* (Collection | Merge: two tabs at the top of the board) */
+.cb-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cb-tabs button {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--parchD);
+  box-shadow: inset 0 0 0 2px var(--woodD);
+  color: var(--woodD);
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  /* ---------- the tiles ---------- */
+  .cabin .wd-grid .wd-item:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 2px var(--woodD),
+      inset 0 -6px 0 var(--rc),
+      0 3px 0 rgba(59, 28, 22, 0.35);
+  }
+}
+.cabin .wd-grid .wd-item:active:not(:disabled) {
+  transform: translateY(1px);
+}
+/* (the piece picked: a gold frame that glints, in steps) */
+.cabin .wd-grid .wd-item.sel {
+  box-shadow:
+    inset 0 0 0 3px var(--gold),
+    inset 0 0 0 5px #fff3dc,
+    inset 0 -6px 0 var(--rc),
+    0 0 0 2px var(--woodD);
+  animation: cbsel 1.4s steps(1) infinite;
+}
+/* (the pieces: inventory slots, the picked one gold, the worn one ringed in green) */
+.cabin .wd-item i.n {
+  top: 4px;
+  left: 6px;
+  font: 400 13px/1 var(--head);
+  font-family: var(--wk-font);
+  color: var(--wk-ink);
+}
+@keyframes cbsel {
+  50% {
+    box-shadow:
+      inset 0 0 0 3px #ffd56a,
+      inset 0 0 0 5px #fff3dc,
+      inset 0 -6px 0 var(--rc),
+      0 0 0 2px var(--woodD);
+  }
+}
+.cabin .wd-item i.new {
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 14px solid #d9463b;
+  border-left: 14px solid transparent;
+  border-top-right-radius: 5px;
+}
+.cabin .wd-item i.tick {
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff3dc;
+  font: 700 11px/1 var(--body);
+}
+/* (a piece still to win: its shadow and a padlock) */
+.cabin .wd-item.locked img {
+  filter: brightness(0) opacity(0.2);
+}
+.cabin .wd-item i.lock {
+  right: 5px;
+  bottom: 5px;
+}
+.cabin .wd-item i.lock .px {
+  width: 14px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin .wd-grid .wd-item.sel {
+    animation: none;
+  }
+}
+/* ---------- the piece's card ---------- */
+.cb-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  grid-template-areas: "pic txt x" "pic acts acts";
+  gap: 6px 14px;
+  align-items: start;
+  padding: 16px;
+}
+.cb-card.idle {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "txt worn";
+  align-items: center;
+}
+.cb-txt {
+  grid-area: txt;
+  min-width: 0;
+}
+@media (hover: hover) {
+  .cb-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* ---------- compact (a phone, or any short screen): narrower, the buttons on their own row ---------- */
+.cabin[data-compact] .cb-card {
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-template-areas: "pic txt x" "acts acts acts";
+  gap: 6px 10px;
+  padding: 13px;
+}
+.cabin[data-compact] .cb-card.idle {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "txt worn";
+}
+/* ---------- wide: the cabin fills the screen, the board on the right, the card on the floor ---------- */
+.cabin[data-mode="wide"] .cb-board {
+  position: absolute;
+  z-index: 2;
+  top: 66px;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(330px, 34vw, 480px);
+}
+@media (max-height: 560px) {
+  /* (a short wide screen, a phone on its side: no room on the floor, so the card stands under the board) */
+  .cabin[data-mode="wide"].picked .cb-board {
+    bottom: 186px;
+  }
+}
+.cabin[data-mode="tall"] .cb-info {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+}
+.sc .wpx {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--pc);
+  border: 2px solid var(--pcInk);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 rgba(10, 13, 23, 0.35);
+}
+.sc .wpx .px {
+  width: 12px;
+  height: 12px;
+}
+.cb-board {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  min-height: 0;
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  border-image: var(--wk-deco) !important;
+}
+.cb-btn,
+.cb-tabs button,
+.cb-sign h2 {
+  font-family: var(--wk-display) !important;
+}
+.cb-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  font: 400 18px/1 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.25),
+    inset 0 3px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 var(--woodD);
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+}
+.cb-btn.eq {
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+}
+.wpop:not(.summit) .wphead .wpx {
+  position: absolute;
+  right: -4px;
+  top: 4px;
+}
+/* (the name: a plaque, the painted sign behind it put away) */
 .cb-sign {
   position: relative;
   display: grid;
   place-items: center;
-  height: 72px;
-  aspect-ratio: 116 / 48;
-  margin: -12px auto 0 0;
   padding-top: 12px;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 8px 22px 11px;
+  margin: 0 auto 0 0;
+  border: 0 solid transparent;
+  border-radius: 10px;
   filter: drop-shadow(0 4px 0 rgba(10, 6, 8, 0.45));
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
 }
 .cb-sign img {
   position: absolute;
@@ -186,17 +426,894 @@
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+  display: none;
 }
 .cb-x {
   width: 40px !important;
   height: 40px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
 }
-/* (the climber being played: a red corner) */
+/* (the board: a wooden window; the piece's card on the desktop too) */
+.cb-board,
+.cb-info .cb-card {
+  border: 0 solid transparent;
+  border-radius: 18px;
+  background: var(--wkb-frame);
+  border-image: var(--wki-frame);
+  box-shadow: var(--wks-frame);
+}
+.cb-board .wd-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 2px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #8a5a31 #d7bd8e;
+}
+/* (the piece's card: a lighter card on the board) */
+.cb-board .cb-card,
+.cabin[data-compact] .cb-card {
+  border: 0 solid transparent;
+  border-radius: 10px;
+  background: var(--wkb-cardb);
+  border-image: var(--wki-cardb);
+  box-shadow: var(--wks-cardb);
+}
+.cb-pic {
+  grid-area: pic;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 10px 10px 14px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  background: var(--wkb-slot);
+  border-image: var(--wki-slot);
+  box-shadow: var(--wks-slot);
+}
+.cb-btn.try {
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.cb-btn.try.on {
+  background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
+  box-shadow: var(--wks-slot-on);
+}
+.cb-btn:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+.cb-btn.eq:active {
+  background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
+  box-shadow: var(--wks-red-down);
+}
+.cabin[data-mode="tall"] {
+  --wtop: 34px;
+  --rtop: 60px;
+  --side: 22px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(120, 150, 90, 0.35), transparent 70%),
+    linear-gradient(#2c3a26, #2a2a2e 55%, #3a2c3e);
+}
+/* (the window: drawn behind everything, the vine and flowers over its frame) */
+.cabin[data-mode="tall"]::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: var(--wtop);
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+  background: var(--wkb-frame);
+  box-shadow: var(--wks-frame);
+  border-image: var(--wk-deco);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+/* (the cabin: a picture set in the window, its own dark frame drawn over its edge) */
+.cabin[data-mode="tall"] .cb-room {
+  z-index: 1;
+  top: var(--rtop);
+  left: var(--side);
+  right: var(--side);
+  border-radius: 12px;
+}
+/* (the name on a plaque across the window's top; the pieces found on the left, the close button on the right) */
+.cabin[data-mode="tall"] .cb-top {
+  z-index: 3;
+  top: 6px;
+  left: 14px;
+  right: 14px;
+  justify-content: space-between;
+}
+.cabin[data-mode="tall"] .cb-x {
+  width: 34px !important;
+  height: 34px !important;
+  margin-top: 7px;
+}
 
+/* ---------- tall (a phone): the cabin a window at the top, the board below, the card at the foot ---------- */
+/* (the board: no frame of its own, it is the lower part of the window) */
+.cabin[data-mode="tall"] .cb-board {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--rtop) + var(--room) + 10px);
+  left: var(--side);
+  right: var(--side);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  border-image: none;
+}
+.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar {
+  width: 12px;
+}
+.wpop.summit .wpx {
+  top: 12px;
+  right: 12px;
+}
+
+/* ================= the wardrobe ================= */
+/* (its name on a wooden plank, a hanger at its left, the letters in gold) */
+.cabin .cb-sign,
+.cabin[data-mode] .cb-sign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px 11px;
+  border-radius: 0;
+  border-image: var(--wki-plank) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
+}
+.cabin .cb-sign::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: url("../assets/ui/kit3/icons/hanger.png") center / 30px 30px no-repeat;
+  image-rendering: pixelated;
+  filter: sepia(1) saturate(3) brightness(1.5) drop-shadow(0 0 0 #3a120a);
+}
+/* (Collection and Merge, and the shelves: wooden tabs, the chosen one lighter and standing taller) */
+.cabin .cb-tabs {
+  gap: 4px;
+  margin-bottom: 0 !important;
+  align-items: end;
+}
+.cabin .cb-tabs button {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-tab) !important;
+  image-rendering: pixelated;
+}
+/* (the pieces: sunk wells; picked, a red ring; worn, a green one) */
+.cabin .wd-grid .wd-item,
+.cabin[data-mode] .wd-grid .wd-item {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-slot) !important;
+  image-rendering: pixelated;
+}
+.cabin .wd-grid .wd-item.on:not(.sel) {
+  border-image: var(--wki-slot-worn) !important;
+}
+/* (the pieces on a parchment panel, the shelves a row of big tabs on its top edge) */
+/* (the parchment under the grid: the board's own; on a phone, an inset card) */
+.cabin[data-mode="tall"] .wd-body {
+  padding: 0 10px 86px;
+  scrollbar-width: auto;
+  scrollbar-color: #5a3820 #d7bd8e;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-card-dark);
+  image-rendering: pixelated;
+}
+
+/* (on a phone, the cabin is a display set in the window: a carved frame with gold brackets over its edge) */
+.cabin[data-mode="tall"] .cb-room::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 18px 6px rgba(30, 14, 6, 0.35);
+  border-image: url("../assets/ui/kit3/artframe.png") 6 / 12px round;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+.cb-btn,
+.cabin .cb-sign h2,
+.cabin[data-mode] .cb-sign h2 {
+  font-weight: 900 !important;
+}
+
+/* ---------- a piece still to win ---------- */
+.cabin .wd-grid .wd-item.locked img,
+.cb-card.locked .cb-pic img {
+  filter: brightness(0) opacity(0.38);
+}
+.cabin .wd-item.locked i.lock,
+.cb-card.locked .cb-pic i.lock {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pn-parch-light);
+  box-shadow: 0 0 0 2px var(--pn-ink);
+}
+.cabin .wd-item.locked i.lock .px,
+.cb-card.locked .cb-pic i.lock .px {
+  width: 12px;
+  height: 14px;
+}
+.cabin .wd-grid .wd-item.locked.sel {
+  filter: saturate(0.5) brightness(0.95);
+}
+.cb-card.locked .cb-pic {
+  position: relative;
+}
+.cb-card.locked h3 {
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+}
+
+#wardrobe.cabin {
+  --wf: min(calc(100vw / 607), calc(100vh / 413));
+  --wx: calc(50vw - 303.5 * var(--wf));
+  --wy: calc(50vh - 206.5 * var(--wf));
+  --wink: #2a1a10;
+  /* (the materials of the owner's component sheet, docs/redesign/references/01, drawn clean by art/tools/refkit.py;
+     --wpp is one art pixel in whole screen pixels, so the rims stay crisp) */
+  --wpp: max(2px, round(calc(var(--wf) * 1.4), 1px));
+  --wr-plaque: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / calc(7 * var(--wpp)) calc(7 * var(--wpp))
+    calc(8 * var(--wpp)) round;
+  --wr-panel: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / calc(14 * var(--wpp)) calc(14 * var(--wpp))
+    calc(16 * var(--wpp)) round;
+  --wr-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp)) calc(7 * var(--wpp))
+    stretch;
+  --wr-tab-gold: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(7 * var(--wpp)) stretch;
+  --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--wpp)) calc(6 * var(--wpp)) calc(8 * var(--wpp))
+    stretch;
+  --wr-tile: url("../assets/ui/ref/tile.png") 5 5 6 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(6 * var(--wpp)) stretch;
+  --wr-tile-gold: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / calc(5 * var(--wpp)) calc(5 * var(--wpp))
+    calc(6 * var(--wpp)) stretch;
+  --wr-tile-empty: url("../assets/ui/ref/tile-empty.png") 5 / calc(5 * var(--wpp)) stretch;
+}
+/* (no longer drawn: the climbers' portraits, the arrows, the count of pieces found, the shelves' marks) */
+#wardrobe.cabin .cb-sign::before,
+#wardrobe.cabin .cb-sign::after,
+#wardrobe.cabin .cb-sign img {
+  display: none !important;
+}
+
+/* ---------- the plaques: WARDROBE and the climber's name ---------- */
+#wardrobe.cabin .cb-top {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 6;
+}
+#wardrobe.cabin .cb-top > * {
+  pointer-events: auto;
+}
+#wardrobe.cabin .cb-sign,
+#wardrobe.cabin .cb-name {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--wf));
+  margin: 0 !important;
+  padding: 0 calc(10 * var(--wf)) calc(2 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+  color: var(--wink) !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-sign {
+  left: calc(var(--wx) + 180 * var(--wf)) !important;
+  top: calc(var(--wy) + 2 * var(--wf)) !important;
+  width: calc(245 * var(--wf)) !important;
+  height: calc(42 * var(--wf)) !important;
+}
+#wardrobe.cabin .cb-sign h2 {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 900 max(17px, calc(20 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  color: var(--wink) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-name {
+  left: calc(var(--wx) + 30 * var(--wf)) !important;
+  top: calc(var(--wy) + 37 * var(--wf)) !important;
+  width: calc(180 * var(--wf)) !important;
+  height: calc(43 * var(--wf)) !important;
+  font: 800 max(15px, calc(16 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif);
+  cursor: pointer;
+}
+#wardrobe.cabin .cb-name:active {
+  transform: translateY(1px) !important;
+}
+#wardrobe.cabin .cb-name .px {
+  width: calc(16 * var(--wf));
+  height: calc(16 * var(--wf));
+  min-width: 14px;
+  min-height: 14px;
+  flex: none;
+  color: var(--wink);
+}
+#wardrobe.cabin .cb-name .px rect,
+#wardrobe.cabin .cb-act .px rect,
+#wardrobe.cabin .cb-card.idle .cb-pic .px rect {
+  fill: currentColor;
+}
+#wardrobe.cabin .cb-tabs [data-tab="merge"] .px rect {
+  fill: currentColor;
+}
+
+/* (the close X, in the top right corner) */
+#wardrobe.cabin #wdDone {
+  position: absolute !important;
+  top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  right: max(8px, env(safe-area-inset-right, 0px)) !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+
+/* ---------- the board: the tabs and the tiles ---------- */
+#wardrobe.cabin[data-mode="wide"] .cb-board {
+  position: absolute !important;
+  left: calc(var(--wx) + 301 * var(--wf)) !important;
+  top: calc(var(--wy) + 52 * var(--wf)) !important;
+  width: calc(292 * var(--wf)) !important;
+  height: calc(270 * var(--wf)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  display: block !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+#wardrobe.cabin[data-mode="wide"] .cb-board::before,
+#wardrobe.cabin[data-mode="wide"] .cb-board::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-tabs {
+  display: flex !important;
+  gap: calc(10 * var(--wf)) !important;
+  margin: 0 !important;
+  padding: 0 0 0 calc(4 * var(--wf)) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: calc(36 * var(--wf));
+  position: relative;
+  z-index: 2;
+}
+#wardrobe.cabin .cb-tabs [data-tab] {
+  flex: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--wf));
+  width: calc(135 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 calc(6 * var(--wf)) calc(2 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-tab) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(2 * var(--wf)) 0 rgba(30, 14, 6, 0.4));
+  font: 900 max(13px, calc(14 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--wink) !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-tabs [data-tab][aria-selected="true"] {
+  border-image: var(--wr-tab-gold) !important;
+}
+#wardrobe.cabin .cb-tabs [data-tab]::before,
+#wardrobe.cabin .cb-tabs [data-tab]::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-tabs .px {
+  width: calc(17 * var(--wf));
+  height: calc(17 * var(--wf));
+  min-width: 14px;
+  min-height: 14px;
+  flex: none;
+}
+#wardrobe.cabin .cb-tabs [data-tab="coll"] .px rect {
+  fill: #fff;
+}
+#wardrobe.cabin .cb-tabs [data-tab="coll"] .px {
+  filter: drop-shadow(1px 0 0 var(--wink)) drop-shadow(-1px 0 0 var(--wink)) drop-shadow(0 1px 0 var(--wink))
+    drop-shadow(0 -1px 0 var(--wink));
+}
+
+#wardrobe.cabin[data-mode="wide"] .wd-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(40 * var(--wf)) !important;
+  height: calc(230 * var(--wf)) !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: calc(10 * var(--wf)) calc(6 * var(--wf)) calc(8 * var(--wf)) calc(11 * var(--wf)) !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+}
+#wardrobe.cabin .wd-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, calc(64 * var(--wf))) !important;
+  grid-auto-rows: calc(65 * var(--wf)) !important;
+  gap: calc(7.5 * var(--wf)) calc(6 * var(--wf)) !important;
+  margin: 0 !important;
+  padding: 0 0 calc(4 * var(--wf)) !important;
+  height: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #b07a45 transparent;
+  background: none !important;
+}
+
+/* a tile: cream, the piece in the middle; picked, gold; still to win (or no piece at all), a faint mountain */
+#wardrobe.cabin .wd-grid .wd-item {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: var(--wr-tile) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  cursor: pointer;
+}
+#wardrobe.cabin .wd-grid .wd-item::before,
+#wardrobe.cabin .wd-grid .wd-item::after {
+  display: none !important;
+}
+#wardrobe.cabin .wd-grid .wd-item.sel {
+  border-image: var(--wr-tile-gold) !important;
+  border-image-outset: var(--wpp) !important;
+}
+#wardrobe.cabin .wd-grid .wd-item img {
+  width: 68% !important;
+  height: 68% !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 calc(2 * var(--wf)) 0 rgba(60, 30, 10, 0.25)) !important;
+  margin: 0 !important;
+}
+#wardrobe.cabin .wd-grid .wd-item.locked,
+#wardrobe.cabin .wd-grid .wd-item.empty {
+  /* (the rim from the border image, the middle and its faint mountain from the background, which a filled border
+     image would cover) */
+  border-image: var(--wr-tile-empty) !important;
+  padding: calc(2 * var(--wpp)) !important;
+  background:
+    url("../assets/ui/ref/tile-mtn.png") 50% 50% / calc(16 * var(--wpp)) calc(12 * var(--wpp)) no-repeat,
+    #d6b486 !important;
+  background-clip: content-box !important;
+  image-rendering: pixelated;
+}
+#wardrobe.cabin .wd-grid .wd-item.empty {
+  cursor: default;
+  pointer-events: none;
+}
+#wardrobe.cabin .wd-grid .wd-item.locked.sel {
+  outline: calc(3 * var(--wf)) solid #f6b531;
+  outline-offset: calc(-1 * var(--wf));
+  border-radius: calc(6 * var(--wf)) !important;
+}
+#wardrobe.cabin .wd-grid .wd-item i.n {
+  position: absolute;
+  right: calc(4 * var(--wf));
+  top: calc(3 * var(--wf));
+  font: 900 max(11px, calc(11 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif);
+  color: var(--wink);
+  background: none;
+  text-shadow: none;
+}
+#wardrobe.cabin .wd-grid .wd-item i.tick {
+  position: absolute;
+  left: calc(4 * var(--wf));
+  top: calc(3 * var(--wf));
+  width: calc(16 * var(--wf));
+  height: calc(16 * var(--wf));
+  min-width: 15px;
+  min-height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3c8a3c;
+  color: #fff;
+  font: 900 max(10px, calc(11 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif);
+  box-shadow: 0 0 0 2px #fff6dc;
+}
+/* ---------- the piece's card, bottom left, and the big EQUIP, bottom right ---------- */
+#wardrobe.cabin[data-mode="wide"] .cb-info {
+  position: absolute !important;
+  left: calc(var(--wx) + 37 * var(--wf)) !important;
+  top: calc(var(--wy) + 345 * var(--wf)) !important;
+  width: calc(270 * var(--wf)) !important;
+  min-height: calc(65 * var(--wf));
+  height: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  z-index: 5;
+}
+#wardrobe.cabin .cb-info .cb-card {
+  display: flex !important;
+  align-items: center;
+  gap: calc(12 * var(--wf));
+  min-height: calc(65 * var(--wf));
+  height: auto !important;
+  margin: 0 !important;
+  padding: calc(6 * var(--wf)) calc(12 * var(--wf)) calc(8 * var(--wf)) calc(14 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+  color: var(--wink) !important;
+  text-align: left;
+}
+#wardrobe.cabin .cb-info .cb-card::before,
+#wardrobe.cabin .cb-info .cb-card::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-info .cb-pic {
+  position: relative;
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  width: calc(44 * var(--wf)) !important;
+  height: calc(44 * var(--wf)) !important;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  color: var(--wink);
+}
+#wardrobe.cabin .cb-info .cb-pic img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: none !important;
+}
+#wardrobe.cabin .cb-info .cb-pic .px {
+  width: 62%;
+  height: 62%;
+  position: static !important;
+}
+#wardrobe.cabin .cb-info .cb-card.locked .cb-pic {
+  border-radius: 6px;
+  background: rgba(196, 150, 104, 0.4) !important;
+}
+#wardrobe.cabin .cb-info .cb-txt {
+  min-width: 0;
+  flex: 1;
+}
+#wardrobe.cabin .cb-info h3 {
+  margin: 0 0 calc(3 * var(--wf)) !important;
+  font: 900 max(15px, calc(15 * var(--wf))) / 1.1 var(--wk-font, "Nunito", sans-serif) !important;
+  color: var(--wink) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+#wardrobe.cabin .cb-info p {
+  margin: 0 !important;
+  font: 600 max(13px, calc(12 * var(--wf))) / 1.25 var(--wk-font, "Nunito", sans-serif) !important;
+  color: var(--wink) !important;
+  opacity: 1 !important;
+}
+
+#wardrobe.cabin .cb-act {
+  position: absolute;
+  left: calc(var(--wx) + 430 * var(--wf));
+  top: calc(var(--wy) + 347 * var(--wf));
+  width: calc(162 * var(--wf));
+  height: calc(54 * var(--wf));
+  z-index: 5;
+}
+#wardrobe.cabin .cb-act .cb-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--wf));
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 calc(10 * var(--wf)) calc(3 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-red) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
+  font: 900 max(16px, calc(20 * var(--wf))) / 1 var(--wk-font, "Nunito", sans-serif) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff !important;
+  text-shadow: 0 2px 0 rgba(90, 10, 10, 0.6) !important;
+  transform: none !important;
+  cursor: pointer;
+}
+#wardrobe.cabin .cb-act .cb-btn:active:not([disabled]) {
+  transform: translateY(2px) !important;
+}
+#wardrobe.cabin .cb-act .cb-btn[disabled] {
+  filter: saturate(0.75) opacity(0.8) drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
+  cursor: default;
+}
+#wardrobe.cabin .cb-act .cb-btn .px {
+  width: calc(28 * var(--wf));
+  height: calc(26 * var(--wf));
+  min-width: 22px;
+  min-height: 20px;
+  flex: none;
+  color: #fff;
+  filter: drop-shadow(0 2px 0 rgba(90, 10, 10, 0.6));
+}
+#wardrobe.cabin[data-mode="tall"] {
+  --wf: min(calc(100vw / 312), 1.6px);
+  --wm: calc((100vw - 292 * var(--wf)) / 2);
+  --wfoot: calc(10 * var(--wf) + env(safe-area-inset-bottom, 0px));
+  background: #2a1610 !important;
+}
+#wardrobe.cabin[data-mode="tall"]::before,
+#wardrobe.cabin[data-mode="tall"] .cb-room::after {
+  display: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-room {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-sign {
+  left: calc(50% - 95 * var(--wf)) !important;
+  top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  width: calc(190 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-name {
+  left: var(--wm) !important;
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 44 * var(--wf)) !important;
+  width: calc(130 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+
+/* (the board: from the room's foot down to the card) */
+#wardrobe.cabin[data-mode="tall"] .cb-board {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  width: calc(292 * var(--wf)) !important;
+  top: calc(var(--room) + 6px) !important;
+  bottom: calc(var(--wfoot) + 66 * var(--wf)) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  display: block !important;
+  overflow: visible !important;
+}
+#wardrobe.cabin[data-mode="tall"] .wd-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(40 * var(--wf)) !important;
+  bottom: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: calc(10 * var(--wf)) calc(6 * var(--wf)) calc(8 * var(--wf)) calc(11 * var(--wf)) !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(30, 14, 6, 0.45));
+}
+
+/* (the card and EQUIP side by side at the foot) */
+#wardrobe.cabin[data-mode="tall"] .cb-info {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: var(--wfoot) !important;
+  width: calc(176 * var(--wf)) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-card {
+  min-height: calc(58 * var(--wf));
+  padding: calc(5 * var(--wf)) calc(8 * var(--wf)) calc(6 * var(--wf)) calc(10 * var(--wf)) !important;
+  gap: calc(8 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-pic {
+  width: calc(36 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+  min-width: 30px;
+  min-height: 30px;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info h3 {
+  font-size: 14px !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info p {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act {
+  left: auto;
+  right: var(--wm);
+  top: auto;
+  bottom: var(--wfoot);
+  width: calc(108 * var(--wf));
+  height: calc(58 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act .cb-btn {
+  gap: calc(8 * var(--wf));
+  font-size: 18px !important;
+}
+.wd-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 8px 12px 11px 8px;
+  border: 0 solid transparent;
+  border-image: var(--wki-plaque);
+  image-rendering: pixelated;
+  color: #3a2216;
+}
+.wd-goal-art {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 72px;
+  border-radius: 3px;
+  background: #8ab0d8 no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.6);
+  image-rendering: pixelated;
+}
+.wd-goal-art img {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 28px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(20, 14, 30, 0.45));
+  animation: wd-goal-bob 2.4s ease-in-out infinite;
+}
+.wd-goal-txt {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+@keyframes wd-goal-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.wd-goal-txt small {
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6a3a;
+}
+.wd-goal-txt b {
+  font: 700 var(--fs-m, 16px) / 1.15 var(--pn-display);
+  letter-spacing: 0.02em;
+}
+.wd-goal-txt b i {
+  font: 600 1em / 1 var(--pn-name, inherit);
+}
+.wd-goal-txt span {
+  font: 600 var(--fs-s, 14px) / 1.2 var(--pn-body);
+  color: #5a3a24;
+}
 @media (prefers-reduced-motion: reduce) {
-  .cb-glow,
-  .wd-fig.swap,
-  .wd-prev.go {
+  .wd-goal-art img {
     animation: none;
+  }
+}
+@media (max-height: 380px) {
+  /* ---- the wardrobe on a small phone on its side: the piece's card stands on the bottom edge, not below it ---- */
+  #wardrobe.cabin[data-mode="wide"] .cb-info {
+    top: auto !important;
+    bottom: 6px !important;
   }
 }

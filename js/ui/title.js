@@ -102,7 +102,7 @@ export const PF = (() => {
   };
 })();
 
-// whether the screen is tall (a phone held upright: the sign and menu centred, css/title-ref.css); the scene refits
+// whether the screen is tall (a phone held upright: the sign and menu centred, css/title.css); the scene refits
 function titleScale() {
   const home = document.getElementById("home");
   if (!home) return;

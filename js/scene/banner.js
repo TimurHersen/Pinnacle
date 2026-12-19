@@ -1,7 +1,7 @@
 // The celebration at the top of the mountain (the owner's reference, 2026-12-14: "Level Complete!" on a golden
 // ribbon banner, a star, gold rays, sparkles and confetti), in place of the big title over the middle of the view: the
 // banner drops in near the top so the summit and the climbers stay in sight, the star pops, sparkles twinkle round it,
-// and after a few seconds it lifts away. On the scene's effects layer (#fx), never taking a tap; css/summit-banner.css.
+// and after a few seconds it lifts away. On the scene's effects layer (#fx), never taking a tap; css/summit.css.
 import { $, esc } from "../core/base.js";
 
 const SHOW_MS = 4600;

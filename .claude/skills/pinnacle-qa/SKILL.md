@@ -21,6 +21,7 @@ cloud sessions). Run from the repository root. Pass `PORT=81xx` to run two at on
 | Motion frame by frame | `node tools/qa/capture.js qa-frames wall,jerk,hook,fall` then `python3 tools/qa/sheet.py out.png 'qa-frames/climb_*.png' 3 30 0 230 400 1 10` | contact sheet |
 | Map paging stays level | `node tools/qa/mapnav.js` | one `top` value per size |
 | Rules | `node test/rules.test.js` | `all passed` |
+| A css change shows nothing different (every element's final style, 116 states: each screen and window, the climb's phases, 4 sizes) | `node tools/qa/stylediff.js qa-out/st/before` from a git worktree of the old version, then `qa-out/st/after`, then `--diff before after [before2]`; surest: copy the old css/ to `css-old/` and run with `SWAP=css-old SWAPLIST=<old list>` (same page, same moment, both sets of sheets; `SHOTS=1` pictures of each) | per state the elements and properties that differ (`<state>.swap.txt` with SWAP) |
 | Which style rules ever apply (dead css) | any of the scripts above with `CSSUSE=<dir>/<name>.json`, then `node tools/qa/css-usage.js <dir>/*.json` (`--list <sheet>` for one file) | per sheet: rules, never applied, `nocode` (names no class/id in the code: dead in every state), `beaten` (matched, but every property overridden wherever it matched; `--beaten <sheet>` lists them) |
 
 Look at contact sheets, not single full screenshots: one sheet image costs about the same as one screenshot.

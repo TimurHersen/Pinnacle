@@ -121,7 +121,7 @@ def pieces():
     # buttons: slice 6 (7 at the bottom with the lip): css "6 6 8 6"
     out['cream'] = piece(18, 20, cream_ring, CREAM, lip=2, rivet=nails)
     out['red'] = piece(18, 20, colour_rim(RED), RED, lip=2, rivet=nails, gleam=gl)
-    # the older screens' kit (css/kit4.css): the same button in every colour, each with its pressed state
+    # the older screens' kit (css/kit.css): the same button in every colour, each with its pressed state
     # (css "6 6 8 6" up, "8 6 6 6" down), the window (the panel) and the cards
     for name, fill, ring, g in (
         ('cream', CREAM, cream_ring, None),

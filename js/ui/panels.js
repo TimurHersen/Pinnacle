@@ -62,7 +62,7 @@ function gapTag(t) {
 }
 // the answers sit two by two (the redesign's question panel); when any answer is long, one under another instead, so
 // no answer wraps onto three lines (8% of questions have one over 22 characters, and Turkish often runs longer).
-// "long" is for a phone's narrow columns, "xlong" for a desktop's wider ones (css/climb-dock.css)
+// "long" is for a phone's narrow columns, "xlong" for a desktop's wider ones (css/climb-card.css)
 const qoptsClass = q => {
   const n = Math.max(...q.o.map(o => String(o).length));
   return "qopts" + (n > 22 ? " long" : "") + (n > 34 ? " xlong" : "");
@@ -272,7 +272,7 @@ export function revealView(t) {
   const opts = r.order
     .map((k, i) => {
       const who = ids.filter(id => picks[id] === i),
-        // (each climber who picked it: their round face on the climb's card, css/answer-states.css; the name tag
+        // (each climber who picked it: their round face on the climb's card, css/climb.css; the name tag
         // elsewhere)
         tags = who
           .map(

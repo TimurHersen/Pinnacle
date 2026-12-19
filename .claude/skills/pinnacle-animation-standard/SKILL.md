@@ -22,7 +22,7 @@ failure; camera and parallax polish never make up for it. For anything drawn tha
 2. **Find the comparable asset** and measure it: `python3 tools/anim/frames.py <its frames> --loop` gives canvas,
    figure height, colours, outline. New bird → `assets/birds/dove`, `assets/birds/green`; new climber or clip →
    `assets/climbers/<who>/<clip>` (and the `pinnacle-climber` skill); effect → poof, sparkles
-   (js/scene/delivery-flight.js), confetti (js/scene/overlays.js); UI → css/motion.css tokens.
+   (js/scene/delivery-flight.js), confetti (js/scene/overlays.js); UI → the motion tokens in css/kit.css.
 3. **Decide states, frames, tempo** from the bible §2 (tempo bands) and §4 (characters). Only the states the game
    needs; enough real poses (loops mostly 4-8; a climbing cycle 12); fps from the band, and for anything that
    travels, fps = speed ÷ ground covered per frame.
