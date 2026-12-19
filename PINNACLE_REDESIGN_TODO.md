@@ -12,7 +12,7 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 20 | 5 |
+| 26 | 1 | 1 | 0 | 0 | 20 | 4 |
 
 Now reviewing: **T22**.
 
@@ -218,7 +218,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Performance and technical improvements
 
-- [ ] **T22 · Retire the old style layers.**
+- [x] **T22 · Retire the old style layers.** (in progress: see the decisions log)
   Now: 98 stylesheets (2,345 `!important`s); each screen's look is several layers overriding each other, up to 131 `!important`s in one
   file.
   Change: for each screen, keep only the rules that are actually seen, in one file per screen; delete the dead
@@ -255,6 +255,13 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T22 approved** ("Yes, … behind new components you can actually see the old ones still when
+  rendering"). Recorded frame by frame: a window opened the first time showed its words over the screen behind until
+  its paper loaded, and every window stayed see-through for its 240 ms entrance. Fixed (pictures loaded behind the
+  loading screen; windows solid within ~90 ms). Then 994 dead style rules deleted in two proven cuts: 484 that name
+  no class in the code, 510 always overridden; no visual change (checked in 88 states). Left: properties inside live
+  rules that never win, merging the layers into one file per screen, and 522 rules only seen in states the QA runs
+  never reach (kept).
 - 2026-12-19 · **T21 marked done** ("Yes"). Checked in Turkish: title, team menu, question, result and camp at phone,
   sideways, desktop and the three small phones; nothing Turkish-only overflows. The camp line on the smallest upright
   phones was fixed with T20 (both languages).
