@@ -1,6 +1,12 @@
 # Pinnacle
 
-A two-player pixel-art quiz climb (see README.md). Before any work:
+A two-player pixel-art quiz climb (see README.md).
+
+**The owner switches between two Claude accounts mid-task. If they say "pick up where I left off" (or anything like
+it), pull `main` and read `NOW.md` first: it says what is under way and the next step. Keep `NOW.md` current and
+pushed as you work (its top says when), since a session can end at any moment.**
+
+Before any work:
 
 0. Read `HANDOFF.md`: how the owner likes to work, the game's visual identity, and where the work stands.
 1. Read `WORKLOG.md`: what has been done, standing decisions (e.g. the rope jerk stays strong), and what is open.

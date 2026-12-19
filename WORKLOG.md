@@ -95,6 +95,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · NOW.md: the bookmark for switching accounts. The owner works from two Claude accounts and switches
+  when one runs out, mid-task; "pick up where I left off" now means: pull main, read NOW.md (task under way, next
+  step, question waiting), carry on. Sessions update and push it at each step (CLAUDE.md and HANDOFF.md say so).
 - 2026-12-19 · T22: the style layers merged, one sheet per screen. css/ went from 98 files to 20 (kit, controls, title,
   title-sheets, select, profile, map, map-windows, mountain-card, menu, wardrobe, wardrobe-merge, climb, climb-hud,
   climb-card, climb-result, camp, summit, tv, motion; the list in index.html), 2,202 rules to 2,084, 16,241 lines to

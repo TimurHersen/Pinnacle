@@ -6,6 +6,11 @@ this account or another) works with the same mindset. Read this first, then `CLA
 
 ## 1. The owner and how they like to work
 
+- **Two accounts, one thread of work.** The owner switches Claude accounts when one runs out of tokens, often
+  mid-task, and expects "pick up where I left off" to be enough. `NOW.md` is the bookmark: what is under way, the
+  next step, the question waiting for the owner. Update and push it as you go (its top says when), never only at the
+  end. Each account needs its own setup once: GitHub connected (https://claude.ai/connect-github) and, for art, a
+  cloud environment allowing api.pixellab.ai with the owner's PixelLab key saved on it (never pasted in chat).
 - **One short yes/no question per task.** In the redesign review (PINNACLE_REDESIGN_TODO.md, one task at a time),
   give one or two lines on what changes and where, then ask. Detail only if the owner asks.
 - **"Yes" means build it, commit to `main`, push, then ask the next one.** No session branch, no asking before
