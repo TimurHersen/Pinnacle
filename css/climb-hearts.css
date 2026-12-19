@@ -1,0 +1,131 @@
+/* The climbers' hearts (lives).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.hud .hearts {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+.hearts {
+  align-items: center;
+}
+.hearts .spent {
+  opacity: 0.45;
+  display: inline-flex;
+}
+.hearts b {
+  font: 400 12px/1 var(--head);
+  color: var(--gold);
+  margin-left: 4px;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .hud .hearts {
+    padding: 5px 6px;
+    gap: 2px;
+  }
+}
+.hearts .crack {
+  display: inline-block;
+  animation: crack 0.9s steps(6) forwards;
+}
+
+/* the hooks in the top bar: one carabiner, the word and the count; a hook spent shakes it */
+.hearts.spend .px {
+  animation: hookspend 0.6s steps(6);
+}
+/* the hooks in the bar and the gear row: the carabiner drawn larger, so it reads at a glance */
+.hearts .px {
+  width: 22px;
+  height: 24px;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .hearts .px {
+    width: 20px;
+    height: 22px;
+  }
+}
+.hud .hearts span,
+.hud .hearts b {
+  color: var(--pcInk);
+}
+/* (the HUD during the climb: plain white figures on the view, no tags) */
+body.ph-answer .hud .hearts,
+body.ph-reveal .hud .hearts {
+  background: rgba(12, 16, 34, 0.45) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+body.ph-answer .hud .hearts *,
+body.ph-reveal .hud .hearts * {
+  color: #fff !important;
+}
+/* (a pixel heart each: red while the hook is there, a dark outline once it is used) */
+.ch-life i {
+  width: 14px;
+  height: 13px;
+  background: #3a2440;
+  clip-path: polygon(
+    0 15%,
+    15% 0,
+    38% 0,
+    50% 15%,
+    62% 0,
+    85% 0,
+    100% 15%,
+    100% 50%,
+    50% 100%,
+    0 50%
+  );
+}
+.ch-life i.on {
+  background:
+    radial-gradient(circle at 30% 30%, #ff9d8a 0 18%, transparent 20%),
+    linear-gradient(#ff4a3d, #b8241c);
+}
+body.tv .ch-p.mate .ch-life {
+  justify-content: flex-start;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-life {
+  display: flex !important;
+  gap: calc(1.5 * var(--cf));
+  margin: 0 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-p.mate
+  .ch-life {
+  justify-content: flex-end;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-life
+  i {
+  width: calc(17 * var(--cf)) !important;
+  height: calc(15 * var(--cf)) !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 calc(1 * var(--cf)) 0 rgba(10, 14, 30, 0.45));
+}

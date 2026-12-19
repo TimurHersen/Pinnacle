@@ -197,10 +197,10 @@ export function sceneArea() {
     dock = m && m.classList.contains("game2");
   // (a phone on its side has the panel as a column down the left edge instead: the climb is framed beside it)
   // (and on the big screen the panel is a column down the right edge: the climb has the rest, full height)
-  // (on a desktop the question and its result dock along the bottom, narrower than the screen (css/climb-card.css):
+  // (on a desktop the question and its result dock along the bottom, narrower than the screen (css/climb-desktop.css):
   // the climb is framed above the card, not beside it)
   const cl = document.body.classList,
-    // (a phone on its side too, once the card sits along the bottom as on the reference: css/climb.css)
+    // (a phone on its side too, once the card sits along the bottom as on the reference: css/climb-phone.css)
     bottomDock =
       (wide || (!!r && r.top > H * 0.3)) &&
       dock &&

@@ -1,0 +1,173 @@
+/* The pause button and the desktop keys bar.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* ---------- the keys bar (js/ui/climb-keys.js): a dark strip along the bottom, on a desktop with a mouse only ---------- */
+#ckeys {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 521px) {
+  #ckeys span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (the room the keys bar used to need under the card) */
+  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal):has(#ckeys) #main.game2 {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* ---------- the pause button ---------- */
+.pausebtn {
+  display: none;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad):not(.atmap):is(
+      .ph-answer,
+      .ph-reveal,
+      .ph-camp,
+      .ph-summit
+    ):has(#main.game2)
+    .pausebtn {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 0 solid transparent;
+    border-image: var(--wki-plaque);
+    background: var(--wkb-plaque);
+    box-shadow: var(--wks-plaque);
+    color: var(--pn-ink);
+    cursor: pointer;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(
+      .ph-answer,
+      .ph-reveal,
+      .ph-camp,
+      .ph-summit
+    ):has(#main.game2)
+    .pausebtn:active {
+    border-image: var(--wki-plaque-down);
+    background: var(--wkb-plaque-down);
+    box-shadow: var(--wks-plaque-down);
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(
+      .ph-answer,
+      .ph-reveal,
+      .ph-camp,
+      .ph-summit
+    ):has(#main.game2)
+    .pausebtn:focus-visible {
+    outline: 3px solid var(--pn-gold, #f2b33d);
+    outline-offset: 2px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 521px) {
+  /* ---------- the keys bar (where it still shows: the big screen with a mouse): dark ink and cream keys, the kit's
+   colours instead of the old navy ---------- */
+  body:is(.ph-answer, .ph-reveal) #ckeys:not(:empty) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    padding: 7px 16px 8px;
+    font: 700 13px/1 var(--body);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    background: linear-gradient(#3a2216, var(--pn-ink));
+    box-shadow:
+      0 -2px 0 var(--pn-ink),
+      0 -4px 0 rgba(196, 124, 48, 0.45);
+    color: var(--pn-parch-light);
+  }
+  #ckeys kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font: 400 12px/1 var(--head);
+    background: var(--pn-parch-light);
+    color: var(--pn-ink);
+    box-shadow:
+      inset 0 -3px 0 var(--pn-parch-dark),
+      0 0 0 2px var(--pn-ink);
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #ckeys {
+  display: none !important;
+}
+
+/* ---------- the pause button, bottom right, in the same dark ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .pausebtn {
+  position: fixed !important;
+  z-index: 40;
+  display: grid !important;
+  place-items: center;
+  padding: 0 !important;
+  right: calc(10 * var(--cf)) !important;
+  bottom: calc(10 * var(--cf)) !important;
+  width: calc(50 * var(--cf)) !important;
+  height: calc(50 * var(--cf)) !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: calc(10 * var(--cf)) !important;
+  background: linear-gradient(#34405e, #1f2840) !important;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #0e1424,
+    inset 0 0 0 calc(3.5 * var(--cf)) #b8925a,
+    0 calc(2.5 * var(--cf)) 0 rgba(10, 14, 30, 0.45) !important;
+  color: #f4ead2 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .pausebtn
+  svg {
+  width: 50% !important;
+  height: 50% !important;
+}
+@media (orientation: portrait) and (max-width: 899px) {
+  body:not(.tv):not(.pad):not(.atmap):is(
+      .ph-answer,
+      .ph-reveal,
+      .ph-camp,
+      .ph-summit
+    ):has(#main.game2)
+    .pausebtn {
+    top: calc(84 * var(--cf) + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* ---------- camp, with the climb's portraits in the corners (css/climb-ref.css) ---------- */
+  /* (a wide screen: the camp's card and radio fill a column down the right edge, css/tv.css, so the pause and radio
+   buttons sit at the column's left foot instead of over the radio's window) */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2)
+    .pausebtn {
+    right: calc(min(34vw, 560px) + var(--edgeR) + 12px) !important;
+  }
+}

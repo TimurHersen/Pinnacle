@@ -208,6 +208,11 @@ body.ph-camp #main .routes.bonus .route .votes {
 body.ph-camp #main .routes.bonus .route.sel > span:not(.votes) {
   color: #3a2410 !important;
 }
+body.ph-camp #main .qsub,
+body.ph-camp #main .note {
+  font: 600 15px/1.35 var(--cu-serif) !important;
+  color: #4a2e18 !important;
+}
 body.ph-camp #main .clabel {
   margin-top: 6px;
   text-align: center;
@@ -220,6 +225,10 @@ body.ph-camp #main .routes.bonus .route > span:not(.votes) {
   grid-column: 2;
   font: 600 14px/1.25 var(--cu-serif) !important;
   color: #4a2e18 !important;
+}
+body:is(.ph-camp, .ph-summit) #main .note {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
 }
 body.ph-summit #main .actions .btn.rope {
   border: 0 solid transparent !important;
@@ -254,7 +263,10 @@ body.ph-camp #main .routes.bonus .route h4 {
   /* ---------- camp on a wide screen: the status row up in the bar's line as during a question, so it doesn't jump
    when the next question comes; it stops short of the bar's buttons, which at camp end where the card's column
    begins (css/tv.css) ---------- */
-  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2):has(#teambar.full) .hud {
+  body:not(.tv):not(.pad):not(.atmap).ph-camp:has(#main.game2):has(
+      #teambar.full
+    )
+    .hud {
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
     right: calc(min(34vw, 560px) + var(--edgeR) + 12px + 230px);
   }

@@ -1,0 +1,159 @@
+/* The game screens' sky and frame (.gscreen), shared by the climber select and the profile.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+html[data-ts] .gscreen > :not(.gs-sky) {
+  zoom: var(--ts, 1);
+}
+.gscreen.in {
+  opacity: 1;
+}
+.gs-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gs-sky i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  opacity: 0;
+  animation: gsdust 7s linear infinite;
+  background: #fff;
+}
+.gs-sky i:nth-child(1) {
+  left: 8%;
+  top: 70%;
+  animation-delay: 0s;
+}
+.gs-sky i:nth-child(2) {
+  left: 22%;
+  top: 80%;
+  animation-delay: 1.2s;
+}
+.gs-sky i:nth-child(3) {
+  left: 37%;
+  top: 66%;
+  animation-delay: 2.6s;
+}
+.gs-sky i:nth-child(4) {
+  left: 51%;
+  top: 84%;
+  animation-delay: 0.6s;
+}
+.gs-sky i:nth-child(5) {
+  left: 63%;
+  top: 72%;
+  animation-delay: 3.4s;
+}
+.gs-sky i:nth-child(6) {
+  left: 76%;
+  top: 79%;
+  animation-delay: 1.9s;
+}
+.gs-sky i:nth-child(7) {
+  left: 88%;
+  top: 68%;
+  animation-delay: 4.2s;
+}
+.gs-sky i:nth-child(8) {
+  left: 94%;
+  top: 86%;
+  animation-delay: 5.1s;
+}
+.gs-eyebrow {
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9fb6cf;
+  text-align: center;
+}
+.gs-label {
+  font: 400 14px/1 var(--head);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb6cf;
+  margin: 16px 0 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gs-sky i {
+    animation: none;
+  }
+}
+.gscreen::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22vh;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    linear-gradient(transparent, #060a10 85%),
+    conic-gradient(from 225deg at 18% 100%, transparent 0 0);
+  -webkit-mask: linear-gradient(transparent, #000 40%);
+  mask: linear-gradient(transparent, #000 40%);
+  background-color: #0b1520;
+  clip-path: polygon(
+    0 100%,
+    0 55%,
+    9% 38%,
+    17% 52%,
+    28% 22%,
+    38% 46%,
+    47% 30%,
+    58% 50%,
+    68% 18%,
+    79% 44%,
+    88% 30%,
+    100% 48%,
+    100% 100%
+  );
+  display: none;
+}
+.gs-eyebrow,
+.gs-label {
+  color: var(--pcRed) !important;
+  font-family: var(--head) !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+/* the climber select and the profile: the title painting behind, cards and tags in the postcard style */
+
+/* the full-screen sheets: climber select, profile, wardrobe (gsOpen / gsClose in js/ui/climber-select.js) */
+.gscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px 20px;
+  opacity: 0;
+  image-rendering: pixelated;
+  background:
+    linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
+    url("../assets/themes/green/valley.png") 50% 60% / cover no-repeat,
+    #4a64c4 !important;
+  transition: opacity var(--t-tap) var(--ease-out);
+}
+@media (orientation: portrait) {
+  .gscreen {
+    background:
+      linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
+      url("../assets/themes/green/valley.png") 52% 60% / cover no-repeat,
+      #4a64c4 !important;
+  }
+}
+
+/* badges in the profile: earned ones in colour, the rest greyed with what earns them */
+.gs-label small {
+  font: 600 12px/1 var(--body);
+  opacity: 0.7;
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+.gscreen:not(.in) {
+  transition: opacity var(--t-close) var(--ease-in);
+}

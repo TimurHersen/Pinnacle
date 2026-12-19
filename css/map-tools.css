@@ -1,0 +1,242 @@
+/* The map's tools (.wtools), the map thumbnails and the kit switch.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.mcard.next {
+  border-color: var(--gold);
+}
+/* the collection along the bottom of the map panel: each map a small picture of itself */
+.mthumb {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: var(--navy);
+  border: 2px solid var(--line);
+  color: var(--cream);
+  cursor: pointer;
+  font: 600 12px/1.2 var(--body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mthumb i {
+  display: block;
+  height: 44px;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+.mthumb.on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.mthumb.lk {
+  cursor: default;
+  color: var(--dim);
+}
+.mthumb.lk i {
+  filter: grayscale(1) brightness(0.35);
+}
+.mthumb em {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  background: var(--panel);
+  border: 2px solid var(--gold);
+}
+.mthumb em .px {
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) {
+  .mthumb:hover:not(:disabled) {
+    border-color: var(--cream);
+  }
+}
+
+/* on the map: the daily climb and the kit, top left */
+.wtools {
+  position: absolute;
+  left: 12px;
+  top: calc(76px + env(safe-area-inset-top));
+  display: flex;
+  z-index: 6;
+  border: 0 solid transparent;
+  border-radius: 18px;
+  padding: 7px;
+  gap: 4px !important;
+  background: var(--wkb-frame);
+  border-image: var(--wki-frame);
+  box-shadow: var(--wks-frame);
+} /* (just under the top bar, never behind it) */
+.wtools:empty {
+  display: none;
+}
+.wtool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font: 400 16px/1 var(--head);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  background: var(--pc) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  border: 0 !important;
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+}
+.wtool .px {
+  width: 18px;
+  height: 18px;
+}
+.wtool .dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold, #f2b233);
+}
+@media (max-width: 420px) {
+  /* (on a phone, the label small under the icon rather than hidden: three bare icons left a new player guessing what
+   the flag, the hook and the face were. The owner's design audit, 2026-12-13) */
+  .wtool {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    height: 50px;
+    padding: 4px 8px 3px;
+  }
+  .wtool span {
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+  }
+}
+/* the climber profile */
+.pmaps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.pmaps span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: 600 14px/1.2 var(--body);
+}
+.pmaps span.on {
+  color: var(--cream);
+  background: rgba(242, 178, 51, 0.14);
+}
+.pmaps span:not(.on) .px {
+  opacity: 0.35;
+}
+.pmaps .px {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .wtool:hover {
+    transform: translateY(-2px);
+  }
+}
+.wtool:active {
+  transform: translateY(var(--pp, 2px)) !important;
+  transition-duration: var(--t-tap);
+}
+.wtools.fresh .wtool {
+  animation: m-rise-s var(--t-base) var(--ease-out) both;
+}
+.wtools.fresh .wtool:nth-child(2) {
+  animation-delay: 40ms;
+}
+.wtools.fresh .wtool:nth-child(3) {
+  animation-delay: 80ms;
+}
+.wtools .wtool + .wtool {
+  border-left: 2px solid var(--pcInk) !important;
+}
+.wtools .wtool:first-child {
+  border-radius: 6px 0 0 6px !important;
+}
+.wtools .wtool:last-child {
+  border-radius: 0 6px 6px 0 !important;
+}
+.wtools .wtool,
+.wtools .wtool + .wtool {
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  font: 800 14px/1.1 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.wtools .wtool.on {
+  color: var(--wk-ink) !important;
+  background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+.wtools .wtool.on .px {
+  filter: none;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  /* on a phone held upright the map's top edge is full of peaks and signs: its buttons sit above the name board instead */
+  /* (phones: the tools sit above the name board, clear of its wooden frame) */
+  .wtools {
+    top: auto;
+    left: 12px;
+    bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- the markers ---------- */
+
+/* ---------- the card ---------- */
+/* (the reference's own materials, css/ref-kit.css: the card a cream panel with a gold rim, its name on a plaque) */
+.wpop.summit[data-mode] {
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 0 rgba(20, 10, 4, 0.4));
+}
+/* (what stays on the screen when a short screen scrolls the card: the tools, the summit card, a lock's note) */
+#world:has(.smap) :is(.wtools, .wpop, .wlock) {
+  position: fixed;
+}

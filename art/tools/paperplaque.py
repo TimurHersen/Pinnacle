@@ -2,7 +2,7 @@
 # look like this, like in the reference picture. The stars also"):
 #   paper.png     a soft peach card with rounded corners, a thin brown outline, a light line under the top edge, a
 #                 thicker warm brown band along the bottom (the card's thickness) and little curls in the corners. A
-#                 9-slice picture, slice 9, one pixel a CSS pixel (css/map.css, css/map.css).
+#                 9-slice picture, slice 9, one pixel a CSS pixel (css/map-stops.css).
 #   star-on.png   a fat rounded gold star: dark brown outline, light on the upper left facets, orange on the lower
 #                 right, a pale yellow middle and a white glint.
 #   star-off.png  the same star not won yet: flat greyish taupe, no outline, sunk into the paper.

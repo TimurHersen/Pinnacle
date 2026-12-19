@@ -60,7 +60,7 @@ Redesigned 2026-12-05 (the forked trails it replaced kept drawing wrong connecti
   to it. It drives at a steady speed along the road (cosine ease in and out, `profile`/`covered`), faces its way
   (smoothed through bends), leans out of bends, bounces, throws dust and settles on its springs when it stops. Key
   `mapseen.<code>.<mi>` is where it last parked on this device: if the team moved on elsewhere (the partner's tap, the
-  TV), it catches up the next time the map is uncovered, the next card hidden until it stops. The cards: `js/ui/map-pins.js`, `css/map.css`.
+  TV), it catches up the next time the map is uncovered, the next card hidden until it stops. The cards: `js/ui/map-pins.js`, `css/map-stops.css`.
 
 ## Laying or moving a road
 

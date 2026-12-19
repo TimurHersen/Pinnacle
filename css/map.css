@@ -1,12 +1,6 @@
-/* The mountain selection (js/ui/map-panel.js, js/ui/summit-map.js): the map's close-up in its wooden frame, each
-   stop a paper card on its mountain top with its name and three stars, the gold arrow to the next map, the tools.
-   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
-   changed on screen; checked with tools/qa/stylediff.js.)  */
-.world.leaving {
-  opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
+/* The level map as a card (js/ui/summit-map.js): the map's close-up in its wooden frame, the world behind.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
 .world.in .wmap {
   animation: map-in 0.35s ease-out both;
 }
@@ -45,60 +39,6 @@ body.pad #world {
     box-shadow:
       var(--frame),
       0 0 0 3px rgba(242, 178, 51, 0.35);
-  }
-}
-.mcard.next {
-  border-color: var(--gold);
-}
-/* the collection along the bottom of the map panel: each map a small picture of itself */
-.mthumb {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  padding: 4px;
-  background: var(--navy);
-  border: 2px solid var(--line);
-  color: var(--cream);
-  cursor: pointer;
-  font: 600 12px/1.2 var(--body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.mthumb i {
-  display: block;
-  height: 44px;
-  background-size: cover;
-  background-position: center;
-  image-rendering: pixelated;
-}
-.mthumb.on {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-.mthumb.lk {
-  cursor: default;
-  color: var(--dim);
-}
-.mthumb.lk i {
-  filter: grayscale(1) brightness(0.35);
-}
-.mthumb em {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 18px;
-  height: 18px;
-  padding: 2px;
-  background: var(--panel);
-  border: 2px solid var(--gold);
-}
-.mthumb em .px {
-  width: 100%;
-  height: 100%;
-}
-@media (hover: hover) {
-  .mthumb:hover:not(:disabled) {
-    border-color: var(--cream);
   }
 }
 .world {
@@ -143,243 +83,11 @@ body.mapfull #main {
   place-items: start center;
   padding-top: 80px;
 }
-.wlplate .px {
-  width: 22px;
-  height: 22px;
-  filter: grayscale(1);
-}
-.wlplate b {
-  font: 400 24px/1 var(--head);
-  color: var(--cream);
-  text-transform: uppercase;
-}
-.wlplate span {
-  font: 600 15px/1.3 var(--body);
-  color: var(--muted);
-}
-.wlplate.tvnote .px {
-  display: none;
-}
-.wlplate.tvnote b {
-  color: var(--gold);
-}
-.wphead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.wphead b {
-  font: 400 22px/1 var(--head);
-  color: var(--gold);
-  text-transform: uppercase;
-}
-.wpop small {
-  font: 600 13px/1 var(--body);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.wpop small .px {
-  width: 12px;
-  height: 12px;
-}
-.wpop p {
-  margin: 0;
-  font: 500 15px/1.35 var(--body);
-  color: var(--ink);
-}
-.wpop .note {
-  margin: 0;
-}
-
-/* on the map: the daily climb and the kit, top left */
-.wtools {
-  position: absolute;
-  left: 12px;
-  top: calc(76px + env(safe-area-inset-top));
-  display: flex;
-  z-index: 6;
-  border: 0 solid transparent;
-  border-radius: 18px;
-  padding: 7px;
-  gap: 4px !important;
-  background: var(--wkb-frame);
-  border-image: var(--wki-frame);
-  box-shadow: var(--wks-frame);
-} /* (just under the top bar, never behind it) */
-.wtools:empty {
-  display: none;
-}
-.wtool {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 10px;
-  font: 400 16px/1 var(--head);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cream);
-  background: var(--pc) !important;
-  color: var(--pcInk) !important;
-  border: 0 !important;
-  border-image: none !important;
-  box-shadow:
-    inset 0 0 0 2px var(--pcInk),
-    0 4px 0 rgba(30, 36, 90, 0.3) !important;
-  clip-path: none !important;
-  border-radius: 4px !important;
-  background: var(--pc) !important;
-  box-shadow:
-    inset 0 0 0 2px var(--pcInk),
-    0 4px 0 rgba(30, 36, 90, 0.3) !important;
-  border: 0 !important;
-  transition:
-    transform var(--t-quick) var(--ease-out),
-    background-color var(--t-quick) var(--ease-std),
-    color var(--t-quick) var(--ease-std),
-    box-shadow var(--t-quick) var(--ease-std),
-    border-color var(--t-quick) var(--ease-std),
-    opacity var(--t-quick) var(--ease-std),
-    filter var(--t-quick) var(--ease-std);
-}
-.wtool .dot {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold, #f2b233);
-}
-@media (max-width: 420px) {
-  /* (on a phone, the label small under the icon rather than hidden: three bare icons left a new player guessing what
-   the flag, the hook and the face were. The owner's design audit, 2026-12-13) */
-  .wtool {
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    height: 50px;
-    padding: 4px 8px 3px;
-  }
-  .wtool span {
-    font-size: 10px !important;
-    letter-spacing: 0.04em !important;
-    line-height: 1 !important;
-    white-space: nowrap;
-  }
-}
-.wpop.tool {
-  max-height: calc(100% - 140px);
-  overflow: auto;
-}
-.wpop .clabel {
-  margin-top: 10px;
-}
-.kitsw.on {
-  border-color: var(--gold, #f2b233);
-}
-.kitsw .px {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  right: -4px;
-  bottom: -4px;
-}
-/* the climber profile */
-.pmaps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin: 4px 0 8px;
-}
-.pmaps span {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 8px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--muted);
-  font: 600 14px/1.2 var(--body);
-}
-.pmaps span.on {
-  color: var(--cream);
-  background: rgba(242, 178, 51, 0.14);
-}
-.pmaps span:not(.on) .px {
-  opacity: 0.35;
-}
-.pmaps .px {
-  width: 16px;
-  height: 16px;
-}
-.wpop,
-.wlplate {
-  background: var(--pc) !important;
-  color: var(--pcInk) !important;
-  border: 0 !important;
-  border-image: none !important;
-  box-shadow:
-    inset 0 0 0 7px var(--pc),
-    inset 0 0 0 9px var(--pcInk),
-    0 6px 0 rgba(30, 36, 90, 0.28),
-    0 14px 28px rgba(30, 36, 90, 0.18) !important;
-  clip-path: none !important;
-  border-radius: 6px !important;
-}
-.wpop .btn {
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.wtool .px {
-  width: 18px;
-  height: 18px;
-  filter: none;
-}
-@media (hover: hover) {
-  .wtool:hover {
-    transform: translateY(-2px);
-  }
-}
-.wtool:active {
-  transform: translateY(var(--pp, 2px)) !important;
-  transition-duration: var(--t-tap);
-}
-.wtools.fresh .wtool {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-.wtools.fresh .wtool:nth-child(2) {
-  animation-delay: 40ms;
-}
-.wtools.fresh .wtool:nth-child(3) {
-  animation-delay: 80ms;
-}
-.wlock:not([hidden]) .wlplate {
-  animation: m-card var(--t-panel) var(--ease-out) both;
-}
 
 /* a stop climbed (dn), or behind the team and never climbed (op): a small flag and, under it, just its stars; its name
    shows when it's hovered, focused or picked */
 .wpin.op .wplate:not(:has(.wtags)) {
   display: none;
-}
-
-/* rounded corners (the owner, 2026-12-13), and after it arrives it floats: a slow bob of a few pixels, as if it hung
-   in the air over the map, a whole pixel at a time (steps), as sprites move, so its pixel art never blurs between two. Its shadow stays put and softens as it rises, so it reads as lifting off the map. */
-.wpop.summit {
-  gap: 0;
-  animation:
-    m-card var(--t-base) var(--ease-out) both,
-    sc-float 3.6s steps(5) var(--t-base) infinite;
 }
 /* (it arrives with a pop the first time it's drawn: once the jeep has stopped, js/ui/map-road.js shows it) */
 @keyframes nx-arrive {
@@ -394,213 +102,6 @@ body.mapfull #main {
   100% {
     transform: translateX(-50%);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wpop.summit {
-    animation: none;
-  }
-}
-.sctag.dn {
-  background: #b5741c;
-}
-.sctag.lk {
-  background: #4b5163;
-}
-.wtools .wtool + .wtool {
-  border-left: 2px solid var(--pcInk) !important;
-}
-.wtools .wtool:first-child {
-  border-radius: 6px 0 0 6px !important;
-}
-.wtools .wtool:last-child {
-  border-radius: 0 6px 6px 0 !important;
-}
-.wlplate {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 14px 20px;
-  background: var(--panel);
-  border: 2px solid var(--cream);
-  box-shadow: var(--frame);
-  text-align: center;
-  color: var(--wk-ink) !important;
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  background: var(--wkb-plaque) !important;
-  border-image: var(--wki-plaque) !important;
-  box-shadow: var(--wks-plaque) !important;
-}
-.wtools .wtool,
-.wtools .wtool + .wtool {
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  color: var(--wk-ink) !important;
-  font: 800 14px/1.1 var(--wk-font) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  background: var(--wkb-plaque) !important;
-  border-image: var(--wki-plaque) !important;
-  box-shadow: var(--wks-plaque) !important;
-}
-.wtools .wtool.on {
-  color: var(--wk-ink) !important;
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
-}
-.wtools .wtool.on .px {
-  filter: none;
-}
-/* (the map card above the map's little buttons) */
-.wpop {
-  position: absolute;
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  background: var(--panel);
-  border: 2px solid var(--gold);
-  box-shadow: var(--frame);
-  animation: coach-in 0.2s steps(3) both;
-  cursor: default;
-  padding: 20px 20px 18px !important;
-  max-width: calc(100vw - 24px);
-  box-sizing: border-box;
-  z-index: 8 !important;
-  color: var(--wk-ink) !important;
-  border: 0 solid transparent !important;
-  border-radius: 18px !important;
-  background: var(--wkb-frame) !important;
-  border-image: var(--wki-frame) !important;
-  box-shadow: var(--wks-frame) !important;
-  padding: 34px 32px 30px !important;
-}
-/* (the main windows wear the decorated frame; the small ones and the climb's card stay plain) */
-.wpop:not(.summit) {
-  background: var(--wkb-frame) !important;
-  box-shadow: var(--wks-frame) !important;
-  border-image: var(--wk-deco) !important;
-}
-
-/* ---------- a window's name on a cream plaque, as on the reference's windows ---------- */
-.wpop .wphead b {
-  display: inline-block;
-  padding: 5px 16px 9px !important;
-  border: 0 solid transparent;
-  border-radius: 10px;
-  font-size: 23px !important;
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
-}
-@media (max-width: 600px) and (orientation: portrait) {
-  /* on a phone held upright the map's top edge is full of peaks and signs: its buttons sit above the name board instead */
-  /* (phones: the tools sit above the name board, clear of its wooden frame) */
-  .wtools {
-    top: auto;
-    left: 12px;
-    bottom: calc(160px + env(safe-area-inset-bottom, 0px));
-  }
-}
-.wpop:not(.summit) .wphead {
-  position: relative;
-  justify-content: center;
-  margin-top: -12px;
-  min-height: 44px;
-  /* (room for the close button on both sides, so the centred name never runs under it: "Günlük tırmanış") */
-  padding: 0 42px;
-}
-.wpop:not(.summit) .wphead b {
-  min-width: 0;
-  white-space: nowrap;
-  font: 900 clamp(16px, 4.6vw, 22px) / 1 var(--wk-font) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  padding: 8px 18px 11px !important;
-  border-radius: 12px;
-}
-
-/* ---------- the mountain's card: its picture framed, the name on a ribbon, the way up in green ---------- */
-
-/* ================= the summit card ================= */
-.wpop.summit {
-  border-radius: 18px !important;
-  padding: 30px 28px 26px !important;
-}
-
-/* ---------- the card, docked or as a sheet ---------- */
-/* (the name's plaque, which rose over the frame's top, sits just inside it, where the scrolling part keeps it whole) */
-.wpop.summit[data-mode] {
-  animation: m-card var(--t-base) var(--ease-out) both;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding-top: 20px !important;
-}
-/* (an upright phone: the sheet across the whole width and a little tighter, its picture a wide strip, so more of the
-   map stays in view above it) */
-.wpop.summit[data-mode="sheet"] {
-  border-radius: 16px 16px 0 0 !important;
-  padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important;
-  animation: sc-sheet var(--t-base) var(--ease-out) both;
-  max-width: none !important;
-  box-sizing: border-box;
-}
-@media (prefers-reduced-motion: reduce) {
-  .wpop.summit[data-mode] {
-    animation: none;
-  }
-}
-/* (with the card docked, the map's name plate and arrows are centred in the part of the map left of it) */
-#world:has(.wpop.summit[data-mode="dock"]:not([hidden])) .wnav {
-  left: calc((100% - var(--dockw, 0px)) / 2);
-}
-
-/* (the links that left the title, at the top of the Settings card: two to a row) */
-.golinks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 4px 0 14px;
-}
-.golinks .btn {
-  width: 100%;
-  margin: 0;
-}
-
-/* ---------- the markers ---------- */
-
-/* ---------- the card ---------- */
-/* (the reference's own materials, css/ref-kit.css: the card a cream panel with a gold rim, its name on a plaque) */
-.wpop.summit[data-mode] {
-  border: 0 solid transparent !important;
-  border-image: var(--wr-panel) !important;
-  background: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 4px 0 rgba(20, 10, 4, 0.4));
-}
-.wpop.summit[data-mode]::before,
-.wpop.summit[data-mode]::after {
-  display: none !important;
-}
-.wpop.summit .screw h4 {
-  margin: 0 0 8px;
-  color: var(--pn-ink);
-  font: 700 clamp(15px, 1.25vw, 19px) / 1 var(--wk-font);
-  text-transform: none;
-  letter-spacing: 0;
-}
-.wpop.summit .screw ul {
-  display: flex;
-  justify-content: space-around;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-}
-.wpop.summit .screw li .px {
-  width: 36px;
-  height: 36px;
-  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.3));
 }
 
 /* ---------- behind the cards ---------- */
@@ -617,10 +118,6 @@ body.mapfull #main {
   background: var(--smbg) center / cover no-repeat;
   filter: blur(7px) brightness(0.5) saturate(1.1);
   z-index: 0;
-}
-/* (what stays on the screen when a short screen scrolls the card: the tools, the summit card, a lock's note) */
-#world:has(.smap) :is(.wtools, .wpop, .wlock) {
-  position: fixed;
 }
 #world:has(.smap)::after {
   content: "";
@@ -639,16 +136,6 @@ body.mapfull #main {
   width: var(--smw);
   height: var(--smh);
 }
-.smcard {
-  position: absolute;
-  inset: 0;
-  border: 12px solid transparent;
-  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
-  background: #1d1410;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 5px 0 rgba(10, 6, 4, 0.45));
-  touch-action: pan-y;
-}
 .smart {
   position: absolute;
   inset: 0;
@@ -659,435 +146,27 @@ body.mapfull #main {
 .smap.locked .smart {
   filter: grayscale(0.55) brightness(0.55);
 }
-.smstops {
-  position: absolute;
-  inset: 0;
-}
-
-/* (the name plaque across the top edge) */
-.smtitle {
-  position: absolute;
-  z-index: 3;
-  top: -34px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 10px 28px 11px;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
-  image-rendering: pixelated;
-  color: #3a2414;
-  text-align: center;
-  white-space: nowrap;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
-  pointer-events: none;
-}
-.smtitle b {
-  display: block;
-  font:
-    800 clamp(20px, 2.2vw, 30px) / 1.05 "Pinnacle Round",
-    var(--wk-font);
-}
-
-/* (the stars won here, top left; the gear, top right; Back, at the foot) */
-.smstar,
-.smgear,
-.smback {
-  position: absolute;
-  z-index: 3;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px 16px round;
-  image-rendering: pixelated;
-  background: none;
-  color: #3a2414;
-  font:
-    800 16px/1 "Pinnacle Round",
-    var(--wk-font);
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
-}
-.smstar {
-  top: 34px;
-  left: 8px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 9px 15px 11px 11px;
-}
-.smstar .smst {
-  width: 26px;
-  height: 26px;
-}
-.smstar small {
-  font-size: 11px;
-  opacity: 0.7;
-}
-.smgear {
-  top: 30px;
-  right: 8px;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  padding: 0 0 3px;
-  cursor: pointer;
-}
-.smgear .px {
-  width: 22px;
-  height: 22px;
-}
-/* (today's daily climb not yet done: a gold dot on the gear, whose menu now holds it) */
-.smgear .dot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #f2b233;
-  box-shadow: 0 0 0 2px #3a2414;
-}
-.smback {
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 28px 11px 20px;
-  font-size: 18px;
-  cursor: pointer;
-  font-family: var(--pn-display) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-.smback .px {
-  width: 20px;
-  height: auto;
-}
-.smgear:active,
-.smback:active {
-  translate: 0 2px;
-  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.35));
-}
-
-/* ---------- the maps either side: plank arrows beside the card (a wide screen) ---------- */
-/* (the menu's plank, css/menu-plank.css, with the map's name and the gold arrow; a map not reached greyed, a padlock in
-   place of the arrow; hidden while the mountain's card is docked beside the map) */
-.smside {
-  --pp: 3px;
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--smtop) + var(--smh) / 2);
-  translate: 0 -50%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: min(290px, calc(var(--smx) - 32px));
-  min-height: 66px;
-  padding: 6px 20px 9px;
-  cursor: pointer;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
-  font-family: "Pinnacle Round", var(--wk-font);
-  text-align: left;
-  transition: left 240ms var(--ease-out, ease-out);
-}
-.smside.l {
-  right: calc(100% - var(--smx) + 16px);
-  text-align: right;
-}
-.smside.r {
-  left: calc(var(--smx) + var(--smw) + 16px);
-}
-.smside span {
-  display: grid;
-  min-width: 0;
-}
-.smside b {
-  font:
-    800 var(--fs-l, 20px) / 1.1 "Pinnacle Round",
-    var(--wk-font);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.smside small {
-  font:
-    700 var(--fs-s, 14px) / 1.2 "Pinnacle Round",
-    var(--wk-font);
-  opacity: 0.7;
-}
-.smside .px {
-  flex: none;
-  width: 36px;
-  height: 33px;
-  image-rendering: pixelated;
-}
-.smside.l .px {
-  scale: -1 1;
-}
-.smside:hover {
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) brightness(1.05);
-}
-.smside:active {
-  translate: 0 calc(-50% + 2px);
-  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.45));
-}
-.smside.lk {
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) grayscale(0.6) brightness(0.8);
-}
-.smlk {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: #2c2f3a;
-  color: #f2f2f2;
-}
-.smlk .px {
-  width: 16px;
-  height: 16px;
-}
-#world.smfull .smside,
-#world.smdock .smside {
-  display: none;
-}
-
-/* (a phone on its side: the planks a size smaller) */
-#world.smshort .smside {
-  --pp: 2px;
-  max-width: min(210px, calc(var(--smx) - 32px - env(safe-area-inset-left, 0px)));
-  min-height: 52px;
-  padding: 4px 14px 6px;
-}
-#world.smshort .smside b {
-  font-size: var(--fs-m, 16px);
-}
-#world.smshort .smside small {
-  font-size: var(--fs-xs, 12px);
-}
-#world.smshort .smside .px {
-  width: 24px;
-  height: 22px;
-}
-
-/* ---------- a phone on its side: the card fills the height, its plates beside it (js/ui/summit-map.js) ---------- */
-/* (the name at its top left, the stars over Back at its foot, the gear at its top right; the plank arrows at the
-   middle) */
-#world.smshort .smtitle {
-  top: 0;
-  left: auto;
-  right: calc(100% + 16px);
-  transform: none;
-  width: max-content;
-  max-width: calc(var(--smx) - 28px - env(safe-area-inset-left, 0px));
-  white-space: normal;
-}
-#world.smshort .smtitle small {
-  white-space: normal;
-}
-#world.smshort .smstar {
-  top: auto;
-  bottom: 52px;
-  left: auto;
-  right: calc(100% + 28px);
-}
-#world.smshort .smback {
-  bottom: -12px;
-  left: auto;
-  right: calc(100% + 28px);
-  transform: none;
-}
-#world.smshort .smgear {
-  top: -12px;
-  right: auto;
-  left: calc(100% + 28px);
-}
 
 /* ---------- a phone held upright: the map fills the screen (js/ui/summit-map.js smapPlace) ---------- */
 /* (no wooden frame and no maps peeking in, the owner, 2026-12-18; the plates sit on the picture) */
 #world.smfull:has(.smap)::after {
   height: var(--smh);
 }
-#world.smfull .smcard {
-  border: 0;
-  filter: none;
-}
-#world.smfull .smtitle {
-  top: calc(12px + env(safe-area-inset-top, 0px));
-}
-#world.smfull :is(.smstar, .smgear) {
-  top: calc(86px + env(safe-area-inset-top, 0px));
-}
-#world.smfull .smback {
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-}
-/* (the next map open: only a gold arrow at the right edge, no plate, nudging, to say there is more that way) */
-.smnext {
-  display: none;
-}
-#world.smfull .smnext {
-  position: absolute;
-  z-index: 3;
-  right: 2px;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 58px;
-  padding: 0;
-  border: 0;
-  background: none;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
-  cursor: pointer;
-  translate: 0 -50%;
-  animation: smnudge 1.2s steps(2) infinite;
-}
-#world.smfull .smnext .px {
-  width: 36px;
-  height: 33px;
-  image-rendering: pixelated;
-}
-#world.smfull .smnext:active {
-  scale: 0.92;
-}
-@media (prefers-reduced-motion: reduce) {
-  #world.smfull .smnext {
-    animation: none;
-  }
-}
 @keyframes smnudge {
   50% {
     transform: translateX(3px);
   }
 }
-
-/* ---------- the stops: a card on the mountain top ---------- */
-.smstop {
-  position: absolute;
-  width: 0;
-  height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.smplate {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  /* (room inside the paper's rough edge for the name and the three stars; the owner, 2026-12-18: the stars sat on the
-     edge) */
-  padding: 6px 12px 9px;
-  color: #24170f;
-  white-space: nowrap;
-  filter: drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
-  z-index: 1;
-  isolation: isolate;
-}
-/* (the paper is a layer of its own, so a locked card can grey it while its padlock stays bright) */
-.smplate::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
-  image-rendering: pixelated;
-}
-.smplate b {
-  font:
-    800 17px/1.05 "Pinnacle Round",
-    var(--wk-font);
-}
-.smplate .srow {
-  display: flex;
-  gap: 3px;
-}
-/* (the reference's stars: fat outlined gold when won, flat taupe in the paper when not; art/tools/paperplaque.py) */
-.smst {
-  display: block;
-  width: 24px;
-  height: 24px;
-  background: url("../assets/ui/ref/star-on.png") center / 100% 100% no-repeat;
-  image-rendering: pixelated;
-}
-.smst.off {
-  background-image: url("../assets/ui/ref/star-off.png");
-}
-/* (the corner badge: a tick on a mountain climbed, a padlock on one not open yet; art/tools/stopbadge.py. It is in
-   the card, pinned to the same spot on its top right corner on every card; js/ui/summit-map.js keeps BADGE_UP and
-   BADGE_OUT, how far it sticks out, in step with top and right here) */
-.smbadge {
-  position: absolute;
-  top: -14px;
-  right: -16px;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-  background: url("../assets/ui/ref/badge-done.png") center / 100% 100% no-repeat;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.45));
-  pointer-events: none;
-}
-.smbadge.lk {
-  background-image: url("../assets/ui/ref/badge-lock.png");
-}
-.smstop.bdg .smplate {
-  padding-left: 14px;
-  padding-right: 20px;
-}
-/* (the next stop: the loudest thing on the card, glowing) */
-.smstop.nx {
-  z-index: 3;
-}
-.smstop.nx .smplate {
-  animation: smglow 1s steps(4) infinite;
-}
-/* (further on, not yet open: the same card, greyed a little) */
-.smstop.lk .smplate::before,
-.smstop.lk .smplate > b,
-.smstop.lk .smplate > .srow {
-  filter: grayscale(0.55) brightness(0.86);
-}
 @keyframes smglow {
   0%,
   100% {
-    filter: drop-shadow(0 0 2px #ffcf33) drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
+    filter: drop-shadow(0 0 2px #ffcf33)
+      drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   }
   50% {
-    filter: drop-shadow(0 0 7px #ffcf33) drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
+    filter: drop-shadow(0 0 7px #ffcf33)
+      drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
   }
-}
-.smstop.lk .smplate b {
-  opacity: 0.8;
-}
-/* (picked: a gold ring round the mark, the plaque in gold) */
-.smstop.sel .smplate {
-  filter: drop-shadow(2px 0 0 #ffcf33) drop-shadow(-2px 0 0 #ffcf33) drop-shadow(0 2px 0 #ffcf33)
-    drop-shadow(0 -2px 0 #ffcf33) drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
-}
-.smstop.nx.sel .smplate {
-  animation: none;
-}
-.smstop:focus-visible .smplate {
-  outline: 3px solid #fff6c8;
-}
-
-/* a tap: the card squashes and springs back; a stop further on shakes */
-.smstop:active .smplate {
-  scale: 0.94;
-}
-.smstop.pop .smplate {
-  animation: smpop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.smstop.no .smplate {
-  animation: smno 0.3s steps(6);
 }
 @keyframes smpop {
   0% {
@@ -1100,15 +179,6 @@ body.mapfull #main {
     scale: 1;
   }
 }
-
-/* ---------- the team's faces where it has got to ---------- */
-.smteam {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  pointer-events: none;
-  animation: smbob 1s steps(2) infinite;
-}
 @keyframes smno {
   20%,
   60% {
@@ -1119,68 +189,10 @@ body.mapfull #main {
     translate: 3px 0;
   }
 }
-.smteam img {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #fff6c8;
-  box-shadow:
-    0 0 0 2px #2a1c14,
-    0 2px 0 2px rgba(20, 10, 4, 0.4);
-  image-rendering: pixelated;
-}
-.smteam img + img {
-  margin-left: -6px;
-}
-.smteam img.me {
-  position: relative;
-  z-index: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .smstop.nx .smplate,
-  .smteam,
-  .smstop.pop .smplate,
-  .smstop.no .smplate {
-    animation: none;
-  }
-}
 @keyframes smbob {
   50% {
     transform: translateY(-2px);
   }
-}
-
-/* (a computer: the map fills the screen's height, its stop cards a size larger to match; js/ui/summit-map.js) */
-#world.smwide .smplate {
-  gap: 4px;
-  padding: 7px 14px 10px;
-}
-#world.smwide .smplate b {
-  font-size: 20px;
-}
-#world.smwide .smplate .smst {
-  width: 28px;
-  height: 28px;
-}
-#world.smwide .smstop.bdg .smplate {
-  padding-left: 16px;
-  padding-right: 22px;
-}
-/* (a phone on its side: the card is small, its stop cards a size smaller so they don't crowd) */
-#world.smshort .smplate {
-  gap: 2px;
-  padding: 5px 10px 8px;
-}
-#world.smshort .smplate b {
-  font-size: 15px;
-}
-#world.smshort .smplate .smst {
-  width: 20px;
-  height: 20px;
-}
-#world.smshort .smstop.bdg .smplate {
-  padding-left: 12px;
-  padding-right: 18px;
 }
 #world .mcm {
   position: fixed;
@@ -1189,7 +201,8 @@ body.mapfull #main {
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: max(16px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) 0
+    max(14px, env(safe-area-inset-bottom));
   background: rgba(20, 14, 30, 0.34);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
@@ -1201,11 +214,6 @@ body.mapfull #main {
   --ink: #3a2414;
   font-family: "Pinnacle Round", var(--wk-font);
   color: var(--ink);
-}
-@media (prefers-reduced-motion: reduce) {
-  #world .mcm {
-    animation: none !important;
-  }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
   /* ---------- a phone on its side: two columns, the picture and facts beside the rest; no ledge ---------- */
@@ -1229,29 +237,6 @@ body.mapfull #main {
   backdrop-filter: none;
   pointer-events: none;
 }
-
-/* ---- the map and the mountain card: words in Barlow, names and numbers stay Fredoka ---- */
-.smtitle small {
-  display: block;
-  margin-top: 2px;
-  font:
-    700 11px/1.1 "Pinnacle Round",
-    var(--wk-font);
-  opacity: 0.75;
-  font-family: var(--pn-display) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.035em;
-}
-
-/* the map's windows: the tool windows (.wpop) and the mountain card (.mcm) (popAway in js/ui/map-panel.js) */
-.wpop:not([hidden]) {
-  transform-origin: 50% 0;
-  animation: m-card var(--t-base) var(--ease-out) both;
-}
-.wpop.out {
-  pointer-events: none;
-  animation: m-leave var(--t-close) var(--ease-in) both !important;
-}
 #world .mcm.in {
   animation: m-fade var(--t-tap) var(--ease-out);
 }
@@ -1259,8 +244,8 @@ body.mapfull #main {
   animation: m-veil-out var(--t-close) var(--ease-in) forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .wpop,
   #world .mcm {
+    animation: none !important;
     animation: none !important;
   }
 }

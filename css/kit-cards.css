@@ -1,0 +1,359 @@
+/* The kit's cards and their labels: .card, .tcard, captions, eyebrows, small headings.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.bar .team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px 6px 12px;
+}
+.stat .k {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- windows: a carved wooden frame, parchment inside ---------- */
+
+/* ---------- windows: room inside the beams (the frame is 28 px deep) ---------- */
+.card {
+  padding: 18px;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+  padding: 20px 20px 18px !important;
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  padding: 34px 32px 30px !important;
+}
+.eyebrow {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* roles never rely on colour alone: they carry a word and a mark */
+.role {
+  display: inline-block;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 6px;
+}
+.teams {
+  display: grid;
+  gap: 6px;
+}
+/* (title cards sit in the top of the open scene, clear of the climbers) */
+.tcard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5%;
+  gap: 14px;
+  animation: tc-out 0.3s var(--ease-in, ease-in) 2.2s forwards;
+}
+.tcard b {
+  font: 400 min(6cqw, 40px)/1 var(--head);
+  color: var(--gold);
+  text-shadow:
+    0 4px 0 var(--goldD),
+    4px 8px 0 var(--navy);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.tcard.bad b {
+  color: #ff8a6a;
+  text-shadow:
+    0 4px 0 var(--redD),
+    4px 8px 0 var(--navy);
+}
+.tcard.good b {
+  color: #9be36d;
+  text-shadow:
+    0 4px 0 #2f6a2a,
+    4px 8px 0 var(--navy);
+}
+.tcard b span {
+  display: inline-block;
+  animation: tc-letter 0.42s var(--ease-pop, ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.tcard small {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  animation: tc-sub 0.32s 0.3s var(--ease-out, ease-out) both;
+}
+.cap {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  padding: 10px 14px;
+  box-shadow: var(--frame);
+  /* (wraps on a narrow screen: one line ran off both edges of a phone, the rope jerk's reason with it) */
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  text-wrap: balance;
+  animation: cap 2.8s linear forwards;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard b span,
+  .tcard small,
+  .cap {
+    animation: none;
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .bar .team {
+    display: none;
+  }
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.lbl {
+  list-style: none;
+  margin: 6px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+/* (the flag's red, deepened on the cream stock so its small labels read: the bright red is 3.1:1 there, this 5.2:1;
+   on the dark question panel the bright red stays) */
+.panel {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.wpop,
+.wlplate {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+
+/* first-climb tips: a small card with an arrow pointing at the thing it's about */
+.coach {
+  position: fixed;
+  z-index: 9;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: var(--frame);
+  padding: 12px 14px 10px;
+  font: 500 15px/1.4 var(--body);
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 14px;
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 20;
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.tvqr {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.msheet {
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+}
+.clabel,
+.k {
+  color: var(--pcRed) !important;
+  font-family: var(--head) !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+.wphead b {
+  color: var(--pcInk) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+.note {
+  color: #5d649c !important;
+}
+.qrules {
+  color: #5d649c !important;
+}
+/* (a gleam sweeping over the card now and then) */
+.rc-box::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  transform: rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  animation: rc-gleam 3.2s 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.mg-fine,
+.mg-hint {
+  margin: 0;
+  font: 500 12px/1.35 var(--body);
+  color: var(--muted);
+}
+.card.invite h3 {
+  font-size: clamp(22px, 5vw, 30px) !important;
+  line-height: 1.1;
+}
+/* (inside: the pixel face throughout) */
+:is(
+  .card,
+  .wpop,
+  .msheet,
+  .coach,
+  .toast,
+  .wlplate,
+  .wnplate,
+  .wtools,
+  .cb-board,
+  .cb-card,
+  .acct,
+  .tvqr,
+  .lobby
+) {
+  --head: var(--wk-font);
+  --body: var(--wk-font);
+  --cu-serif: var(--wk-font);
+  --gold: var(--pcRed);
+  font-family: var(--wk-font);
+}
+/* section labels: dark ink with a carved line and a diamond each side ("Rewards", "Route info") */
+:where(.card, .wpop, .msheet, .acct, .lobby)
+  :is(h3, .clabel, .k, .gs-eyebrow, .gs-label, .lbl-h) {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  color: var(--wk-ink) !important;
+  font: 800 18px/1.2 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+:where(.card, .wpop, .msheet, .acct, .coach, .lobby)
+  :is(.note, .qsub, .pf-meta, .qrules, .fact, p) {
+  color: var(--wk-muted) !important;
+  font-family: var(--wk-font) !important;
+}
+:where(.card, .wpop, .msheet, .acct, .coach) :is(.qtitle, .pf-name, .wphead b) {
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- type: a serif for what you read first, a clean sans for the rest ---------- */
+:where(.card, .wpop, .msheet, .acct, .coach) :is(.qtitle, .pf-name, .wphead b),
+:where(.card, .wpop, .msheet, .acct, .lobby)
+  :is(h3, .clabel, .k, .gs-eyebrow, .gs-label, .lbl-h) {
+  font-family: var(--wk-display) !important;
+}
+:where(.card, .wpop, .msheet, .acct, .lobby)
+  :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after {
+  transform: scaleX(-1) !important;
+}
+
+/* ---------- section headings: a carved rule each side, a wooden diamond at its outer end ---------- */
+:where(.card, .wpop, .msheet, .acct, .lobby)
+  :is(h3, .clabel, .gs-eyebrow, .lbl-h)::before,
+:where(.card, .wpop, .msheet, .acct, .lobby)
+  :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  background:
+    linear-gradient(
+        45deg,
+        transparent 2.5px,
+        #a07a4e 2.5px 5px,
+        transparent 5px
+      )
+      left center / 8px 8px no-repeat,
+    linear-gradient(
+        45deg,
+        transparent 2.5px,
+        #a07a4e 2.5px 5px,
+        transparent 5px
+      )
+      right center / 8px 8px no-repeat,
+    linear-gradient(#a07a4e, #a07a4e) center / calc(100% - 16px) 2px no-repeat;
+  height: 14px !important;
+  image-rendering: pixelated;
+  background:
+    url("../assets/ui/kit4/diamond.png") left center / 14px 14px no-repeat,
+    linear-gradient(#8a6440, #8a6440) 12px calc(50% - 1px) / calc(100% - 12px)
+      2px no-repeat,
+    linear-gradient(#e6cfa8, #e6cfa8) 12px calc(50% + 1px) / calc(100% - 12px)
+      2px no-repeat !important;
+}

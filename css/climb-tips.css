@@ -1,0 +1,65 @@
+/* The first-climb tips (js/ui/tips.js): the coach bubble, Skip, get ready.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.coach p {
+  margin: 0 0 8px;
+}
+.coach .cskip {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.coach.inline {
+  position: static;
+  width: auto;
+  margin: 0 0 10px;
+  animation: none;
+}
+.coach.inline .carrow {
+  left: 24px;
+}
+/* (a tip never blocks what's under it: only its own two buttons take a tap) */
+.coach:not(.inline) {
+  pointer-events: none;
+}
+.coach .cact button {
+  pointer-events: auto;
+}
+body.mapfull .coach.inline {
+  display: none;
+}
+/* (the count before a question, in the climb's own style: white over the view, the number landing each second) */
+body.ph-answer #main .getready {
+  background: none !important;
+  border: 0 !important;
+  padding: 4px 0 !important;
+}
+body.ph-answer #main .count {
+  color: #fff !important;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5) !important;
+  font-size: 40px !important;
+  display: inline-block;
+}
+/* (tips and notes: a cream plaque, not a window) */
+.coach {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+  animation: m-rise-s var(--t-base) var(--ease-out) both;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+body.ph-answer #main .getready .count {
+  color: var(--cu-red) !important;
+}

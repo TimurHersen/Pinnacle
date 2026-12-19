@@ -78,7 +78,7 @@ const TIPS = [
 ];
 S.tipsSeen = new Set(LS.get("tips", []));
 S.tipsOff = LS.get("tipsOff", false);
-// the thing a tip points at is marked while the tip is up, so it can light up (.coached in css/climb-card.css): a tip that
+// the thing a tip points at is marked while the tip is up, so it can light up (.coached in css/climb-gear.css): a tip that
 // has to sit away from its target still draws the eye there
 function unmark(keep) {
   document.querySelectorAll(".coached").forEach(x => x !== keep && x.classList.remove("coached"));

@@ -1,0 +1,287 @@
+/* The design tokens on :root: colours, type, spacing, borders, motion durations, and the kit's materials as
+   --wki-* nine-slices from assets/ui/ref (art/tools/refkit.py, art/tools/qpaper.py).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* Pinnacle UI kit: 16-bit mountain adventure, after the concept sheet.
+   Near-black navy panels with a cream pixel line and a hard drop shadow; one bitmap face (Press Start 2P, used at
+   multiples of 8px so it stays on its grid) for labels and headings, one readable pixel face (Pixelify Sans) for
+   questions and explanations; gold for the main action, red for the leader. Square corners everywhere.
+   Layout: the climb fills the window; the play column sits on the left over the valley, the HUD floats over the
+   open part of the scene, the cliff stays clear on the right. On phones the column becomes a bottom sheet. */
+:root {
+  /* colour: parchment and ink */
+  --pn-parch: #f7d49c;
+  --pn-parch-light: #fbe0b0;
+  --pn-parch-dark: #e8b97c;
+  --pn-ink: #2a1610;
+  --pn-ink-soft: #5a3420;
+  --pn-line: #5a2e14;
+  /* colour: the gold rim and studs */
+  --pn-gold-dark: #8a4a1c;
+  --pn-gold: #c47c30;
+  --pn-gold-light: #eab25a;
+  --pn-gold-glint: #ffd98c;
+  /* colour: actions and states */
+  --pn-red: #c8282a;
+  --pn-red-dark: #8e1a18;
+  --pn-select: #f6b236;
+  --pn-ok: #5e9a34;
+  --pn-bad: #c8282a;
+  --pn-locked: #a89c94;
+  --pn-on-dark: #fff4dc;
+  /* type: a condensed face for titles and buttons (capitals, as the reference letters them), a semi-condensed one
+     for reading, the game's pixel face for small tags */
+  --pn-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --pn-body: "Barlow Semi Condensed", "Trebuchet MS", sans-serif;
+  --pn-pixel: "Pinnacle Head", monospace;
+  --pn-size-xs: 12px;
+  --pn-size-s: 14px;
+  --pn-size-m: 16px;
+  --pn-size-l: 20px;
+  --pn-size-xl: 26px;
+  --pn-track-display: 0.02em;
+  /* spacing: multiples of 4, the kit's art pixel being 2 screen pixels */
+  --pn-space-1: 4px;
+  --pn-space-2: 8px;
+  --pn-space-3: 12px;
+  --pn-space-4: 16px;
+  --pn-space-5: 24px;
+  --pn-space-6: 32px;
+  /* borders: the depth each piece's rim takes (nine-slice widths, in screen pixels) */
+  --pn-rim-window: 28px;
+  --pn-rim-button: 10px 12px 14px 12px;
+  --pn-rim-slot: 10px;
+  --pn-rim-card: 8px;
+  /* shadows: one under a window, one under a button, nothing else */
+  --pn-shadow-window: 0 10px 22px rgba(16, 8, 4, 0.4);
+  --pn-shadow-lift: 0 3px 0 rgba(16, 8, 4, 0.35);
+  /* states */
+  --pn-hover-bright: brightness(1.07);
+  --pn-press-shift: 2px;
+  --pn-disabled-opacity: 0.55;
+  --pn-focus: 0 0 0 3px rgba(255, 217, 140, 0.9);
+  /* motion: durations and the easing every UI transition uses */
+  --pn-fast: 120ms;
+  --pn-mid: 220ms;
+  --pn-slow: 360ms;
+  --pn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pn-ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  /* near-black teal panels, a pale frame line and warm gold labels, picked from the concept sheet */
+  /* (the title painting's colours: dusk indigo for panels, periwinkle lines, cream lettering, the flag's gold and red) */
+  /* (the summit postcard: cream card stock, navy ink, the flag's red for labels, a sky blue for highlights) */
+  --navy: #ece2c6;
+  --panel: #f7efdc;
+  --panel2: #f1e7cf;
+  --panel3: #e6d9b8;
+  --line: #2b3474;
+  --cream: #2b3474;
+  --ink: #2b3474;
+  --muted: #5d649c;
+  --dim: #8f93b8;
+  --gold: #e8584a;
+  --goldD: #b03a30;
+  --goldL: #fff3df;
+  --orange: #e8792b;
+  --red: #e8584a;
+  --redD: #9a2e2a;
+  --good: #3f8a5a;
+  --goodD: #2a6040;
+  --warn: #c88a20;
+  --bad: #d64535;
+  --ice: #3c78d8;
+  --head: "Pinnacle Head", "Trebuchet MS", sans-serif;
+  --body: "Pinnacle Body", "Trebuchet MS", system-ui, sans-serif;
+  --edge: max(12px, env(safe-area-inset-left, 0px));
+  --edgeR: max(12px, env(safe-area-inset-right, 0px));
+  --colW: min(440px, 38vw);
+  /* the frame: a black keyline outside the pale line, a dark gap and a dim teal line inside it, and a hard shadow */
+  --frame: 0 5px 0 rgba(30, 36, 90, 0.28);
+  color-scheme: light;
+  --t-tap: 90ms;
+  --t-quick: 140ms;
+  --t-base: 240ms;
+  --t-panel: 320ms;
+  --t-screen: 420ms;
+  --t-close: 180ms;
+  --stagger: 40ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.85, 0.35);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.45, 0.6, 1);
+  --wk-line: #cfb187;
+  --wk-gold: #e9b949;
+  --wk-red: #b9473a;
+  --wk-green: #6f9d48;
+  --wk-wood: url("../assets/ui/kit/wood.png") 10 / 20px round;
+  /* (the main windows: the same wood with ivy over the top left corner and meadow flowers at the bottom right) */
+  --wk-wood-deco: url("../assets/ui/kit/wood-deco.png") 36 44 24 36 / 72px 88px
+    48px 72px round;
+  --wk-plaque: url("../assets/ui/kit/plaque.png") 6 fill / 12px stretch;
+  --wk-plaque-down: url("../assets/ui/kit/plaque-down.png") 6 fill / 12px
+    stretch;
+  --wk-red-b: url("../assets/ui/kit/red.png") 6 fill / 12px stretch;
+  --wk-red-down: url("../assets/ui/kit/red-down.png") 6 fill / 12px stretch;
+  --wk-green-b: url("../assets/ui/kit/green.png") 6 fill / 12px stretch;
+  --wk-green-down: url("../assets/ui/kit/green-down.png") 6 fill / 12px stretch;
+  --wk-slot: url("../assets/ui/kit/slot.png") 6 fill / 12px stretch;
+  --wk-slot-on: url("../assets/ui/kit/slot-on.png") 6 fill / 12px stretch;
+  --wk-cardb: url("../assets/ui/kit/card.png") 6 fill / 12px stretch;
+  --wk-track: url("../assets/ui/kit/track.png") 5 fill / 10px stretch;
+  /* the materials (smooth, after the owner's reference pictures): a background and a box-shadow each */
+  /* (the vines and flowers alone, over a main window's frame: art/tools/uikit.py) */
+  /* (the old postcard tokens, which many screens still read, moved to the kit's parchment and brown ink) */
+  --pc: #f4e4c2;
+  --pcInk: #33200f;
+  --pcRed: #a8321f;
+  --k3: "../assets/ui/kit3/";
+  /* the pictures: slices in art pixels, widths in screen pixels (twice) */
+  /* (the smooth materials, now only see-through: the pictures above draw everything) */
+  --wkb-frame: transparent;
+  --wkb-plaque: transparent;
+  --wkb-plaque-down: transparent;
+  --wkb-red: transparent;
+  --wkb-red-down: transparent;
+  --wkb-green: transparent;
+  --wkb-green-down: transparent;
+  --wkb-slot: transparent;
+  --wkb-slot-on: transparent;
+  --wkb-cardb: transparent;
+  --wkb-track: transparent;
+  --wks-plaque: none;
+  --wks-plaque-down: none;
+  --wks-red: none;
+  --wks-red-down: none;
+  --wks-green: none;
+  --wks-green-down: none;
+  --wks-slot: none;
+  --wks-slot-on: none;
+  --wks-cardb: none;
+  --wks-track: none;
+  --cu-navy: rgba(22, 26, 60, 0.9);
+  --cu-navyS: #0d1030;
+  --cu-parch: #f4e6c6;
+  --cu-parchD: #e3cf9f;
+  --cu-ink: #2b3474;
+  --cu-gold: #f2b233;
+  --cu-goldD: #b5741c;
+  --cu-red: #d9463b;
+  --cu-green: #3f9e5a;
+  --cu-cream: #fff3dc;
+  --cu-serif: "Alegreya", Georgia, "Times New Roman", serif;
+  /* (the peak: rock with a snow cap, outlined dark, drawn in pixels) */
+  /* (fine grain and slow mottling, as SVG noise) */
+  --pp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.1 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pp-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.36 0 0 0 0 0.14 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --pp-paper: #ecd6a6;
+  --pp-plaque: #f3e3bf;
+  --pp-ink: #3a2414;
+  /* (the peak: charcoal rock, a big snow cap, a dark outline) */
+  --cu-peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M1 29.5 24 1.5 47 29.5Z' fill='%231c1410'/%3E%3Cpath d='M4.6 27.8 24 4.8 43.4 27.8Z' fill='%234a4652'/%3E%3Cpath d='M24 4.8 43.4 27.8H24Z' fill='%2333303b'/%3E%3Cpath d='M12 23 16.5 18 15.5 23Z M33 21 36 24 31.5 24.5Z' fill='%23686472'/%3E%3Cpath d='M24 4.8 16.6 13.6 19.6 12.6 21.8 15.4 24.3 12.2 26.9 14.9 29.4 12.7 31.4 13.6Z' fill='%23f8f5ee'/%3E%3Cpath d='M24 4.8 31.4 13.6 29.4 12.7 26.9 14.9 24.3 12.2Z' fill='%23c9cede'/%3E%3C/svg%3E");
+  /* (the same peak standing on a tab of paper, for the top of a card) */
+  --pp-peak-tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M0 40 36 2 72 40Z' fill='%23ecd6a6'/%3E%3Cpath d='M1.5 40 36 3.5 70.5 40' fill='none' stroke='%233a2414' stroke-width='2.2'/%3E%3Cg transform='translate(14 11) scale(0.92)'%3E%3Cpath d='M1 29.5 24 1.5 47 29.5Z' fill='%231c1410'/%3E%3Cpath d='M4.6 27.8 24 4.8 43.4 27.8Z' fill='%234a4652'/%3E%3Cpath d='M24 4.8 43.4 27.8H24Z' fill='%2333303b'/%3E%3Cpath d='M12 23 16.5 18 15.5 23Z M33 21 36 24 31.5 24.5Z' fill='%23686472'/%3E%3Cpath d='M24 4.8 16.6 13.6 19.6 12.6 21.8 15.4 24.3 12.2 26.9 14.9 29.4 12.7 31.4 13.6Z' fill='%23f8f5ee'/%3E%3Cpath d='M24 4.8 31.4 13.6 29.4 12.7 26.9 14.9 24.3 12.2Z' fill='%23c9cede'/%3E%3C/g%3E%3C/svg%3E");
+  --wk-font: var(--pn-body);
+  --wk-display: var(--pn-display);
+  --wk-pixel: var(--pn-pixel);
+  --wk-ink: var(--pn-ink);
+  --wk-muted: var(--pn-ink-soft);
+  --wk-paper: var(--pn-parch);
+  --wk-card: var(--pn-parch-light);
+  /* (every window, the torn paper of the question card: art/tools/qpaper.py; owner, 2026-12-18) */
+  --wki-frame: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px
+    32px round;
+  /* (no leaves or flowers on the slim kit: the decorated windows use the plain frame) */
+  --wk-deco: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px
+    32px round;
+  --wki-flowers: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px
+    32px round;
+  --wki-plaque: url("../assets/ui/ref/btn-cream.png") 6 6 8 fill / 12px 12px
+    16px stretch;
+  --wki-plaque-down: url("../assets/ui/ref/btn-cream-down.png") 8 6 6 fill /
+    16px 12px 12px stretch;
+  --wki-red: url("../assets/ui/ref/btn-red.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wki-red-down: url("../assets/ui/ref/btn-red-down.png") 8 6 6 fill / 16px
+    12px 12px stretch;
+  --wki-green: url("../assets/ui/ref/btn-green.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wki-green-down: url("../assets/ui/ref/btn-green-down.png") 8 6 6 fill / 16px
+    12px 12px stretch;
+  --wki-wood: url("../assets/ui/ref/btn-wood.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wki-wood-down: url("../assets/ui/ref/btn-wood-down.png") 8 6 6 fill / 16px
+    12px 12px stretch;
+  --wki-gold: url("../assets/ui/ref/btn-gold.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wki-gold-down: url("../assets/ui/ref/btn-gold-down.png") 8 6 6 fill / 16px
+    12px 12px stretch;
+  --wki-grey: url("../assets/ui/ref/btn-grey.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wki-slot: url("../assets/ui/ref/tile.png") 5 5 6 fill / 10px 10px 12px
+    stretch;
+  --wki-slot-on: url("../assets/ui/ref/tile-gold.png") 5 5 6 fill / 10px 10px
+    12px stretch;
+  --wki-slot-worn: url("../assets/ui/kit4/slot-on.png") 5 fill / 10px round;
+  --wki-slot-gold: url("../assets/ui/kit4/slot-gold.png") 5 fill / 10px round;
+  --wki-cardb: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px
+    16px round;
+  --wki-card-dark: url("../assets/ui/kit4/card-dark.png") 4 fill / 8px round;
+  --wki-track: url("../assets/ui/kit4/bar-track.png") 3 fill / 6px round;
+  --wki-fill: url("../assets/ui/kit4/bar-fill.png") 3 fill / 6px round;
+  --wki-tab: url("../assets/ui/ref/tab.png") 5 5 7 fill / 10px 10px 14px stretch;
+  --wki-tab-on: url("../assets/ui/ref/tab-gold.png") 5 5 7 fill / 10px 10px 14px
+    stretch;
+  --wki-plank: url("../assets/ui/kit4/plank.png") 6 7 6 7 fill / 12px 14px 12px
+    14px round;
+  --wki-ribbon: url("../assets/ui/kit4/ribbon.png") 4 9 4 9 fill / 8px 18px 8px
+    18px round;
+  --wk-ribbon: var(--wki-ribbon);
+  --wks-frame: var(--pn-shadow-window);
+  /* (the panel and the plaques in the torn paper of the question card, as every paper in the game: owner, 2026-12-18) */
+  --wr-plaque: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px
+    16px round;
+  --wr-panel: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px
+    32px round;
+  --wr-red: url("../assets/ui/ref/red.png") 6 6 8 fill / 12px 12px 16px stretch;
+  --wr-cream: url("../assets/ui/ref/cream.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wr-ans: url("../assets/ui/ref/ans.png") 4 4 5 fill / 8px 8px 10px stretch;
+  --wr-ans-gold: url("../assets/ui/ref/ans-gold.png") 4 4 5 fill / 8px 8px 10px
+    stretch;
+  /* (the question card's own torn paper, from the owner's picture of it: art/tools/qpaper.py. The card's torn edges
+     repeat along its sides, so they go round; the answers' plaques stretch) */
+  --wr-qcard: url("../assets/ui/ref/qcard.png") 14 14 16 fill / 28px 28px 32px
+    round;
+  --wr-qans: url("../assets/ui/ref/qans.png") 6 6 8 fill / 12px 12px 16px
+    stretch;
+  --wr-qans-gold: url("../assets/ui/ref/qans-gold.png") 6 6 8 fill / 12px 12px
+    16px stretch;
+  --wr-qans-green: url("../assets/ui/ref/qans-green.png") 6 6 8 fill / 12px 12px
+    16px stretch;
+  --wr-qans-red: url("../assets/ui/ref/qans-red.png") 6 6 8 fill / 12px 12px
+    16px stretch;
+  --cf: min(calc(100vw / 725), calc(100vh / 375));
+  --fs-xs: 12px;
+  --fs-s: 14px;
+  --fs-m: 16px;
+  --fs-l: 20px;
+  --fs-xl: 26px;
+  --pn-name: "Pinnacle Round", var(--pn-body);
+}
+@media (max-width: 899px), (max-height: 520px) {
+  :root {
+    --colW: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  /* ---------- a phone on its side: the window is too short for a bottom sheet, so the sheet becomes a column down
+   the left edge, and the climb, the bar and the HUD share the rest (js/scene/camera.js frames the climb beside it) ---------- */
+  :root {
+    --side: calc(min(52vw, 480px) + env(safe-area-inset-left, 0px));
+  }
+}
+@media (orientation: portrait) and (max-width: 899px) {
+  /* (an upright phone: the reference's pieces a little smaller against the narrow screen) */
+  :root {
+    --cf: calc(100vw / 520);
+  }
+}

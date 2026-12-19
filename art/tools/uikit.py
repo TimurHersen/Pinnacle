@@ -1,5 +1,5 @@
 # uikit.py : draws the pixel-art pieces of the game's UI kit (the owner's cozy wooden reference, 2026-12-14), as
-# nine-slice images the css stretches round any box with border-image (css/kit.css): the carved wooden frame
+# nine-slice images the css stretches round any box with border-image (css/kit-tokens.css): the carved wooden frame
 # round a window, the cream plaque of a title or a button, the red and green buttons, an inventory slot and its
 # chosen state, the ribbon a name sits on, a progress bar's track. Each is drawn from its depth into the shape
 # (0 = the outline), so the corners round off and every bevel keeps one pixel width.
@@ -192,7 +192,7 @@ print("kit:", ", ".join(n for n, *_ in pieces), "ribbon")
 # the decorated frame for the main windows: the same carved wood with an ivy sprig grown over its top left corner
 # and a tuft of meadow flowers at its bottom right (both drawn by PixelLab after the owner's reference, 2026-12-14,
 # kept in art/ui/vine.png and art/ui/flowers.png). Its slices are large so the decorations sit in the corners:
-# top 40, right 42, bottom 26, left 36 (css/kit.css --wk-wood-deco).
+# top 40, right 42, bottom 26, left 36 (css/kit-tokens.css --wk-wood-deco).
 def deco():
     W = H = 104
     d = shape(W, H, 4)
@@ -209,7 +209,7 @@ def deco():
     im.alpha_composite(vine, (1, 1))
     im.alpha_composite(flow, (W - flow.width - 3, H - flow.height - 2))
     im.save(os.path.join(OUT, "wood-deco.png"))
-    # (the decorations alone, for the smooth frames of css/kit.css: drawn over the frame as a border image)
+    # (the decorations alone, for the smooth frames of css/kit-tokens.css: drawn over the frame as a border image)
     only = Image.new("RGBA", (W, H))
     only.alpha_composite(vine, (1, 1))
     only.alpha_composite(flow, (W - flow.width - 3, H - flow.height - 2))

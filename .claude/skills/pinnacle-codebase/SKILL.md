@@ -41,9 +41,7 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
 - The climb's UI (owner's reference pictures, 2026-12-14): `climb-hud.js` (`renderHud`: the team's cards with hearts =
   hooks left, the gold route, the level tag; `answerState`, `teamStatusHtml` the cards under the question),
   `climb-feedback.js` (`showFeedback`: the "Correct!"/"Missed!" ribbon once per round), `climb-keys.js` (`renderKeys`:
-  1-4/A-D, Enter, H/C/T, and the desktop keys bar). css: `climb-hud`, `climb-panel` (parchment base, banners),
-  `climb-card` (peak, serif question, plaques, clock bar, status cards, keys bar), `climb-feedback`, `climb-camp`,
-  `climb-summit` (the gift, prize and summit cards), `climb-prize` (the prize card over the scene), `climb-paper` + `climb-paper-text` (the old-paper look over all of them: sheet, torn edge via #paperEdge in index.html, ink plaques).
+  1-4/A-D, Enter, H/C/T, and the desktop keys bar). css: the `climb-*` sheets (listed under **css/** below).
 - Map: `map-panel.js` (`renderWorld`, `renderPop`, `lookMap`), the level map as a card after the owner's "Summit Map"
   reference: `summit-map.js` (`SMAP`, the card, stops, plaques placed clear of each other, the maps either side, swipe),
   `summit-map-draw.js` (`SMD`, `framing`: the close-up of the painting in whole pixels, the pebble trail, clouds,
@@ -81,7 +79,7 @@ id, tier 1–4, cat, q, o[0] right, hint, x). **js/lang/**: `tr.js` (interface),
   per frame), `delivery-flight.js` (the flight as functions of time: `talons`, `boxPose`, `wingFrame`, arrival /
   hover / lower / touch / let go; landing sparkles, speed lines), `delivery.js` (`drawDelivery`, the gift box, its lid
   opening, the cues), `prize-reveal.js` (the prizes out of the box); `banner.js` (`banner`: the summit's golden
-  "Level complete!" ribbon near the top, css/summit.css).
+  "Level complete!" ribbon near the top, css/summit-banner.css).
 
 **js/audio/**: effects: `sfx.js` (the audio context, the mix layers music/ambience/effects/ui, `sfx(kind, opts)`,
 `buzz`, `SND`), `sfx-bank.js` (`BANK`: each sound's level, variation, cooldown, priority), `sfx-sprites.js` (made by
@@ -92,19 +90,22 @@ and the notation explained at its top), `synth.js` (song chain, voices, notes, d
 `BASS`, `DR`, `MOTIF`), `songs.js` (`SONGS`: title, climb), `songs-maps.js`, `songs-summit-camp.js` (`MAPSONG`). **js/main.js**: boot.
 **js/test/testdb.js**: the in-memory database for `?test`.
 
-**css/**: one sheet per screen since redesign T22 (2026-12-19; before, 98 layers overrode each other). In load order
-(`index.html`'s list): `kit` (design tokens, the motion durations, the self-hosted fonts, the page's base, the kit's
-materials as `--wki-*` nine-slices from assets/ui/ref by art/tools/refkit.py and qpaper.py, windows, plaques, slots,
-the type scale), `controls` (the three buttons, the close button, tabs, `.mplank`, touch sizes), `title`,
-`title-sheets` (every window the title opens: menu sheet, profile head, invite sheet, leaderboard rows), `select`
-(climber select), `profile`, `map` (the level map card, its stops, tools, the arrow), `map-windows` (daily climb, kit),
-`mountain-card` (the mountain card and its foot, the summit card), `menu` (team menu and its tabs), `wardrobe`,
-`wardrobe-merge`, `climb` (the climb's frame and the card's rules shared by several phases, phone and sideways
-layouts), `climb-hud`, `climb-card` (question, answers, gear chips, rope radio), `climb-result`, `camp`, `summit`
-(gift, prize card, grade, banner), `tv` (the big screen and the phone as its controller), `motion` (keyframes, reduced
-motion). A rule goes in the file of its screen; each file keeps its media queries next to its rules. The merge kept
-every cascade outcome, so a few rules sit in a neighbouring climb file because they must come after another there.
-Check a css change with `tools/qa/stylediff.js` (skill pinnacle-qa).
+**css/**: one sheet per part of a screen since redesign T22 (2026-12-19; before, 98 layers overrode each other), each
+under ~450 lines and opening with a comment saying what it styles. In load order (`index.html`'s list):
+the kit (`kit-tokens`: design tokens, motion durations, the `--wki-*` nine-slices from assets/ui/ref by
+art/tools/refkit.py and qpaper.py; `kit`: fonts and the page's base; `kit-cards`, `kit-pieces`, `kit-team`),
+`controls`, `buttons`, `buttons-small` (gear buttons, close, `.mplank`); the title (`title`, `title-corners`,
+`title-menu`, `title-sheets`, `settings`, `title-profile`, `leaderboards`, `invite`); `gscreen`, `select`,
+`select-roster`, `account`, `profile`, `profile-journey`; the map (`map`, `map-side`, `map-popup`, `map-tools`,
+`map-stops`, `map-windows`); `mountain-card`, `mountain-card-foot`, `summit-card`; `menu`, `menu-panes`; the wardrobe
+(`wardrobe`, `wardrobe-sign`, `wardrobe-items`, `wardrobe-board`, `wardrobe-card`, `wardrobe-merge`); the climb
+(`climb` the frame, `climb-desktop`, `climb-phone`, `climb-notes`, `climb-tips`, `climb-bar`, `climb-scene`,
+`climb-hud`, `climb-hearts`, `climb-tags`, `climb-route`, `climb-timer`, `climb-keys`, `climb-question-head`,
+`climb-question-team`, `climb-question`, `climb-question-foot`, `climb-answers`, `climb-gear`, `climb-chips`,
+`climb-radio`, `climb-result`, `climb-ribbon`); `camp`; the summit (`summit`, `summit-prize`, `summit-banner`); `tv`;
+`motion` (keyframes, reduced motion). A rule goes in the file of what it styles; each file keeps its media queries
+next to its rules. The merge kept every cascade outcome, so a few rules sit in a later neighbour because they must
+come after another rule there. Check a css change with `tools/qa/stylediff.js` (skill pinnacle-qa).
 
 **Languages**: shared data stays English and is translated when shown (the log: `logLine`/`logText`; radio calls:
 `CALLS`/`talkText`; camp names in results). Names (maps, mountains, climbers) stay English with `lang="en"`.

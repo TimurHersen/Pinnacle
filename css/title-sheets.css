@@ -1,8 +1,6 @@
-/* The windows the title opens (js/ui/lobby.js): one paper sheet for every panel (new expedition, join, account,
-   leaderboards, settings), the profile head (js/ui/profile-card.js), the invite sheet (js/ui/invite-sheet.js),
-   leaderboard rows (js/net/leaderboards.js).
-   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
-   changed on screen; checked with tools/qa/stylediff.js.)  */
+/* The windows the title opens (js/ui/lobby.js): one paper sheet for every panel, its title and Back.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
 /* the title screen already carries the logo, so the bar's badge only shows once a climb is open */
 body:has(#main.lobby) .brand {
   display: none;
@@ -12,6 +10,17 @@ body:has(#main.lobby) .brand {
 .panel {
   padding: 18px;
   min-width: 0;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
   padding: 20px 20px 18px !important;
 }
 html[data-ts] .msheet {
@@ -35,6 +44,23 @@ html[data-ts] .msheet {
   gap: 14px;
   padding: 16px;
   animation: step-in var(--t-panel) var(--ease-out) both;
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
 }
 @media (max-width: 899px), (max-height: 520px) {
   .msheet {
@@ -69,34 +95,6 @@ html[data-ts] .msheet {
   justify-self: start;
   font-size: 13px;
   padding: 4px 8px;
-}
-.lbl li i {
-  font-style: normal;
-  color: var(--muted);
-}
-.lbl li b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-}
-.lbl li span {
-  font-variant-numeric: tabular-nums;
-  color: var(--cream);
-}
-.panel,
-.toast {
-  background: var(--pc) !important;
-  color: var(--pcInk) !important;
-  border: 0 !important;
-  border-image: none !important;
-  box-shadow:
-    inset 0 0 0 7px var(--pc),
-    inset 0 0 0 9px var(--pcInk),
-    0 6px 0 rgba(30, 36, 90, 0.28),
-    0 14px 28px rgba(30, 36, 90, 0.18) !important;
-  clip-path: none !important;
-  border-radius: 6px !important;
 }
 #main.lobby > .card:first-of-type::before {
   content: "";
@@ -155,77 +153,11 @@ html[data-ts] .msheet {
   animation-name: m-drop;
   animation-delay: 150ms;
 }
-
-/* the privacy policy link: on the title screen only, small in the bottom corner (Google asks for one on the home page) */
-#privLink {
-  display: none;
-  position: fixed;
-  right: 10px;
-  bottom: 8px;
-  z-index: 6;
-  font: 400 15px/1 var(--head, "Pinnacle Head");
-  letter-spacing: 0.08em;
-  color: #f7efdc;
-  text-decoration: none;
-  text-shadow: 0 2px 0 rgba(20, 22, 60, 0.6);
-  opacity: 0.8;
-}
-/* (and only while the title menu shows: over an open panel it would sit on the panel's text) */
-#privLink:hover,
-#privLink:focus-visible {
-  opacity: 1;
-  text-decoration: underline;
-}
 @media (min-width: 1600px) and (min-height: 900px) {
   /* (the title's panels and the profile and climber sheets, on a large display: the same, so the setup reads too) */
   #main.lobby {
     zoom: 1.3;
   }
-}
-.invav {
-  width: 84px;
-  height: 84px;
-  image-rendering: pixelated;
-  box-shadow: inset 0 0 0 3px var(--pcInk, #1f2a6b);
-}
-
-/* "Get the app": the install button, or the two steps on iPhone */
-.appsteps {
-  margin: 10px 0 6px;
-  padding-left: 22px;
-  display: grid;
-  gap: 8px;
-  font-size: 15px;
-}
-.appsteps .shareic {
-  width: 15px;
-  height: 17px;
-  vertical-align: -3px;
-  margin: 0 2px;
-  color: #2f6bd8;
-}
-#secApp .btn {
-  margin-top: 10px;
-  width: 100%;
-}
-.msheet {
-  background: var(--pc) !important;
-  color: var(--pcInk) !important;
-  border: 0 !important;
-  border-image: none !important;
-  box-shadow:
-    inset 0 0 0 7px var(--pc),
-    inset 0 0 0 9px var(--pcInk),
-    0 6px 0 rgba(30, 36, 90, 0.28),
-    0 14px 28px rgba(30, 36, 90, 0.18) !important;
-  clip-path: none !important;
-  border-radius: 6px !important;
-  color: var(--wk-ink) !important;
-  border: 0 solid transparent !important;
-  border-radius: 18px !important;
-  background: var(--wkb-frame) !important;
-  border-image: var(--wki-frame) !important;
-  box-shadow: var(--wks-frame) !important;
 }
 .panel {
   border: 0 solid transparent !important;
@@ -234,35 +166,6 @@ html[data-ts] .msheet {
   background: var(--wkb-frame) !important;
   border-image: var(--wki-frame) !important;
   box-shadow: var(--wks-frame) !important;
-}
-.lbl li {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
-  gap: 8px;
-  align-items: baseline;
-  font: 600 14px/1.25 var(--body);
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  background: transparent !important;
-  color: var(--pcInk) !important;
-  border: 2px dashed var(--pcInk) !important;
-  box-shadow: none !important;
-  clip-path: none !important;
-  border-radius: 4px !important;
-  color: var(--wk-ink) !important;
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  background: var(--wkb-cardb) !important;
-  border-image: var(--wki-cardb) !important;
-  box-shadow: var(--wks-cardb) !important;
-}
-.lbl li.me {
-  background: rgba(242, 178, 51, 0.16);
-  color: var(--wk-ink) !important;
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
 }
 .msheet {
   background: var(--wkb-frame) !important;
@@ -276,9 +179,6 @@ html[data-ts] .msheet {
 .msheet .line > :not(.who) {
   color: var(--wk-ink) !important;
   font-weight: 800 !important;
-}
-body.home #privLink {
-  display: none !important;
 }
 
 /* lobby: the title screen and menu */
@@ -321,7 +221,8 @@ body.home #privLink {
   flex-direction: column;
   box-sizing: border-box;
   border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px stretch;
+  border-image: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px
+    32px stretch;
   image-rendering: pixelated;
   padding: 44px 20px 26px;
   filter: drop-shadow(0 6px 0 rgba(20, 14, 30, 0.35));
@@ -407,52 +308,6 @@ body.home #privLink {
     left: 18px;
   }
 }
-/* (New expedition, T06: who you climb as, and the team name with ↻ for another suggestion) */
-#main.lobby .newas {
-  margin: 0 0 12px;
-  font: 600 var(--fs-m, 16px) / 1.3 var(--pn-body);
-  color: #3a2216;
-}
-#main.lobby .newas b {
-  font-family: var(--pn-name, inherit);
-  font-weight: 600;
-}
-#main.lobby .tnrow {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-}
-#main.lobby .tnrow input {
-  flex: 1;
-  min-width: 0;
-}
-#main.lobby .tnroll {
-  flex: none;
-  width: 48px;
-  min-height: 0;
-  padding: 0 0 4px !important;
-  font-size: var(--fs-l, 20px) !important;
-}
-/* (the settings' four groups, T07: a small ruled heading over each, on the title's sheet and in the team menu) */
-#main.lobby .sgroup {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0 4px;
-  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #9a6a3a;
-}
-#main.lobby .sgroup:first-of-type {
-  margin-top: 0;
-}
-#main.lobby .sgroup::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  background: #dcb784;
-}
 #main.lobby #secSet .golinks {
   margin: 4px 0 6px;
 }
@@ -490,8 +345,6 @@ body.home #privLink {
   color: #7a4a26 !important;
   font-size: var(--fs-s) !important;
 }
-#main.lobby .setrow,
-#main.lobby .setrow > label,
 #main.lobby label.note {
   font: 700 var(--fs-m) / 1.15 var(--pn-display) !important;
   letter-spacing: 0.035em;
@@ -501,248 +354,8 @@ body.home #privLink {
   font: 700 var(--fs-xs) / 1.1 var(--pn-display) !important;
   letter-spacing: 0.06em;
 }
-#main.lobby .lbtabs button {
-  font: 700 var(--fs-m) / 1 var(--pn-display) !important;
-  letter-spacing: 0.035em;
-}
-#main.lobby .pc-who {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-#main.lobby .pc-fig {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: 4px;
-  background: #e9c98f center / cover no-repeat;
-  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
-  image-rendering: pixelated;
-}
-#main.lobby .pc-id {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-  color: #3a2216;
-  font: 600 var(--fs-s) / 1.2 var(--pn-body);
-}
-#main.lobby .pc-id > b {
-  font: 600 var(--fs-l) / 1.1 var(--pn-name);
-  color: #7a4a26;
-}
-#main.lobby .pc-id i {
-  font: inherit;
-  font-family: var(--pn-name);
-}
-#main.lobby .pc-nums {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-#main.lobby .pc-num {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 6px 4px 9px;
-  border: 0 solid transparent;
-  border-image: var(--wki-plaque);
-  image-rendering: pixelated;
-  color: #3a2216;
-}
-#main.lobby .pc-num b {
-  font: 600 var(--fs-l) / 1 var(--pn-name);
-}
-#main.lobby .pc-num small {
-  font-size: var(--fs-s);
-  opacity: 0.7;
-}
-#main.lobby .pc-num span {
-  font: 700 var(--fs-xs) / 1 var(--pn-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #7a4a26;
-}
 #main.lobby #pcFull {
   width: 100%;
-}
-#main.lobby .srule {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0 10px;
-  font: 700 var(--fs-s) / 1 var(--pn-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #7a4a26;
-}
-#main.lobby .srule::before,
-#main.lobby .srule::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  background: #c79a62;
-}
-.invsheet {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(20, 14, 30, 0.55);
-  opacity: 0;
-  transition: opacity var(--t-quick, 0.18s) ease-out;
-}
-.invsheet .iv-paper {
-  --pp: 2px;
-  position: relative;
-  width: min(88vw, 360px);
-  box-sizing: border-box;
-  display: grid;
-  gap: 10px;
-  padding: 40px 22px 24px;
-  text-align: center;
-  color: #3a2216;
-  border: 0 solid transparent;
-  border-image: url("../assets/ui/ref/paper-big.png") 14 14 16 fill / 28px 28px 32px stretch;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 6px 0 rgba(20, 14, 30, 0.35));
-  transform: translateY(10px);
-  transition: transform var(--t-panel, 0.32s) var(--ease-out, ease-out);
-}
-.invsheet .iv-title {
-  position: absolute;
-  left: 50%;
-  top: -24px;
-  transform: translateX(-50%);
-  height: 46px;
-  padding: 0 24px 4px;
-  display: grid;
-  place-items: center;
-  white-space: nowrap;
-  font: 700 var(--fs-l, 20px) / 1 var(--pn-display);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.invsheet .iv-team {
-  margin: 0;
-  font: 600 var(--fs-l, 20px) / 1.15 var(--pn-name, var(--pn-body));
-  color: #7a4a26;
-}
-.invsheet .iv-note {
-  margin: 0;
-  font: 600 var(--fs-s, 14px) / 1.3 var(--pn-body);
-}
-.invsheet .iv-code {
-  margin: 0 0 6px;
-  font: 600 var(--fs-xl, 26px) / 1 var(--pn-name, var(--pn-body));
-  letter-spacing: 0.18em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .invsheet,
-  .invsheet .iv-paper {
-    transition: none;
-  }
-}
-.lbl.lbr {
-  gap: 6px;
-  margin: 8px 0 6px;
-}
-.lbl.lbr li {
-  grid-template-columns: 22px auto minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 4px 10px 7px !important;
-  border: 0 solid transparent !important;
-  border-image: var(--wki-plaque) !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  image-rendering: pixelated;
-  color: #3a2216 !important;
-}
-.lbl.lbr li i {
-  font: 600 var(--fs-m, 16px) / 1 var(--pn-name, sans-serif) !important;
-  color: #7a4a26 !important;
-  text-align: center;
-}
-/* (gold, silver and bronze for the first three places) */
-.lbl.lbr li:nth-child(1) i {
-  color: #c98a12 !important;
-}
-.lbl.lbr li:nth-child(2) i {
-  color: #8a8f99 !important;
-}
-.lbl.lbr li:nth-child(3) i {
-  color: #a5622c !important;
-}
-.lbl.lbr .lbf {
-  display: flex;
-}
-.lbl.lbr .lbf img {
-  width: 26px;
-  height: 26px;
-  border-radius: 3px;
-  background: #e9c98f;
-  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
-  image-rendering: pixelated;
-}
-.lbl.lbr .lbf img + img {
-  margin-left: -8px;
-}
-.lbl.lbr li b {
-  font: 600 var(--fs-m, 16px) / 1.1 var(--pn-name, sans-serif) !important;
-  color: #3a2216 !important;
-}
-.lbl.lbr li span {
-  font: 600 var(--fs-m, 16px) / 1 var(--pn-name, sans-serif) !important;
-  font-variant-numeric: tabular-nums;
-  color: #3a2216 !important;
-}
-.lbl.lbr li em {
-  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display, sans-serif);
-  font-style: normal;
-  letter-spacing: 0.04em;
-  color: #7a4a26;
-  white-space: nowrap;
-}
-.lbl.lbr li em.lbst {
-  font-size: var(--fs-s, 14px);
-  letter-spacing: -0.05em;
-  color: #e0a21a;
-  text-shadow: 0 1px 0 #7a4a26;
-}
-.lbl.lbr li.me {
-  border-image: var(--wki-gold) !important;
-}
-.lbl.lbr li.pin {
-  margin-top: 10px;
-  position: relative;
-}
-.lbl.lbr li.pin::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  top: -10px;
-  border-top: 2px dotted #c79a62;
-}
-#lbStart {
-  width: 100%;
-  margin-top: 4px;
-}
-
-/* the invite sheet after a new rope team (js/ui/invite-sheet.js) */
-.invsheet.in {
-  opacity: 1;
-  transition: opacity var(--t-tap) var(--ease-out);
-}
-.invsheet.in .iv-paper {
-  transform: none;
-  transition: transform var(--t-base) var(--ease-out);
 }
 
 /* the title's panels (sign in, join, settings: js/ui/lobby.js) */

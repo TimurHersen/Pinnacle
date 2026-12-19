@@ -1,0 +1,252 @@
+/* The wardrobe's sign and top: the WARDROBE plaque, the climber's name, close.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* ---------- the sign, the pieces found, close ---------- */
+.cb-top {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+.cb-sign h2 {
+  font-family: var(--wk-display) !important;
+}
+/* (the name: a plaque, the painted sign behind it put away) */
+.cb-sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: 12px;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 8px 22px 11px;
+  margin: 0 auto 0 0;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  filter: drop-shadow(0 4px 0 rgba(10, 6, 8, 0.45));
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.cb-sign img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: none;
+}
+.cb-x {
+  width: 40px !important;
+  height: 40px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+/* (the name on a plaque across the window's top; the pieces found on the left, the close button on the right) */
+.cabin[data-mode="tall"] .cb-top {
+  z-index: 3;
+  top: 6px;
+  left: 14px;
+  right: 14px;
+  justify-content: space-between;
+}
+.cabin[data-mode="tall"] .cb-x {
+  width: 34px !important;
+  height: 34px !important;
+  margin-top: 7px;
+}
+
+/* ================= the wardrobe ================= */
+/* (its name on a wooden plank, a hanger at its left, the letters in gold) */
+.cabin .cb-sign,
+.cabin[data-mode] .cb-sign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px 11px;
+  border-radius: 0;
+  border-image: var(--wki-plank) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.4));
+}
+.cabin .cb-sign::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: url("../assets/ui/kit3/icons/hanger.png") center / 30px 30px
+    no-repeat;
+  image-rendering: pixelated;
+  filter: sepia(1) saturate(3) brightness(1.5) drop-shadow(0 0 0 #3a120a);
+}
+.cabin .cb-sign h2,
+.cabin[data-mode] .cb-sign h2 {
+  font-weight: 900 !important;
+}
+/* (no longer drawn: the climbers' portraits, the arrows, the count of pieces found, the shelves' marks) */
+#wardrobe.cabin .cb-sign::before,
+#wardrobe.cabin .cb-sign::after,
+#wardrobe.cabin .cb-sign img {
+  display: none !important;
+}
+
+/* ---------- the plaques: WARDROBE and the climber's name ---------- */
+#wardrobe.cabin .cb-top {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 6;
+}
+#wardrobe.cabin .cb-top > * {
+  pointer-events: auto;
+}
+#wardrobe.cabin .cb-sign,
+#wardrobe.cabin .cb-name {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--wf));
+  margin: 0 !important;
+  padding: 0 calc(10 * var(--wf)) calc(2 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+  color: var(--wink) !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-sign {
+  left: calc(var(--wx) + 180 * var(--wf)) !important;
+  top: calc(var(--wy) + 2 * var(--wf)) !important;
+  width: calc(245 * var(--wf)) !important;
+  height: calc(42 * var(--wf)) !important;
+}
+#wardrobe.cabin .cb-sign h2 {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 900 max(17px, calc(20 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  color: var(--wink) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-name {
+  left: calc(var(--wx) + 30 * var(--wf)) !important;
+  top: calc(var(--wy) + 37 * var(--wf)) !important;
+  width: calc(180 * var(--wf)) !important;
+  height: calc(43 * var(--wf)) !important;
+  font: 800 max(15px, calc(16 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif);
+  cursor: pointer;
+}
+#wardrobe.cabin .cb-name:active {
+  transform: translateY(1px) !important;
+}
+#wardrobe.cabin .cb-name .px {
+  width: calc(16 * var(--wf));
+  height: calc(16 * var(--wf));
+  min-width: 14px;
+  min-height: 14px;
+  flex: none;
+  color: var(--wink);
+}
+#wardrobe.cabin .cb-name .px rect,
+#wardrobe.cabin .cb-act .px rect {
+  fill: currentColor;
+}
+
+#wardrobe.cabin .cb-act {
+  position: absolute;
+  left: calc(var(--wx) + 430 * var(--wf));
+  top: calc(var(--wy) + 347 * var(--wf));
+  width: calc(162 * var(--wf));
+  height: calc(54 * var(--wf));
+  z-index: 5;
+}
+#wardrobe.cabin .cb-act .cb-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--wf));
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 calc(10 * var(--wf)) calc(3 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-red) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
+  font: 900 max(16px, calc(20 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff !important;
+  text-shadow: 0 2px 0 rgba(90, 10, 10, 0.6) !important;
+  transform: none !important;
+  cursor: pointer;
+}
+#wardrobe.cabin .cb-act .cb-btn:active:not([disabled]) {
+  transform: translateY(2px) !important;
+}
+#wardrobe.cabin .cb-act .cb-btn[disabled] {
+  filter: saturate(0.75) opacity(0.8)
+    drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.5));
+  cursor: default;
+}
+#wardrobe.cabin .cb-act .cb-btn .px {
+  width: calc(28 * var(--wf));
+  height: calc(26 * var(--wf));
+  min-width: 22px;
+  min-height: 20px;
+  flex: none;
+  color: #fff;
+  filter: drop-shadow(0 2px 0 rgba(90, 10, 10, 0.6));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-sign {
+  left: calc(50% - 95 * var(--wf)) !important;
+  top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  width: calc(190 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-name {
+  left: var(--wm) !important;
+  top: calc(
+    max(8px, env(safe-area-inset-top, 0px)) + 44 * var(--wf)
+  ) !important;
+  width: calc(130 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act {
+  left: auto;
+  right: var(--wm);
+  top: auto;
+  bottom: var(--wfoot);
+  width: calc(108 * var(--wf));
+  height: calc(58 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-act .cb-btn {
+  gap: calc(8 * var(--wf));
+  font-size: 18px !important;
+}

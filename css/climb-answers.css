@@ -1,0 +1,402 @@
+/* The four answers and their states (picked, locked, right, wrong, the faces of who picked).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.qopt:active:not(:disabled):not(div) {
+  background: var(--panel3);
+}
+/* answers, routes, gear: ticket stubs */
+.qopt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 10px;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 17px;
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  border: 2px dashed var(--pcInk) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+}
+@media (hover: hover) {
+  .qopt:hover:not(:disabled):not(div) {
+    border-color: var(--cream);
+  }
+}
+.qopt em {
+  font: 400 10px/1 var(--head);
+  font-style: normal;
+  padding: 4px 5px;
+  border: 2px solid;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qopt {
+    padding: 6px 8px;
+    gap: 8px;
+    font-size: 15px;
+    min-height: 42px;
+  }
+}
+@media (max-width: 340px) {
+  .qopts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body.tv .qopt {
+    font-size: 21px;
+    padding: 12px 14px;
+  }
+}
+body.pad .qopts {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+body.pad .qopt {
+  min-height: 62px;
+  font-size: 19px;
+  padding: 10px 14px;
+}
+body.pad .qopt b {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  body.qmin.ph-reveal #panel .qopts {
+    display: none !important;
+  }
+  body.qfold #panel .qopts {
+    display: none !important;
+  }
+}
+.qopt b {
+  background: none !important;
+  border: 0 !important;
+  color: var(--pcRed) !important;
+  width: auto !important;
+  font: 400 18px/1 var(--head) !important;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body.qmin.ph-reveal #panel .qopts {
+    display: none !important;
+  }
+  .qopt b {
+    font-size: 14px !important;
+  }
+}
+body.ph-reveal #main .qopt.right b,
+body.ph-reveal #main .qopt.wrong b {
+  color: #fff !important;
+}
+@media (hover: hover) {
+  .qopt:not(:disabled):not(div):hover {
+    transform: translateY(-1px);
+  }
+}
+.qopt:not(:disabled):active {
+  transform: translateY(var(--pp, 2px)) !important;
+  transition-duration: var(--t-tap);
+}
+/* (choosing: the pill fills at once with a small give; the others step back a touch once one is locked in) */
+.qopt.cut {
+  text-decoration: line-through;
+  cursor: default;
+  transition:
+    opacity var(--t-base) var(--ease-std),
+    filter var(--t-base);
+  opacity: 0.25 !important;
+  filter: blur(0.4px);
+}
+/* (the answer known: the right one glows once, the wrong one shakes once, briefly) */
+.qpanel.cont .qopt.right b,
+.qpanel.cont .qopt.wrong b {
+  transition: color var(--t-quick);
+}
+
+/* right and wrong are never colour alone: a tick on the right answer, a cross on a wrong pick, after its letter */
+.qopt.right > b::after,
+.qopt.wrong > b::after {
+  display: inline-block;
+  margin-left: 4px;
+  font:
+    700 0.95em/1 system-ui,
+    sans-serif;
+}
+.qopt.right > b::after {
+  content: "\2713";
+}
+.qopt.wrong > b::after {
+  content: "\2715";
+}
+@media (prefers-reduced-motion: reduce) {
+  .qopt.right {
+    animation: none !important;
+  }
+}
+/* (the one chosen: gold, its badge dark, a little pop) */
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
+  background: var(--cu-gold) !important;
+  color: #2a1a04 !important;
+  box-shadow:
+    inset 0 0 0 2px var(--cu-goldD),
+    inset 0 -4px 0 rgba(120, 70, 10, 0.35),
+    0 3px 0 rgba(59, 28, 22, 0.3) !important;
+  animation: cqsel 0.18s steps(3) both;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt.sel b {
+  background: #2a1a04 !important;
+  color: var(--cu-gold) !important;
+}
+/* (locked in: the others fade back, the chosen one stays) */
+body.ph-answer #main .qopt.cut {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+body.ph-reveal #main .qopt.right b {
+  background: var(--cu-green) !important;
+}
+body.ph-reveal #main .qopt.wrong b {
+  background: var(--cu-red) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt em {
+  margin-left: auto;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  border-radius: 3px;
+}
+/* (the letter: kept for the keys and screen readers, out of sight) */
+body:is(.ph-answer, .ph-reveal) #main .qopt > b {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+body:is(.ph-answer, .ph-reveal) #main .qopt > span {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* (who picked it, after the answers: tags on the plaque's right) */
+body.ph-reveal #main .qopt em {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.ph-answer, .ph-reveal) #main .qopt.sel::before {
+    animation: none !important;
+  }
+}
+
+/* ---------- the answers: paper plaques, an ink outline, flat ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qopt {
+  animation: none;
+}
+/* (locked in: the others fade into the paper, but stay readable) */
+body.ph-answer #main .qopt:disabled:not(.sel) {
+  opacity: 0.72 !important;
+}
+@media (hover: hover) {
+  body.ph-answer #main .qopt:not(:disabled):not(.sel):hover {
+    background: transparent !important;
+    filter: brightness(1.05);
+    box-shadow: 0 3px 0 rgba(43, 23, 12, 0.3) !important;
+  }
+}
+body.ph-answer #main .qopt:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qopts.xlong {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  body:not(.tv):not(.pad).ph-answer #main .qopts.xlong .qopt {
+    min-height: 36px !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qopts.xlong {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  /* ---------- an upright phone: the same card, tighter; the gear and Lock in in one row under the answers ---------- */
+  body:not(.tv):not(.pad).ph-answer #main .qopts.long {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* ---------- the question card on a computer, a little tighter (the redesign's target: 70% of the screen left to the
+   climb while a question is up) ---------- */
+  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main .qopt {
+    min-height: 38px !important;
+    padding-block: 4px !important;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopts {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: calc(4 * var(--cf)) calc(16 * var(--cf)) !important;
+  padding: 0 calc(6 * var(--cf)) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  min-height: max(38px, calc(26 * var(--cf))) !important;
+  margin: 0 !important;
+  padding: calc(2 * var(--cf)) calc(10 * var(--cf)) calc(4 * var(--cf)) !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-qans) !important;
+  image-rendering: pixelated;
+  background: none !important;
+  box-shadow: none !important;
+  color: #1d1108 !important;
+  font: 800 max(14px, calc(13.5 * var(--cf))) / 1.15 var(--wk-font) !important;
+  text-align: center !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  > b {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.sel,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.sel:disabled {
+  border-image: var(--wr-qans-gold) !important;
+  color: #1d1108 !important;
+  opacity: 1 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.sel::before {
+  /* (the white pointer of the reference, over the chosen plaque's left edge) */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: calc(-0.5 * max(13px, 12 * var(--cf)));
+  top: 50%;
+  width: max(13px, calc(12 * var(--cf)));
+  height: max(13px, calc(12 * var(--cf)));
+  border-radius: 2px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #fff 55%, #e4ddd2 56%) !important;
+  box-shadow:
+    0 0 0 2px #2a1808,
+    2px 2px 0 2px rgba(42, 24, 8, 0.35) !important;
+  opacity: 1 !important;
+  /* (the older card's triangle pointer: its clip, its bob and its outline filters) */
+  clip-path: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.cut {
+  opacity: 0.35;
+}
+/* (the answers' result after the round: right in green, a wrong pick in red) */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.right {
+  border-image: var(--wr-qans-green) !important;
+  color: #fff !important;
+  text-shadow: 0 2px 0 #2e4a12;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt.wrong {
+  border-image: var(--wr-qans-red) !important;
+  color: #fff !important;
+  text-shadow: 0 2px 0 #5a1a10;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopts:has(.qopt.sel)
+  + .qtap {
+  display: block;
+}
+/* (who picked it: small tags hung on the plaque's top edge at the right, so the answer keeps the plaque's whole width
+   instead of running under them) */
+
+/* ---------- the face: only on the climb's card; every other layout keeps the name tag ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  em {
+  top: 0;
+  right: calc(5 * var(--cf));
+  z-index: 1;
+  font-size: max(10px, calc(7.5 * var(--cf)));
+  line-height: 1;
+  width: max(26px, calc(17 * var(--cf)));
+  height: max(26px, calc(17 * var(--cf)));
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f6e7c2 !important;
+  /* (my face in the gold ring of my portrait, my partner's in a dark one, as the portraits in the corners) */
+  box-shadow:
+    0 0 0 2px #f6e7c2,
+    0 0 0 3.5px #3b1f07 !important;
+  transform: translateY(-55%);
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  em.lead {
+  box-shadow:
+    0 0 0 2px #f2c94c,
+    0 0 0 3.5px #3b1f07 !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  em
+  + em {
+  right: calc(5 * var(--cf) + max(30px, 20 * var(--cf)));
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  .qface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qopt
+  em
+  > span {
+  display: none;
+}

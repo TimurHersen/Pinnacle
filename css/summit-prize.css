@@ -1,0 +1,250 @@
+/* The prize card (js/ui/reward-card.js): the piece, its rarity, Wear it / Put in bag.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* ---------- the reward card (js/ui/reward-card.js): the climber's own prize, popping up over the scene ---------- */
+.rcard {
+  position: absolute;
+  left: 50%;
+  top: max(84px, 12%);
+  z-index: 5;
+  width: min(280px, 80vw, 56vh);
+  transform: translateX(-50%);
+  animation: rc-in 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@media (min-width: 900px) {
+  .rcard {
+    left: 34%;
+    top: max(150px, 17%);
+  }
+}
+.rc-box {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: linear-gradient(#18233a, #0d1524);
+  border: 3px solid var(--rc);
+  box-shadow:
+    0 0 0 3px #05070d,
+    0 0 28px 6px color-mix(in srgb, var(--rc) 55%, transparent),
+    0 10px 0 rgba(0, 0, 0, 0.35);
+  color: #eef3fa;
+  text-align: center;
+  overflow: hidden;
+}
+.rc-stage {
+  position: relative;
+  width: 150px;
+  height: min(130px, 20vh);
+  display: grid;
+  place-items: center;
+}
+/* (light turning behind the piece, in its rarity's colour) */
+.rc-rays {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--rc) 70%, transparent) 0 10deg,
+    transparent 10deg 30deg
+  );
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: rc-spin 9s linear infinite;
+  opacity: 0.8;
+}
+.rc-ic {
+  position: relative;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--rc) 70%, transparent));
+  animation:
+    rc-pop 0.7s 0.15s cubic-bezier(0.2, 1.8, 0.4, 1) both,
+    rc-bob 2.4s 0.9s ease-in-out infinite;
+}
+/* (sparkles blinking round it, each in its own place and time) */
+.rc-sp {
+  position: absolute;
+  left: calc(50% + 58px * cos(calc(var(--i) * 45deg + 10deg)));
+  top: calc(50% + 50px * sin(calc(var(--i) * 45deg + 10deg)));
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow:
+    0 -4px 0 -1px #fff,
+    0 4px 0 -1px #fff,
+    -4px 0 0 -1px #fff,
+    4px 0 0 -1px #fff;
+  opacity: 0;
+  animation: rc-twinkle 1.6s calc(var(--i) * 0.2s + 0.5s) ease-in-out infinite;
+}
+.rc-sp:nth-child(odd) {
+  background: var(--rc);
+}
+.rc-rar {
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #05070d;
+  background: var(--rc);
+  padding: 5px 12px 4px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.rc-tag {
+  font: 700 13px/1 var(--body);
+  color: #ffd36b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: rc-stamp 0.45s 0.6s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.rc-tag.dup {
+  color: #9fb6cf;
+}
+.rc-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  width: 100%;
+}
+.rc-btns .btn {
+  flex: 1;
+  padding: 9px 6px;
+}
+.rcard.r-legendary .rc-rays {
+  animation-duration: 5s;
+}
+/* chosen: the card goes the way the piece goes, down onto the climber or away into the pack */
+.rcard.go-wear {
+  animation: rc-wear 0.5s ease-in both;
+}
+.rcard.go-bag {
+  animation: rc-bag 0.5s ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rcard,
+  .rc-ic,
+  .rc-rays,
+  .rc-sp,
+  .rc-tag,
+  .rc-box::after {
+    animation: none !important;
+  }
+  .rc-sp {
+    opacity: 0.6;
+  }
+}
+/* (the gleam: warm on parchment) */
+.rcard .rc-box::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 225, 0.55),
+    transparent
+  );
+}
+.rcard .rc-rar {
+  box-shadow:
+    0 0 0 2px #5a3a1e,
+    0 2px 0 2px rgba(59, 28, 22, 0.3);
+}
+.rcard .rc-name {
+  color: #2a1a10;
+  font: 800 26px/1.1 var(--cu-serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rcard .rc-tag {
+  color: #a8641a;
+}
+.rcard .rc-tag.dup {
+  color: #6a4a2a;
+}
+.rcard .rc-sp {
+  background: #fff3c2;
+  box-shadow:
+    0 -4px 0 -1px #e8b44a,
+    0 4px 0 -1px #e8b44a,
+    -4px 0 0 -1px #e8b44a,
+    4px 0 0 -1px #e8b44a;
+}
+.rcard .rc-btns .btn {
+  min-height: 42px;
+  border-radius: 8px !important;
+}
+.rcard .rc-btns .btn.rc-wear,
+.rcard.r-rare .rc-btns .btn.rc-wear,
+.rcard.r-epic .rc-btns .btn.rc-wear {
+  background: linear-gradient(#e55a4c, var(--cu-red)) !important;
+  color: var(--cu-cream) !important;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 3px 0 rgba(8, 10, 24, 0.35) !important;
+}
+
+/* ---------- the prize card over the scene: the same sheet ---------- */
+.rcard::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  pointer-events: none;
+  width: 80px;
+  height: 46px;
+  top: -30px;
+  background: var(--pp-peak-tab) center bottom / contain no-repeat;
+  filter: none;
+}
+/* the rarest: a stronger light, and the rays faster */
+.rcard.r-legendary .rc-box,
+.rcard.r-epic .rc-box {
+  box-shadow:
+    0 0 0 3px #05070d,
+    0 0 44px 12px color-mix(in srgb, var(--rc) 70%, transparent),
+    0 10px 0 rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 0 0 3px #5a3a1e,
+    inset 0 0 0 6px var(--cu-parch),
+    inset 0 0 0 8px var(--rc),
+    0 0 44px 12px color-mix(in srgb, var(--rc) 70%, transparent),
+    0 8px 0 rgba(8, 10, 24, 0.4);
+  box-shadow:
+    inset 0 0 0 2.5px var(--pp-ink),
+    inset 0 0 0 5px rgba(255, 244, 215, 0.35),
+    inset 0 0 0 7px var(--rc),
+    inset 0 0 22px rgba(130, 78, 24, 0.35),
+    0 0 44px 12px color-mix(in srgb, var(--rc) 65%, transparent),
+    0 6px 14px rgba(10, 8, 24, 0.4);
+}
+.rcard .rc-top {
+  font: italic 700 15px/1.2 var(--cu-serif);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #7a4522;
+}
+/* ---------- the prize card over the scene: a wooden window ---------- */
+.rcard .rc-box {
+  padding-top: 22px;
+  color: #2a1a10;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  font-family: var(--wk-font);
+  --cu-serif: var(--wk-font);
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+}
+.rcard .rc-btns .btn.rc-wear {
+  background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
+  box-shadow: var(--wks-red) !important;
+}
+.rcard .rc-btns .btn.rc-bag {
+  color: #1f1309 !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}

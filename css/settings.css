@@ -1,0 +1,69 @@
+/* The Settings sheet's groups and rows, and the privacy link.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* the privacy policy link: on the title screen only, small in the bottom corner (Google asks for one on the home page) */
+#privLink {
+  display: none;
+  position: fixed;
+  right: 10px;
+  bottom: 8px;
+  z-index: 6;
+  font: 400 15px/1 var(--head, "Pinnacle Head");
+  letter-spacing: 0.08em;
+  color: #f7efdc;
+  text-decoration: none;
+  text-shadow: 0 2px 0 rgba(20, 22, 60, 0.6);
+  opacity: 0.8;
+}
+/* (and only while the title menu shows: over an open panel it would sit on the panel's text) */
+#privLink:hover,
+#privLink:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+body.home #privLink {
+  display: none !important;
+}
+/* (the settings' four groups, T07: a small ruled heading over each, on the title's sheet and in the team menu) */
+#main.lobby .sgroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 4px;
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6a3a;
+}
+#main.lobby .sgroup:first-of-type {
+  margin-top: 0;
+}
+#main.lobby .sgroup::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #dcb784;
+}
+#main.lobby .setrow,
+#main.lobby .setrow > label {
+  font: 700 var(--fs-m) / 1.15 var(--pn-display) !important;
+  letter-spacing: 0.035em;
+}
+#main.lobby .srule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 10px;
+  font: 700 var(--fs-s) / 1 var(--pn-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a4a26;
+}
+#main.lobby .srule::before,
+#main.lobby .srule::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #c79a62;
+}

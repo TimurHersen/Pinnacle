@@ -1,0 +1,197 @@
+/* The title's corners: the account plank, leaderboards and settings squares, players, version, fullscreen.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* ---------- the corners: 2 Players at the bottom left, the version and fullscreen at the bottom right ---------- */
+#home .tcorner {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom, 0px), calc(10 * var(--f)));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  color: #fff;
+  font: 700 max(13px, calc(14 * var(--f))) / 1 var(--wk-font);
+  /* (a dark outline all round, so the words read over the scene's white water and snow too) */
+  text-shadow:
+    2px 0 0 #141a33,
+    -2px 0 0 #141a33,
+    0 2px 0 #141a33,
+    0 -2px 0 #141a33,
+    0 3px 0 #141a33;
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out) 400ms;
+}
+#home.ready:not(.away) .tcorner {
+  opacity: 1;
+}
+#home.away .tcorner {
+  opacity: 0;
+  pointer-events: none;
+}
+#home .tcorner img {
+  width: max(22px, calc(22 * var(--f)));
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 0 0 #141a33) drop-shadow(-2px 0 0 #141a33)
+    drop-shadow(0 2px 0 #141a33) drop-shadow(0 -2px 0 #141a33);
+}
+#home .tver {
+  right: calc(14 * var(--f));
+}
+#home .tfull {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#home .tcorner:focus-visible,
+#home .tfull:focus-visible {
+  outline: 3px solid var(--pn-select);
+}
+#home.tall .picon {
+  width: 30px;
+}
+#home.tall .tcorner {
+  font-size: 15px;
+}
+#home.tall .tcorner img {
+  width: 26px;
+}
+
+/* ---------- a tall phone: the sign centred at the top, the menu centred under it, the rope team below ---------- */
+#home.tall {
+  --tw: min(86vw, 420px);
+  --tx: calc((100vw - var(--tw)) / 2);
+  --ty: calc(max(env(safe-area-inset-top, 0px), 8px) + 54px);
+}
+#home#home.tall .pmenu {
+  left: calc(50% - 61 * var(--pp)) !important;
+  top: calc(var(--ty) + var(--tw) * 0.4 + 3vh) !important;
+  gap: calc(3 * var(--pp));
+}
+
+/* ---------- the top corners: the account plate, the trophy and the gear ---------- */
+#home .ttop {
+  position: absolute;
+  top: max(env(safe-area-inset-top, 0px), 10px);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out) 400ms;
+}
+#home.ready:not(.away) .ttop {
+  opacity: 1;
+}
+#home.away .ttop {
+  opacity: 0;
+  pointer-events: none;
+}
+#home .tacct,
+#home .tsq,
+#home .tplayers {
+  color: var(--plank-ink);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#home .tacct:active,
+#home .tsq:active,
+#home .tplayers:active {
+  transform: translateY(var(--pp));
+}
+#home .tacct img,
+#home .tsq img,
+#home .tplayers img {
+  flex: none;
+  height: auto;
+  filter: none;
+  image-rendering: pixelated;
+}
+#home .tacct {
+  left: max(env(safe-area-inset-left, 0px), 10px);
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--pp));
+  width: calc(88 * var(--pp));
+  height: calc(20 * var(--pp));
+  padding: 0 calc(6 * var(--pp)) var(--pp) calc(6 * var(--pp));
+  text-align: left;
+}
+#home .tacct img:first-child {
+  width: calc(14 * var(--pp));
+}
+#home .tacct img:last-child {
+  width: calc(7 * var(--pp));
+  margin-left: auto;
+}
+#home .tacct span {
+  display: grid;
+  min-width: 0;
+  font:
+    700 calc(6.5 * var(--pp)) / 1.08 "Barlow Semi Condensed",
+    var(--pn-display);
+}
+#home .tacct small,
+#home .tacct b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: inherit;
+}
+#home .tright {
+  right: max(env(safe-area-inset-right, 0px), 10px);
+  display: flex;
+  gap: calc(4 * var(--pp));
+}
+#home .tsq {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--pp));
+  height: calc(21 * var(--pp));
+  padding: 0 0 var(--pp);
+}
+#home .tsq img {
+  width: calc(14 * var(--pp));
+}
+#home .tsq[data-id="secSet"] img {
+  width: calc(14 * var(--pp));
+}
+
+/* ---------- Join a team, bottom left ---------- */
+#home#home .tplayers {
+  left: max(env(safe-area-inset-left, 0px), 10px);
+  bottom: max(env(safe-area-inset-bottom, 0px), 10px);
+  gap: calc(4 * var(--pp));
+  width: calc(70 * var(--pp));
+  height: calc(17 * var(--pp));
+  padding: 0 calc(6 * var(--pp)) var(--pp);
+  font:
+    700 calc(7.5 * var(--pp)) / 1 "Barlow Semi Condensed",
+    var(--pn-display);
+  text-shadow: none;
+  white-space: nowrap;
+}
+#home#home .tplayers img:first-child {
+  width: calc(20 * var(--pp) * 0.5);
+}
+#home#home .tplayers img:last-child {
+  width: calc(8 * var(--pp) * 0.5);
+  margin-left: auto;
+}
+#home#home .tplayers span {
+  flex: 1;
+}
+#home .tacct:focus-visible,
+#home .tsq:focus-visible,
+#home#home .tplayers:focus-visible {
+  outline: 3px solid var(--pn-select);
+  outline-offset: 2px;
+}
+
+/* ---- the title's corners: drawn at the planks' own pixel scale, so only the family changes ---- */
+#home .tacct span,
+#home#home .tplayers,
+#home .tver span {
+  font-family: var(--pn-display) !important;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,417 @@
+/* The title's menu of planks on the left (.pmenu, .pbtn) and the way home.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.pbtn {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.12s,
+    transform 0.12s;
+}
+.pbtn::before,
+.pbtn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 10px;
+  margin-top: -5px;
+  background: #ffd36b;
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    transform 0.12s;
+  clip-path: polygon(
+    0 0,
+    34% 0,
+    34% 20%,
+    67% 20%,
+    67% 40%,
+    100% 40%,
+    100% 60%,
+    67% 60%,
+    67% 80%,
+    34% 80%,
+    34% 100%,
+    0 100%
+  );
+  filter: drop-shadow(0 2px 0 rgba(36, 44, 104, 0.55));
+}
+.pbtn::before {
+  left: 6px;
+}
+.pbtn::after {
+  right: 6px;
+  transform: scaleX(-1);
+}
+.pbtn:focus-visible::before,
+.pbtn:focus-visible::after,
+.pbtn[aria-current="true"]::before,
+.pbtn[aria-current="true"]::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .pbtn:hover::before,
+  .pbtn:hover::after {
+    opacity: 1;
+  }
+  .pbtn:hover::before {
+    transform: translateX(2px);
+  }
+  .pbtn:hover::after {
+    transform: scaleX(-1) translateX(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pmenu,
+  .pbtn {
+    transition: none;
+  }
+}
+#homeBtn {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  padding: 8px 12px !important;
+  font: 400 15px/1 var(--head) !important;
+  letter-spacing: 0.14em !important;
+}
+#home .pbtn {
+  opacity: 0;
+  transform: translateY(10px);
+}
+#home.ready .pbtn {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--t-base) var(--ease-out)
+      calc(160ms + var(--i, 0) * var(--stagger)),
+    transform var(--t-base) var(--ease-out)
+      calc(160ms + var(--i, 0) * var(--stagger)),
+    color var(--t-quick);
+}
+#home.ready .pbtn:active {
+  transform: translateY(2px);
+}
+/* (the menu steps aside quickly for a panel, then the panel rises in; on the way back, the reverse) */
+#home.away .pmenu {
+  pointer-events: none;
+  opacity: 0 !important;
+  transition: opacity var(--t-quick) var(--ease-in) !important;
+}
+#home:not(.away) .pmenu {
+  transition: opacity var(--t-base) var(--ease-out) 150ms;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child {
+  color: #ffe08a;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::before {
+  opacity: 1;
+  animation: pnudge 1.4s steps(2, jump-none) infinite;
+}
+#home.ready .pmenu:not(:hover):not(:focus-within) .pbtn:first-child::after {
+  opacity: 1;
+  animation: pnudger 1.4s steps(2, jump-none) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .pbtn::before,
+  #home .pbtn::after {
+    animation: none !important;
+  }
+}
+#home.ready:not(.away) .pbtn {
+  animation: prise 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(1.2s + var(--i, 0) * 0.3s);
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .pbtn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+.pbtn:first-child {
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+  color: #fff4e0;
+  text-shadow: 0 2px 0 #5a1c13;
+  background: var(--wkb-red);
+  border-image: var(--wki-red);
+  box-shadow: var(--wks-red);
+}
+.pbtn:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+.pbtn:first-child:active {
+  background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
+  box-shadow: var(--wks-red-down);
+}
+.pbtn:focus-visible,
+.pbtn[aria-current="true"] {
+  color: var(--wk-ink);
+  outline: 3px solid var(--wk-gold);
+  outline-offset: 2px;
+}
+.pbtn:first-child:focus-visible,
+.pbtn:first-child[aria-current="true"] {
+  color: #fff4e0;
+}
+@media (hover: hover) {
+  .pbtn:hover {
+    color: var(--wk-ink);
+    filter: brightness(1.06);
+  }
+  .pbtn:first-child:hover {
+    color: #fff4e0;
+  }
+}
+.linkbtn#homeBtn {
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+  text-decoration: none;
+  font: 800 16px/1 var(--wk-font) !important;
+  padding: 8px 12px 10px !important;
+}
+/* (the slogan on a cream plaque across the sign's foot, a diamond each side) */
+/* (the menu: pixel buttons, an icon at the left of each label) */
+/* (the window's inside a darker honey parchment, lighter in the middle and shaded toward the wood, fine specks over
+   it, so the cream buttons stand out against it as on the concept; the frame is drawn hollow over it) */
+.pmenu {
+  border: 0 solid transparent;
+  min-width: min(280px, 74vw);
+  box-shadow: var(--wks-frame);
+  gap: 10px;
+  padding: 36px 30px 34px;
+  justify-items: center !important;
+  border-radius: 10px;
+  border-image: url("../assets/ui/kit3/frame-flowers-hollow.png") 38 / 76px /
+    16px round !important;
+  background:
+    url("../assets/ui/kit3/specks.png") 0 0 / 64px 64px repeat,
+    radial-gradient(
+      ellipse 75% 60% at 50% 42%,
+      #ecb878 0%,
+      #dea062 55%,
+      #c98648 100%
+    ) !important;
+  image-rendering: pixelated;
+}
+/* (the old title's little arrows lived in ::before and ::after: the icon takes ::before, ::after goes) */
+.pbtn::before,
+.pbtn:hover::before,
+.pbtn:focus-visible::before,
+.pbtn[aria-current="true"]::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  opacity: 1;
+  clip-path: none;
+  filter: none;
+  transform: none;
+  animation: none;
+  background: center / 32px 32px no-repeat;
+  image-rendering: pixelated;
+}
+.pbtn[data-id="secCont"]::before {
+  background-image: url("../assets/ui/kit3/icons/play.png");
+}
+.pbtn[data-id="secNew"]::before {
+  background-image: url("../assets/ui/kit3/icons/mtn.png");
+}
+.pbtn[data-id="secTv"]::before {
+  background-image: url("../assets/ui/kit3/icons/tv.png");
+}
+.pbtn[data-id="secJoin"]::before {
+  background-image: url("../assets/ui/kit3/icons/rope.png");
+}
+.pbtn[data-id="secHow"]::before {
+  background-image: url("../assets/ui/kit3/icons/book.png");
+}
+.pbtn[data-id="secApp"]::before {
+  background-image: url("../assets/ui/kit3/icons/phone.png");
+}
+.pbtn[data-id="secSet"]::before {
+  background-image: url("../assets/ui/kit3/icons/gear.png");
+}
+@media (max-height: 520px) {
+  .pbtn::before {
+    width: 24px;
+    height: 24px;
+    background-size: 24px 24px;
+  }
+}
+/* (the buttons narrower than the window, with honey either side of them, and a little shorter) */
+.pbtn {
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+  font-family: var(--wk-display) !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  min-height: 46px;
+  padding: 8px 18px 13px !important;
+  font: 800 clamp(18px, min(3vh, 5.2vw), 23px)/1.05 var(--wk-display) !important;
+  font-weight: 900 !important;
+}
+/* (a narrow phone: the longest labels, Turkish ones above all, still fit their button's width) */
+.pbtn[data-id="secWard"]::before {
+  background-image: url("../assets/ui/kit3/icons/hanger.png");
+}
+@media (orientation: landscape) {
+  @media (min-height: 521px) and (max-height: 759px),
+    (max-width: 759px) and (min-height: 521px) {
+    /* (a mid-size screen, where the sign is drawn at 2: the menu as wide as the sign, so the longest label keeps to
+     one line) */
+    #home .pmenu {
+      width: calc(180px * var(--ts));
+    }
+    #home .pmenu .pbtn {
+      width: 90%;
+    }
+  }
+}
+/* (the menu's top beam goes behind the board's foot) */
+
+/* ---------- the menu: four big buttons under the sign, no window ---------- */
+#home .pmenu {
+  z-index: 1;
+  padding-top: 46px;
+  position: absolute;
+  left: calc(142 * var(--f)) !important;
+  top: calc(162 * var(--f)) !important;
+  transform: none !important;
+  width: calc(212 * var(--f));
+  display: grid;
+  gap: calc(5 * var(--f));
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  border-image: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+}
+#home .pmenu .pbtn {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 calc(16 * var(--f));
+  width: 100%;
+  min-height: calc(43 * var(--f));
+  margin: 0;
+  padding: calc(2 * var(--f)) calc(14 * var(--f)) calc(4 * var(--f)) !important;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/cream.png") 6 6 8 fill /
+    calc(6 * var(--pp)) calc(6 * var(--pp)) calc(8 * var(--pp)) stretch !important;
+  background: none !important;
+  color: var(--pn-ink);
+  font: 800 max(14px, calc(19 * var(--f))) / 1.05 var(--wk-display) !important;
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+  text-align: left;
+  text-shadow: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35));
+}
+#home .pmenu .pbtn::before,
+#home .pmenu .pbtn::after {
+  display: none !important;
+}
+#home .pmenu .pbtn:active,
+#home .pmenu .pbtn[aria-current="true"] {
+  transform: translateY(2px);
+}
+@media (hover: hover) {
+  /* (the buttons' rims and rivets: the owner's component sheet, drawn clean by art/tools/refkit.py) */
+  #home .pmenu .pbtn:hover {
+    filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35)) brightness(1.06);
+  }
+}
+
+/* ---------- the menu's buttons ---------- */
+#home#home .pmenu {
+  width: calc(122 * var(--pp));
+  left: calc(var(--tx) + var(--tw) / 2 - 61 * var(--pp)) !important;
+  gap: calc(4 * var(--pp));
+}
+#home#home .pmenu .pbtn {
+  /* (css/title-ref.css gave the tall buttons their own pixel size; the planks take the screen's) */
+  --pp: inherit;
+  justify-content: flex-start;
+  gap: 0 calc(5 * var(--pp));
+  width: calc(122 * var(--pp));
+  height: calc(24 * var(--pp));
+  min-height: 0;
+  padding: 0 calc(9 * var(--pp)) calc(2 * var(--pp)) !important;
+  /* (css/title-ref.css draws the older buttons with stronger selectors: the plank wins back here) */
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
+  color: var(--plank-ink) !important;
+  font: 700 calc(10.5 * var(--pp)) / 1 var(--pn-display) !important;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  filter: none;
+}
+#home#home .pmenu .pbtn:active,
+#home#home .pmenu .pbtn[aria-current="true"] {
+  transform: translateY(var(--pp));
+}
+@media (hover: hover) {
+  #home#home .pmenu .pbtn:hover {
+    filter: brightness(1.05);
+  }
+}
+/* (the icons stand centred in one column as wide as the mountain, as the reference's) */
+#home#home .pbtn[data-id="secSet"] .picon {
+  width: calc(18 * var(--pp));
+  margin: 0 calc(4 * var(--pp));
+}
+#home#home .pbtn[data-id="secWard"] .picon {
+  width: calc(21 * var(--pp));
+  margin: 0 calc(2 * var(--pp)) 0 calc(3 * var(--pp));
+}
+#home#home .pbtn[data-id="secCont"] .picon {
+  margin: 0 calc(5 * var(--pp));
+}
+#home#home .pbtn[data-id="secNew"] .picon {
+  width: calc(26 * var(--pp));
+}
+#home#home .pbtn .plabel {
+  padding: 0;
+  white-space: nowrap;
+}
+/* (a button without an icon keeps its label in the plank's middle) */
+#home#home .pbtn .plabel:only-child {
+  text-align: center;
+}

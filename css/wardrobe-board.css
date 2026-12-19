@@ -1,0 +1,255 @@
+/* The wardrobe's equipment board (js/ui/wardrobe-grid.js): tabs, tiles, the empty wardrobe's goal.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* (Collection | Merge: two tabs at the top of the board) */
+.cb-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+/* ---------- wide: the cabin fills the screen, the board on the right, the card on the floor ---------- */
+.cabin[data-mode="wide"] .cb-board {
+  position: absolute;
+  z-index: 2;
+  top: 66px;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(330px, 34vw, 480px);
+}
+@media (max-height: 560px) {
+  /* (a short wide screen, a phone on its side: no room on the floor, so the card stands under the board) */
+  .cabin[data-mode="wide"].picked .cb-board {
+    bottom: 186px;
+  }
+}
+.cb-tabs button {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--parchD);
+  box-shadow: inset 0 0 0 2px var(--woodD);
+  color: var(--woodD);
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: var(--wk-display) !important;
+}
+/* (the board: a wooden window; the piece's card on the desktop too) */
+.cb-board {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  min-height: 0;
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  border-image: var(--wk-deco) !important;
+  border: 0 solid transparent;
+  border-radius: 18px;
+  background: var(--wkb-frame);
+  border-image: var(--wki-frame);
+  box-shadow: var(--wks-frame);
+}
+.cb-board .wd-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 2px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #8a5a31 #d7bd8e;
+}
+
+/* ---------- tall (a phone): the cabin a window at the top, the board below, the card at the foot ---------- */
+/* (the board: no frame of its own, it is the lower part of the window) */
+.cabin[data-mode="tall"] .cb-board {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--rtop) + var(--room) + 10px);
+  left: var(--side);
+  right: var(--side);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  border-image: none;
+}
+/* (Collection and Merge, and the shelves: wooden tabs, the chosen one lighter and standing taller) */
+.cabin .cb-tabs {
+  gap: 4px;
+  margin-bottom: 0 !important;
+  align-items: end;
+}
+.cabin .cb-tabs button {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-tab) !important;
+  image-rendering: pixelated;
+}
+#wardrobe.cabin .cb-tabs [data-tab="merge"] .px rect {
+  fill: currentColor;
+}
+
+/* ---------- the board: the tabs and the tiles ---------- */
+#wardrobe.cabin[data-mode="wide"] .cb-board {
+  position: absolute !important;
+  left: calc(var(--wx) + 301 * var(--wf)) !important;
+  top: calc(var(--wy) + 52 * var(--wf)) !important;
+  width: calc(292 * var(--wf)) !important;
+  height: calc(270 * var(--wf)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  display: block !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+#wardrobe.cabin[data-mode="wide"] .cb-board::before,
+#wardrobe.cabin[data-mode="wide"] .cb-board::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-tabs {
+  display: flex !important;
+  gap: calc(10 * var(--wf)) !important;
+  margin: 0 !important;
+  padding: 0 0 0 calc(4 * var(--wf)) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: calc(36 * var(--wf));
+  position: relative;
+  z-index: 2;
+}
+#wardrobe.cabin .cb-tabs [data-tab] {
+  flex: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--wf));
+  width: calc(135 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 calc(6 * var(--wf)) calc(2 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-tab) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(2 * var(--wf)) 0 rgba(30, 14, 6, 0.4));
+  font: 900 max(13px, calc(14 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--wink) !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+#wardrobe.cabin .cb-tabs [data-tab][aria-selected="true"] {
+  border-image: var(--wr-tab-gold) !important;
+}
+#wardrobe.cabin .cb-tabs [data-tab]::before,
+#wardrobe.cabin .cb-tabs [data-tab]::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-tabs .px {
+  width: calc(17 * var(--wf));
+  height: calc(17 * var(--wf));
+  min-width: 14px;
+  min-height: 14px;
+  flex: none;
+}
+#wardrobe.cabin .cb-tabs [data-tab="coll"] .px rect {
+  fill: #fff;
+}
+#wardrobe.cabin .cb-tabs [data-tab="coll"] .px {
+  filter: drop-shadow(1px 0 0 var(--wink)) drop-shadow(-1px 0 0 var(--wink))
+    drop-shadow(0 1px 0 var(--wink)) drop-shadow(0 -1px 0 var(--wink));
+}
+
+/* (the board: from the room's foot down to the card) */
+#wardrobe.cabin[data-mode="tall"] .cb-board {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  width: calc(292 * var(--wf)) !important;
+  top: calc(var(--room) + 6px) !important;
+  bottom: calc(var(--wfoot) + 66 * var(--wf)) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  display: block !important;
+  overflow: visible !important;
+}
+.wd-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 8px 12px 11px 8px;
+  border: 0 solid transparent;
+  border-image: var(--wki-plaque);
+  image-rendering: pixelated;
+  color: #3a2216;
+}
+.wd-goal-art {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 72px;
+  border-radius: 3px;
+  background: #8ab0d8 no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.6);
+  image-rendering: pixelated;
+}
+.wd-goal-art img {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 28px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(20, 14, 30, 0.45));
+  animation: wd-goal-bob 2.4s ease-in-out infinite;
+}
+.wd-goal-txt {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.wd-goal-txt small {
+  font: 700 var(--fs-xs, 12px) / 1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6a3a;
+}
+.wd-goal-txt b {
+  font: 700 var(--fs-m, 16px) / 1.15 var(--pn-display);
+  letter-spacing: 0.02em;
+}
+.wd-goal-txt b i {
+  font: 600 1em / 1 var(--pn-name, inherit);
+}
+.wd-goal-txt span {
+  font: 600 var(--fs-s, 14px) / 1.2 var(--pn-body);
+  color: #5a3a24;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-goal-art img {
+    animation: none;
+  }
+}

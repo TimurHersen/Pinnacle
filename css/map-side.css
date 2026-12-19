@@ -1,0 +1,333 @@
+/* The level map's side: its title plate, Back, the next map's arrow, the gear.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.wlplate .px {
+  width: 22px;
+  height: 22px;
+  filter: grayscale(1);
+}
+.kitsw .px {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: -4px;
+  bottom: -4px;
+}
+.wtool .px {
+  filter: none;
+}
+
+/* (the name plaque across the top edge) */
+.smtitle {
+  position: absolute;
+  z-index: 3;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 28px 11px;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px
+    16px round;
+  image-rendering: pixelated;
+  color: #3a2414;
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+  pointer-events: none;
+}
+.smtitle b {
+  display: block;
+  font:
+    800 clamp(20px, 2.2vw, 30px) / 1.05 "Pinnacle Round",
+    var(--wk-font);
+}
+.smgear,
+.smback {
+  position: absolute;
+  z-index: 3;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px
+    16px round;
+  image-rendering: pixelated;
+  background: none;
+  color: #3a2414;
+  font:
+    800 16px/1 "Pinnacle Round",
+    var(--wk-font);
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+}
+.smstar {
+  top: 34px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 15px 11px 11px;
+}
+.smgear {
+  top: 30px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+.smgear .px {
+  width: 22px;
+  height: 22px;
+}
+.smback {
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px 11px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.smback .px {
+  width: 20px;
+  height: auto;
+}
+.smgear:active,
+.smback:active {
+  translate: 0 2px;
+  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.35));
+}
+
+/* ---------- the maps either side: plank arrows beside the card (a wide screen) ---------- */
+/* (the menu's plank, css/menu-plank.css, with the map's name and the gold arrow; a map not reached greyed, a padlock in
+   place of the arrow; hidden while the mountain's card is docked beside the map) */
+.smside {
+  --pp: 3px;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--smtop) + var(--smh) / 2);
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(290px, calc(var(--smx) - 32px));
+  min-height: 66px;
+  padding: 6px 20px 9px;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
+  font-family: "Pinnacle Round", var(--wk-font);
+  text-align: left;
+  transition: left 240ms var(--ease-out, ease-out);
+}
+.smside.l {
+  right: calc(100% - var(--smx) + 16px);
+  text-align: right;
+}
+.smside.r {
+  left: calc(var(--smx) + var(--smw) + 16px);
+}
+.smside span {
+  display: grid;
+  min-width: 0;
+}
+.smside b {
+  font:
+    800 var(--fs-l, 20px) / 1.1 "Pinnacle Round",
+    var(--wk-font);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smside small {
+  font:
+    700 var(--fs-s, 14px) / 1.2 "Pinnacle Round",
+    var(--wk-font);
+  opacity: 0.7;
+}
+.smside .px {
+  flex: none;
+  width: 36px;
+  height: 33px;
+  image-rendering: pixelated;
+}
+.smside.l .px {
+  scale: -1 1;
+}
+.smside:hover {
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) brightness(1.05);
+}
+.smside:active {
+  translate: 0 calc(-50% + 2px);
+  filter: drop-shadow(0 1px 0 rgba(20, 10, 4, 0.45));
+}
+.smside.lk {
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45)) grayscale(0.6)
+    brightness(0.8);
+}
+#world.smfull .smside,
+#world.smdock .smside {
+  display: none;
+}
+
+/* (a phone on its side: the planks a size smaller) */
+#world.smshort .smside {
+  --pp: 2px;
+  max-width: min(
+    210px,
+    calc(var(--smx) - 32px - env(safe-area-inset-left, 0px))
+  );
+  min-height: 52px;
+  padding: 4px 14px 6px;
+}
+#world.smshort .smside b {
+  font-size: var(--fs-m, 16px);
+}
+#world.smshort .smside small {
+  font-size: var(--fs-xs, 12px);
+}
+#world.smshort .smside .px {
+  width: 24px;
+  height: 22px;
+}
+
+/* ---------- a phone on its side: the card fills the height, its plates beside it (js/ui/summit-map.js) ---------- */
+/* (the name at its top left, the stars over Back at its foot, the gear at its top right; the plank arrows at the
+   middle) */
+#world.smshort .smtitle {
+  top: 0;
+  left: auto;
+  right: calc(100% + 16px);
+  transform: none;
+  width: max-content;
+  max-width: calc(var(--smx) - 28px - env(safe-area-inset-left, 0px));
+  white-space: normal;
+}
+#world.smshort .smtitle small {
+  white-space: normal;
+}
+#world.smshort .smstar {
+  top: auto;
+  bottom: 52px;
+  left: auto;
+  right: calc(100% + 28px);
+}
+#world.smshort .smback {
+  bottom: -12px;
+  left: auto;
+  right: calc(100% + 28px);
+  transform: none;
+}
+#world.smshort .smgear {
+  top: -12px;
+  right: auto;
+  left: calc(100% + 28px);
+}
+#world.smfull .smtitle {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+#world.smfull :is(.smstar, .smgear) {
+  top: calc(86px + env(safe-area-inset-top, 0px));
+}
+#world.smfull .smback {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+/* (the next map open: only a gold arrow at the right edge, no plate, nudging, to say there is more that way) */
+.smnext {
+  display: none;
+}
+#world.smfull .smnext {
+  position: absolute;
+  z-index: 3;
+  right: 2px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.45));
+  cursor: pointer;
+  translate: 0 -50%;
+  animation: smnudge 1.2s steps(2) infinite;
+}
+#world.smfull .smnext .px {
+  width: 36px;
+  height: 33px;
+  image-rendering: pixelated;
+}
+#world.smfull .smnext:active {
+  scale: 0.92;
+}
+@media (prefers-reduced-motion: reduce) {
+  #world.smfull .smnext {
+    animation: none;
+  }
+}
+.smplate {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  /* (room inside the paper's rough edge for the name and the three stars; the owner, 2026-12-18: the stars sat on the
+     edge) */
+  padding: 6px 12px 9px;
+  color: #24170f;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 1px rgba(30, 16, 6, 0.45));
+  z-index: 1;
+  isolation: isolate;
+}
+/* (the paper is a layer of its own, so a locked card can grey it while its padlock stays bright) */
+.smplate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper.png") 9 fill / 9px stretch;
+  image-rendering: pixelated;
+}
+.smplate b {
+  font:
+    800 17px/1.05 "Pinnacle Round",
+    var(--wk-font);
+}
+
+/* (a computer: the map fills the screen's height, its stop cards a size larger to match; js/ui/summit-map.js) */
+#world.smwide .smplate {
+  gap: 4px;
+  padding: 7px 14px 10px;
+}
+#world.smwide .smplate b {
+  font-size: 20px;
+}
+/* (a phone on its side: the card is small, its stop cards a size smaller so they don't crowd) */
+#world.smshort .smplate {
+  gap: 2px;
+  padding: 5px 10px 8px;
+}
+#world.smshort .smplate b {
+  font-size: 15px;
+}
+
+/* ---- the map and the mountain card: words in Barlow, names and numbers stay Fredoka ---- */
+.smtitle small {
+  display: block;
+  margin-top: 2px;
+  font:
+    700 11px/1.1 "Pinnacle Round",
+    var(--wk-font);
+  opacity: 0.75;
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.035em;
+}

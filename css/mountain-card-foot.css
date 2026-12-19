@@ -1,0 +1,228 @@
+/* The mountain card's foot: the rewards, the rope team on the ledge, Choose mountain, Back, the lock.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.mc-bird {
+  position: absolute;
+  background: url("../assets/ui/ref/mc-flag.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  width: calc(10 * var(--s, 2px));
+  height: calc(13 * var(--s, 2px));
+  background-image: url("../assets/ui/ref/mc-bird.png");
+  width: calc(5 * var(--s, 2px));
+  height: calc(3 * var(--s, 2px));
+  left: 20%;
+  top: 12%;
+}
+.mc-bird + .mc-bird {
+  left: 27%;
+  top: 22%;
+}
+/* ---------- the foot: the team on its ledge, the rewards, the button ---------- */
+.mc-foot {
+  grid-area: foot;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 30) 1fr;
+  grid-template-rows: auto auto auto;
+  row-gap: calc(var(--u) * 2.2);
+}
+.mc-team {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  position: relative;
+  overflow: hidden;
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * -8.5 + 7 * var(--fpx))
+    calc(var(--u) * -4.6 + 7 * var(--fpx));
+}
+.mc-ledge {
+  position: absolute;
+  transform: scaleX(-1);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.mc-who {
+  position: absolute;
+  height: auto;
+  image-rendering: pixelated;
+  max-width: none;
+}
+.mc-rew {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  gap: calc(var(--u) * 2.2);
+}
+.mc-rew ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 2.2);
+}
+.mc-rew li {
+  aspect-ratio: 1 / 1.02;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 1);
+  border-image: url("../assets/ui/ref/mc-box.png") 7 fill / calc(7 * var(--px));
+  font-size: calc(var(--u) * 3.6);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mc-rew .mc-i.big {
+  --ip: calc(var(--px) * 1.5);
+}
+@media (max-resolution: 1.5dppx) {
+  /* (on a screen of whole pixels, a computer's, the big icons at a whole number of them) */
+  .mc-rew .mc-i.big {
+    --ip: calc(var(--px) + 1px);
+  }
+}
+.mc-act {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  display: grid;
+  gap: calc(var(--u) * 1.2);
+  width: calc(var(--u) * 58);
+}
+.mc-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  height: calc(var(--u) * 12.4);
+  padding: 0 calc(var(--u) * 2.6) calc(var(--px) * 1);
+  border: 0;
+  border-image: url("../assets/ui/ref/mc-btn.png") 7 fill / calc(7 * var(--px));
+  image-rendering: pixelated;
+  background: none;
+  font-size: calc(var(--u) * 5.6) !important;
+  font-weight: 900;
+  color: #fff !important;
+  text-shadow: 0 calc(var(--px) * 1) 0 #6a140e;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 rgba(60, 20, 8, 0.4));
+}
+.mc-go i {
+  flex: none;
+  width: calc(7 * var(--px));
+  height: calc(7 * var(--px));
+  background: url("../assets/ui/ref/mc-stud.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.mc-go:active {
+  transform: translateY(2px);
+  filter: drop-shadow(0 1px 0 rgba(60, 20, 8, 0.4)) brightness(0.96);
+}
+.mc-lock,
+.mc-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.6);
+  font-size: calc(var(--u) * 3.8);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.mc-lock {
+  min-height: calc(var(--u) * 12.4);
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 3);
+  border-image: url("../assets/ui/ref/mc-inset.png") 7 fill /
+    calc(7 * var(--px));
+  text-align: left;
+}
+.mc-lock svg {
+  width: calc(var(--u) * 5);
+  height: auto;
+  flex: none;
+}
+/* ---------- the Back tab on the foot ---------- */
+.mc-back {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * -5.2);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2.4);
+  width: calc(var(--u) * 31);
+  height: calc(var(--u) * 10);
+  padding: 0 0 calc(var(--px) * 1);
+  border: 0;
+  border-image: url("../assets/ui/ref/mc-box.png") 7 fill / calc(7 * var(--px));
+  background: none;
+  font-size: calc(var(--u) * 4.8) !important;
+  font-weight: 900;
+  filter: drop-shadow(0 3px 0 rgba(90, 56, 24, 0.35));
+  z-index: 2;
+}
+.mc-back i {
+  width: calc(9 * var(--px));
+  height: calc(7 * var(--px));
+  background: url("../assets/ui/ref/mc-arrow.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.mc-back:active {
+  transform: translateX(-50%) translateY(1px);
+}
+/* (a locked mountain: its picture a little greyed) */
+.mc-locked .mc-art {
+  filter: grayscale(0.45) brightness(0.92);
+}
+@media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+  .mc-rew ul {
+    grid-template-columns: repeat(3, calc(var(--u) * 16));
+    justify-content: center;
+  }
+  .mc-foot {
+    grid-template-columns: 1fr;
+  }
+  .mc-team {
+    display: none;
+  }
+  .mc-rew,
+  .mc-act {
+    grid-column: 1;
+  }
+  .mc-act {
+    justify-self: center;
+  }
+}
+.mc-card .mc-go:active {
+  border-image: var(--wki-green-down) !important;
+}
+.mc-card .mc-go {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  text-shadow:
+    0 2px 0 #1f4a17,
+    1px 0 0 #1f4a17,
+    -1px 0 0 #1f4a17 !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wki-green) !important;
+  background: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  outline: 0;
+  filter: drop-shadow(0 3px 0 rgba(20, 14, 30, 0.3));
+  justify-content: center;
+  font-family: var(--pn-display) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mc-card .mc-go i {
+  display: none;
+}
+.mc-card .mc-go span {
+  flex: none;
+}
+.mc-card .mc-back {
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}

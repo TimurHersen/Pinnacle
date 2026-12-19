@@ -1,0 +1,444 @@
+/* The three kinds of button (red, green, cream plank: .btn, .rope, .nav), link buttons and Back.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.linkbtn {
+  font: 600 15px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px;
+  cursor: pointer;
+  flex: none;
+}
+@media (hover: hover) {
+  .linkbtn:hover {
+    background: var(--panel2);
+  }
+}
+.linkbtn:active,
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    0 0 0 2px var(--navy),
+    2px 2px 0 2px rgba(5, 7, 13, 0.75);
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--panel2);
+  }
+  .btn.rope:hover {
+    background: #ffc94d;
+  }
+  .btn.ghost:hover {
+    border-color: var(--cream);
+  }
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tsrow .btn[aria-pressed="true"] {
+  outline: 3px solid currentColor;
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .route:hover {
+    border-color: var(--cream);
+  }
+}
+.upbar .btn {
+  min-height: 36px;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+.chip0.new {
+  border-color: var(--gold);
+  color: var(--gold);
+  font: 600 13px/1.3 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (pointer: coarse) {
+  .linkbtn {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+  .btn {
+    min-height: 44px;
+  }
+}
+.simrow .btn {
+  min-width: 64px;
+  flex: 1 1 auto;
+}
+.coach .cact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.coach .carrow {
+  position: absolute;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
+.coach.below .carrow {
+  bottom: auto;
+  top: -9px;
+  transform: rotate(225deg);
+}
+.coach.right .carrow {
+  bottom: auto;
+  left: auto;
+  right: -9px;
+  transform: rotate(-45deg);
+}
+.btn.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-color: #fff;
+}
+/* (narrow screens: the title starts below the row of buttons in the corner, so the two never meet) */
+
+.pf-chg {
+  padding: 0 !important;
+  font: inherit !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #ffd36b !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  display: inline;
+}
+.cs-tile.on {
+  border-color: var(--gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 107, 0.35),
+    0 3px 0 rgba(20, 22, 60, 0.45) !important;
+}
+.btn:disabled,
+.btn[disabled] {
+  border-color: var(--line) !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+.wtool.on {
+  background: var(--panel3) !important;
+  border-color: var(--gold) !important;
+}
+/* little tags: the HUD, the corner buttons, chips: cream labels pinned on, with a drop shadow */
+.hud .who {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+.bar .team {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+.linkbtn {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  background: none !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn:not(.rope):not(.google) {
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  box-shadow: inset 0 0 0 2px var(--pcInk) !important;
+  outline: 0;
+}
+.btn:disabled,
+.btn[disabled] {
+  background: #d9cfb4 !important;
+  color: #9a96a8 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+@media (hover: hover) {
+  .btn.rope:not(:disabled):hover {
+    background: #3a4596 !important;
+  }
+}
+.qopt.sel {
+  background: var(--pcInk) !important;
+  color: var(--pc) !important;
+  border-style: solid !important;
+}
+.route.sel {
+  background: var(--pcInk) !important;
+  color: var(--pc) !important;
+  border-style: solid !important;
+}
+.gbtn.on {
+  background: var(--pcInk) !important;
+  color: var(--pc) !important;
+  border-style: solid !important;
+}
+.cs-tile.on {
+  background: var(--pcInk) !important;
+  color: var(--pc) !important;
+  border-style: solid !important;
+}
+.cs-sub .me,
+.cs-tile em.me {
+  background: #ffd36b !important;
+  color: var(--pcInk) !important;
+}
+
+/* buttons: dark with a cream line; the main action is a gold slab */
+/* buttons: printed solid navy, spaced capitals; second ones in dashed outline */
+/* (postcard fixes: sizes, the tags along the top, overflowing cards) */
+.btn {
+  cursor: pointer;
+  clip-path: none !important;
+  filter: none !important;
+  font-size: 16px !important;
+  white-space: normal;
+  max-width: 100%;
+}
+.back,
+.linkbtn.back,
+button.back {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  padding: 8px 12px !important;
+}
+.wpop .btn {
+  line-height: 1.3 !important;
+  padding: 12px 10px !important;
+}
+
+/* ---------- buttons, everywhere: lift on hover, settle on press, a clear ring on keyboard focus ---------- */
+.btn,
+.linkbtn {
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    box-shadow: 0 5px 0 rgba(30, 36, 90, 0.35) !important;
+    transform: translateY(-2px);
+  }
+}
+/* the invite: who is waiting, their climber's face, and one big button */
+.card.invite {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.invgo {
+  width: 100%;
+  font-size: 20px !important;
+  padding: 14px !important;
+}
+
+/* the one action, and what opens a locked mountain in its place */
+.sc .btn {
+  width: 100%;
+  margin-top: 2px;
+  border-radius: 10px !important;
+}
+
+/* The map's tools (Daily climb, Kit, Climber): one strip with rules between them, rather than three cards side by
+   side next to the team's card (the owner's design audit, 2026-12-13). The one open is printed solid. */
+.wtools .wtool {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.btn.rope {
+  color: #fff4e0 !important;
+  text-shadow: 0 2px 0 #5a1c13 !important;
+  background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
+  box-shadow: var(--wks-red) !important;
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+}
+.btn.rope::after {
+  font-size: 0.8em;
+  content: "" !important;
+}
+.btn.google {
+  border-image: none !important;
+  background: #fff !important;
+  box-shadow: inset 0 0 0 2px var(--wk-ink) !important;
+  color: #1f1f1f !important;
+}
+.btn:not(:disabled):active {
+  transform: translateY(var(--pp, 2px)) !important;
+  transition-duration: var(--t-tap);
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
+}
+.btn.rope:not(:disabled):active {
+  background: var(--wkb-red-down) !important;
+  border-image: var(--wki-red-down) !important;
+  box-shadow: var(--wks-red-down) !important;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+}
+.linkbtn {
+  color: var(--pcRed) !important;
+  font-family: var(--wk-font) !important;
+}
+.route.sel {
+  color: var(--wk-ink) !important;
+  background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+.gbtn.on {
+  color: var(--wk-ink) !important;
+  background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+.kitsw.on,
+.goals span.on {
+  color: var(--wk-ink) !important;
+  background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+.route.sel * {
+  color: var(--wk-ink) !important;
+}
+.btn[aria-pressed="true"] {
+  color: #f6ffe6 !important;
+  text-shadow: 0 2px 0 #2c4a16 !important;
+  background: var(--wkb-green) !important;
+  border-image: var(--wki-green) !important;
+  box-shadow: var(--wks-green) !important;
+}
+
+/* ---------- buttons: cream plaques; the one to press red; pressed sinks in ---------- */
+
+/* ---------- buttons: the label sits above the lip; pressed, the whole button sinks two pixels ---------- */
+.btn {
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  min-height: 46px;
+  padding: 8px 18px 11px !important;
+  font: 800 20px/1.1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+  font-family: var(--wk-display) !important;
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+}
+.back,
+.linkbtn.back,
+button.back {
+  border-radius: 12px !important;
+  color: var(--wk-ink) !important;
+  font: 800 17px/1 var(--wk-font) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow:
+    var(--wks-plaque),
+    0 3px 0 rgba(20, 10, 4, 0.35) !important;
+}
+.sc .btn.rope {
+  text-shadow: 0 2px 0 #2c4a16 !important;
+  background: var(--wkb-green) !important;
+  border-image: var(--wki-green) !important;
+  box-shadow: var(--wks-green) !important;
+}
+.btn:not(#main.game2 .btn) {
+  font: 700 16px/1.05 var(--pn-display) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+.btn.rope:not(#main.game2 .btn) {
+  font-size: 18px !important;
+  min-height: 50px;
+  padding: 6px 18px 10px !important;
+}
+.btn.rope:not(#main.game2 .btn):not(:disabled):active {
+  border-image: var(--wki-green-down) !important;
+}
+.btn.nav:not(#main.game2 .btn)::after {
+  content: "▶" !important;
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  background: none !important;
+  font-size: 11px;
+  opacity: 0.7;
+}
+.btn.nav:not(#main.game2 .btn):not(:disabled):active {
+  border-image: var(--mplank) !important;
+  filter: brightness(0.94);
+}
+/* (the buttons of css/buttons.css: one size for all three kinds) */
+.btn:not(#main.game2 .btn),
+.btn.rope:not(#main.game2 .btn) {
+  font-size: var(--fs-m) !important;
+}

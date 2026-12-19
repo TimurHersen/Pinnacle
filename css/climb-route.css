@@ -1,0 +1,131 @@
+/* The route rail: the team on the way up, the marks, the altitude.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* ---------- the rope team: side by side, a framed portrait, the name, a row of hearts (the team's hooks) ---------- */
+.ch-team {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- the expedition route: a thick gold trail over the scene, round nodes, a mountain where you are ---------- */
+.ch-route {
+  align-self: center;
+  padding: 26px 20px 12px;
+  max-width: 640px;
+  width: 100%;
+  justify-self: center;
+}
+.ch-rail {
+  position: relative;
+  height: 8px;
+  margin: 0 22px 0 6px;
+  border-radius: 4px;
+  background: linear-gradient(#a7a1a8, #6e6874);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    0 3px 0 rgba(8, 10, 24, 0.45);
+}
+.ch-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: linear-gradient(#ffd770, var(--cu-gold) 50%, var(--cu-goldD));
+  transition: width 0.5s steps(6);
+}
+.ch-n.pitch {
+  width: 12px;
+  height: 12px;
+  background: #d8d4dc;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #7c7684;
+}
+.ch-n.base {
+  width: 14px;
+  height: 14px;
+  background: var(--cu-gold);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #fff1c2;
+}
+.ch-mk {
+  display: block;
+  width: 30px;
+  height: 24px;
+  background: linear-gradient(
+    #fff1c2 0 26%,
+    var(--cu-gold) 27% 70%,
+    var(--cu-goldD) 71%
+  );
+  clip-path: polygon(50% 0, 64% 22%, 72% 14%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 2px 0 var(--cu-navyS));
+}
+@media (max-width: 899px), (max-height: 520px) {
+  /* (side by side, leaving the radio, menu and sound buttons their corner) */
+  .ch-team {
+    flex-direction: row;
+    gap: 6px;
+    max-width: calc(100% - 172px);
+  }
+  .ch-route {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    padding: 24px 10px 12px;
+  }
+  .ch-rail {
+    height: 6px;
+  }
+  .ch-mk {
+    width: 24px;
+    height: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad):has(#main.game2) .ch-route {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 22px 12px 10px;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-route {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-team {
+  display: contents;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-alt {
+  color: #fff;
+  font: 800 max(14px, calc(17 * var(--cf))) / 1 var(--wk-font);
+  letter-spacing: 0;
+  text-shadow: 0 calc(1.5 * var(--cf)) 0 #10152a;
+  white-space: nowrap;
+}

@@ -1,0 +1,142 @@
+/* The climb's frame on a phone, upright and on its side, and on small phones.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+@media (max-width: 899px), (max-height: 520px) {
+  #main {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 56vh;
+    max-height: 56dvh;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+    border-top: 2px solid var(--cream);
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  #main,
+  #main.game2 {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: var(--side);
+    max-height: none;
+    align-content: start;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px))
+      max(10px, env(safe-area-inset-left, 0px));
+    border-top: 0;
+    border-right: 2px solid var(--cream);
+    box-shadow: 2px 0 0 2px var(--navy);
+  }
+  /* (the gear row and the round's button stay in their own row under the answers: kept sticky to the bottom of this
+     short column, as on a phone held upright, they rode up over the answers and took their taps. The column scrolls
+     instead when a question doesn't fit) */
+  /* (body: outranks the phone sheet's height cap in css/postcard-phone.css, loaded later, which ended this column at
+     about 60% of the screen and hid the gear row under the answers) */
+  body #main.game2 {
+    top: 0;
+    bottom: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+/* waiting for the first climber: the code, large, in the middle of the screen */
+#main.tvwait {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: min(760px, calc(100% - 2 * var(--edge)));
+  max-height: calc(100% - 110px);
+  transform: translate(-50%, -46%);
+  overflow: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* the big screen, wide: the question panel and the way in stack in a column down the right edge, so the climb has
+   the whole height to the left of it and both climbers stay in view (js/scene/camera.js frames them in what is left) */
+  #main.game2 {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    bottom: 12px;
+    left: auto;
+    right: var(--edgeR);
+    width: min(34vw, 560px);
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    align-items: end;
+    overflow: visible;
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  #main.game2 {
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: 62vh;
+  }
+  /* (the question card on a phone: smaller still, the gear and the lock-in on one row) */
+  #main.game2 > .panel {
+    box-shadow:
+      inset 0 0 0 5px var(--pc),
+      inset 0 0 0 7px var(--pcInk),
+      0 5px 0 rgba(30, 36, 90, 0.3) !important;
+    transform: rotate(0.5deg);
+    padding: 11px 12px 10px !important;
+  }
+  body:is(.ph-answer, .ph-reveal, .ph-camp, .ph-summit) #main.game2::before {
+    width: 76px;
+    height: 42px;
+    margin-bottom: -25px;
+  }
+}
+@media (orientation: portrait) and (max-width: 899px) {
+  /* ---------- an upright phone: the card the screen's width; the gear down the left under my portrait, the pause
+   button and the radio down the right under my partner's, clear of the card ---------- */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(
+      #main.game2
+    )
+    #main.game2 {
+    width: calc(100vw - 16px) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* (a phone on its side: the card's column starts under my portrait instead of over it, and scrolls) */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2)
+    #main.game2 {
+    top: calc(76 * var(--cf)) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  /* ---- the climb's column on a phone on its side: capped at the screen's height, so it scrolls when the result and
+   its button don't fit (they hung below the screen, out of reach) ---- */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(
+      #main.game2
+    )
+    #main.game2 {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 759px) {
+  /* ---- a small phone on its side: the gear chips spelled out (the first questions) stay clear of the question card,
+   the chips a little narrower and the card leaving them their strip ---- */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(
+      #main.game2
+    )
+    #main.game2 {
+    width: min(420px, calc(100vw - 252px)) !important;
+  }
+}

@@ -1,0 +1,324 @@
+/* The card of the piece picked: the piece, its name and line, Try on and Equip.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* "Trying on: …" and "Wearing it", on the rug at the climber's feet (over the head it ran off the top of a phone) */
+.wd-prev {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 5px 8px 4px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(10, 6, 8, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+.wd-prev.keep {
+  opacity: 1;
+  background: #d9463b;
+}
+.wd-prev.go {
+  animation: wdflash 1.6s steps(1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-prev.go {
+    animation: none;
+  }
+}
+/* ---------- the piece's card ---------- */
+.cb-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  grid-template-areas: "pic txt x" "pic acts acts";
+  gap: 6px 14px;
+  align-items: start;
+  padding: 16px;
+}
+.cb-card.idle {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "txt worn";
+  align-items: center;
+}
+@media (hover: hover) {
+  .cb-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* ---------- compact (a phone, or any short screen): narrower, the buttons on their own row ---------- */
+.cabin[data-compact] .cb-card {
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-template-areas: "pic txt x" "acts acts acts";
+  gap: 6px 10px;
+  padding: 13px;
+}
+.cabin[data-compact] .cb-card.idle {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "txt worn";
+}
+.cabin[data-mode="tall"] .cb-info {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+}
+.cb-btn.eq {
+  text-shadow:
+    1px 0 0 #3a120a,
+    -1px 0 0 #3a120a,
+    0 1px 0 #3a120a,
+    0 -1px 0 #3a120a,
+    0 2px 0 #3a120a !important;
+}
+.cb-info .cb-card {
+  border: 0 solid transparent;
+  border-radius: 18px;
+  background: var(--wkb-frame);
+  border-image: var(--wki-frame);
+  box-shadow: var(--wks-frame);
+}
+/* (the piece's card: a lighter card on the board) */
+.cb-board .cb-card,
+.cabin[data-compact] .cb-card {
+  border: 0 solid transparent;
+  border-radius: 10px;
+  background: var(--wkb-cardb);
+  border-image: var(--wki-cardb);
+  box-shadow: var(--wks-cardb);
+}
+.cb-pic {
+  grid-area: pic;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 10px 10px 14px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  background: var(--wkb-slot);
+  border-image: var(--wki-slot);
+  box-shadow: var(--wks-slot);
+}
+.cb-btn.try {
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.cb-btn.try.on {
+  background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
+  box-shadow: var(--wks-slot-on);
+}
+.cb-btn:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+.cb-btn.eq:active {
+  background: var(--wkb-red-down);
+  border-image: var(--wki-red-down);
+  box-shadow: var(--wks-red-down);
+}
+.cb-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  font: 400 18px/1 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.25),
+    inset 0 3px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 var(--woodD);
+  font-family: var(--wk-display) !important;
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+  font-weight: 900 !important;
+}
+.cb-card.locked .cb-pic img {
+  filter: brightness(0) opacity(0.38);
+}
+.cb-card.locked .cb-pic i.lock {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pn-parch-light);
+  box-shadow: 0 0 0 2px var(--pn-ink);
+}
+.cb-card.locked .cb-pic i.lock .px {
+  width: 12px;
+  height: 14px;
+}
+.cb-card.locked .cb-pic {
+  position: relative;
+}
+.cb-card.locked h3 {
+  text-transform: uppercase;
+  letter-spacing: var(--pn-track-display);
+}
+#wardrobe.cabin .cb-card.idle .cb-pic .px rect {
+  fill: currentColor;
+}
+/* ---------- the piece's card, bottom left, and the big EQUIP, bottom right ---------- */
+#wardrobe.cabin[data-mode="wide"] .cb-info {
+  position: absolute !important;
+  left: calc(var(--wx) + 37 * var(--wf)) !important;
+  top: calc(var(--wy) + 345 * var(--wf)) !important;
+  width: calc(270 * var(--wf)) !important;
+  min-height: calc(65 * var(--wf));
+  height: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  z-index: 5;
+}
+#wardrobe.cabin .cb-info .cb-card {
+  display: flex !important;
+  align-items: center;
+  gap: calc(12 * var(--wf));
+  min-height: calc(65 * var(--wf));
+  height: auto !important;
+  margin: 0 !important;
+  padding: calc(6 * var(--wf)) calc(12 * var(--wf)) calc(8 * var(--wf))
+    calc(14 * var(--wf)) !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-plaque) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+  color: var(--wink) !important;
+  text-align: left;
+}
+#wardrobe.cabin .cb-info .cb-card::before,
+#wardrobe.cabin .cb-info .cb-card::after {
+  display: none !important;
+}
+#wardrobe.cabin .cb-info .cb-pic {
+  position: relative;
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  width: calc(44 * var(--wf)) !important;
+  height: calc(44 * var(--wf)) !important;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  color: var(--wink);
+}
+#wardrobe.cabin .cb-info .cb-pic img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: none !important;
+}
+#wardrobe.cabin .cb-info .cb-pic .px {
+  width: 62%;
+  height: 62%;
+  position: static !important;
+}
+#wardrobe.cabin .cb-info .cb-card.locked .cb-pic {
+  border-radius: 6px;
+  background: rgba(196, 150, 104, 0.4) !important;
+}
+#wardrobe.cabin .cb-info .cb-txt {
+  min-width: 0;
+  flex: 1;
+}
+#wardrobe.cabin .cb-info h3 {
+  margin: 0 0 calc(3 * var(--wf)) !important;
+  font: 900 max(15px, calc(15 * var(--wf))) / 1.1
+    var(--wk-font, "Nunito", sans-serif) !important;
+  color: var(--wink) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+#wardrobe.cabin .cb-info p {
+  margin: 0 !important;
+  font: 600 max(13px, calc(12 * var(--wf))) / 1.25
+    var(--wk-font, "Nunito", sans-serif) !important;
+  color: var(--wink) !important;
+  opacity: 1 !important;
+}
+
+/* (the card and EQUIP side by side at the foot) */
+#wardrobe.cabin[data-mode="tall"] .cb-info {
+  position: absolute !important;
+  left: var(--wm) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: var(--wfoot) !important;
+  width: calc(176 * var(--wf)) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-card {
+  min-height: calc(58 * var(--wf));
+  padding: calc(5 * var(--wf)) calc(8 * var(--wf)) calc(6 * var(--wf))
+    calc(10 * var(--wf)) !important;
+  gap: calc(8 * var(--wf));
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info .cb-pic {
+  width: calc(36 * var(--wf)) !important;
+  height: calc(36 * var(--wf)) !important;
+  min-width: 30px;
+  min-height: 30px;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info h3 {
+  font-size: 14px !important;
+}
+#wardrobe.cabin[data-mode="tall"] .cb-info p {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+@media (max-height: 380px) {
+  /* ---- the wardrobe on a small phone on its side: the piece's card stands on the bottom edge, not below it ---- */
+  #wardrobe.cabin[data-mode="wide"] .cb-info {
+    top: auto !important;
+    bottom: 6px !important;
+  }
+}

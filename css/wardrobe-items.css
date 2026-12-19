@@ -1,0 +1,259 @@
+/* The wardrobe's pieces in the board: items, ticks, the grid.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+@media (hover: hover) {
+  /* ---------- the tiles ---------- */
+  .cabin .wd-grid .wd-item:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 2px var(--woodD),
+      inset 0 -6px 0 var(--rc),
+      0 3px 0 rgba(59, 28, 22, 0.35);
+  }
+}
+.cabin .wd-grid .wd-item:active:not(:disabled) {
+  transform: translateY(1px);
+}
+/* (the piece picked: a gold frame that glints, in steps) */
+.cabin .wd-grid .wd-item.sel {
+  box-shadow:
+    inset 0 0 0 3px var(--gold),
+    inset 0 0 0 5px #fff3dc,
+    inset 0 -6px 0 var(--rc),
+    0 0 0 2px var(--woodD);
+  animation: cbsel 1.4s steps(1) infinite;
+}
+/* (the pieces: inventory slots, the picked one gold, the worn one ringed in green) */
+.cabin .wd-item i.n {
+  top: 4px;
+  left: 6px;
+  font: 400 13px/1 var(--head);
+  font-family: var(--wk-font);
+  color: var(--wk-ink);
+}
+.cabin .wd-item i.new {
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 14px solid #d9463b;
+  border-left: 14px solid transparent;
+  border-top-right-radius: 5px;
+}
+.cabin .wd-item i.tick {
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff3dc;
+  font: 700 11px/1 var(--body);
+}
+/* (a piece still to win: its shadow and a padlock) */
+.cabin .wd-item.locked img {
+  filter: brightness(0) opacity(0.2);
+}
+.cabin .wd-item i.lock {
+  right: 5px;
+  bottom: 5px;
+}
+.cabin .wd-item i.lock .px {
+  width: 14px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin .wd-grid .wd-item.sel {
+    animation: none;
+  }
+}
+.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar {
+  width: 12px;
+}
+/* (the pieces: sunk wells; picked, a red ring; worn, a green one) */
+.cabin .wd-grid .wd-item,
+.cabin[data-mode] .wd-grid .wd-item {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-image: var(--wki-slot) !important;
+  image-rendering: pixelated;
+}
+.cabin .wd-grid .wd-item.on:not(.sel) {
+  border-image: var(--wki-slot-worn) !important;
+}
+/* (the pieces on a parchment panel, the shelves a row of big tabs on its top edge) */
+/* (the parchment under the grid: the board's own; on a phone, an inset card) */
+.cabin[data-mode="tall"] .wd-body {
+  padding: 0 10px 86px;
+  scrollbar-width: auto;
+  scrollbar-color: #5a3820 #d7bd8e;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: var(--wki-card-dark);
+  image-rendering: pixelated;
+}
+
+/* ---------- a piece still to win ---------- */
+.cabin .wd-grid .wd-item.locked img {
+  filter: brightness(0) opacity(0.38);
+}
+.cabin .wd-item.locked i.lock {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pn-parch-light);
+  box-shadow: 0 0 0 2px var(--pn-ink);
+}
+.cabin .wd-item.locked i.lock .px {
+  width: 12px;
+  height: 14px;
+}
+.cabin .wd-grid .wd-item.locked.sel {
+  filter: saturate(0.5) brightness(0.95);
+}
+
+#wardrobe.cabin[data-mode="wide"] .wd-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(40 * var(--wf)) !important;
+  height: calc(230 * var(--wf)) !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: calc(10 * var(--wf)) calc(6 * var(--wf)) calc(8 * var(--wf))
+    calc(11 * var(--wf)) !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 calc(3 * var(--wf)) 0 rgba(30, 14, 6, 0.45));
+}
+#wardrobe.cabin .wd-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, calc(64 * var(--wf))) !important;
+  grid-auto-rows: calc(65 * var(--wf)) !important;
+  gap: calc(7.5 * var(--wf)) calc(6 * var(--wf)) !important;
+  margin: 0 !important;
+  padding: 0 0 calc(4 * var(--wf)) !important;
+  height: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #b07a45 transparent;
+  background: none !important;
+}
+
+/* a tile: cream, the piece in the middle; picked, gold; still to win (or no piece at all), a faint mountain */
+#wardrobe.cabin .wd-grid .wd-item {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-image: var(--wr-tile) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  cursor: pointer;
+}
+#wardrobe.cabin .wd-grid .wd-item::before,
+#wardrobe.cabin .wd-grid .wd-item::after {
+  display: none !important;
+}
+#wardrobe.cabin .wd-grid .wd-item.sel {
+  border-image: var(--wr-tile-gold) !important;
+  border-image-outset: var(--wpp) !important;
+}
+#wardrobe.cabin .wd-grid .wd-item img {
+  width: 68% !important;
+  height: 68% !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(
+    0 calc(2 * var(--wf)) 0 rgba(60, 30, 10, 0.25)
+  ) !important;
+  margin: 0 !important;
+}
+#wardrobe.cabin .wd-grid .wd-item.locked,
+#wardrobe.cabin .wd-grid .wd-item.empty {
+  /* (the rim from the border image, the middle and its faint mountain from the background, which a filled border
+     image would cover) */
+  border-image: var(--wr-tile-empty) !important;
+  padding: calc(2 * var(--wpp)) !important;
+  background:
+    url("../assets/ui/ref/tile-mtn.png") 50% 50% / calc(16 * var(--wpp))
+      calc(12 * var(--wpp)) no-repeat,
+    #d6b486 !important;
+  background-clip: content-box !important;
+  image-rendering: pixelated;
+}
+#wardrobe.cabin .wd-grid .wd-item.empty {
+  cursor: default;
+  pointer-events: none;
+}
+#wardrobe.cabin .wd-grid .wd-item.locked.sel {
+  outline: calc(3 * var(--wf)) solid #f6b531;
+  outline-offset: calc(-1 * var(--wf));
+  border-radius: calc(6 * var(--wf)) !important;
+}
+#wardrobe.cabin .wd-grid .wd-item i.n {
+  position: absolute;
+  right: calc(4 * var(--wf));
+  top: calc(3 * var(--wf));
+  font: 900 max(11px, calc(11 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif);
+  color: var(--wink);
+  background: none;
+  text-shadow: none;
+}
+#wardrobe.cabin .wd-grid .wd-item i.tick {
+  position: absolute;
+  left: calc(4 * var(--wf));
+  top: calc(3 * var(--wf));
+  width: calc(16 * var(--wf));
+  height: calc(16 * var(--wf));
+  min-width: 15px;
+  min-height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3c8a3c;
+  color: #fff;
+  font: 900 max(10px, calc(11 * var(--wf))) / 1
+    var(--wk-font, "Nunito", sans-serif);
+  box-shadow: 0 0 0 2px #fff6dc;
+}
+#wardrobe.cabin[data-mode="tall"] .wd-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(40 * var(--wf)) !important;
+  bottom: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: calc(10 * var(--wf)) calc(6 * var(--wf)) calc(8 * var(--wf))
+    calc(11 * var(--wf)) !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 solid transparent !important;
+  border-image: var(--wr-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 0 rgba(30, 14, 6, 0.45));
+}

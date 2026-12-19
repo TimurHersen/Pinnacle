@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The redesign's component page (Phase 2): every part of css/components.css in every state, at desktop width and
+<!-- The redesign's component page (Phase 2): every part of the UI kit (css/kit*.css, css/controls.css, css/buttons*.css) in every state, at desktop width and
      at an upright phone's width side by side, over a map painting so the parchment is judged against the game's
      art. Open it from the repository's root server: /docs/redesign/kit.html. Nothing here is wired to the game. -->
 <html lang="en">
@@ -7,8 +7,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pinnacle UI kit</title>
-    <link rel="stylesheet" href="../../css/tokens.css" />
-    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/kit-tokens.css" />
+    <link rel="stylesheet" href="../../css/kit.css" />
+    <link rel="stylesheet" href="../../css/kit-cards.css" />
+    <link rel="stylesheet" href="../../css/kit-pieces.css" />
+    <link rel="stylesheet" href="../../css/kit-team.css" />
+    <link rel="stylesheet" href="../../css/controls.css" />
+    <link rel="stylesheet" href="../../css/buttons.css" />
+    <link rel="stylesheet" href="../../css/buttons-small.css" />
     <style>
       body {
         margin: 0;
@@ -82,7 +88,7 @@
     <div class="cols" id="cols"></div>
     <template id="kit">
       <section>
-        <p class="tag">Colours (css/tokens.css)</p>
+        <p class="tag">Colours (css/kit-tokens.css)</p>
         <div class="row" id="swatches"></div>
       </section>
       <section>

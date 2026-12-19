@@ -1,0 +1,263 @@
+/* The map's windows (.wpop) and name plates.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.world.leaving {
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.wlplate b {
+  font: 400 24px/1 var(--head);
+  color: var(--cream);
+  text-transform: uppercase;
+}
+.wlplate span {
+  font: 600 15px/1.3 var(--body);
+  color: var(--muted);
+}
+.wlplate.tvnote .px {
+  display: none;
+}
+.wlplate.tvnote b {
+  color: var(--gold);
+}
+.wphead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wphead b {
+  font: 400 22px/1 var(--head);
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.wpop small {
+  font: 600 13px/1 var(--body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wpop small .px {
+  width: 12px;
+  height: 12px;
+}
+.wpop p {
+  margin: 0;
+  font: 500 15px/1.35 var(--body);
+  color: var(--ink);
+}
+.wpop .note {
+  margin: 0;
+}
+.wpop.tool {
+  max-height: calc(100% - 140px);
+  overflow: auto;
+}
+.wpop .clabel {
+  margin-top: 10px;
+}
+.wpop,
+.wlplate {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 7px var(--pc),
+    inset 0 0 0 9px var(--pcInk),
+    0 6px 0 rgba(30, 36, 90, 0.28),
+    0 14px 28px rgba(30, 36, 90, 0.18) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+}
+.wpop .btn {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wlock:not([hidden]) .wlplate {
+  animation: m-card var(--t-panel) var(--ease-out) both;
+}
+
+/* rounded corners (the owner, 2026-12-13), and after it arrives it floats: a slow bob of a few pixels, as if it hung
+   in the air over the map, a whole pixel at a time (steps), as sprites move, so its pixel art never blurs between two. Its shadow stays put and softens as it rises, so it reads as lifting off the map. */
+.wpop.summit {
+  gap: 0;
+  animation:
+    m-card var(--t-base) var(--ease-out) both,
+    sc-float 3.6s steps(5) var(--t-base) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpop.summit {
+    animation: none;
+  }
+}
+.wlplate {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 20px;
+  background: var(--panel);
+  border: 2px solid var(--cream);
+  box-shadow: var(--frame);
+  text-align: center;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+/* (the map card above the map's little buttons) */
+.wpop {
+  position: absolute;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  box-shadow: var(--frame);
+  animation: coach-in 0.2s steps(3) both;
+  cursor: default;
+  padding: 20px 20px 18px !important;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  z-index: 8 !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--wkb-frame) !important;
+  border-image: var(--wki-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  padding: 34px 32px 30px !important;
+}
+/* (the main windows wear the decorated frame; the small ones and the climb's card stay plain) */
+.wpop:not(.summit) {
+  background: var(--wkb-frame) !important;
+  box-shadow: var(--wks-frame) !important;
+  border-image: var(--wk-deco) !important;
+}
+
+/* ---------- a window's name on a cream plaque, as on the reference's windows ---------- */
+.wpop .wphead b {
+  display: inline-block;
+  padding: 5px 16px 9px !important;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  font-size: 23px !important;
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.wpop:not(.summit) .wphead {
+  position: relative;
+  justify-content: center;
+  margin-top: -12px;
+  min-height: 44px;
+  /* (room for the close button on both sides, so the centred name never runs under it: "Günlük tırmanış") */
+  padding: 0 42px;
+}
+.wpop:not(.summit) .wphead b {
+  min-width: 0;
+  white-space: nowrap;
+  font: 900 clamp(16px, 4.6vw, 22px) / 1 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  padding: 8px 18px 11px !important;
+  border-radius: 12px;
+}
+
+/* ---------- the mountain's card: its picture framed, the name on a ribbon, the way up in green ---------- */
+
+/* ================= the summit card ================= */
+.wpop.summit {
+  border-radius: 18px !important;
+  padding: 30px 28px 26px !important;
+}
+
+/* ---------- the card, docked or as a sheet ---------- */
+/* (the name's plaque, which rose over the frame's top, sits just inside it, where the scrolling part keeps it whole) */
+.wpop.summit[data-mode] {
+  animation: m-card var(--t-base) var(--ease-out) both;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 20px !important;
+}
+/* (an upright phone: the sheet across the whole width and a little tighter, its picture a wide strip, so more of the
+   map stays in view above it) */
+.wpop.summit[data-mode="sheet"] {
+  border-radius: 16px 16px 0 0 !important;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important;
+  animation: sc-sheet var(--t-base) var(--ease-out) both;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpop.summit[data-mode] {
+    animation: none;
+  }
+}
+/* (with the card docked, the map's name plate and arrows are centred in the part of the map left of it) */
+#world:has(.wpop.summit[data-mode="dock"]:not([hidden])) .wnav {
+  left: calc((100% - var(--dockw, 0px)) / 2);
+}
+
+/* (the links that left the title, at the top of the Settings card: two to a row) */
+.golinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.golinks .btn {
+  width: 100%;
+  margin: 0;
+}
+.wpop.summit[data-mode]::before,
+.wpop.summit[data-mode]::after {
+  display: none !important;
+}
+.wpop.summit .screw h4 {
+  margin: 0 0 8px;
+  color: var(--pn-ink);
+  font: 700 clamp(15px, 1.25vw, 19px) / 1 var(--wk-font);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.wpop.summit .screw ul {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.wpop.summit .screw li .px {
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.3));
+}
+.smplate .srow {
+  display: flex;
+  gap: 3px;
+}
+
+/* the map's windows: the tool windows (.wpop) and the mountain card (.mcm) (popAway in js/ui/map-panel.js) */
+.wpop:not([hidden]) {
+  transform-origin: 50% 0;
+  animation: m-card var(--t-base) var(--ease-out) both;
+}
+.wpop.out {
+  pointer-events: none;
+  animation: m-leave var(--t-close) var(--ease-in) both !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpop {
+    animation: none !important;
+  }
+}

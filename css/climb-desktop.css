@@ -1,0 +1,35 @@
+/* The climb's frame on a wide screen.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+@media (min-width: 900px) and (min-height: 521px) {
+  body:is(.ph-answer, .ph-reveal) #main.game2 {
+    width: min(470px, 40vw);
+    padding: 16px 18px 18px 0 !important;
+    gap: 12px;
+  }
+
+  /* (the card: slim, centred along the bottom) */
+  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 {
+    top: auto !important;
+    bottom: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(860px, calc(100vw - 32px)) !important;
+    max-height: calc(100vh - 140px);
+    transform: translateX(-50%);
+    display: block !important;
+    padding: 0 !important;
+  }
+  /* (the column starts under my partner's portrait, and on a short screen the card scrolls rather than run under
+     the radio's window) */
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2)
+    #main.game2 {
+    top: calc(78 * var(--cf)) !important;
+  }
+  body:not(.tv):not(.pad):not(.atmap):is(.ph-camp, .ph-summit):has(#main.game2)
+    #main.game2
+    > .panel {
+    min-height: 0;
+    overflow-y: auto !important;
+  }
+}

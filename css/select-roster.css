@@ -1,0 +1,246 @@
+/* The climber select's roster: the faces, names, who is taken, and the buttons below.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.cs-burst.go::before,
+.cs-burst.go::after {
+  content: "";
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 3px solid rgba(242, 178, 51, 0.7);
+  animation: csring 0.5s ease-out forwards;
+}
+.cs-burst.go::after {
+  animation-delay: 0.08s;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.cs-sub {
+  min-height: 22px;
+}
+.cs-sub span {
+  font: 400 13px/1 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.cs-roster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+}
+.cs-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.cs-tile.taken {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-burst.go::before,
+  .cs-burst.go::after {
+    animation: none;
+  }
+}
+.cs-face {
+  display: block;
+  width: 62px;
+  height: 62px;
+  border-radius: 9px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  background-color: var(--panel3);
+}
+.cs-tile em {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font: 400 12px/1 var(--head);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  padding: 4px 6px;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 #000;
+  background: var(--pcRed) !important;
+  color: #fff !important;
+} /* (leaving: quicker than arriving, and settling to nothing rather than cutting off; GS_FADE in js/ui/climber-select.js) */
+.gscreen.in .cs-tile {
+  animation: m-rise-s var(--t-base) var(--ease-out) both;
+}
+.gscreen.in .cs-tile:nth-child(2) {
+  animation-delay: 40ms;
+}
+.gscreen.in .cs-tile:nth-child(3) {
+  animation-delay: 80ms;
+}
+.gscreen.in .cs-tile:nth-child(4) {
+  animation-delay: 120ms;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .charpick .cs-name,
+  .charpick .cs-sub,
+  .charpick .cs-roster {
+    grid-column: 2;
+  }
+  .charpick .cs-name {
+    font-size: clamp(30px, 7vh, 44px);
+  }
+}
+
+/* ---------- the wardrobe ---------- */
+.cs-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: min(460px, 100%);
+}
+.cs-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px 9px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(#1b2a3b, #101a26);
+  color: var(--cream, #f4ead2);
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  --gold: #b8322a;
+  --pcRed: #b8322a;
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  border: 2px dashed var(--pcInk) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+.cs-tile.on {
+  transform: translateY(-3px);
+  animation: m-pop var(--t-base) var(--ease-pop);
+  color: var(--wk-ink) !important;
+  background: var(--wkb-slot-on) !important;
+  border-image: var(--wki-slot-on) !important;
+  box-shadow: var(--wks-slot-on) !important;
+}
+
+/* ---------- the climber select: the name on a ribbon, cards for the climbers ---------- */
+.cs-name {
+  font: 400 clamp(40px, 11vw, 68px)/1 var(--head);
+  text-transform: uppercase;
+  color: var(--pcInk) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+  padding: 6px 34px 12px;
+  border: 0 solid transparent;
+  border-image: var(--wk-ribbon);
+  color: var(--wk-ink) !important;
+  font-family: var(--wk-font) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+  image-rendering: pixelated;
+}
+.cs-tile b {
+  font: 400 15px/1 var(--head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--wk-font) !important;
+  color: var(--wk-ink) !important;
+}
+#charPick .cs-roster {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 112px));
+  justify-content: center;
+  gap: 14px;
+}
+#charPick .cs-tile {
+  padding: 10px 6px 12px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: var(--wki-slot);
+  background: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+#charPick .cs-face {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
+}
+#charPick .cs-tile b {
+  font: 800 15px/1 var(--wk-display) !important;
+  letter-spacing: var(--pn-track-display);
+}
+#charPick .cs-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+#charPick .cs-btns .btn {
+  min-height: 54px;
+  padding: 6px 28px 10px !important;
+  margin: 0 !important;
+  font: 800 clamp(17px, 2.4vh, 22px) / 1 var(--wk-display) !important;
+  letter-spacing: var(--pn-track-display) !important;
+  text-transform: uppercase !important;
+  image-rendering: pixelated;
+}
+#charPick .cs-btns .btn.rope {
+  flex: 0 1 260px;
+  width: auto;
+}
+@media (max-height: 500px) {
+  /* (a sideways phone: the cards and buttons smaller, so the name, its badge and the cards don't crowd) */
+  #charPick .cs-face {
+    width: 52px;
+    height: 52px;
+  }
+  #charPick .cs-tile {
+    padding: 7px 5px 9px;
+  }
+  #charPick .cs-roster {
+    margin-top: 18px;
+  }
+}
+
+/* ---- the climber select: names in Fredoka, the small tags in Barlow, no pixel font ---- */
+.charpick .cs-tile b {
+  font: 700 var(--fs-s) / 1 var(--pn-name) !important;
+  letter-spacing: 0.01em !important;
+}
+.charpick .cs-tile em,
+.charpick .cs-sub .me {
+  font: 700 var(--fs-xs) / 1 var(--pn-display) !important;
+  letter-spacing: 0.06em !important;
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  #charPick .cs-face {
+    width: 56px;
+    height: 56px;
+  }
+}

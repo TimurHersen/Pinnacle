@@ -1,0 +1,200 @@
+/* The map's stops: each a paper card on its mountain top with its name and three stars, badges, the team.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.sctag.dn {
+  background: #b5741c;
+}
+.sctag.lk {
+  background: #4b5163;
+}
+.smcard {
+  position: absolute;
+  inset: 0;
+  border: 12px solid transparent;
+  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
+  background: #1d1410;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 rgba(10, 6, 4, 0.45));
+  touch-action: pan-y;
+}
+.smstops {
+  position: absolute;
+  inset: 0;
+}
+
+/* (the stars won here, top left; the gear, top right; Back, at the foot) */
+.smstar {
+  position: absolute;
+  z-index: 3;
+  border: 0 solid transparent;
+  border-image: url("../assets/ui/ref/paper-small.png") 7 7 8 fill / 14px 14px
+    16px round;
+  image-rendering: pixelated;
+  background: none;
+  color: #3a2414;
+  font:
+    800 16px/1 "Pinnacle Round",
+    var(--wk-font);
+  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
+}
+.smstar .smst {
+  width: 26px;
+  height: 26px;
+}
+.smstar small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.smlk {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #2c2f3a;
+  color: #f2f2f2;
+}
+.smlk .px {
+  width: 16px;
+  height: 16px;
+}
+#world.smfull .smcard {
+  border: 0;
+  filter: none;
+}
+
+/* ---------- the stops: a card on the mountain top ---------- */
+.smstop {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* (the reference's stars: fat outlined gold when won, flat taupe in the paper when not; art/tools/paperplaque.py) */
+.smst {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url("../assets/ui/ref/star-on.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.smst.off {
+  background-image: url("../assets/ui/ref/star-off.png");
+}
+/* (the corner badge: a tick on a mountain climbed, a padlock on one not open yet; art/tools/stopbadge.py. It is in
+   the card, pinned to the same spot on its top right corner on every card; js/ui/summit-map.js keeps BADGE_UP and
+   BADGE_OUT, how far it sticks out, in step with top and right here) */
+.smbadge {
+  position: absolute;
+  top: -14px;
+  right: -16px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  background: url("../assets/ui/ref/badge-done.png") center / 100% 100%
+    no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.45));
+  pointer-events: none;
+}
+.smbadge.lk {
+  background-image: url("../assets/ui/ref/badge-lock.png");
+}
+.smstop.bdg .smplate {
+  padding-left: 14px;
+  padding-right: 20px;
+}
+/* (the next stop: the loudest thing on the card, glowing) */
+.smstop.nx {
+  z-index: 3;
+}
+.smstop.nx .smplate {
+  animation: smglow 1s steps(4) infinite;
+}
+/* (further on, not yet open: the same card, greyed a little) */
+.smstop.lk .smplate::before,
+.smstop.lk .smplate > b,
+.smstop.lk .smplate > .srow {
+  filter: grayscale(0.55) brightness(0.86);
+}
+.smstop.lk .smplate b {
+  opacity: 0.8;
+}
+/* (picked: a gold ring round the mark, the plaque in gold) */
+.smstop.sel .smplate {
+  filter: drop-shadow(2px 0 0 #ffcf33) drop-shadow(-2px 0 0 #ffcf33)
+    drop-shadow(0 2px 0 #ffcf33) drop-shadow(0 -2px 0 #ffcf33)
+    drop-shadow(0 3px 0 rgba(30, 16, 6, 0.4));
+}
+.smstop.nx.sel .smplate {
+  animation: none;
+}
+.smstop:focus-visible .smplate {
+  outline: 3px solid #fff6c8;
+}
+
+/* a tap: the card squashes and springs back; a stop further on shakes */
+.smstop:active .smplate {
+  scale: 0.94;
+}
+.smstop.pop .smplate {
+  animation: smpop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.smstop.no .smplate {
+  animation: smno 0.3s steps(6);
+}
+
+/* ---------- the team's faces where it has got to ---------- */
+.smteam {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  pointer-events: none;
+  animation: smbob 1s steps(2) infinite;
+}
+.smteam img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff6c8;
+  box-shadow:
+    0 0 0 2px #2a1c14,
+    0 2px 0 2px rgba(20, 10, 4, 0.4);
+  image-rendering: pixelated;
+}
+.smteam img + img {
+  margin-left: -6px;
+}
+.smteam img.me {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .smstop.nx .smplate,
+  .smteam,
+  .smstop.pop .smplate,
+  .smstop.no .smplate {
+    animation: none;
+  }
+}
+#world.smwide .smplate .smst {
+  width: 28px;
+  height: 28px;
+}
+#world.smwide .smstop.bdg .smplate {
+  padding-left: 16px;
+  padding-right: 22px;
+}
+#world.smshort .smplate .smst {
+  width: 20px;
+  height: 20px;
+}
+#world.smshort .smstop.bdg .smplate {
+  padding-left: 12px;
+  padding-right: 18px;
+}

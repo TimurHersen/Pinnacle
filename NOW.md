@@ -20,7 +20,7 @@ Keep it short: it is a bookmark, not a log (finished work goes in WORKLOG.md). U
 
 ---
 
-**Updated:** 2026-12-19 21:05 UTC, by the session on the owner's second account.
+**Updated:** 2026-12-19 22:10 UTC, by the session on the owner's second account.
 
 **Owner's last word:** asked for this file (switching accounts must be as easy as "pick up where I left off"), then
 to continue T22's last step.
@@ -28,12 +28,16 @@ to continue T22's last step.
 **Task now:** T22 (PINNACLE_REDESIGN_TODO.md), last step, approved by the owner: split the screen sheets over ~450
 lines into their parts, and remove the properties inside rules that never win; nothing may change on screen.
 
-**Done so far:** the 98 style layers are merged into 20 sheets, one per screen (commit 96e80d5, live). Proof tool:
-`tools/qa/stylediff.js` (see the pinnacle-qa skill).
+**Done so far:** the 98 style layers merged into 20 sheets (commit 96e80d5, live). The split into 68 parts (largest
+444 lines, `index.html` list and V=309, comments naming the new files) is written, on branch `wip/t22-split`, not yet
+proven.
 
-**Next step:** plan the split of the 13 sheets over ~450 lines (`node tools/check.js` lists them) and prove it with
-`tools/qa/stylediff.js` SWAP (old sheets copied to `css-old/`, same page, same moment): zero differences allowed.
+**Next step:** prove the split with `tools/qa/stylediff.js` SWAP: copy the 98 old sheets of commit 95b617b into
+`css-old/` (kept out of git by .git/info/exclude), then
+`SHOTS=1 SWAP=css-old SWAPLIST=<the 98 names, comma-separated> node tools/qa/stylediff.js <dir>`; only the climb-wrong
+countdown text ("Next question · N") may differ. Then the checks, merge to `main`, push, delete the branch. After
+that: remove properties that never win (`tools/qa/css-usage.js --beaten`), same proof.
 
 **Waiting on the owner:** nothing.
 
-**Unfinished work:** none (everything is on `main`).
+**Unfinished work:** branch `wip/t22-split`.

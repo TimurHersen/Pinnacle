@@ -1,0 +1,269 @@
+/* The question card's head: the question's title, the summary, rules, the prize.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.qtitle {
+  font: 400 20px/1.2 var(--head);
+  color: var(--cream);
+  text-transform: uppercase;
+  color: var(--pcInk) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+.qrules {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 16px;
+  display: grid;
+  gap: 4px;
+}
+.mhead .qtitle {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qtitle {
+    font-size: 16px;
+  }
+  .qrules {
+    font-size: 14px;
+    gap: 2px;
+  }
+}
+@media (max-width: 600px) {
+  body.qmin.ph-reveal #panel .qtext,
+  body.qmin.ph-reveal #panel p.note:not(:has(#nextIn)) {
+    display: none !important;
+  }
+  body.qmin.ph-reveal #panel .qhead {
+    display: none !important;
+  }
+}
+
+/* the result strip (phones, after a question): the right answer and a Why? that opens the whole card again, so the
+   climb keeps most of the screen while the climbers move */
+.qsum {
+  display: none;
+}
+@media (max-width: 600px) {
+  body.ph-reveal:not(.pad) #panel .qsum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .qsum em {
+    flex: none;
+    font: 400 13px/1 var(--head);
+    font-style: normal;
+  }
+  body.qfold #panel .qhead {
+    display: none !important;
+  }
+}
+.qhead {
+  color: var(--pcRed) !important;
+  font-family: var(--head) !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+.qrules b {
+  color: var(--pcInk) !important;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  /* ("Pinnacle Head" draws 1.8x its size: buttons set in it are sized for that) */
+  .qhead {
+    gap: 6px;
+    font-size: 9px !important;
+  }
+}
+#main .qgear .gbtn span {
+  display: block !important;
+  font: 600 11px/1 var(--body);
+  text-transform: uppercase;
+  color: #fff;
+}
+.qsub.reward .prize {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 6px 0;
+}
+.qsub.reward .prize span {
+  font-weight: 700;
+}
+/* (the rarity in its own colour, on a dark chip so the pale ones read on the light panel) */
+.qsub.reward .prize em {
+  font: 400 12px/1 var(--head);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--rc);
+  background: #1d2433;
+  padding: 3px 7px 2px;
+  border-radius: 4px;
+}
+/* (a prize line's state: choosing, wearing it, in the bag) */
+.qsub.reward .prize i {
+  font-style: normal;
+  color: #6a7a90;
+  font-size: 13px;
+}
+.msheet .mhead .qtitle {
+  display: inline-block;
+  padding: 5px 16px 9px !important;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  font-size: 23px !important;
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+
+/* ---------- the count before the clock ---------- */
+body.ph-answer #main .getready .qtitle {
+  letter-spacing: 0.2em;
+  color: var(--cu-ink) !important;
+}
+body.ph-reveal #main .qsum * {
+  color: var(--cu-ink);
+}
+/* (the small picture of the mountain in the card's corner: not on the parchment, the scene shows it) */
+body:is(.ph-answer, .ph-reveal) #main .qhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a33a2e !important;
+  font: 400 11px/1.2 var(--head) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  justify-content: center;
+  text-align: center;
+}
+/* ---------- the question: large, centred, in a book face, a thin rule under it ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qtext {
+  margin: 6px 0 12px !important;
+  padding: 0 6px 12px !important;
+  border: 0 !important;
+  text-align: center;
+  font: 800 24px/1.2 var(--cu-serif) !important;
+}
+/* ---------- the answers: plaques, words centred, the chosen one gold with a pointer ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qopt {
+  justify-content: center;
+  min-height: 44px !important;
+  padding: 6px 14px 7px !important;
+  text-align: center;
+}
+body.ph-camp #main .qtitle {
+  text-align: center;
+  font: 800 26px/1.15 var(--cu-serif) !important;
+  color: var(--cu-ink) !important;
+  text-shadow: none !important;
+}
+body.ph-summit #main .qhead {
+  justify-content: center;
+  text-align: center;
+  color: #a33a2e !important;
+}
+body.ph-summit #main .qtitle {
+  text-align: center;
+  color: #2a1a10 !important;
+  text-shadow: none !important;
+  font: 800 28px/1.15 var(--cu-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body.ph-summit #main .qtitle {
+    font-size: 23px !important;
+  }
+}
+
+/* ---------- the writing: ink on paper ---------- */
+body:is(.ph-answer, .ph-reveal) #main .qhead {
+  color: #7a4522 !important;
+  font: italic 700 14px/1.2 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+body.ph-camp #main .qhead {
+  color: #7a4522 !important;
+  font: italic 700 14px/1.2 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+body.ph-summit #main .qhead {
+  color: #7a4522 !important;
+  font: italic 700 14px/1.2 var(--cu-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+body.ph-reveal #main .qsum {
+  border-radius: 5px;
+  color: var(--cu-ink) !important;
+  background: none !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .qhead,
+body:is(.ph-camp, .ph-summit) #main .qhead {
+  color: var(--wk-muted) !important;
+  font: 800 15px/1.2 var(--wk-font) !important;
+}
+/* ---------- the camp and summit cards' lettering ---------- */
+body:is(.ph-camp, .ph-summit) #main .qtitle {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--wk-ink) !important;
+  font: 800 27px/1.1 var(--wk-font) !important;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qhead {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qsum {
+    display: none !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qhead {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qhead > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* (no peak over the card, and the clock a small chip in its top corner, beside the stage line) */
+
+  /* ---------- an upright phone: the stage line and its tags stop short of the clock chip (Turkish runs longest) ---------- */
+  body:not(.tv):not(.pad).ph-answer #main .qhead {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    padding-right: 84px;
+  }
+  /* (the rope's state, how far apart the two are, is kept whole; the stage line, which the status shows too, gives way) */
+  body:not(.tv):not(.pad).ph-answer #main .qhead > * {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qhead {
+  display: none !important;
+}
+#menu .qtitle {
+  font-size: var(--fs-l) !important;
+}
+@media (max-height: 480px) {
+  #menu .mtabbed .mhead .qtitle {
+    margin-top: 0;
+    order: -1;
+  }
+}

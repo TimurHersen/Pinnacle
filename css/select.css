@@ -1,73 +1,6 @@
-/* The climber select (js/ui/climber-select.js): the game screen's sky, the stage, the climbers' faces.
-   (Redesign T22, 2026-12-19: the old layers of this screen merged into this one file, in their old order, nothing
-   changed on screen; checked with tools/qa/stylediff.js.)  */
-html[data-ts] .gscreen > :not(.gs-sky) {
-  zoom: var(--ts, 1);
-}
-.gscreen.in {
-  opacity: 1;
-}
-.gs-sky {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.gs-sky i {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  opacity: 0;
-  animation: gsdust 7s linear infinite;
-  background: #fff;
-}
-.gs-sky i:nth-child(1) {
-  left: 8%;
-  top: 70%;
-  animation-delay: 0s;
-}
-.gs-sky i:nth-child(2) {
-  left: 22%;
-  top: 80%;
-  animation-delay: 1.2s;
-}
-.gs-sky i:nth-child(3) {
-  left: 37%;
-  top: 66%;
-  animation-delay: 2.6s;
-}
-.gs-sky i:nth-child(4) {
-  left: 51%;
-  top: 84%;
-  animation-delay: 0.6s;
-}
-.gs-sky i:nth-child(5) {
-  left: 63%;
-  top: 72%;
-  animation-delay: 3.4s;
-}
-.gs-sky i:nth-child(6) {
-  left: 76%;
-  top: 79%;
-  animation-delay: 1.9s;
-}
-.gs-sky i:nth-child(7) {
-  left: 88%;
-  top: 68%;
-  animation-delay: 4.2s;
-}
-.gs-sky i:nth-child(8) {
-  left: 94%;
-  top: 86%;
-  animation-delay: 5.1s;
-}
-.gs-eyebrow {
-  font: 400 15px/1 var(--head);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #9fb6cf;
-  text-align: center;
-}
+/* The climber select (js/ui/climber-select.js): the stage, the climber, the arrows.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
 @keyframes gsdust {
   0% {
     transform: translateY(0);
@@ -80,13 +13,6 @@ html[data-ts] .gscreen > :not(.gs-sky) {
     transform: translateY(-60vh);
     opacity: 0;
   }
-}
-.gs-label {
-  font: 400 14px/1 var(--head);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9fb6cf;
-  margin: 16px 0 6px;
 }
 /* the select */
 .cs-wrap {
@@ -129,7 +55,12 @@ html[data-ts] .gscreen > :not(.gs-sky) {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   animation: csglow 3.2s ease-in-out infinite;
-  background: radial-gradient(circle, rgba(255, 240, 200, 0.35) 0%, rgba(190, 200, 255, 0.12) 42%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 200, 0.35) 0%,
+    rgba(190, 200, 255, 0.12) 42%,
+    transparent 70%
+  );
 }
 @keyframes csglow {
   50% {
@@ -170,22 +101,6 @@ html[data-ts] .gscreen > :not(.gs-sky) {
     opacity: 1;
   }
 }
-.cs-burst.go::before,
-.cs-burst.go::after {
-  content: "";
-  position: absolute;
-  left: -90px;
-  top: -90px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  border: 3px solid rgba(242, 178, 51, 0.7);
-  animation: csring 0.5s ease-out forwards;
-}
-.cs-burst.go::after {
-  animation-delay: 0.08s;
-  border-color: rgba(255, 255, 255, 0.4);
-}
 @keyframes csring {
   from {
     transform: scale(0.2);
@@ -196,29 +111,6 @@ html[data-ts] .gscreen > :not(.gs-sky) {
     opacity: 0;
   }
 }
-.cs-sub {
-  min-height: 22px;
-}
-.cs-sub span {
-  font: 400 13px/1 var(--head);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-.cs-roster {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  width: 100%;
-  margin-top: 14px;
-}
-.cs-tile:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-.cs-tile.taken {
-  opacity: 0.45;
-}
 @media (max-width: 420px) {
   .cs-stage {
     grid-template-columns: 44px 1fr 44px;
@@ -226,42 +118,9 @@ html[data-ts] .gscreen > :not(.gs-sky) {
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-glow,
-  .gs-sky i,
-  .cs-hero.swap .cs-fig,
-  .cs-burst.go::before,
-  .cs-burst.go::after {
+  .cs-hero.swap .cs-fig {
     animation: none;
   }
-}
-.gscreen::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 22vh;
-  pointer-events: none;
-  opacity: 0.55;
-  background: linear-gradient(transparent, #060a10 85%), conic-gradient(from 225deg at 18% 100%, transparent 0 0);
-  -webkit-mask: linear-gradient(transparent, #000 40%);
-  mask: linear-gradient(transparent, #000 40%);
-  background-color: #0b1520;
-  clip-path: polygon(
-    0 100%,
-    0 55%,
-    9% 38%,
-    17% 52%,
-    28% 22%,
-    38% 46%,
-    47% 30%,
-    58% 50%,
-    68% 18%,
-    79% 44%,
-    88% 30%,
-    100% 48%,
-    100% 100%
-  );
-  display: none;
 }
 .cs-ped {
   position: absolute;
@@ -271,124 +130,18 @@ html[data-ts] .gscreen > :not(.gs-sky) {
   height: 12%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.5), rgba(200, 210, 255, 0.18) 45%, transparent 72%);
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 255, 0.5),
+    rgba(200, 210, 255, 0.18) 45%,
+    transparent 72%
+  );
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
-}
-.cs-face {
-  display: block;
-  width: 62px;
-  height: 62px;
-  border-radius: 9px;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  image-rendering: pixelated;
-  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
-  background-color: var(--panel3);
-}
-.gs-eyebrow,
-.gs-label {
-  color: var(--pcRed) !important;
-  font-family: var(--head) !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase;
-}
-.cs-tile {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 8px 4px 9px;
-  border-radius: 12px;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(#1b2a3b, #101a26);
-  color: var(--cream, #f4ead2);
-  transition:
-    transform 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s;
-  --gold: #b8322a;
-  --pcRed: #b8322a;
-  background: transparent !important;
-  color: var(--pcInk) !important;
-  border: 2px dashed var(--pcInk) !important;
-  box-shadow: none !important;
-  clip-path: none !important;
-  border-radius: 4px !important;
-  color: var(--wk-ink) !important;
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  background: var(--wkb-cardb) !important;
-  border-image: var(--wki-cardb) !important;
-  box-shadow: var(--wks-cardb) !important;
-}
-/* the climber select and the profile: the title painting behind, cards and tags in the postcard style */
-
-/* the full-screen sheets: climber select, profile, wardrobe (gsOpen / gsClose in js/ui/climber-select.js) */
-.gscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow: auto;
-  display: grid;
-  place-items: center;
-  padding: max(16px, env(safe-area-inset-top)) 16px 20px;
-  opacity: 0;
-  image-rendering: pixelated;
-  background:
-    linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
-    url("../assets/themes/green/valley.png") 50% 60% / cover no-repeat,
-    #4a64c4 !important;
-  transition: opacity var(--t-tap) var(--ease-out);
-}
-@media (orientation: portrait) {
-  .gscreen {
-    background:
-      linear-gradient(rgba(43, 52, 116, 0.35), rgba(43, 52, 116, 0.55)),
-      url("../assets/themes/green/valley.png") 52% 60% / cover no-repeat,
-      #4a64c4 !important;
-  }
-}
-.cs-tile em {
-  position: absolute;
-  top: -8px;
-  right: -6px;
-  font: 400 12px/1 var(--head);
-  font-style: normal;
-  letter-spacing: 0.06em;
-  padding: 4px 6px;
-  border-radius: 6px;
-  box-shadow: 0 2px 0 #000;
-  background: var(--pcRed) !important;
-  color: #fff !important;
-}
-.cs-arrow,
-.cs-tile {
-  transition:
-    transform var(--t-quick) var(--ease-out),
-    background-color var(--t-quick) var(--ease-std),
-    color var(--t-quick) var(--ease-std),
-    box-shadow var(--t-quick) var(--ease-std),
-    border-color var(--t-quick) var(--ease-std),
-    opacity var(--t-quick) var(--ease-std),
-    filter var(--t-quick) var(--ease-std);
 }
 @media (hover: hover) {
   .cs-arrow:hover {
     transform: translateY(-2px);
   }
-} /* (leaving: quicker than arriving, and settling to nothing rather than cutting off; GS_FADE in js/ui/climber-select.js) */
-.gscreen.in .cs-tile {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-.gscreen.in .cs-tile:nth-child(2) {
-  animation-delay: 40ms;
-}
-.gscreen.in .cs-tile:nth-child(3) {
-  animation-delay: 80ms;
-}
-.gscreen.in .cs-tile:nth-child(4) {
-  animation-delay: 120ms;
 }
 @media (min-width: 1600px) and (min-height: 900px) {
   .gscreen .cs-wrap {
@@ -432,64 +185,9 @@ html[data-ts] .gscreen > :not(.gs-sky) {
     width: auto;
     max-width: 100%;
   }
-  .charpick .cs-name,
-  .charpick .cs-sub,
-  .charpick .cs-roster,
   .charpick .cs-go {
     grid-column: 2;
   }
-  .charpick .cs-name {
-    font-size: clamp(30px, 7vh, 44px);
-  }
-}
-
-/* ---------- the wardrobe ---------- */
-.cs-btns {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  width: min(460px, 100%);
-}
-
-/* badges in the profile: earned ones in colour, the rest greyed with what earns them */
-.gs-label small {
-  font: 600 12px/1 var(--body);
-  opacity: 0.7;
-  margin-left: 6px;
-  letter-spacing: 0;
-}
-.cs-tile.on {
-  transform: translateY(-3px);
-  animation: m-pop var(--t-base) var(--ease-pop);
-  color: var(--wk-ink) !important;
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
-}
-
-/* ---------- the climber select: the name on a ribbon, cards for the climbers ---------- */
-.cs-name {
-  font: 400 clamp(40px, 11vw, 68px)/1 var(--head);
-  text-transform: uppercase;
-  color: var(--pcInk) !important;
-  text-shadow: none !important;
-  letter-spacing: 0.04em;
-  padding: 6px 34px 12px;
-  border: 0 solid transparent;
-  border-image: var(--wk-ribbon);
-  color: var(--wk-ink) !important;
-  font-family: var(--wk-font) !important;
-  font-weight: 800 !important;
-  text-shadow: none !important;
-  letter-spacing: 0.04em;
-  image-rendering: pixelated;
-}
-.cs-tile b {
-  font: 400 15px/1 var(--head);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-family: var(--wk-font) !important;
-  color: var(--wk-ink) !important;
 }
 .cs-arrow {
   background: var(--pc) !important;
@@ -501,6 +199,14 @@ html[data-ts] .gscreen > :not(.gs-sky) {
     0 4px 0 rgba(30, 36, 90, 0.3) !important;
   clip-path: none !important;
   border-radius: 4px !important;
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
   border: 0 solid transparent !important;
   border-radius: 10px !important;
   color: var(--wk-ink) !important;
@@ -520,85 +226,15 @@ html[data-ts] .gscreen > :not(.gs-sky) {
   image-rendering: pixelated;
   filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35));
 }
-#charPick .cs-roster {
-  grid-template-columns: repeat(auto-fit, minmax(96px, 112px));
-  justify-content: center;
-  gap: 14px;
-}
-#charPick .cs-tile {
-  padding: 10px 6px 12px;
-  border: 0 solid transparent;
-  border-radius: 0;
-  border-image: var(--wki-slot);
-  background: none;
-  box-shadow: none;
-  image-rendering: pixelated;
-}
-#charPick .cs-face {
-  width: 72px;
-  height: 72px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
-}
-#charPick .cs-tile b {
-  font: 800 15px/1 var(--wk-display) !important;
-  letter-spacing: var(--pn-track-display);
-}
-#charPick .cs-btns {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 6px;
-}
-#charPick .cs-btns .btn {
-  min-height: 54px;
-  padding: 6px 28px 10px !important;
-  margin: 0 !important;
-  font: 800 clamp(17px, 2.4vh, 22px) / 1 var(--wk-display) !important;
-  letter-spacing: var(--pn-track-display) !important;
-  text-transform: uppercase !important;
-  image-rendering: pixelated;
-}
-#charPick .cs-btns .btn.rope {
-  flex: 0 1 260px;
-  width: auto;
-}
 #charPick .cs-arrow {
   width: 52px;
   height: 52px;
   font-size: 20px !important;
   image-rendering: pixelated;
 }
-@media (max-height: 500px) {
-  /* (a sideways phone: the cards and buttons smaller, so the name, its badge and the cards don't crowd) */
-  #charPick .cs-face {
-    width: 52px;
-    height: 52px;
-  }
-  #charPick .cs-tile {
-    padding: 7px 5px 9px;
-  }
-  #charPick .cs-roster {
-    margin-top: 18px;
-  }
-}
-
-/* ---- the climber select: names in Fredoka, the small tags in Barlow, no pixel font ---- */
-.charpick .cs-tile b {
-  font: 700 var(--fs-s) / 1 var(--pn-name) !important;
-  letter-spacing: 0.01em !important;
-}
-.charpick .cs-tile em,
-.charpick .cs-sub .me {
-  font: 700 var(--fs-xs) / 1 var(--pn-display) !important;
-  letter-spacing: 0.06em !important;
-}
 .charpick .cs-arrow {
   font-family: var(--pn-display) !important;
   font-size: var(--fs-l) !important;
-}
-.gscreen:not(.in) {
-  transition: opacity var(--t-close) var(--ease-in);
 }
 .gscreen .cs-wrap {
   transform: translateY(12px);
@@ -616,9 +252,5 @@ html[data-ts] .gscreen > :not(.gs-sky) {
   }
   #charPick .cs-wrap {
     gap: 6px;
-  }
-  #charPick .cs-face {
-    width: 56px;
-    height: 56px;
   }
 }

@@ -1,0 +1,88 @@
+/* The profile head on the title's sheets (js/ui/profile-card.js): the climber, rank and points.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* (New expedition, T06: who you climb as, and the team name with ↻ for another suggestion) */
+#main.lobby .newas {
+  margin: 0 0 12px;
+  font: 600 var(--fs-m, 16px) / 1.3 var(--pn-body);
+  color: #3a2216;
+}
+#main.lobby .newas b {
+  font-family: var(--pn-name, inherit);
+  font-weight: 600;
+}
+#main.lobby .tnrow {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+#main.lobby .tnrow input {
+  flex: 1;
+  min-width: 0;
+}
+#main.lobby .tnroll {
+  flex: none;
+  width: 48px;
+  min-height: 0;
+  padding: 0 0 4px !important;
+  font-size: var(--fs-l, 20px) !important;
+}
+#main.lobby .pc-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+#main.lobby .pc-fig {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  background: #e9c98f center / cover no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 18, 0.55);
+  image-rendering: pixelated;
+}
+#main.lobby .pc-id {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: #3a2216;
+  font: 600 var(--fs-s) / 1.2 var(--pn-body);
+}
+#main.lobby .pc-id > b {
+  font: 600 var(--fs-l) / 1.1 var(--pn-name);
+  color: #7a4a26;
+}
+#main.lobby .pc-id i {
+  font: inherit;
+  font-family: var(--pn-name);
+}
+#main.lobby .pc-nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#main.lobby .pc-num {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 4px 9px;
+  border: 0 solid transparent;
+  border-image: var(--wki-plaque);
+  image-rendering: pixelated;
+  color: #3a2216;
+}
+#main.lobby .pc-num b {
+  font: 600 var(--fs-l) / 1 var(--pn-name);
+}
+#main.lobby .pc-num small {
+  font-size: var(--fs-s);
+  opacity: 0.7;
+}
+#main.lobby .pc-num span {
+  font: 700 var(--fs-xs) / 1 var(--pn-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a4a26;
+}

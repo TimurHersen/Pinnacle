@@ -1,0 +1,401 @@
+/* The question card (js/ui/panels.js answerView): the torn warm paper, the question's text.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+@media (prefers-reduced-motion: reduce) {
+  .qpanel.enter .qmain > * {
+    animation: none;
+  }
+}
+.qmain {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.qsub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  color: #5d649c !important;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qsub {
+    font-size: 14px;
+  }
+  .qmain > .actions {
+    position: sticky;
+    bottom: -8px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 6px 0 8px;
+    margin-bottom: -8px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+  .qmain > .qafter > .actions {
+    position: sticky;
+    bottom: -8px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 6px 0 8px;
+    margin-bottom: -8px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+  .qmain > .btn {
+    position: sticky;
+    bottom: 2px;
+    z-index: 1;
+    box-shadow:
+      var(--frame),
+      0 0 0 8px var(--panel);
+  }
+  .qmain > .btn:disabled {
+    opacity: 1;
+    background: var(--panel2);
+    color: var(--dim);
+    border-color: var(--line);
+    box-shadow: 0 0 0 8px var(--panel);
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .qmain > .actions,
+  .qmain > .btn {
+    position: static;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (the panel scrolls inside itself if it's taller than the column, so the top of a long camp choice never goes
+  off the screen; the radio stays under it) */
+  #main.game2 > .qpanel {
+    max-height: 100%;
+    overflow-y: auto;
+    align-self: end;
+  }
+  /* the column on a wide screen: the round's button stays in view at the bottom of the panel however long it is, and
+   the radio is kept short under it */
+  #main.game2 .qmain > .actions {
+    position: sticky;
+    bottom: -18px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 8px 0 10px;
+    margin-bottom: -10px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+  #main.game2 .qmain > .btn {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    box-shadow:
+      var(--frame),
+      0 0 0 8px var(--panel);
+  }
+}
+@media (max-width: 600px) {
+  body.qfold #panel .qtext {
+    display: none !important;
+  }
+}
+.qpanel::before {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 46px;
+  height: 56px;
+  background: var(--pcRed);
+  box-shadow:
+    0 0 0 3px var(--pc),
+    0 0 0 5px var(--pcRed);
+  clip-path: none;
+  opacity: 0.95;
+  -webkit-mask: linear-gradient(#000, #000);
+  pointer-events: none;
+}
+.qpanel {
+  position: relative;
+}
+.qpanel::after {
+  content: "";
+  position: absolute;
+  right: 29px;
+  top: 31px;
+  width: 0;
+  height: 0;
+  border: 12px solid transparent;
+  border-bottom: 17px solid var(--pc);
+  border-top: 0;
+  pointer-events: none;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qmain {
+    gap: 7px !important;
+  }
+}
+.qpanel::before,
+.qpanel::after {
+  display: none;
+}
+/* (a new question: its header, then the question, then the answers one by one, then the gear; no stepped fades) */
+.qpanel.enter .qmain > * {
+  animation: m-rise var(--t-base) var(--ease-out) both !important;
+}
+.qpanel.enter .qmain > :nth-child(1) {
+  animation-delay: 0ms !important;
+}
+.qpanel.enter .qmain > :nth-child(2) {
+  animation-delay: 50ms !important;
+}
+.qpanel.enter .qmain > :nth-child(3) {
+  animation-delay: 90ms !important;
+}
+.qpanel.enter .qmain > :nth-child(n + 4) {
+  animation-delay: 150ms !important;
+}
+/* (the result of the same question: nothing that stays re-enters; only what's new arrives) */
+.qpanel.cont .qmain > * {
+  animation: none !important;
+}
+.qpanel.cont .actions,
+.qpanel.cont .qmain > p {
+  animation: m-rise var(--t-base) var(--ease-out) both !important;
+}
+.qpanel.cont .qmain > p {
+  animation-delay: 120ms !important;
+}
+.qpanel.cont .actions {
+  animation-delay: 220ms !important;
+}
+@keyframes gear-bob {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  84% {
+    transform: translateY(-5px);
+  }
+  90% {
+    transform: none;
+  }
+  94% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes gear-glow {
+  0%,
+  100% {
+    box-shadow:
+      inset 2px 2px 0 #39437a,
+      inset -2px -2px 0 #11152b,
+      0 0 0 0 rgba(255, 211, 107, 0);
+  }
+  50% {
+    box-shadow:
+      inset 2px 2px 0 #39437a,
+      inset -2px -2px 0 #11152b,
+      0 0 10px 3px rgba(255, 211, 107, 0.75);
+  }
+}
+@keyframes res-win {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes res-icon {
+  0% {
+    transform: translateY(8px) scale(0.6);
+  }
+  60% {
+    transform: translateY(-6px) scale(1.2);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes pts-in {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes ans-flash {
+  0% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(1.7);
+    transform: scale(1.06);
+  }
+  100% {
+    filter: brightness(1);
+    transform: none;
+  }
+}
+.ch-n.pitch.on {
+  background: #fff1c2;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px var(--cu-gold);
+}
+@keyframes cqlow {
+  50% {
+    background: #a32c24;
+  }
+}
+@keyframes cqsel {
+  0% {
+    transform: scale(0.97);
+  }
+}
+@keyframes cqbanner {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+@keyframes cqglint {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes cqpoint {
+  50% {
+    transform: translate(3px, -50%);
+  }
+}
+@keyframes cqturn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main .qtext {
+  text-shadow: none !important;
+  font-weight: 700;
+  color: #1f1309 !important;
+  border-bottom: 0 !important;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(90, 56, 26, 0.4) 18%,
+      rgba(90, 56, 26, 0.4) 82%,
+      transparent
+    )
+    center bottom / 100% 1.5px no-repeat !important;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (inside it: the question and answers on the left two thirds, the clock, gear and Lock in on the right) */
+  body:not(.tv):not(.pad).ph-answer #main .qmain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: 18px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  body:not(.tv):not(.pad).ph-answer #main .qtext {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+  /* (the result: the answers stay where they were, the outcome, points, fact and the next step in the right column,
+     so the card keeps its height and the climb its room) */
+  body:not(.tv):not(.pad).ph-reveal #main .qmain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 18px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qmain > * {
+    grid-column: 1;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  body:not(.tv):not(.pad).ph-reveal #main .qtext {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* (folded while the two are too far apart to fit above the card, as after a fall (js/scene/camera.js): only the
+     outcome and the next step, in one row, so the camera has the room for both) */
+  body:not(.tv):not(.pad).ph-reveal.qroom #main .qmain > :not(.qafter) {
+    display: none !important;
+  }
+}
+@keyframes cr-wait {
+  50% {
+    box-shadow:
+      0 0 0 calc(1.5 * var(--cf)) #1d2236,
+      0 0 0 calc(4 * var(--cf)) #f2b33d,
+      0 0 0 calc(5.5 * var(--cf)) #1d2236,
+      0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35);
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qmain {
+  display: block !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qtext {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--cf));
+  margin: 0 0 calc(6 * var(--cf)) !important;
+  padding: 0 calc(4 * var(--cf)) !important;
+  color: #1d1108 !important;
+  font: 800 max(15px, calc(15 * var(--cf))) / 1.2 var(--wk-font) !important;
+  text-align: left !important;
+  /* (no rule under the question: the reference has none) */
+  background: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qtext::before {
+  content: "?";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(19 * var(--cf));
+  height: calc(19 * var(--cf));
+  border-radius: 50%;
+  /* (a dark badge in a gold-brown ring, as the reference) */
+  background: #3c2d3e;
+  box-shadow:
+    0 0 0 calc(1 * var(--cf)) #3b1f07,
+    0 0 0 calc(2.5 * var(--cf)) #c9a166,
+    0 0 0 calc(3.5 * var(--cf)) #6b4300;
+  color: #fffaf0;
+  font: 900 calc(12 * var(--cf)) / 1 var(--wk-font);
+}
+@keyframes gtipIn {
+  from {
+    opacity: 0;
+    translate: -4px 0;
+  }
+}
+@keyframes qwaitPulse {
+  50% {
+    opacity: 0.6;
+  }
+}

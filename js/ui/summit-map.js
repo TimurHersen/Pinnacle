@@ -235,7 +235,7 @@ function placeStops(box, w, h) {
     mids[b.dataset.i] = [best.rx + pw / 2, best.ry + ph / 2];
     pl.style.left = Math.round(best.rx - x) + "px";
     pl.style.top = Math.round(best.ry - y) + "px";
-    // (the badge sits in the card, pinned to its top right corner by css/map.css, so it is in the same
+    // (the badge sits in the card, pinned to its top right corner by css/map-stops.css, so it is in the same
     // place on every card whatever its size)
   }
   SMD.cover(plates, mids, SM);
@@ -263,7 +263,7 @@ function placeStops(box, w, h) {
     team.style.top = Math.round(best.ry) + "px";
   }
 }
-// the corner badge sticks out past the card's top and right edges by this much (css px, css/map.css)
+// the corner badge sticks out past the card's top and right edges by this much (css px, css/map-stops.css)
 const BADGE_UP = 14,
   BADGE_OUT = 16;
 let FRAME = 12; // the wooden frame's width (css/map.css), none when the map fills a phone's screen
@@ -291,7 +291,7 @@ export function smapDock() {
 }
 
 // the maps either side: a plank arrow beside the card with the map's name, greyed with a padlock on one not reached
-// (a phone held upright has the gold arrow on the picture instead, css/map.css)
+// (a phone held upright has the gold arrow on the picture instead, css/map-side.css)
 function placeSides() {
   const W = $("#world"),
     mi = +(S.liveMap?.dataset.map ?? -1);

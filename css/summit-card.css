@@ -1,0 +1,253 @@
+/* The summit card (js/ui/summit-card.js): one mountain as a destination, its stats and cells.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.scell {
+  background: var(--navy);
+  border: 2px solid var(--line);
+  padding: 8px 10px;
+  display: grid;
+  gap: 5px;
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  border: 2px dashed var(--pcInk) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+.scell b {
+  font: 400 14px/1 var(--head);
+  color: var(--cream);
+  white-space: nowrap;
+  color: var(--pcInk) !important;
+}
+.scell span {
+  font: 600 12px/1.2 var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  color: var(--pcRed) !important;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .scell {
+    padding: 6px 8px;
+  }
+  .scell b {
+    font-size: 14px;
+  }
+  .scell span {
+    font-size: 12px;
+  }
+}
+.sc {
+  display: grid;
+  gap: 8px;
+  color: var(--pcInk);
+}
+
+/* the picture: the map's painting around the peak, at its own pixels, framed in ink */
+.scart {
+  position: relative;
+  display: block;
+  aspect-ratio: 132 / 78;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 2px var(--pcInk);
+  outline: 2px solid var(--pcInk);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.sc-locked .scart {
+  filter: grayscale(1) brightness(0.72) contrast(0.9);
+}
+.sctag .px {
+  width: 11px;
+  height: 11px;
+}
+.scstats .px {
+  width: 15px;
+  height: 15px;
+}
+.scstats .scdiff {
+  grid-template-columns: 1fr;
+}
+.scstats .tier {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--pcRed);
+  white-space: nowrap;
+}
+.scstats .tier i {
+  color: rgba(43, 52, 116, 0.3);
+}
+.sc .note {
+  margin: 0 !important;
+  font: 500 13px/1.3 var(--body);
+  color: var(--muted);
+}
+@media (max-height: 520px) {
+  /* short screens (a phone on its side): two columns, so it all shows and the button stays in reach: the picture, the
+   road and the goals on the left; the name, numbers, stars and button on the right (js/ui/map-panel.js placePop
+   makes the card wider there) */
+  .wpop.summit .sc {
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    column-gap: 14px;
+    align-content: start;
+  }
+  .wpop.summit .sc > * {
+    grid-column: 2;
+  }
+  /* (the picture beside both the name and the numbers, so neither row stretches to its height) */
+  .wpop.summit .scart {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+}
+.scstats small {
+  grid-column: 1 / -1;
+  font: 600 10px/1.1 var(--body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  color: var(--wk-muted) !important;
+  font: 800 14px/1.2 var(--wk-font) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.scstats li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 5px;
+  row-gap: 2px;
+  min-width: 0;
+  border: 0 solid transparent !important;
+  border-radius: 10px;
+  padding: 8px 6px !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+.scstats li + li {
+  border-left: 0 !important;
+}
+.scstats b {
+  white-space: nowrap;
+  color: var(--wk-ink) !important;
+  font: 800 19px/1 var(--wk-font) !important;
+}
+.sctag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 0 solid transparent !important;
+  color: var(--wk-ink) !important;
+  font: 800 13px/1 var(--wk-font) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  padding: 4px 8px 6px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.sctag.nx {
+  color: #fff4e0 !important;
+  background: var(--wkb-red) !important;
+  border-image: var(--wki-red) !important;
+  box-shadow: var(--wks-red) !important;
+}
+.sc .btn.rope:not(:disabled):active {
+  background: var(--wkb-green-down) !important;
+  border-image: var(--wki-green-down) !important;
+  box-shadow: var(--wks-green-down) !important;
+}
+.wpop.summit .sc {
+  gap: 10px;
+}
+/* (the headings: centred between two lines with a diamond at each end) */
+/* (route info: small cards) */
+.wpop.summit .sc .btn.rope {
+  margin-top: 4px;
+  border-radius: 14px !important;
+  font: 900 21px/1 var(--wk-font) !important;
+  min-height: 56px;
+}
+.wpop.summit .sc .btn.rope::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin: -6px 10px -8px 0;
+  vertical-align: middle;
+  background: url("../assets/ui/kit3/icons/flag.png") center / 28px 28px
+    no-repeat;
+  image-rendering: pixelated;
+}
+/* (the picture in a carved frame with gold brackets) */
+
+/* ---------- the pieces kit3 names by file rather than by material ---------- */
+.wpop.summit .scart {
+  margin: 0;
+  outline: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  border-image: url("../assets/ui/kit4/artframe.png") 6 / 12px round;
+}
+/* (what is inside scrolls, not the card: the frame is drawn over the card's padding, and text scrolling across it
+   would show over the wood) */
+.wpop.summit[data-mode] > .sc {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+@media (max-height: 520px) {
+  /* (a phone on its side: one column in the docked card, not the two the floating card used; the text is left off) */
+  .wpop.summit[data-mode] .sc {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .wpop.summit[data-mode] .sc > *,
+  .wpop.summit[data-mode] .scart {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+.wpop.summit[data-mode="sheet"] .scart {
+  aspect-ratio: 132 / 56;
+}
+@media (max-height: 520px) {
+  /* (a phone on its side: the docked card narrow, its picture a thin strip and its text left off, so the name, the
+   rewards and the button show without scrolling) */
+  .wpop.summit[data-mode="dock"] .scart {
+    aspect-ratio: 132 / 44;
+  }
+}
+.wpop.summit .sc > .xbtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+}
+.wpop.summit[data-mode="dock"] .sc > .xbtn {
+  display: none;
+}
+/* (the state tags move up, clear of the ribbon) */
+.wpop.summit .sctag {
+  left: auto;
+  bottom: auto;
+  right: 56px;
+  top: 14px;
+  display: none;
+}

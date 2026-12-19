@@ -216,7 +216,8 @@ button.mg-socket {
 }
 @keyframes mgfuse {
   0% {
-    transform: rotate(calc(var(--i) * 120deg)) translateY(-70px) rotate(calc(var(--i) * -120deg));
+    transform: rotate(calc(var(--i) * 120deg)) translateY(-70px)
+      rotate(calc(var(--i) * -120deg));
   }
   70% {
     opacity: 1;
@@ -250,7 +251,10 @@ button.mg-socket {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: repeating-conic-gradient(color-mix(in srgb, var(--rc) 55%, transparent) 0 10deg, transparent 10deg 30deg);
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--rc) 55%, transparent) 0 10deg,
+    transparent 10deg 30deg
+  );
   -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
   mask: radial-gradient(circle, #000 20%, transparent 70%);
   animation: mgrays 6s linear infinite;
@@ -268,7 +272,12 @@ button.mg-socket {
   height: 90px;
   margin: -45px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(160, 150, 140, 0.6) 0 2px, transparent 3px) 0 0 / 14px 14px;
+  background: radial-gradient(
+      circle,
+      rgba(160, 150, 140, 0.6) 0 2px,
+      transparent 3px
+    )
+    0 0 / 14px 14px;
   animation: mgdust 1s ease-out both;
 }
 @keyframes mgrays {

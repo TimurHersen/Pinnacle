@@ -1,0 +1,293 @@
+/* The question's timer and its bar.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+@media (prefers-reduced-motion: reduce) {
+  .timer i {
+    transition: none;
+  }
+}
+/* a newer version is out (js/ui/update-check.js): a bar at the top offering a reload */
+.upbar {
+  position: fixed;
+  z-index: 90;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(380px, calc(100% - 32px));
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--pc, #f7efdc);
+  color: var(--pcInk, #1e245a);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+}
+
+/* timer as a row of pixel blocks */
+.timer {
+  height: 12px;
+  margin: 2px 0 0;
+  padding: 2px;
+  background: #e2d6b6 !important;
+  border: 0 !important;
+}
+/* (the clock runs smoothly, and warms as it runs out) */
+.timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 6px,
+    transparent 6px 8px
+  );
+  transition:
+    width 1s linear,
+    background-color var(--t-panel) var(--ease-std) !important;
+}
+.qtime.low {
+  animation: m-pop 1s var(--ease-std) infinite;
+}
+/* the clock: a navy chip with an hourglass, red in the last ten seconds */
+body.ph-answer #main .qtime {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 3px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: var(--cu-ink) !important;
+  color: var(--cu-cream) !important;
+  font: 400 14px/1 var(--head) !important;
+  letter-spacing: 0.06em !important;
+}
+body.ph-answer #main .qtime:not(:empty)::before {
+  content: "";
+  width: 8px;
+  height: 11px;
+  background: var(--cu-gold);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 12%,
+    62% 50%,
+    100% 88%,
+    100% 100%,
+    0 100%,
+    0 88%,
+    38% 50%,
+    0 12%
+  );
+}
+body.ph-answer #main .qtime.low {
+  background: var(--cu-red) !important;
+  animation: cqlow 1s steps(1) infinite;
+}
+body.ph-answer #main .timer {
+  height: 4px !important;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: rgba(43, 52, 116, 0.15) !important;
+  overflow: hidden;
+}
+body.ph-answer #main .timer i {
+  background: var(--cu-gold) !important;
+}
+/* ---------- the clock: a dark bar under the answers ---------- */
+/* ---------- the clock: a wooden track; Lock in, Locked in, the camp's and summit's buttons ---------- */
+body:is(.ph-answer, .ph-reveal) #main .cq-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 4px 0 22px;
+  padding: 8px 12px;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: #fff0cf !important;
+  font: 800 18px/1 var(--wk-font) !important;
+  background: var(--wkb-track) !important;
+  border-image: var(--wki-track) !important;
+  box-shadow: var(--wks-track) !important;
+}
+body.ph-reveal #main .cq-time {
+  display: none;
+}
+body.ph-answer #main .cq-time::before {
+  content: "";
+  width: 14px;
+  height: 20px;
+  background: linear-gradient(
+    #f6f2ea 0 18%,
+    #e8b44a 18% 45%,
+    #f6f2ea 45% 55%,
+    #e8b44a 55% 82%,
+    #f6f2ea 82%
+  );
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 12%,
+    62% 50%,
+    100% 88%,
+    100% 100%,
+    0 100%,
+    0 88%,
+    38% 50%,
+    0 12%
+  );
+}
+body.ph-answer #main .cq-time .qtime {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  animation: none !important;
+}
+body.ph-answer #main .cq-time:has(.qtime:empty) {
+  display: none;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body:is(.ph-answer, .ph-reveal) #main .cq-time {
+    margin: 8px 4px 0 20px;
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  /* (a phone on its side has a short column for the card: the answers go two by two, so the clock, the gear and Lock in
+   are on the screen without scrolling) */
+  body:is(.ph-answer, .ph-reveal) #main .cq-time {
+    margin-left: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ph-answer #main .cq-time {
+    animation: none !important;
+  }
+}
+body.ph-answer #main .cq-time:has(.qtime.low) {
+  animation: cqlow 1s steps(1) infinite;
+  background: var(--wkb-red-down) !important;
+  border-image: var(--wki-red-down) !important;
+  box-shadow: var(--wks-red-down) !important;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qmain > * {
+    grid-column: 1;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  body:not(.tv):not(.pad).ph-answer #main .qmain > :is(.cq-time, .qfoot) {
+    grid-column: 2;
+  }
+  /* (the clock a chip in the card's top corner, so the column under it is only the gear and Lock in) */
+  body:not(.tv):not(.pad).ph-answer #main .cq-time {
+    position: absolute;
+    right: 20px;
+    width: 200px;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+  }
+  body:not(.tv):not(.pad).ph-answer #main .timer {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .cq-time {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    font-size: 13px !important;
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .cq-time {
+    top: 10px;
+  }
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  /* (the clock chip just the hourglass and the seconds) */
+  body:not(.tv):not(.pad).ph-answer #main .cq-time > span:not(.qtime) {
+    display: none;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-time {
+  display: block;
+  position: relative;
+  width: calc(76 * var(--cf));
+  height: calc(10 * var(--cf));
+  margin-left: calc(3 * var(--cf));
+  border-radius: 999px;
+  background: #2b2f45;
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #12162a,
+    0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf)) rgba(10, 14, 30, 0.35);
+  overflow: hidden;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-p.mate
+  .ch-time {
+  margin: 0 calc(3 * var(--cf)) 0 auto;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-time
+  i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(#ffe27a 0 40%, #f2b32e 40% 100%);
+  box-shadow: inset 0 calc(-1.5 * var(--cf)) 0 rgba(150, 80, 10, 0.35);
+  transition: width 0.25s linear;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-p.mate
+  .ch-time
+  i {
+  inset: 0 0 0 auto;
+}
+body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) .ch-time i {
+  width: 100% !important;
+  opacity: 0.35;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .cq-time,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .timer {
+  display: none !important;
+}

@@ -219,7 +219,7 @@ ambient stops with reduced motion. Particles are capped at 300 (`FX.parts`).
 
 Cards and banners move with the game's pixel feel: whole-pixel steps where a sprite is involved (`steps()` in CSS),
 eased entrances (`--ease-out`), small overshoot for a pop (`--ease-pop`), 240 ms (`--t-base`) and 320 ms
-(`--t-panel`) for most changes (css/kit.css). Nothing UI moves while idle except a deliberate attention cue (the
+(`--t-panel`) for most changes (css/kit-tokens.css). Nothing UI moves while idle except a deliberate attention cue (the
 gear row's nudge before first use, the waiting card's glow). `prefers-reduced-motion` turns UI animation off.
 
 A window (sheet, card, full screen) rises over 240 ms but is **solid within its first ~90 ms** (`--t-tap`; the `m-card`

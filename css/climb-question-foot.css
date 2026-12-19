@@ -1,0 +1,147 @@
+/* The question card's foot and its picture.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.qwrap {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.qart i {
+  display: block;
+  width: 112px;
+  height: 88px;
+  image-rendering: pixelated;
+  border: 2px solid var(--line);
+  background-color: #4479c6;
+  background-repeat: no-repeat;
+  box-sizing: content-box;
+}
+/* under the answers, one row: the gear, the move to make, and what the partner is up to */
+.qfoot .wait {
+  margin: 0;
+}
+.qfoot .note {
+  flex: 1 1 7em;
+  min-width: 0;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qmain > .qfoot {
+    position: sticky;
+    bottom: -8px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 6px 0 8px;
+    margin-bottom: -8px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .qmain > .qfoot {
+    position: static;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+}
+body.pad .qfoot {
+  flex-wrap: wrap;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  #main.game2 .qwrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  /* readable on a phone: nothing under 12px, the result and the tags at their full size, the partner's line and the
+   fact in the cream ink rather than the muted grey (the pixel head font runs small: it gets one size up) */
+  .qfoot .note {
+    font-size: 14px;
+    color: var(--cream);
+  }
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  #main.game2 .qmain > .qfoot {
+    position: sticky;
+    bottom: -18px;
+    z-index: 1;
+    background: var(--panel);
+    padding: 8px 0 10px;
+    margin-bottom: -10px;
+    box-shadow: 0 -10px 8px -6px var(--panel);
+  }
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qart {
+    display: none !important;
+  }
+  .qwrap {
+    grid-template-columns: 1fr !important;
+  }
+  .qfoot .btn {
+    font-size: 10px !important;
+    padding: 10px 12px !important;
+  }
+  .qfoot {
+    gap: 6px !important;
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .qfoot .note,
+  .qfoot .wait {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+}
+body.ph-answer #main .qfoot,
+body.ph-reveal #main .qfoot {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- the gear, Lock in, the partner ---------- */
+body.ph-answer #main .qfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qfoot {
+    grid-row: 1 / span 6;
+    display: grid !important;
+    gap: 8px;
+    align-self: end;
+  }
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qfoot {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qart,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qfoot
+  .wait,
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qfoot
+  .note {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qwrap {
+  display: block !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qfoot {
+  display: none !important;
+}

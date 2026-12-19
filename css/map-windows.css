@@ -79,6 +79,9 @@
   border-radius: 6px;
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
 }
+.kitsw.on {
+  border-color: var(--gold, #f2b233);
+}
 .kitsw:disabled {
   opacity: 0.45;
 }
@@ -258,4 +261,15 @@
   box-shadow: none;
   border-image: var(--wki-cardb);
   image-rendering: pixelated;
+}
+/* (today's daily climb not yet done: a gold dot on the gear, whose menu now holds it) */
+.smgear .dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2b233;
+  box-shadow: 0 0 0 2px #3a2414;
 }

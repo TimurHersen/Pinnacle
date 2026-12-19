@@ -1,0 +1,116 @@
+/* The summit's celebration banner (js/scene/banner.js).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.sban {
+  position: fixed;
+  left: 50%;
+  top: 104px;
+  z-index: 6;
+  width: min(360px, 92vw);
+  transform: translateX(-50%);
+  container-type: inline-size;
+  pointer-events: none;
+  animation:
+    sb-in 0.6s cubic-bezier(0.2, 1.35, 0.4, 1) both,
+    sb-out 0.5s ease-in 4.05s forwards;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  .sban {
+    left: calc((100% - min(470px, 40vw) - 18px) / 2);
+    top: 146px;
+    width: 400px;
+  }
+}
+@media (max-width: 899px) and (min-height: 521px) {
+  /* (a phone held upright shows the climbers just under the top bar, the summit's sky being short: the banner goes
+   just under the summit's ledge, over the rock, so the climbers stay in view) */
+  .sban {
+    top: 35vh;
+  }
+}
+/* (the ribbon: the picture, scaled whole, the writing on its plaque) */
+.sb-rib {
+  position: relative;
+  aspect-ratio: 256 / 80;
+  display: flex;
+  align-items: center;
+  /* (the writing spans the plaque in the picture, from the star to the plaque's right edge) */
+  padding: 0 23% 5% 31%;
+  background: url("../assets/ui/banner-gold.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 0 rgba(40, 20, 6, 0.35));
+}
+.sb-star {
+  position: absolute;
+  left: 19%;
+  top: 9%;
+  width: 14.5%;
+  aspect-ratio: 1;
+  background: url("../assets/ui/star-gold.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  animation: sb-star 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) 0.35s both;
+}
+.sb-txt {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+  width: 100%;
+}
+.sb-txt b {
+  font: 400 4.2cqw / 1 var(--head);
+  letter-spacing: 0.02em;
+  color: #4a2408;
+  text-shadow: 0 1px 0 rgba(255, 236, 170, 0.8);
+  white-space: nowrap;
+}
+.sb-txt small {
+  font: 400 3cqw / 1.1 var(--head);
+  letter-spacing: 0.03em;
+  color: #6b3a10;
+  white-space: nowrap;
+}
+/* (the gold rays turning behind it) */
+.sb-rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(255, 214, 92, 0.55) 0 8deg,
+    transparent 8deg 20deg
+  );
+  -webkit-mask: radial-gradient(circle, #000 14%, transparent 62%);
+  mask: radial-gradient(circle, #000 14%, transparent 62%);
+  animation:
+    sb-rays-in 0.6s ease-out 0.2s both,
+    sb-spin 12s linear infinite;
+}
+/* (sparkles round it: four-point gold stars, each blinking in its own time) */
+.sb-sp {
+  position: absolute;
+  left: calc(50% + 52% * cos(calc(var(--i) * 45deg + 20deg)));
+  top: calc(50% + 78% * sin(calc(var(--i) * 45deg + 20deg)));
+  width: 4px;
+  height: 4px;
+  background: #fff6c8;
+  box-shadow:
+    0 -4px 0 -1px #ffcf33,
+    0 4px 0 -1px #ffcf33,
+    -4px 0 0 -1px #ffcf33,
+    4px 0 0 -1px #ffcf33;
+  opacity: 0;
+  animation: sb-twinkle 1.3s calc(var(--i) * 0.17s + 0.5s) ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sban,
+  .sban * {
+    animation: none !important;
+  }
+  .sban {
+    animation: sb-out 0.01s linear 4.1s forwards !important;
+  }
+}

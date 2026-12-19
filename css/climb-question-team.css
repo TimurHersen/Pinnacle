@@ -1,0 +1,227 @@
+/* The rope team's line on the question card: who answered, right or wrong, the partner's note.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.qhead .role {
+  font-size: 12px;
+  padding: 2px 6px;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .qhead .role {
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+}
+@media (max-width: 600px) {
+  .qsum .qans {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 600 14px/1.3 var(--body);
+    color: #fff;
+  }
+  .qsum .qans i {
+    font-style: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qsum em.good::after {
+    content: " \2713";
+  }
+  .qsum em.bad::after {
+    content: " \2715";
+  }
+  body:not(.qfold) .qsum .qans {
+    display: none;
+  }
+}
+/* the right answer itself flashes once, in the full card and in a phone's folded strip */
+.qopt.right {
+  animation: ans-flash 0.7s ease-out both;
+}
+.qsum em.good {
+  animation: ans-flash 0.7s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qsum em.good {
+    animation: none !important;
+  }
+}
+body.ph-answer #main #partnerTxt {
+  flex-basis: 100%;
+  margin: 0;
+  color: #6a4a2a !important;
+  font: 600 12px/1.3 var(--body);
+}
+body.ph-reveal #main .result span {
+  display: block;
+  margin-top: 2px;
+}
+body.ph-reveal #main .qsum em.good {
+  background: var(--cu-green) !important;
+  color: #fff !important;
+}
+body.ph-reveal #main .qsum em.bad {
+  background: var(--cu-red) !important;
+  color: #fff !important;
+}
+/* ---------- the two climbers under the question ---------- */
+body:is(.ph-answer, .ph-reveal) #main .cq-team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px -4px 0;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-team:empty {
+  display: none;
+}
+/* ---------- the climbers' cards under the question ---------- */
+body:is(.ph-answer, .ph-reveal) #main .cq-pl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 0 solid transparent !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl .port {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background: #4479c6;
+  box-shadow: 0 0 0 2px var(--cu-gold);
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl > div {
+  min-width: 0;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  white-space: nowrap;
+  color: var(--wk-muted) !important;
+  font: 800 13px/1.1 var(--wk-font) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl span i {
+  font-style: normal;
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  /* (on a desktop, after the answers, the HUD's cards and the ribbon say how each climber did: the card keeps its room
+   for the result) */
+  /* (one line each: the card is tall already, the rope radio under it) */
+  body.ph-answer #main .cq-pl {
+    padding: 4px 8px;
+  }
+  body.ph-answer #main .cq-pl .port {
+    width: 24px;
+    height: 24px;
+  }
+  body.ph-answer #main .cq-pl > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  body.ph-answer #main .cq-pl span {
+    margin: 0;
+  }
+}
+/* the partner line the cards now say: kept for screen readers only */
+body.ph-answer #main:has(.cq-team:not(:empty)) #partnerTxt {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body:is(.ph-answer, .ph-reveal) #main .cq-team {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl {
+    padding: 4px 6px;
+  }
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl .port {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.ph-answer, .ph-reveal) #main .cq-pl span i {
+    animation: none !important;
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main .qhead .role {
+  border-color: rgba(58, 36, 20, 0.35) !important;
+  color: #5a3a1e !important;
+  font: 700 11px/1 var(--cu-serif) !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl b {
+  display: block;
+  overflow: hidden;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--wk-ink) !important;
+  font: 800 16px/1.1 var(--wk-font) !important;
+  text-shadow: none !important;
+}
+/* (the gear under the question: its own pixel icons, the labels in the kit's ink) */
+body.ph-answer #main .gbtn,
+body.ph-answer #main .gbtn span {
+  color: var(--wk-ink) !important;
+}
+@media (max-width: 599px) and (min-height: 521px) {
+  body:not(.tv):not(.pad).ph-answer #main .qhead > .role {
+    flex-shrink: 0;
+  }
+}
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .cq-team {
+  display: none !important;
+}
+
+/* ---------- locked in: the line under the answers (the older layouts say it in their own foot) ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2)
+  #main
+  .qwait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--pn-ink, #3a2414);
+  font: 700 max(12px, calc(8.5 * var(--cf, 1.5px))) / 1.2 var(--wk-font);
+  text-align: center;
+}
+.qwait i {
+  display: grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: #5f9e2f;
+  color: #fff;
+  font-style: normal;
+  font-size: 0.8em;
+}
+/* (while it waits on the partner, the line breathes, slowly; held still under reduced motion) */
+.qwait.on {
+  animation: qwaitPulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qwait.on {
+    animation: none;
+  }
+}

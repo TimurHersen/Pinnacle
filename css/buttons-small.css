@@ -1,0 +1,209 @@
+/* Small buttons: the gear buttons (.gbtn), the close button (.xbtn), icon buttons (.ibtn), the menu plank
+   (.mplank), arrows.
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+.ibtn[aria-pressed="false"] .on,
+.ibtn[aria-pressed="true"] .off {
+  display: none;
+}
+.ibtn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    0 0 0 2px var(--navy),
+    2px 2px 0 2px rgba(5, 7, 13, 0.75);
+}
+.gbtn:active:not(:disabled) {
+  background: var(--panel3);
+}
+/* the question's gear: a hook, chalk and the scout, each a button showing how many are left */
+.gbtn {
+  display: grid;
+  grid-template-columns: 20px auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--navy);
+  border: 2px solid var(--cream);
+  color: var(--cream);
+  cursor: pointer;
+  font: 600 15px/1.2 var(--body);
+  text-align: left;
+  background: transparent !important;
+  color: var(--pcInk) !important;
+  border: 2px dashed var(--pcInk) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  color: var(--wk-ink) !important;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-cardb) !important;
+  border-image: var(--wki-cardb) !important;
+  box-shadow: var(--wks-cardb) !important;
+}
+@media (hover: hover) {
+  .gbtn:hover:not(:disabled) {
+    background: var(--panel2);
+  }
+}
+.gbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* (a clipped hook stays lit) */
+.gbtn.on:disabled {
+  opacity: 1;
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #2a2412;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .gbtn {
+    grid-template-columns: 18px auto auto;
+    justify-content: center;
+    gap: 6px;
+    border-color: var(--line);
+    min-height: 42px;
+    padding: 5px 7px !important;
+    font-size: 13px !important;
+  }
+}
+@media (pointer: coarse) {
+  .gbtn {
+    min-height: 44px;
+  }
+}
+.gbtn .px {
+  width: 20px;
+  height: 22px;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .gbtn .px {
+    width: 18px;
+    height: 20px;
+  }
+}
+@media (hover: hover) {
+  /* buttons: periwinkle-edged indigo, gold for the main one, lettered in navy on gold */
+  .btn:not(:disabled):hover {
+    border-color: var(--gold);
+  }
+}
+.ibtn {
+  background: var(--pc) !important;
+  color: var(--pcInk) !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px var(--pcInk),
+    0 4px 0 rgba(30, 36, 90, 0.3) !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+.ibtn svg {
+  width: 24px;
+  height: 24px;
+  color: var(--pcInk);
+}
+.ibtn.pf-x {
+  box-shadow: inset 0 0 0 2px var(--pcInk) !important;
+  background: var(--pc) !important;
+}
+.wpx {
+  box-shadow: inset 0 0 0 2px var(--pcInk) !important;
+  background: var(--pc) !important;
+}
+.ibtn,
+.gbtn {
+  transition:
+    transform var(--t-quick) var(--ease-out),
+    background-color var(--t-quick) var(--ease-std),
+    color var(--t-quick) var(--ease-std),
+    box-shadow var(--t-quick) var(--ease-std),
+    border-color var(--t-quick) var(--ease-std),
+    opacity var(--t-quick) var(--ease-std),
+    filter var(--t-quick) var(--ease-std);
+}
+@media (hover: hover) {
+  .ibtn:hover {
+    background: var(--panel2);
+    transform: translateY(-2px);
+  }
+  .gbtn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+}
+.ibtn:active,
+.gbtn:not(:disabled):active {
+  transform: translateY(var(--pp, 2px)) !important;
+  transition-duration: var(--t-tap);
+}
+.sc .wpx rect {
+  fill: var(--pcInk);
+}
+.xbtn .px {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- close buttons, tabs, the map's tool strip ---------- */
+.xbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+  cursor: pointer;
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.xbtn .px rect {
+  fill: var(--wk-ink);
+}
+.xbtn:active {
+  transform: translateY(2px);
+  background: var(--wkb-plaque-down) !important;
+  border-image: var(--wki-plaque-down) !important;
+  box-shadow: var(--wks-plaque-down) !important;
+}
+.pbtn {
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  color: var(--wk-ink);
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+
+/* ---------- the top bar and corner buttons: little cream plaques ---------- */
+.ibtn {
+  border: 0 solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--wk-ink) !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}
+.ibtn .px rect {
+  fill: var(--wk-ink);
+}
+.mplank {
+  --mplank: url("../assets/ui/title/plank.png") 7 9 8 fill /
+    calc(7 * var(--pp, 2px)) calc(9 * var(--pp, 2px)) calc(8 * var(--pp, 2px))
+    stretch;
+  border: 0 solid transparent !important;
+  border-image: var(--mplank) !important;
+  background: none !important;
+  image-rendering: pixelated;
+  color: #3a2216;
+  text-shadow: none;
+}

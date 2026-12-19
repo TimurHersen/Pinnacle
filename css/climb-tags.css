@@ -1,0 +1,433 @@
+/* The climbers' name plates, pins and status tags (thinking, ready, locked).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+/* how the climber's answer stands: a small tag hung on the card's bottom edge */
+.ch-st {
+  position: absolute;
+  right: 8px;
+  bottom: -10px;
+  padding: 3px 7px 2px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.st-wrong .ch-st,
+.st-none .ch-st {
+  background: var(--cu-red);
+}
+/* (thinking: three dots that fill in turn) */
+.st-think .ch-st::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+  animation: chdots 1.2s steps(4) infinite;
+}
+.st-think .ch-st {
+  overflow: hidden;
+}
+.ch-n {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+/* (the summit: a big snowy peak standing on the trail's end, css/climb-card.css --cu-peak) */
+.ch-n.top {
+  top: auto;
+  bottom: -6px;
+  width: 46px;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: var(--cu-peak) center / contain no-repeat !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 0 rgba(8, 10, 24, 0.4));
+}
+.ch-n.top .px {
+  display: none;
+}
+.ch-n .px {
+  width: 14px;
+  height: 14px;
+}
+/* (where each climber is: this one a big gold mountain standing on the trail, the partner a small portrait under it) */
+.ch-pin {
+  position: absolute;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.ch-pin.me img {
+  display: none;
+}
+.ch-pin.me::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--cu-gold);
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    inset 0 0 0 3px #fff1c2;
+}
+.ch-pin.mate {
+  bottom: auto;
+  top: 9px;
+}
+.ch-pin.mate img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  border-radius: 50%;
+  background: #4479c6;
+  box-shadow:
+    0 0 0 2px var(--cu-navyS),
+    0 0 0 3px var(--cu-cream);
+}
+.ch-pin.up {
+  animation: chhop 0.5s steps(5) both;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .ch-id b em {
+    display: none;
+  }
+  .ch-st {
+    font-size: 9px;
+    padding: 2px 5px 1px;
+    right: 6px;
+    bottom: -7px;
+  }
+  .ch-pin.mate img {
+    width: 14px;
+    height: 14px;
+  }
+  .ch-pin.mate {
+    top: 7px;
+  }
+  .ch-n.top {
+    width: 36px;
+    height: 24px;
+  }
+  .ch-n .px {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-pin,
+  .st-think .ch-st::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl.st-think span i {
+  display: inline-block;
+  animation: cqturn 1.6s steps(4) infinite;
+}
+body.ph-summit #main .goals span.on {
+  color: #2a1a10 !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-locked, .st-right) span {
+  color: #3d6e22 !important;
+}
+body:is(.ph-answer, .ph-reveal) #main .cq-pl:is(.st-wrong, .st-none) span {
+  color: var(--pcRed) !important;
+}
+.ch-id b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--wk-ink);
+  font: 800 16px/1.1 var(--wk-font);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.ch-id b em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.ch-st {
+  border: 0 solid transparent;
+  color: var(--wk-ink);
+  font: 800 11px/1 var(--wk-font);
+  letter-spacing: 0.02em;
+  background: var(--wkb-plaque-down);
+  border-image: var(--wki-plaque-down);
+  box-shadow: var(--wks-plaque-down);
+}
+.st-locked .ch-st,
+.st-ready .ch-st {
+  color: var(--wk-ink);
+  background: var(--wkb-slot-on);
+  border-image: var(--wki-slot-on);
+  box-shadow: var(--wks-slot-on);
+}
+.st-right .ch-st {
+  color: #f6ffe6;
+  background: var(--wkb-green);
+  border-image: var(--wki-green);
+  box-shadow: var(--wks-green);
+}
+.st-none .ch-st {
+  color: #fff4e0;
+  background: var(--wkb-red);
+  border-image: var(--wki-red);
+  box-shadow: var(--wks-red);
+}
+
+/* ---------- the level tag: a parchment label ---------- */
+.ch-plate {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 9px 16px 8px;
+  border: 0 solid transparent;
+  border-radius: 10px;
+  color: var(--wk-ink);
+  background: var(--wkb-plaque);
+  border-image: var(--wki-plaque);
+  box-shadow: var(--wks-plaque);
+}
+.ch-plate b {
+  font:
+    800 18px/1 "Alegreya",
+    Georgia,
+    serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  font-family: var(--wk-font);
+  color: var(--wk-ink);
+}
+.ch-plate small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.05em;
+  font-family: var(--wk-font);
+  color: var(--wk-muted);
+}
+@media (min-width: 900px) and (min-height: 521px) {
+  body:not(.tv):not(.pad):has(#main.game2) .ch-plate {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+body:not(.pad) .ch-id {
+  margin-left: -10px;
+  padding: 5px 14px 6px 20px;
+  border-radius: 0 10px 10px 0;
+  background: var(--pn-parch-light);
+  box-shadow:
+    inset 0 0 0 2px var(--pn-ink),
+    0 3px 0 rgba(20, 10, 4, 0.3);
+}
+body:not(.pad) .ch-id b {
+  font-size: 15px;
+}
+body:not(.pad) .ch-p.mate .ch-id {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 -10px 0 0;
+  padding: 5px 20px 6px 14px;
+  border-radius: 10px 0 0 10px;
+  text-align: right;
+}
+/* (how the answer stands hangs under the plate, toward the middle) */
+body:not(.pad) .ch-p .ch-st {
+  right: 4px;
+  bottom: -9px;
+  z-index: 2;
+}
+body:not(.pad) .ch-p.mate .ch-st {
+  right: auto;
+  left: 4px;
+}
+
+/* ---------- the altitude badge: the height large, the stage and mountain under it ---------- */
+body:not(.pad) .ch-plate {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "ic alt" "ic name";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  padding: 6px 16px 6px 12px;
+  border-radius: 999px;
+  border-image: none;
+  background: var(--pn-parch-light);
+  box-shadow:
+    inset 0 0 0 2px var(--pn-ink),
+    0 3px 0 rgba(20, 10, 4, 0.3);
+}
+body:not(.pad) .ch-plate small .px {
+  grid-area: ic;
+  width: 26px;
+  height: 26px;
+}
+body:not(.pad) .ch-plate b {
+  grid-area: name;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wk-muted);
+}
+/* (the height itself is the text node left in small; it takes the first row) */
+body:not(.pad) .ch-plate small {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--pn-ink);
+  letter-spacing: 0;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  body:not(.pad) .ch-id b {
+    font-size: 12px;
+  }
+}
+body.tv .ch-p.mate .ch-id {
+  grid-column: 2;
+  margin: 0 0 0 -10px;
+  padding: 5px 14px 6px 20px;
+  border-radius: 0 10px 10px 0;
+  text-align: left;
+}
+body.tv .ch-p.mate .ch-st {
+  right: 4px;
+  left: auto;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-id {
+  display: grid !important;
+  gap: calc(5 * var(--cf));
+  margin: calc(8 * var(--cf)) 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-id
+  > b,
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-st {
+  display: none !important;
+}
+/* (how the answer stands, on the portrait's ring: gold blinking for the one the round waits on, green once locked
+   in or right, red when wrong) */
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-p:is(.st-locked, .st-right)
+  .port {
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #1d2236,
+    0 0 0 calc(4 * var(--cf)) #7fd06a,
+    0 0 0 calc(5.5 * var(--cf)) #1d2236,
+    0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-p:is(.st-wrong, .st-none)
+  .port {
+  box-shadow:
+    0 0 0 calc(1.5 * var(--cf)) #1d2236,
+    0 0 0 calc(4 * var(--cf)) #e0533f,
+    0 0 0 calc(5.5 * var(--cf)) #1d2236,
+    0 calc(2 * var(--cf)) 0 calc(5.5 * var(--cf)) rgba(10, 14, 30, 0.35) !important;
+}
+
+/* ---------- the height, top middle: a dark pill, the mountain in a cream badge at its left ---------- */
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-plate {
+  position: fixed !important;
+  top: calc(12 * var(--cf));
+  left: calc(268 * var(--cf));
+  display: flex !important;
+  align-items: center;
+  height: calc(30 * var(--cf));
+  margin: 0 !important;
+  padding: 0 calc(16 * var(--cf)) 0 calc(48 * var(--cf)) !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: 999px !important;
+  background: linear-gradient(#3a4668, #232c48) !important;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--cf)) #10152a,
+    inset 0 calc(2 * var(--cf)) 0 calc(1.5 * var(--cf))
+      rgba(255, 255, 255, 0.12),
+    0 calc(2 * var(--cf)) 0 rgba(10, 14, 30, 0.4) !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-plate
+  > b {
+  display: none !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-plate
+  small {
+  display: contents !important;
+}
+body:not(.tv):not(.pad):not(.atmap):is(
+    .ph-answer,
+    .ph-reveal,
+    .ph-camp,
+    .ph-summit
+  ):has(#main.game2)
+  .ch-plate
+  .px {
+  position: absolute;
+  left: calc(-6 * var(--cf));
+  top: 50%;
+  width: calc(46 * var(--cf)) !important;
+  height: calc(34 * var(--cf)) !important;
+  padding: calc(6 * var(--cf)) calc(9 * var(--cf));
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: #fbf3e0;
+  box-shadow: inset 0 0 0 calc(2 * var(--cf)) #1d2236;
+}

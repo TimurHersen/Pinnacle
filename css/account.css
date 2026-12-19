@@ -1,0 +1,114 @@
+/* The account bubble, face and dot (the signed-in player).
+   (Redesign T22, 2026-12-19: the old style layers merged, one file per part of a screen, in their old order,
+   nothing changed on screen; checked with tools/qa/stylediff.js. A rule goes in the file of what it styles.)  */
+
+/* the account button in the corner of the title screen, with a speech bubble for guests */
+.acctwrap {
+  position: relative;
+  display: none;
+}
+body.home .acctwrap {
+  display: block;
+}
+.acctwrap.off .acctbub {
+  display: none;
+}
+.acctbub::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  margin-top: -7px;
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left-color: var(--pc, #f7efdc);
+}
+.acctwrap.signed .acctbub,
+body:not(.home) .acctbub {
+  display: none;
+}
+@media (max-width: 520px) {
+  /* (on a phone the bubble ran over the profile chip's points: there, a red dot on the button says the same, and the
+   button's own label says what it is. The owner's design audit, 2026-12-13) */
+  .acctbub {
+    display: none !important;
+  }
+  body.home .acctwrap:not(.signed) #acctBtn::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--pcRed, #e8584a);
+    box-shadow: 0 0 0 2px var(--pc, #f7efdc);
+  }
+}
+body.home:has(#main:not([hidden])) .acctbub {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .acctbub {
+    animation: none;
+  }
+}
+.acctwrap.signed .acctface,
+.acctwrap.signed .acctdot {
+  display: block;
+}
+.acctwrap.signed #acctBtn svg {
+  visibility: hidden;
+}
+.acctdot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #46d07a;
+  box-shadow: 0 0 0 2px #0e141c;
+  display: none;
+  box-shadow: 0 0 0 3px var(--navy);
+}
+.acctwrap.signed #acctBtn {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+/* the corner account button: signed in, it shows your climber's face and a green dot */
+
+/* avatars: the account icon and the profile show the chosen face; the profile has a row to pick one */
+.acctface {
+  position: absolute;
+  inset: 3px;
+  border-radius: 5px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  display: none;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* ---------- the title's corner pieces and the Back button: cream plaques like every other button ---------- */
+.acctbub {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  padding: 6px 9px;
+  /* (the postcard cream: --cream itself became the navy ink when the postcard look came in, which left this bubble's
+     dark letters on navy) */
+  text-transform: uppercase;
+  transform: translateY(-50%);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  z-index: 30;
+  animation: bubpulse2 2.4s var(--ease-std) infinite;
+  border-radius: 10px;
+  color: var(--wk-ink) !important;
+  font: 800 12px/1 var(--wk-font) !important;
+  letter-spacing: 0.02em !important;
+  background: var(--wkb-plaque) !important;
+  border-image: var(--wki-plaque) !important;
+  box-shadow: var(--wks-plaque) !important;
+}

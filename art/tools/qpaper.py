@@ -3,7 +3,7 @@
 # a little black around the edges"). Draws, in assets/ui/ref:
 #   qcard.png  the card: warm yellow paper, a burnt orange band along its edges darkening into a near-black torn
 #              outline with small chips and nicks, a torn lower lip, and a small tack in each corner;
-#   paper-big.png, paper-small.png  the same paper for every other window (css/kit.css --wki-frame, css/kit.css
+#   paper-big.png, paper-small.png  the same paper for every other window (css/kit-tokens.css --wki-frame, css/kit-tokens.css
 #              --wr-panel) and every plaque and card (--wr-plaque, --wki-cardb, .pn-card, the summit map's plates); owner,
 #              2026-12-18: "let's use this paper style everywhere";
 #   qans.png, qans-gold.png, qans-green.png, qans-red.png  the answers: printed paper plaques with a brown outline, a
