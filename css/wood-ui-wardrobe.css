@@ -3,11 +3,6 @@
    tabs (the chosen one raised and lighter), the pieces in inventory slots (the picked one gold), the climbers'
    portraits in slots, the piece's card on a lighter card, TRY ON a cream plaque and EQUIP the red button. The cabin
    painting and the climber in it are unchanged. */
-.cabin {
-  --parch: var(--wk-paper);
-  --parchD: var(--wk-card);
-  --ink: var(--wk-ink);
-}
 /* (the name: a plaque, the painted sign behind it put away) */
 .cb-sign {
   height: auto;
@@ -24,13 +19,6 @@
 .cb-sign img {
   display: none;
 }
-.cb-sign h2 {
-  color: var(--wk-ink) !important;
-  font: 800 25px/1 var(--wk-font) !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none;
-  text-shadow: none;
-}
 .cb-x {
   background: var(--wkb-plaque) !important;
   border-image: var(--wki-plaque) !important;
@@ -45,62 +33,15 @@
   border-image: var(--wki-frame);
   box-shadow: var(--wks-frame);
 }
-.cb-board {
-  padding: 24px 22px 20px;
-}
-.cb-info .cb-card {
-  padding: 26px 24px 22px;
-}
-.cb-tabs {
-  gap: 6px;
-}
-.cb-tabs button {
-  height: 40px;
-  border: 0 solid transparent;
-  color: var(--wk-muted);
-  font: 800 18px/1 var(--wk-font);
-  letter-spacing: 0.01em;
-  text-transform: none;
-  background: var(--wkb-plaque-down);
-  border-image: var(--wki-plaque-down);
-  box-shadow: var(--wks-plaque-down);
-}
-.cb-tabs button[aria-selected="true"] {
-  color: var(--wk-ink);
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
-}
 .cb-board .wd-body {
   scrollbar-color: #8a5a31 #d7bd8e;
 }
 /* (the pieces: inventory slots, the picked one gold, the worn one ringed in green) */
-.cabin .wd-grid .wd-item,
-.cabin .mg-spares .wd-item {
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  background: var(--wkb-slot) !important;
-  border-image: var(--wki-slot) !important;
-  box-shadow: var(--wks-slot) !important;
-}
-.cabin .wd-grid .wd-item.sel {
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
-}
-.cabin .wd-item.on {
-  box-shadow:
-    0 0 0 2px var(--wk-green),
-    inset 0 -5px 0 -2px var(--rc, transparent) !important;
-}
 .cabin .wd-item i.n {
   font-family: var(--wk-font);
   color: var(--wk-ink);
 }
 /* (the piece's card: a lighter card on the board) */
-.cb-card {
-  background: transparent;
-}
 .cb-board .cb-card,
 .cabin[data-compact] .cb-card {
   border: 0 solid transparent;
@@ -116,29 +57,6 @@
   border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
-.cb-txt h3 {
-  color: var(--wk-ink) !important;
-  font: 800 23px/1.05 var(--wk-font) !important;
-  letter-spacing: 0 !important;
-}
-.cb-txt p {
-  color: var(--wk-muted);
-  font: 800 15px/1.3 var(--wk-font);
-}
-.cb-btn {
-  border: 0 solid transparent;
-  border-radius: 10px;
-  color: var(--wk-ink);
-  font: 800 20px/1 var(--wk-font);
-  letter-spacing: 0.01em;
-  text-transform: none;
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
-}
-.cb-btn .px rect {
-  fill: var(--wk-ink);
-}
 .cb-btn.try {
   background: var(--wkb-plaque);
   border-image: var(--wki-plaque);
@@ -148,22 +66,6 @@
   background: var(--wkb-slot-on);
   border-image: var(--wki-slot-on);
   box-shadow: var(--wks-slot-on);
-}
-.cb-btn.eq {
-  color: #fff4e0;
-  text-shadow: 0 2px 0 #5a1c13;
-  background: var(--wkb-red);
-  border-image: var(--wki-red);
-  box-shadow: var(--wks-red);
-}
-.cb-btn.eq .px rect {
-  fill: #fff4e0;
-}
-.cb-btn.off {
-  color: var(--wk-muted);
-  background: var(--wkb-plaque-down);
-  border-image: var(--wki-plaque-down);
-  box-shadow: var(--wks-plaque-down);
 }
 .cb-btn:active {
   transform: translateY(2px);
@@ -177,13 +79,6 @@
   box-shadow: var(--wks-red-down);
 }
 /* (the merge bench: sockets as slots, the odds on cards, its button red) */
-.mg-socket {
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  background: var(--wkb-slot) !important;
-  border-image: var(--wki-slot) !important;
-  box-shadow: var(--wks-slot) !important;
-}
 .mg-odds li {
   border: 0 solid transparent !important;
   border-radius: 10px;

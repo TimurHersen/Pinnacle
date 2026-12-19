@@ -58,20 +58,6 @@
   right: 14px;
   justify-content: space-between;
 }
-.cabin[data-mode="tall"] .cb-sign {
-  position: absolute;
-  left: 50%;
-  top: 2px;
-  height: auto;
-  margin: 0;
-  padding: 9px 28px 12px;
-  transform: translateX(-50%);
-  border-radius: 12px;
-}
-.cabin[data-mode="tall"] .cb-sign h2 {
-  font: 900 24px/1 var(--wk-font) !important;
-  letter-spacing: 0 !important;
-}
 .cabin[data-mode="tall"] .cb-x {
   width: 34px !important;
   height: 34px !important;
@@ -89,13 +75,6 @@
   box-shadow: none;
   border-image: none;
 }
-.cabin[data-mode="tall"] .cb-tabs {
-  margin-bottom: 8px;
-}
-.cabin[data-mode="tall"] .cb-tabs button {
-  height: 34px;
-  font-size: 16px;
-}
 /* (the pieces on a parchment panel, the shelves a row of big tabs on its top edge) */
 .cabin[data-mode="tall"] .wd-body {
   padding: 0 10px 86px;
@@ -108,45 +87,4 @@
 }
 .cabin[data-mode="tall"] .wd-body::-webkit-scrollbar {
   width: 12px;
-}
-.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar-track {
-  margin: 10px 0;
-  border-radius: 99px;
-  background: #d7bd8e;
-  box-shadow: inset 0 0 0 2px #b8955f;
-}
-.cabin[data-mode="tall"] .wd-body::-webkit-scrollbar-thumb {
-  border: 2px solid #d7bd8e;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #6b4428, #4a2c17);
-}
-/* ("All" by its icon alone; the label stays for screen readers) */
-.cabin[data-mode="tall"] .wd-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: 4px;
-}
-.cabin[data-mode="tall"] .wd-grid .wd-item {
-  border-radius: 12px !important;
-  background: #f1e0bf !important;
-  box-shadow:
-    inset 0 0 0 2px #b38c5a,
-    inset 0 -4px 0 #e0c79c,
-    0 2px 0 rgba(90, 56, 32, 0.25) !important;
-}
-.cabin[data-mode="tall"] .wd-grid .wd-item.sel {
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
-}
-/* (the piece's card and its buttons at the window's foot, the buttons big plaques) */
-.cabin[data-mode="tall"] .cb-info {
-  left: var(--side);
-  right: var(--side);
-  bottom: calc(22px + env(safe-area-inset-bottom));
-}
-.cabin[data-mode="tall"] .cb-btn {
-  min-height: 50px;
-  border-radius: 14px;
-  font-size: 22px;
 }

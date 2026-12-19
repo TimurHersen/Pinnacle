@@ -114,9 +114,6 @@
   background: url("../assets/ui/ref/mc-stud.png") center / 100% 100% no-repeat;
   image-rendering: pixelated;
 }
-.mc-go span {
-  flex: 1;
-}
 .mc-go:active {
   transform: translateY(2px);
   filter: drop-shadow(0 1px 0 rgba(60, 20, 8, 0.4)) brightness(0.96);
@@ -178,12 +175,6 @@
 }
 
 /* ---------- opening and closing (UI tempo: 240 ms in, 180 ms out) ---------- */
-#world .mcm.in {
-  animation: mcFade 240ms var(--ease-out, ease-out);
-}
-#world .mcm.in .mc-card {
-  animation: mcPop 280ms var(--ease-out, ease-out);
-}
 #world .mcm.out {
   animation: mcFade 180ms var(--ease-in, ease-in) reverse forwards;
 }

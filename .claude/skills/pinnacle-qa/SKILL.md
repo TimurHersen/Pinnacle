@@ -21,7 +21,7 @@ cloud sessions). Run from the repository root. Pass `PORT=81xx` to run two at on
 | Motion frame by frame | `node tools/qa/capture.js qa-frames wall,jerk,hook,fall` then `python3 tools/qa/sheet.py out.png 'qa-frames/climb_*.png' 3 30 0 230 400 1 10` | contact sheet |
 | Map paging stays level | `node tools/qa/mapnav.js` | one `top` value per size |
 | Rules | `node test/rules.test.js` | `all passed` |
-| Which style rules ever apply (dead css) | any of the scripts above with `CSSUSE=<dir>/<name>.json`, then `node tools/qa/css-usage.js <dir>/*.json` (`--list <sheet>` for one file) | per sheet: rules, never applied, `nocode` (names no class/id in the code: dead in every state) |
+| Which style rules ever apply (dead css) | any of the scripts above with `CSSUSE=<dir>/<name>.json`, then `node tools/qa/css-usage.js <dir>/*.json` (`--list <sheet>` for one file) | per sheet: rules, never applied, `nocode` (names no class/id in the code: dead in every state), `beaten` (matched, but every property overridden wherever it matched; `--beaten <sheet>` lists them) |
 
 Look at contact sheets, not single full screenshots: one sheet image costs about the same as one screenshot.
 

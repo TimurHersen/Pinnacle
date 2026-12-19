@@ -15,21 +15,6 @@
 .qpanel.enter .qmain > :nth-child(n + 4) {
   animation-delay: 150ms !important;
 }
-.qpanel.enter .qopts > .qopt {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-.qpanel.enter .qopts > .qopt:nth-child(1) {
-  animation-delay: 110ms;
-}
-.qpanel.enter .qopts > .qopt:nth-child(2) {
-  animation-delay: 150ms;
-}
-.qpanel.enter .qopts > .qopt:nth-child(3) {
-  animation-delay: 190ms;
-}
-.qpanel.enter .qopts > .qopt:nth-child(4) {
-  animation-delay: 230ms;
-}
 /* (the result of the same question: nothing that stays re-enters; only what's new arrives) */
 .qpanel.cont .qmain > * {
   animation: none !important;
@@ -55,12 +40,6 @@
   animation-delay: 220ms !important;
 }
 /* (choosing: the pill fills at once with a small give; the others step back a touch once one is locked in) */
-.qopt.sel {
-  animation: m-pop var(--t-base) var(--ease-pop);
-}
-.qopts:has(.qopt.sel) .qopt:disabled:not(.sel):not(.cut) {
-  opacity: 0.55;
-}
 .qopt.cut {
   transition:
     opacity var(--t-base) var(--ease-std),
@@ -69,12 +48,6 @@
   filter: blur(0.4px);
 }
 /* (the answer known: the right one glows once, the wrong one shakes once, briefly) */
-.qpanel.cont .qopt.right {
-  animation: m-glow 700ms var(--ease-out) 1;
-}
-.qpanel.cont .qopt.wrong {
-  animation: m-shake 320ms var(--ease-std) 1;
-}
 .qpanel.cont .qopt.right b,
 .qpanel.cont .qopt.wrong b {
   transition: color var(--t-quick);
@@ -87,10 +60,6 @@
 }
 .qtime.low {
   animation: m-pop 1s var(--ease-std) infinite;
-}
-.hint:not([hidden]),
-.hooked {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
 }
 /* (the count before a question, in the climb's own style: white over the view, the number landing each second) */
 body.ph-answer #main .getready {
@@ -108,9 +77,6 @@ body.ph-answer #main .count {
   font-size: 40px !important;
   display: inline-block;
 }
-body.ph-answer #main .qsub {
-  color: rgba(255, 255, 255, 0.78) !important;
-}
 body.ph-answer #main .tier,
 body.ph-answer #main .getready .tier * {
   color: #fff !important;
@@ -125,13 +91,6 @@ body.ph-answer #main .getready .tier * {
   animation: m-rise var(--t-base) var(--ease-out) both;
 }
 .coach {
-  animation: m-rise-s var(--t-base) var(--ease-out) both;
-}
-#menu:not([hidden]) .msheet,
-#menu:not([hidden]) > * {
-  animation: m-card var(--t-panel) var(--ease-out) both;
-}
-.result {
   animation: m-rise-s var(--t-base) var(--ease-out) both;
 }
 
@@ -190,13 +149,7 @@ body.ph-answer #main .getready .tier * {
   text-shadow: 0 2px 0 rgba(20, 22, 60, 0.6);
   opacity: 0.8;
 }
-body.home #privLink {
-  display: block;
-}
 /* (and only while the title menu shows: over an open panel it would sit on the panel's text) */
-body.home:has(#main:not([hidden])) #privLink {
-  display: none;
-}
 #privLink:hover,
 #privLink:focus-visible {
   opacity: 1;

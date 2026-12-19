@@ -3,9 +3,6 @@
    the answer they picked instead of a name tag. Loaded last. */
 
 /* ---------- the face: only on the climb's card; every other layout keeps the name tag ---------- */
-.qface {
-  display: none;
-}
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em {
   width: max(26px, calc(17 * var(--cf)));
   height: max(26px, calc(17 * var(--cf)));
@@ -40,9 +37,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 }
 
 /* ---------- locked in: the line under the answers (the older layouts say it in their own foot) ---------- */
-.qwait {
-  display: none;
-}
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qwait {
   display: flex;
   align-items: center;

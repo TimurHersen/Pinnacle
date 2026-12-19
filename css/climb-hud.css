@@ -28,32 +28,6 @@
   flex-direction: column;
   gap: 12px;
 }
-.ch-p {
-  position: relative;
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 9px;
-  min-width: 150px;
-  padding: 6px 12px 6px 6px;
-  border-radius: 8px;
-  background: linear-gradient(#2b3270, #1a1f4c);
-  box-shadow:
-    inset 0 0 0 2px var(--cu-navyS),
-    inset 0 0 0 4px var(--cu-goldD),
-    inset 0 0 0 5px rgba(255, 220, 140, 0.5),
-    0 4px 0 rgba(8, 10, 24, 0.5);
-  color: var(--cu-cream);
-}
-.ch-p .port {
-  width: 48px;
-  height: 48px;
-  border-radius: 5px;
-  background: #4479c6;
-  box-shadow:
-    0 0 0 2px var(--cu-navyS),
-    0 0 0 4px var(--cu-gold);
-}
 .ch-id b {
   display: block;
   font: 400 16px/1.1 var(--head);
@@ -71,11 +45,6 @@
   text-transform: uppercase;
 }
 /* (a pixel heart each: red while the hook is there, a dark outline once it is used) */
-.ch-life {
-  display: flex;
-  gap: 3px;
-  margin-top: 5px;
-}
 .ch-life i {
   width: 14px;
   height: 13px;
@@ -99,19 +68,9 @@
   color: var(--cu-cream);
   box-shadow: 0 0 0 2px var(--cu-navyS);
 }
-.st-locked .ch-st {
-  background: var(--cu-gold);
-  color: #2a1a04;
-}
-.st-right .ch-st {
-  background: var(--cu-green);
-}
 .st-wrong .ch-st,
 .st-none .ch-st {
   background: var(--cu-red);
-}
-.st-ready .ch-st {
-  background: #3a3f6e;
 }
 /* (thinking: three dots that fill in turn) */
 .st-think .ch-st::after {
@@ -353,10 +312,6 @@
   letter-spacing: 0.05em;
   color: #7a5a3a;
 }
-.ch-plate .px {
-  width: 13px;
-  height: 13px;
-}
 
 /* ---------- a phone: the two cards smaller, side by side, the trail under them ---------- */
 @media (max-width: 899px), (max-height: 520px) {
@@ -380,35 +335,14 @@
     max-width: 170px;
     padding: 5px 8px 5px 5px;
   }
-  .ch-p .port {
-    width: 32px;
-    height: 32px;
-    box-shadow:
-      0 0 0 2px var(--cu-navyS),
-      0 0 0 3px var(--cu-gold);
-  }
-  .ch-id b {
-    font-size: 13px;
-  }
   .ch-id b em {
     display: none;
-  }
-  .ch-life {
-    margin-top: 3px;
-    gap: 2px;
-  }
-  .ch-life i {
-    width: 11px;
-    height: 10px;
   }
   .ch-st {
     font-size: 9px;
     padding: 2px 5px 1px;
     right: 6px;
     bottom: -7px;
-  }
-  .ch-plate {
-    display: none;
   }
   .ch-route {
     justify-self: stretch;

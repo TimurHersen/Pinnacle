@@ -52,12 +52,6 @@
   justify-content: center;
   width: min(460px, 100%);
 }
-.cs-btns .cs-go {
-  flex: 1;
-}
-.cs-ward {
-  margin-top: 8px;
-}
 /* ---------- the reward card (js/ui/reward-card.js): the climber's own prize, popping up over the scene ---------- */
 .rcard {
   position: absolute;
@@ -101,12 +95,6 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   animation: rc-gleam 3.2s 0.8s ease-in-out infinite;
   pointer-events: none;
-}
-.rc-top {
-  font: 400 12px/1 var(--head);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9fb6cf;
 }
 .rc-stage {
   position: relative;
@@ -163,11 +151,6 @@
   border-radius: 4px;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
 }
-.rc-name {
-  font: 400 22px/1.1 var(--head);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .rc-tag {
   font: 700 13px/1 var(--body);
   color: #ffd36b;
@@ -187,22 +170,6 @@
 .rc-btns .btn {
   flex: 1;
   padding: 9px 6px;
-}
-/* (wearing it is the main choice: bright, in the rarity's colour; the bag beside it quieter. The card is dark, so
-   these override the light postcard buttons, css/postcard.css, which set theirs with !important) */
-.rcard .rc-btns .btn.rc-wear {
-  background: var(--rc) !important;
-  color: #05070d !important;
-  box-shadow: 0 3px 0 #05070d !important;
-}
-.rcard.r-rare .rc-btns .btn.rc-wear,
-.rcard.r-epic .rc-btns .btn.rc-wear {
-  color: #fff !important;
-}
-.rcard .rc-btns .btn.rc-bag {
-  background: transparent !important;
-  color: #dfe8f3 !important;
-  box-shadow: inset 0 0 0 2px #6a7a90 !important;
 }
 /* the rarest: a stronger light, and the rays faster */
 .rcard.r-legendary .rc-box,

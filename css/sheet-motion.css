@@ -30,15 +30,8 @@
 }
 
 /* the invite sheet after a new rope team (js/ui/invite-sheet.js) */
-.invsheet {
-  transition: opacity var(--t-close) var(--ease-in);
-}
 .invsheet.in {
   transition: opacity var(--t-tap) var(--ease-out);
-}
-.invsheet .iv-paper {
-  transform: translateY(12px);
-  transition: transform var(--t-close) var(--ease-in);
 }
 .invsheet.in .iv-paper {
   transform: none;
@@ -51,10 +44,6 @@
 }
 .gscreen:not(.in) {
   transition: opacity var(--t-close) var(--ease-in);
-}
-.gscreen .pf-wrap {
-  transform: translateY(12px) rotate(-0.6deg) !important;
-  transition: transform var(--t-close) var(--ease-in) !important;
 }
 .gscreen.in .pf-wrap {
   transform: rotate(-0.6deg) !important;

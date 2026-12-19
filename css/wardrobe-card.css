@@ -30,27 +30,9 @@
     inset 0 -6px 0 var(--rc);
   box-sizing: border-box;
 }
-.cb-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
 .cb-txt {
   grid-area: txt;
   min-width: 0;
-}
-.cb-txt h3 {
-  margin: 0 0 3px;
-  font: 400 22px/1.05 var(--head) !important;
-  letter-spacing: 0.02em !important;
-  text-transform: none;
-  color: var(--ink) !important;
-}
-.cb-txt p {
-  margin: 0;
-  font: 500 14px/1.3 var(--body);
-  color: #4a3a5a;
 }
 .cb-btn {
   flex: 1;
@@ -74,29 +56,11 @@
     inset 0 3px 0 rgba(255, 255, 255, 0.18),
     0 4px 0 var(--woodD);
 }
-.cb-btn .px {
-  width: 20px;
-  height: 18px;
-}
-.cb-btn .px rect {
-  fill: #fff;
-}
 .cb-btn.try {
   background: #3d3f9c;
 }
 .cb-btn.try.on {
   background: #23256a;
-}
-.cb-btn.eq {
-  background: #d9463b;
-}
-.cb-btn.off {
-  background: var(--parchD);
-  color: var(--woodD);
-  box-shadow:
-    inset 0 0 0 2px var(--woodD),
-    inset 0 -5px 0 rgba(0, 0, 0, 0.12),
-    0 4px 0 var(--woodD);
 }
 .cb-btn:active {
   transform: translateY(3px);
@@ -121,30 +85,4 @@
 .cabin[data-compact] .cb-card.idle {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "txt worn";
-}
-.cabin[data-compact] .cb-pic {
-  width: 60px;
-  height: 60px;
-  padding: 8px 8px 11px;
-}
-.cabin[data-compact] .cb-txt h3 {
-  font-size: 19px !important;
-}
-.cabin[data-compact] .cb-txt p {
-  font-size: 13px;
-}
-.cabin[data-compact] .cb-card.idle h3 {
-  font-size: 17px !important;
-}
-.cabin[data-compact] .cb-card.idle p {
-  font-size: 12px;
-}
-.cabin[data-compact] .cb-btn {
-  min-height: 44px;
-  padding: 0 10px;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-}
-.cabin[data-compact] .wd-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }

@@ -35,10 +35,6 @@
     /* (the column's middle: far enough in that the sign clears the rank chip in the corner) */
     --tcol: max(calc(91.5px * var(--ts) + 112px), 24vw);
   }
-  #home .tlogo,
-  #home .pmenu {
-    left: var(--tcol);
-  }
   /* (a mid-size screen, where the sign is drawn at 2: the menu as wide as the sign, so the longest label keeps to
      one line) */
   @media (min-height: 521px) and (max-height: 759px), (max-width: 759px) and (min-height: 521px) {
@@ -49,9 +45,5 @@
     #home .prow {
       width: 90%;
     }
-  }
-  /* (important: the reduced-motion rules reset the painting's transform, and the two layers must flip together) */
-  body.home #menubg {
-    transform: scaleX(-1) !important;
   }
 }

@@ -167,22 +167,6 @@
   .charpick .cs-name {
     font-size: clamp(30px, 7vh, 44px);
   }
-  .charpick .cs-roster {
-    margin-top: 4px;
-    gap: 6px;
-  }
-  .charpick .cs-face {
-    width: 44px;
-    height: 44px;
-  }
-  .charpick .cs-tile b {
-    font-size: 12px;
-  }
-  .charpick .cs-go {
-    margin-top: 4px;
-    padding: 10px;
-    font-size: 17px;
-  }
 }
 
 /* the title menu at rest: the first item (the way into the game) keeps its markers, nudging in and out a pixel or

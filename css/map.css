@@ -20,9 +20,6 @@
     opacity: 0;
   }
 }
-.wmap {
-  position: absolute;
-}
 .wmap > img {
   display: block;
   width: 100%;
@@ -45,17 +42,11 @@
   }
 }
 /* the mountains as cards in the question box */
-#main.game2 .routes.mts {
-  grid-template-columns: repeat(3, 1fr);
-}
 .mcard.d1 h4 {
   color: var(--good);
 }
 .mcard.d3 h4 {
   color: var(--bad);
-}
-.mcard .tier {
-  letter-spacing: 1px;
 }
 /* (on a wide screen the radio keeps to its log and message box while the team chooses, so the map gets the room;
    its quick calls are for answers) */
@@ -63,17 +54,9 @@
   body.atmap .radio2 .calls {
     display: none;
   }
-  body.atmap .radio2 .rlog {
-    max-height: 72px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .world.in .wmap {
     animation: none;
-  }
-}
-@media (max-width: 899px), (max-height: 520px) {
-  .mcard {
-    padding: 6px 8px !important;
   }
 }

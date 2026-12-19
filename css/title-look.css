@@ -15,17 +15,6 @@
   image-rendering: pixelated;
   filter: drop-shadow(0 3px 0 rgba(28, 36, 84, 0.35));
 }
-.pmenu {
-  position: absolute;
-  left: 50%;
-  top: var(--mtop, 44%);
-  transform: translateX(-50%);
-  display: grid;
-  justify-items: center;
-  gap: clamp(2px, 0.7vh, 8px);
-  pointer-events: auto;
-  transition: opacity 0.25s;
-}
 .pbtn {
   position: relative;
   background: none;
@@ -129,11 +118,6 @@
   }
 }
 /* (narrow screens: the title starts below the row of buttons in the corner, so the two never meet) */
-@media (max-width: 600px) {
-  .tlogo {
-    top: calc(env(safe-area-inset-top, 0px) + 74px);
-  }
-}
 
 .pf-chg {
   padding: 0 !important;
@@ -153,9 +137,5 @@
 @media (max-width: 600px) and (orientation: portrait) {
   body.home .scene {
     background: #537ed7;
-  }
-  body.home #menubg {
-    top: 48px;
-    height: calc(100% - 48px);
   }
 }

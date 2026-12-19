@@ -189,9 +189,6 @@
   opacity: 0 !important;
   transition: opacity var(--t-quick) var(--ease-in) !important;
 }
-#home:not(.away) .pmenu {
-  transition: opacity var(--t-base) var(--ease-out) 60ms;
-}
 #main.lobby.arrive > .card:not([hidden]),
 #main.lobby.arrive > .back,
 #main.lobby.arrive > #backBtn {
@@ -211,29 +208,7 @@
 }
 .acctbub {
   animation: bubpulse2 2.4s var(--ease-std) infinite;
-}
-
-/* ---------- full-screen sheets (climber select, profile): the veil fades, the card rises ---------- */
-.gscreen {
-  transition: opacity var(--t-panel) var(--ease-std);
-}
-.gscreen:not(.in) {
-  transition: opacity var(--t-base) var(--ease-std);
 } /* (leaving: quicker than arriving, and settling to nothing rather than cutting off; GS_FADE in js/ui/climber-select.js) */
-.gscreen .pf-wrap {
-  transform: translateY(18px) rotate(-0.6deg) scale(0.985) !important;
-  transition: transform var(--t-panel) var(--ease-out) !important;
-}
-.gscreen.in .pf-wrap {
-  transform: rotate(-0.6deg) !important;
-}
-.gscreen .cs-wrap {
-  transform: translateY(14px);
-  transition: transform var(--t-panel) var(--ease-out);
-}
-.gscreen.in .cs-wrap {
-  transform: none;
-}
 .gscreen.in .cs-tile {
   animation: m-rise-s var(--t-base) var(--ease-out) both;
 }

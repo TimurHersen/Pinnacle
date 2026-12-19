@@ -20,9 +20,6 @@
     align-items: center;
     gap: 12px;
   }
-  body:not(.tv):not(.pad):has(#main.game2) .ch-team {
-    display: contents;
-  }
   body:not(.tv):not(.pad):has(#main.game2) .ch-p.me {
     grid-column: 1;
     grid-row: 1;
@@ -45,9 +42,6 @@
   body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .bar {
     right: 0;
   }
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) .hud {
-    right: var(--edgeR);
-  }
 
   /* (the card: slim, centred along the bottom) */
   body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 {
@@ -61,18 +55,9 @@
     display: block !important;
     padding: 0 !important;
   }
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2::before {
-    display: none !important;
-  }
   /* (the room the keys bar used to need under the card) */
   body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal):has(#ckeys) #main.game2 {
     padding-bottom: 0 !important;
-  }
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .panel {
-    padding: 16px 20px 14px !important;
-  }
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .qgrab {
-    display: none !important;
   }
 
   /* (inside it: the question and answers on the left two thirds, the clock, gear and Lock in on the right) */
@@ -99,12 +84,6 @@
     text-align: left !important;
     font-size: 21px !important;
     line-height: 1.2 !important;
-  }
-  body:not(.tv):not(.pad).ph-answer #main .qopts {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    padding-left: 0 !important;
   }
   body:not(.tv):not(.pad).ph-answer #main .qopts.xlong {
     grid-template-columns: 1fr !important;
@@ -187,12 +166,6 @@
     font-size: 21px !important;
     line-height: 1.2 !important;
   }
-  body:not(.tv):not(.pad).ph-reveal #main .qopts {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    padding-left: 0 !important;
-  }
   body:not(.tv):not(.pad).ph-reveal #main .qopts.xlong {
     grid-template-columns: 1fr !important;
     gap: 6px !important;
@@ -200,9 +173,6 @@
 
   /* (folded while the two are too far apart to fit above the card, as after a fall (js/scene/camera.js): only the
      outcome and the next step, in one row, so the camera has the room for both) */
-  body:not(.tv):not(.pad).ph-reveal.qroom #main .qmain {
-    display: block;
-  }
   body:not(.tv):not(.pad).ph-reveal.qroom #main .qmain > :not(.qafter),
   body:not(.tv):not(.pad).ph-reveal.qroom #main .qafter > :is(.fact, .qreport, .mateline) {
     display: none !important;
@@ -219,16 +189,6 @@
     margin-top: 0 !important;
   }
 
-  /* (who is still thinking shows on the status row at the top, so the cards under the question go) */
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main .cq-team {
-    display: none !important;
-  }
-
-  /* (the keys bar along the bottom goes: the answers carry their letters, the gear its title) */
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #ckeys {
-    display: none !important;
-  }
-
   /* (the rope radio behind its button in the bar; opened, a window over the climb's right side) */
   body:not(.tv):not(.pad):has(#main.game2) #radioBtn:not([hidden]) {
     display: grid !important;
@@ -236,22 +196,12 @@
   body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2 {
     display: none !important;
   }
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2 > .radio2.open {
-    display: grid !important;
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 12px);
-    width: 340px;
-  }
 }
 
 /* ---------- a wide screen: the status row moves up into the bar's line, beside its buttons, so the climb starts
    right under it. The game's badge goes, and the team's name and code once the partner has joined (the menu keeps
    them; while waiting, the invite link stays) ---------- */
 @media (min-width: 1200px) and (min-height: 521px) {
-  body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) :is(.bar .brand, #teambar.full) {
-    display: none;
-  }
   body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2):has(#teambar.full) .hud {
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
     right: 230px;
@@ -260,23 +210,8 @@
 
 /* ---------- an upright phone: the same card, tighter; the gear and Lock in in one row under the answers ---------- */
 @media (max-width: 599px) and (min-height: 521px) {
-  body:not(.tv):not(.pad).ph-answer #main .qtext {
-    font-size: 18px !important;
-    line-height: 1.2 !important;
-    margin: 0 0 6px !important;
-    padding-bottom: 6px !important;
-  }
-  body:not(.tv):not(.pad).ph-answer #main .qopts {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 6px !important;
-    padding-left: 0 !important;
-  }
   body:not(.tv):not(.pad).ph-answer #main .qopts.long {
     grid-template-columns: 1fr !important;
-  }
-  body:not(.tv):not(.pad).ph-answer #main .qopt {
-    min-height: 40px !important;
   }
   body:not(.tv):not(.pad).ph-answer #main .qfoot {
     display: flex !important;
@@ -287,16 +222,7 @@
     flex: 1;
     margin: 0 !important;
   }
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main .cq-team {
-    display: none !important;
-  }
   /* (no peak over the card, and the clock a small chip in its top corner, beside the stage line) */
-  body:not(.tv):not(.pad):is(.ph-answer, .ph-reveal) #main.game2::before {
-    display: none !important;
-  }
-  body:not(.tv):not(.pad).ph-answer #main.game2 > .panel {
-    padding-top: 12px !important;
-  }
   body:not(.tv):not(.pad).ph-answer #main .qhead {
     justify-content: flex-start !important;
     flex-wrap: nowrap;

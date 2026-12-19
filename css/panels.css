@@ -111,14 +111,6 @@
   gap: 12px;
   align-content: start;
 }
-.card h3 {
-  margin: 0;
-  font: 600 15px/1.3 var(--body);
-  letter-spacing: 0.06em;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
 /* a small status tag in an eyebrow (e.g. "No radio"), kept whole when the line wraps */
 .chip0 {
   white-space: nowrap;
@@ -165,9 +157,6 @@ input[type="number"] {
   width: 100%;
   border-radius: 0;
 }
-input::placeholder {
-  color: var(--dim);
-}
 input:focus {
   border-color: var(--gold);
   outline: none;
@@ -198,23 +187,10 @@ input:focus {
     background: var(--panel2);
   }
 }
-.btn.rope {
-  background: var(--gold);
-  color: #1b1408;
-  border-color: var(--goldL);
-  box-shadow:
-    inset 0 -3px 0 var(--goldD),
-    var(--frame);
-}
 @media (hover: hover) {
   .btn.rope:hover {
     background: #ffc94d;
   }
-}
-.btn.ghost {
-  background: transparent;
-  border-color: var(--line);
-  box-shadow: none;
 }
 @media (hover: hover) {
   .btn.ghost:hover {
@@ -305,13 +281,6 @@ input:focus {
 }
 .rhead span {
   color: var(--muted);
-}
-.rlog {
-  display: grid;
-  gap: 6px;
-  max-height: 140px;
-  overflow: auto;
-  margin: 10px 0;
 }
 /* the rope radio's messages */
 .msg {

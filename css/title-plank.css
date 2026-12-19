@@ -58,9 +58,6 @@
     filter: brightness(1.05);
   }
 }
-#home#home .pbtn .picon {
-  width: calc(16 * var(--pp));
-}
 /* (the icons stand centred in one column as wide as the mountain, as the reference's) */
 #home#home .pbtn[data-id="secSet"] .picon {
   width: calc(18 * var(--pp));

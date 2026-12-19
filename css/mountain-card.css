@@ -23,9 +23,6 @@
   font-family: "Pinnacle Round", var(--wk-font);
   color: var(--ink);
 }
-#world .mcm[hidden] {
-  display: none;
-}
 .mc-card {
   position: relative;
   box-sizing: border-box;

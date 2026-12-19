@@ -79,17 +79,6 @@
   image-rendering: pixelated;
   filter: sepia(1) saturate(3) brightness(1.5) drop-shadow(0 0 0 #3a120a);
 }
-.cabin .cb-sign h2,
-.cabin[data-mode] .cb-sign h2 {
-  color: #ffcb4c !important;
-  font: 900 25px/1 var(--wk-display) !important;
-  text-shadow:
-    2px 0 0 #3a120a,
-    -2px 0 0 #3a120a,
-    0 2px 0 #3a120a,
-    0 -2px 0 #3a120a,
-    0 4px 0 #2a0c06 !important;
-}
 /* (Collection and Merge, and the shelves: wooden tabs, the chosen one lighter and standing taller) */
 .cabin .cb-tabs {
   gap: 4px;
@@ -103,18 +92,6 @@
   border-image: var(--wki-tab) !important;
   image-rendering: pixelated;
 }
-.cabin .cb-tabs button[aria-selected="true"] {
-  border-image: var(--wki-tab-on) !important;
-}
-.cabin .cb-tabs button {
-  height: 38px;
-  padding-top: 4px;
-  color: var(--wk-ink) !important;
-  font: 800 17px/1 var(--wk-display) !important;
-}
-.cabin .cb-tabs button[aria-selected="true"] {
-  height: 44px;
-}
 /* (the pieces: sunk wells; picked, a red ring; worn, a green one) */
 .cabin .wd-grid .wd-item,
 .cabin[data-mode] .wd-grid .wd-item,
@@ -124,10 +101,6 @@
   box-shadow: none !important;
   border-image: var(--wki-slot) !important;
   image-rendering: pixelated;
-}
-.cabin .wd-grid .wd-item.sel,
-.cabin[data-mode] .wd-grid .wd-item.sel {
-  border-image: var(--wki-slot-on) !important;
 }
 .cabin .wd-grid .wd-item.on:not(.sel) {
   border-image: var(--wki-slot-worn) !important;
@@ -140,19 +113,8 @@
   border-image: var(--wki-card-dark);
   image-rendering: pixelated;
 }
-/* (Equip: the red pixel button with its hanger; Try on cream) */
-.cabin .cb-btn {
-  font: 800 20px/1 var(--wk-display) !important;
-}
-.cabin .cb-btn .px {
-  width: 22px;
-  height: 22px;
-}
 
 /* (on a phone, the cabin is a display set in the window: a carved frame with gold brackets over its edge) */
-.cabin[data-mode="tall"] .cb-room {
-  border-radius: 0;
-}
 .cabin[data-mode="tall"] .cb-room::after {
   box-shadow: inset 0 0 18px 6px rgba(30, 14, 6, 0.35);
   border-image: url("../assets/ui/kit3/artframe.png") 6 / 12px round;

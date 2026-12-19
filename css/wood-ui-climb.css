@@ -30,12 +30,6 @@ body:is(.ph-camp, .ph-summit) #main .qhead {
   color: var(--wk-muted) !important;
   font: 800 15px/1.2 var(--wk-font) !important;
 }
-body:is(.ph-answer, .ph-reveal) #main .qtext {
-  color: var(--wk-ink) !important;
-  font: 800 23px/1.2 var(--wk-font) !important;
-  background: linear-gradient(90deg, transparent, #8a6238 15%, #8a6238 85%, transparent) center bottom / 100% 2px
-    no-repeat !important;
-}
 body:is(.ph-camp, .ph-summit) #main .qtitle {
   color: var(--wk-ink) !important;
   font: 800 27px/1.1 var(--wk-font) !important;
@@ -66,26 +60,6 @@ body.ph-answer #main .qopt:active:not(:disabled) {
   background: var(--wkb-plaque-down) !important;
   border-image: var(--wki-plaque-down) !important;
   box-shadow: var(--wks-plaque-down) !important;
-}
-body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
-  color: var(--wk-ink) !important;
-  background: var(--wkb-slot-on) !important;
-  border-image: var(--wki-slot-on) !important;
-  box-shadow: var(--wks-slot-on) !important;
-}
-body.ph-reveal #main .qopt.right {
-  color: #f6ffe6 !important;
-  text-shadow: 0 2px 0 #2c4a16;
-  background: var(--wkb-green) !important;
-  border-image: var(--wki-green) !important;
-  box-shadow: var(--wks-green) !important;
-}
-body.ph-reveal #main .qopt.wrong {
-  color: #fff4e0 !important;
-  text-shadow: 0 2px 0 #5a1c13;
-  background: var(--wkb-red) !important;
-  border-image: var(--wki-red) !important;
-  box-shadow: var(--wks-red) !important;
 }
 /* ---------- the clock: a wooden track; Lock in, Locked in, the camp's and summit's buttons ---------- */
 body:is(.ph-answer, .ph-reveal) #main .cq-time {

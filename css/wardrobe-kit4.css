@@ -3,17 +3,8 @@
    A locked tile is sunk and greyed, its piece a dark shadow, with the padlock on a round cream badge in its corner. It can be
    picked: the card then says where it is won (infoHtml, js/ui/wardrobe-grid.js), with nothing to try on.
    Loaded after the other wardrobe and kit files, so it wins over them. */
-.cabin .cb-sign h2,
-.cabin[data-mode] .cb-sign h2 {
-  text-transform: uppercase;
-  letter-spacing: var(--pn-track-display);
-}
 
 /* ---------- a piece still to win ---------- */
-.cabin .wd-grid .wd-item.locked {
-  cursor: pointer;
-  filter: saturate(0.3) brightness(0.86);
-}
 .cabin .wd-grid .wd-item.locked img,
 .cb-card.locked .cb-pic img {
   filter: brightness(0) opacity(0.38);

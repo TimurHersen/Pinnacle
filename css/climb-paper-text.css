@@ -11,27 +11,6 @@ body.ph-reveal #main .result {
     inset 0 0 0 4.5px #4a3d35,
     0 2px 0 rgba(58, 36, 20, 0.3) !important;
 }
-body.ph-reveal #main .result.good {
-  background: var(--pp-grain), #3f7a3a !important;
-  box-shadow:
-    inset 0 0 0 2.5px #173516,
-    inset 0 0 0 4.5px rgba(200, 240, 190, 0.35),
-    0 2px 0 rgba(58, 36, 20, 0.3) !important;
-}
-body.ph-reveal #main .result.bad {
-  background: var(--pp-grain), #9a3324 !important;
-  box-shadow:
-    inset 0 0 0 2.5px #3e0f08,
-    inset 0 0 0 4.5px rgba(255, 190, 170, 0.35),
-    0 2px 0 rgba(58, 36, 20, 0.3) !important;
-}
-body.ph-reveal #main .result.warn {
-  background: var(--pp-grain), #c08a2a !important;
-  box-shadow:
-    inset 0 0 0 2.5px #4f310a,
-    inset 0 0 0 4.5px rgba(255, 233, 173, 0.4),
-    0 2px 0 rgba(58, 36, 20, 0.3) !important;
-}
 body.ph-reveal #main .result.good::after {
   display: none;
 }
@@ -116,11 +95,6 @@ body.ph-reveal #main .result:is(.good, .bad, .warn, .wait) b {
   letter-spacing: 0.01em;
   text-transform: none;
   color: #7a4522;
-}
-.rcard .rc-btns .btn {
-  font: 800 18px/1 var(--cu-serif) !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
 }
 .rcard .rc-btns .btn.rc-bag {
   color: #1f1309 !important;

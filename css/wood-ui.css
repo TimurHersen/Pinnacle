@@ -203,15 +203,6 @@
     transform: translateY(-1px);
   }
 }
-.btn:disabled,
-.btn[disabled] {
-  color: rgba(51, 32, 15, 0.45) !important;
-  text-shadow: none !important;
-  filter: saturate(0.5);
-  background: var(--wkb-plaque-down) !important;
-  border-image: var(--wki-plaque-down) !important;
-  box-shadow: var(--wks-plaque-down) !important;
-}
 .linkbtn {
   color: var(--pcRed) !important;
   font-family: var(--wk-font) !important;

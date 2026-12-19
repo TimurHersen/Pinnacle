@@ -73,15 +73,6 @@
   width: 11px;
   height: 11px;
 }
-.sctag {
-  left: 6px;
-  bottom: 6px;
-  color: var(--pc);
-  box-shadow: 0 2px 0 rgba(10, 13, 23, 0.35);
-}
-.sctag.nx {
-  background: var(--pcRed);
-}
 .sctag.dn {
   background: #b5741c;
 }
@@ -123,12 +114,6 @@
   text-transform: uppercase;
   color: var(--pcInk) !important;
 }
-.scid small {
-  font: 600 12px/1.2 var(--body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pcRed);
-}
 
 /* the climb's numbers: one row, an icon and a value each, the word small under it */
 .scstats {
@@ -148,9 +133,6 @@
   row-gap: 2px;
   padding: 0 6px;
   min-width: 0;
-}
-.scstats li + li {
-  border-left: 2px dotted rgba(43, 52, 116, 0.35);
 }
 .scstats .px {
   width: 15px;
@@ -265,7 +247,4 @@
 .sc-pad .scstats li {
   padding: 0 4px;
   column-gap: 3px;
-}
-.sc-pad .scstats b {
-  font-size: 14px;
 }

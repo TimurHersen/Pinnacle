@@ -107,9 +107,6 @@
   font: 400 26px/1 var(--head);
   letter-spacing: 0.03em;
 }
-.pf-rk span {
-  font: 600 15px/1 var(--body);
-}
 .pf-bar {
   display: block;
   height: 10px;
@@ -120,9 +117,6 @@
   height: 100%;
   background: #f2b233;
   box-shadow: inset 0 -2px 0 #c4861a;
-}
-.pf-next {
-  font-size: 14px;
 }
 .pf-how {
   margin: 2px 0 0;

@@ -89,9 +89,6 @@ button.mg-socket {
 .mg-odds li.same i {
   background: #3c82dc;
 }
-.mg-odds li.none {
-  color: var(--pcRed);
-}
 .mg-odds li.none i {
   background: var(--pcRed);
 }

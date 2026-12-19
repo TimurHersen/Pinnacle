@@ -35,17 +35,6 @@
 .tlogo canvas {
   display: none !important;
 }
-/* (on a phone the slogan is hidden, so the sign closes up under the name) */
-@media (max-width: 600px) {
-  .tlogo {
-    padding: 12px 54px 16px;
-    background-size:
-      48px 26px,
-      48px 26px,
-      auto,
-      auto;
-  }
-}
 /* (the name in gold, a chunky serif with a dark outline, as on the reference's sign) */
 .tlogo::after {
   content: "PINNACLE";
@@ -129,10 +118,6 @@
   .pbtn:first-child:hover {
     color: #fff4e0;
   }
-}
-.pbtn::before,
-.pbtn::after {
-  display: none;
 }
 
 /* ---------- the top bar and corner buttons: little cream plaques ---------- */
@@ -224,23 +209,6 @@
   border-color: #3a140d !important;
   color: #fff !important;
 }
-:where(.card, .msheet) .setrow {
-  font: 800 17px/1.2 var(--wk-font) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  color: var(--wk-ink) !important;
-}
-.cs-btns .btn:not(.rope) {
-  background: var(--wkb-plaque) !important;
-  border-image: var(--wki-plaque) !important;
-  box-shadow: var(--wks-plaque) !important;
-}
-.cs-btns .btn.rope {
-  text-shadow: 0 2px 0 #2c4a16 !important;
-  background: var(--wkb-green) !important;
-  border-image: var(--wki-green) !important;
-  box-shadow: var(--wks-green) !important;
-}
 
 /* ---------- a window's name on a cream plaque, as on the reference's windows ---------- */
 .wpop .wphead b,
@@ -257,14 +225,6 @@
 
 /* (short screens, a phone on its side: the sign and the menu tighter, so the whole menu fits under the sign) */
 @media (max-height: 520px) {
-  .tlogo {
-    padding: 8px 52px 22px;
-    background-size:
-      44px 24px,
-      44px 24px,
-      auto,
-      auto;
-  }
   .tlogo::before {
     top: -26px;
     width: 50px;
@@ -272,14 +232,6 @@
   }
   .tlogo::after {
     font-size: 38px;
-  }
-  .pmenu {
-    gap: 4px;
-    padding: 18px 18px 16px;
-  }
-  .pbtn {
-    padding: 4px 16px 7px;
-    font-size: 16px;
   }
 }
 

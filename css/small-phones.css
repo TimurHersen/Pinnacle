@@ -16,9 +16,6 @@
     width: 56px;
     height: 56px;
   }
-  #charPick .cs-btns .btn {
-    min-height: 46px;
-  }
 }
 
 /* ---- the camp's extra gear on a short screen: tighter rows, so the line saying how the pick works stays in view ---- */

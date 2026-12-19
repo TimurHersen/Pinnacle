@@ -98,9 +98,6 @@
 #menu .qtitle {
   font-size: var(--fs-l) !important;
 }
-#menu section > h3 {
-  font-size: var(--fs-m) !important;
-}
 #menu .line .who,
 #menu .mstop,
 #menu .mstop small {

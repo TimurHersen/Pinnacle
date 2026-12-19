@@ -34,9 +34,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock.learn .gbtn > b {
   grid-area: cnt;
 }
-.gline {
-  display: none;
-}
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock.learn .gline {
   grid-area: line;
   display: block;

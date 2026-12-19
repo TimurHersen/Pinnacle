@@ -1,16 +1,6 @@
 /* The Cozy Basecamp's equipment board (js/ui/wardrobe-grid.js): parchment in a wooden frame, the shelves as drawn
    marks, the pieces as tiles on darker parchment, the picked one in a gold frame. The piece's card:
    css/wardrobe-card.css. */
-.cb-board,
-.cb-info .cb-card {
-  background: var(--parch);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 0 0 3px var(--woodD),
-    inset 0 0 0 7px var(--wood),
-    inset 0 0 0 9px var(--woodD),
-    0 6px 0 rgba(10, 6, 8, 0.45);
-}
 .cb-board {
   display: flex;
   flex-direction: column;
@@ -37,13 +27,6 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-.cb-tabs button[aria-selected="true"] {
-  background: var(--wood);
-  color: #fff3dc;
-  box-shadow:
-    inset 0 0 0 2px var(--woodD),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.2);
-}
 .cb-board .wd-body {
   flex: 1;
   min-height: 0;
@@ -58,31 +41,6 @@
 }
 
 /* ---------- the tiles ---------- */
-.cabin .wd-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-  gap: 8px;
-}
-.cabin .wd-grid .wd-item {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 14%;
-  border: 0;
-  border-radius: 5px;
-  background: var(--parchD);
-  box-shadow:
-    inset 0 0 0 2px #b98d5c,
-    inset 0 -6px 0 var(--rc);
-  cursor: pointer;
-}
-.cabin .wd-grid .wd-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
 @media (hover: hover) {
   .cabin .wd-grid .wd-item:not(:disabled):hover {
     transform: translateY(-2px);
@@ -94,9 +52,6 @@
 }
 .cabin .wd-grid .wd-item:active:not(:disabled) {
   transform: translateY(1px);
-}
-.cabin .wd-item.on {
-  background: #f8edd2;
 }
 /* (the piece picked: a gold frame that glints, in steps) */
 .cabin .wd-grid .wd-item.sel {
@@ -115,10 +70,6 @@
       inset 0 -6px 0 var(--rc),
       0 0 0 2px var(--woodD);
   }
-}
-.cabin .wd-item i {
-  position: absolute;
-  font-style: normal;
 }
 .cabin .wd-item i.n {
   top: 4px;
@@ -148,11 +99,6 @@
   font: 700 11px/1 var(--body);
 }
 /* (a piece still to win: its shadow and a padlock) */
-.cabin .wd-grid .wd-item.locked {
-  cursor: default;
-  background: #dcc597;
-  box-shadow: inset 0 0 0 2px #c2a172;
-}
 .cabin .wd-item.locked img {
   filter: brightness(0) opacity(0.2);
 }

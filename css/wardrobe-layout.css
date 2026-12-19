@@ -11,57 +11,14 @@
   bottom: 16px;
   width: clamp(330px, 34vw, 480px);
 }
-.cabin[data-mode="wide"] .cb-info {
-  position: absolute;
-  z-index: 2;
-  left: 80px;
-  bottom: 16px;
-  width: min(600px, calc(100% - clamp(330px, 34vw, 480px) - 120px));
-}
 /* (a short wide screen, a phone on its side: no room on the floor, so the card stands under the board) */
 @media (max-height: 560px) {
-  .cabin[data-mode="wide"] .cb-info {
-    left: auto;
-    right: 16px;
-    width: clamp(330px, 34vw, 480px);
-  }
-  .cabin[data-mode="wide"] .cb-board {
-    bottom: 96px;
-  }
   .cabin[data-mode="wide"].picked .cb-board {
     bottom: 186px;
   }
-  .cabin[data-mode="wide"] .cb-sign {
-    height: 52px;
-  }
-}
-.cabin[data-mode="wide"][data-tab="merge"] .cb-board {
-  bottom: 16px;
 }
 
 /* ---------- tall (a phone): the cabin a window at the top, the board below, the card at the foot ---------- */
-.cabin[data-mode="tall"] .cb-room {
-  bottom: auto;
-  height: var(--room);
-}
-.cabin[data-mode="tall"] .cb-top {
-  top: 8px;
-  left: 8px;
-  right: 8px;
-}
-.cabin[data-mode="tall"] .cb-sign {
-  height: 54px;
-  margin-top: -8px;
-  padding-top: 9px;
-}
-.cabin[data-mode="tall"] .cb-sign h2 {
-  font-size: 16px !important;
-  letter-spacing: 0.08em !important;
-}
-.cabin[data-mode="tall"] .cb-x {
-  width: 36px !important;
-  height: 36px !important;
-}
 .cabin[data-mode="tall"] .cb-board {
   position: absolute;
   z-index: 2;
@@ -77,13 +34,4 @@
   left: 6px;
   right: 6px;
   bottom: 6px;
-}
-.cabin[data-mode="tall"] .wd-body {
-  padding-bottom: 86px;
-}
-.cabin[data-mode="tall"].picked .wd-body {
-  padding-bottom: 200px;
-}
-.cabin[data-mode="tall"][data-tab="merge"] .wd-body {
-  padding-bottom: 12px;
 }

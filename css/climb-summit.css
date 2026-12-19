@@ -70,9 +70,6 @@ body.ph-summit #main .grade b {
 body.ph-summit #main .goals {
   justify-content: center;
 }
-body.ph-summit #main .goals span {
-  color: #6a4a2a !important;
-}
 body.ph-summit #main .goals span.on {
   color: #2a1a10 !important;
 }
@@ -83,12 +80,6 @@ body.ph-summit #main .scell {
   box-shadow:
     inset 0 0 0 2px var(--cu-navyS),
     inset 0 0 0 3px rgba(242, 178, 51, 0.35) !important;
-}
-body.ph-summit #main .scell b {
-  color: #ffd770 !important;
-}
-body.ph-summit #main .scell span {
-  color: rgba(255, 243, 220, 0.8) !important;
 }
 /* ---------- the buttons: the main one red, the others parchment plaques ---------- */
 body.ph-summit #main .actions {
@@ -105,13 +96,6 @@ body.ph-summit #main .actions .btn {
     inset 0 0 0 2px #6b4a2a,
     inset 0 -4px 0 rgba(150, 105, 55, 0.25),
     0 3px 0 rgba(59, 28, 22, 0.35) !important;
-}
-body.ph-summit #main .actions .btn.rope {
-  background: linear-gradient(#e55a4c, var(--cu-red)) !important;
-  color: var(--cu-cream) !important;
-  box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
-    0 3px 0 rgba(8, 10, 24, 0.35) !important;
 }
 /* (a desktop's summit column is a grid whose first row takes the spare height: the peak sits at that row's foot,
    on the card) */

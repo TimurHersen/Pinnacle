@@ -23,9 +23,6 @@ body.mapfull .coach.inline {
   place-items: center;
   pointer-events: none;
 }
-.wlock[hidden] {
-  display: none;
-}
 .wlock.tv {
   place-items: start center;
   padding-top: 80px;
@@ -71,9 +68,6 @@ body.mapfull .coach.inline {
   box-shadow: var(--frame);
   animation: coach-in 0.2s steps(3) both;
   cursor: default;
-}
-.wpop[hidden] {
-  display: none;
 }
 .wphead {
   display: flex;

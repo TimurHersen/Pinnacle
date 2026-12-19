@@ -31,9 +31,6 @@
   transform: translateY(10px);
   transition: transform var(--t-panel, 0.32s) var(--ease-out, ease-out);
 }
-.invsheet.in .iv-paper {
-  transform: none;
-}
 .invsheet .iv-title {
   position: absolute;
   left: 50%;

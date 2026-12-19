@@ -3,15 +3,6 @@
   grid-template-columns: repeat(2, 1fr);
   margin: 4px 0 10px;
 }
-#main.game2 .routes.bonus {
-  grid-template-columns: repeat(3, 1fr);
-}
-.clabel {
-  font: 600 13px/1.3 var(--body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 /* the summit: a grade in stars and the numbers behind it */
 .grade {
   display: flex;
@@ -32,11 +23,6 @@
   100% {
     transform: scale(1);
   }
-}
-.grade b {
-  font: 400 12px/1.4 var(--head);
-  text-transform: uppercase;
-  color: var(--gold);
 }
 .stars {
   display: inline-flex;
@@ -101,11 +87,6 @@
   color: var(--muted);
   margin-left: auto;
 }
-.rclose,
-#radioBtn,
-.rbubble {
-  display: none;
-}
 .radio2 .rlog {
   max-height: 150px;
   min-height: 56px;
@@ -135,10 +116,6 @@
 }
 #radioBtn {
   position: relative;
-}
-#radioBtn[aria-pressed="true"] {
-  background: var(--panel3);
-  border-color: var(--gold);
 }
 #radioBtn.unread::after {
   content: "";

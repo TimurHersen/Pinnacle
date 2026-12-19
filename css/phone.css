@@ -21,12 +21,6 @@
     border-top: 2px solid var(--cream);
     box-shadow: 0 -2px 0 2px var(--navy);
   }
-  #main > .panel,
-  #main > .card {
-    border: 0;
-    box-shadow: none;
-    padding: 8px 4px;
-  }
   #main.lobby > .card + .card {
     border-top: 2px dashed var(--line);
   }
@@ -45,10 +39,6 @@
   .hud .who > div {
     display: none;
   }
-  .port {
-    width: 30px;
-    height: 30px;
-  }
   .hud .hearts {
     padding: 5px 6px;
     gap: 2px;
@@ -61,9 +51,6 @@
   .bar .team,
   #fsBtn {
     display: none;
-  }
-  .linkbtn {
-    padding: 10px;
   }
   .ibtn {
     width: 36px;

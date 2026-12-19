@@ -95,6 +95,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · T22: 510 more style rules deleted (another 2,347 lines; css now ~16,100 lines, !important 2,345 → 1,790).
+  The QA recorder now also works out the cascade per element: these rules matched but every property they set was
+  beaten by a later layer wherever they matched (`beaten` in css-usage.js). Checked by deleting them all at once in 88
+  states (4 sizes; title panels, map, card, tools, menu tabs, profile, invite, wardrobe, merge, climb question,
+  entering, picked option, result) and comparing every element's final style, motion included: no change anywhere.
 - 2026-12-19 · T22: 484 dead style rules deleted (2,877 lines). New QA recorder: any tools/qa script run with
   `CSSUSE=<file>` notes which rules ever match (tools/qa/css-probe.js, injected by serve.js); `css-usage.js` lists the
   ones that never did and, of those, the ones whose class or id is in no code (dead in every state). Only those went,

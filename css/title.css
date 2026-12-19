@@ -24,16 +24,10 @@ body.home #topo {
   pointer-events: none;
   --u: 3px;
 }
-#home[hidden] {
-  display: none;
-}
 #home canvas.pix {
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-}
-#main[hidden] {
-  display: none;
 }
 #main.lobby .back {
   justify-self: start;

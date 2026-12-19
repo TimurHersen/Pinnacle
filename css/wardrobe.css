@@ -170,9 +170,6 @@
   z-index: 3;
   pointer-events: none;
 }
-.cb-top > * {
-  pointer-events: auto;
-}
 .cb-sign {
   position: relative;
   display: grid;
@@ -189,21 +186,6 @@
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
-}
-.cb-sign h2 {
-  position: relative;
-}
-.cb-sign h2 {
-  margin: 0;
-  font: 400 26px/1 var(--head) !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase;
-  color: #fff3dc !important;
-  text-shadow:
-    0 2px 0 var(--woodD),
-    2px 0 0 var(--woodD),
-    -2px 0 0 var(--woodD),
-    0 -2px 0 var(--woodD);
 }
 .cb-x {
   width: 40px !important;

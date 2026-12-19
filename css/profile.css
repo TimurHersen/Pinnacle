@@ -73,42 +73,15 @@
   margin-top: 4px;
   word-break: break-word;
 }
-.pf-meta b {
-  color: var(--cream, #f4ead2);
-}
 .pf-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
-.pf-tile {
-  display: grid;
-  gap: 4px;
-  padding: 10px 10px 9px;
-  border-radius: 10px;
-  background: linear-gradient(#1b2a3b, #111b27);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
 .pf-tile b {
   font: 400 26px/1 var(--head);
   letter-spacing: 0.03em;
   color: var(--cream, #f4ead2);
-}
-.pf-tile b small {
-  font-size: 15px;
-  color: #8aa0b8;
-}
-.pf-tile span {
-  font: 600 12px/1.1 var(--body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #8aa0b8;
-}
-.pf-tile.gold b {
-  color: #ffd36b;
-}
-.pf-tile.good b {
-  color: #7ee2a0;
 }
 .pf-acts {
   display: flex;
@@ -122,11 +95,6 @@
 .pf-foot {
   margin: 0;
   text-align: center;
-}
-@media (min-width: 640px) {
-  .pf-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 /* the corner account button: signed in, it shows your climber's face and a green dot */
 .acctface {
@@ -251,12 +219,6 @@ body.pad .qgrab {
     font: 400 13px/1 var(--head);
     font-style: normal;
   }
-  .qsum em.good {
-    color: #8fe39a;
-  }
-  .qsum em.bad {
-    color: #ff8a7a;
-  }
   .qsum em.good::after {
     content: " \2713";
   }
@@ -277,9 +239,6 @@ body.pad .qgrab {
     text-transform: uppercase;
   }
   /* (the partner's name on the line under the result was navy on the dark scene) */
-  body.ph-reveal #main .mateline strong {
-    color: #fff;
-  }
   .qwhy .w1::after {
     content: " \25B4";
   }

@@ -100,17 +100,9 @@
   border-image: var(--wki-slot);
   box-shadow: var(--wks-slot);
 }
-#profPanel .pf-av img {
-  width: 128px;
-  height: 128px;
-  margin: -8px 0 0 -32px;
-}
 #profPanel .pf-meta {
   color: var(--wk-muted) !important;
   font: 800 14px/1.35 var(--wk-font) !important;
-}
-#profPanel .pf-meta b {
-  color: var(--wk-ink);
 }
 /* (the rank and its gold bar) */
 #profPanel .pf-prog {

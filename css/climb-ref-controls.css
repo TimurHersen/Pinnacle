@@ -68,9 +68,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   height: 100% !important;
   image-rendering: pixelated;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn > span {
-  display: none !important;
-}
 body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #gearDock .gbtn > b {
   position: static !important;
   display: block !important;

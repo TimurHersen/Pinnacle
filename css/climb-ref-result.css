@@ -13,9 +13,6 @@ body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) 
   transform: translateY(-60%);
   box-shadow: 0 0 0 1.5px #f6e7c2;
 }
-body:not(.tv):not(.pad):not(.atmap):is(.ph-answer, .ph-reveal):has(#main.game2) #main .qopt em + em {
-  right: calc(5 * var(--cf) + 2.4em);
-}
 /* (the result's buttons are pinned on the card's own cream, css/climb-card.css, not the older card's darker paper) */
 body:not(.tv):not(.pad):not(.atmap).ph-reveal:has(#main.game2) #main .actions {
   background: linear-gradient(rgba(250, 236, 204, 0), #faeccc 10px) !important;

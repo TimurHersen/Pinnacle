@@ -60,12 +60,6 @@
 }
 
 /* a right answer: the headline is the loudest thing on the card and arrives with a bounce; the points sit under it */
-.result.good {
-  animation: res-win 0.55s var(--ease-pop, ease-out) both;
-}
-.result.good b {
-  font-size: 16px;
-}
 .result.good .px {
   animation: res-icon 0.6s 0.1s var(--ease-pop, ease-out) both;
 }

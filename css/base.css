@@ -184,22 +184,6 @@ button,
   image-rendering: crisp-edges;
 }
 
-/* the shared frame: cream line, navy keyline, hard shadow */
-.panel,
-.card,
-.hud .who,
-.hud .hearts,
-.bar .team,
-.brand,
-.linkbtn,
-.ibtn,
-.toast {
-  background: var(--panel);
-  color: var(--ink);
-  border: 2px solid var(--cream);
-  box-shadow: var(--frame);
-}
-
 /* top bar */
 .bar {
   position: fixed;

@@ -128,9 +128,6 @@ textarea {
   padding: 8px 2px !important;
   font: 400 22px/1.2 var(--body) !important;
 }
-input::placeholder {
-  color: #a8a6b8 !important;
-}
 input:focus {
   outline: none;
   border-bottom-color: var(--pcRed) !important;
@@ -151,9 +148,6 @@ input:focus {
   text-shadow: none !important;
   padding: 13px 18px !important;
 }
-.btn.rope {
-  background: var(--pcInk) !important;
-}
 .btn.rope::after {
   content: " ▸";
   font-size: 0.8em;
@@ -164,22 +158,12 @@ input:focus {
   box-shadow: inset 0 0 0 2px var(--pcInk) !important;
   outline: 0;
 }
-.btn.google {
-  background: #fff !important;
-  color: #1f1f1f !important;
-  box-shadow: inset 0 0 0 2px var(--pcInk) !important;
-  letter-spacing: 0.06em !important;
-}
 .btn:disabled,
 .btn[disabled] {
   background: #d9cfb4 !important;
   color: #9a96a8 !important;
   box-shadow: none !important;
   opacity: 1 !important;
-}
-.btn.rope:disabled::after,
-.btn.rope[disabled]::after {
-  content: "";
 }
 @media (hover: hover) {
   .btn:not(:disabled):hover {
@@ -226,76 +210,9 @@ input:focus {
   color: var(--pc) !important;
   border-style: solid !important;
 }
-.qopt.sel b,
-.route.sel * {
-  color: #ffd36b !important;
-}
-.qopt.right {
-  background: var(--good) !important;
-  border: 2px solid var(--good) !important;
-  color: #fff !important;
-}
-.qopt.right b {
-  color: #fff !important;
-}
-.qopt.wrong {
-  background: var(--pcRed) !important;
-  border: 2px solid var(--pcRed) !important;
-  color: #fff !important;
-}
-.qopt.wrong b {
-  color: #fff !important;
-}
-.qopt em {
-  background: var(--pc) !important;
-  color: var(--pcInk) !important;
-  border-color: var(--pcInk) !important;
-}
-.qopt em.lead {
-  background: var(--pcRed) !important;
-  color: #fff !important;
-  border-color: var(--pcRed) !important;
-}
-.qtext {
-  background: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  color: var(--pcInk) !important;
-  font: 600 23px/1.2 var(--body) !important;
-}
-.qtime {
-  background: var(--pcInk) !important;
-  color: var(--pc) !important;
-  border: 0 !important;
-}
 .timer {
   background: #e2d6b6 !important;
   border: 0 !important;
-}
-.timer i {
-  background: var(--pcRed) !important;
-}
-.result {
-  background: transparent !important;
-  border: 2px solid currentColor !important;
-  clip-path: none !important;
-}
-.result.good {
-  color: var(--good) !important;
-}
-.result.bad {
-  color: var(--pcRed) !important;
-}
-.result span,
-.result div > span {
-  color: var(--pcInk);
-}
-.hint,
-.hooked {
-  background: #efe4c8 !important;
-  border: 0 !important;
-  border-left: 4px solid var(--pcRed) !important;
-  color: var(--pcInk) !important;
 }
 .scell b,
 .pf-tile b {

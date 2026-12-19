@@ -14,9 +14,6 @@
   pointer-events: none;
   animation: cfbin 2.3s steps(1, end) both;
 }
-#cfb[hidden] {
-  display: none;
-}
 @media (min-width: 900px) and (min-height: 521px) {
   #cfb {
     left: calc((100% - min(470px, 40vw) - 18px) / 2);

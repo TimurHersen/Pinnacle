@@ -40,22 +40,10 @@
     --tl: 26px;
   }
 }
-@media (min-width: 601px) and (max-height: 759px) {
-  #home {
-    --tl: 14px;
-  }
-}
 /* (a short screen, a phone on its side: the board alone, the peaks above it left off, so all the menu fits) */
 @media (max-height: 520px) {
   #home {
     --tl: 4px;
-  }
-  .tlogo {
-    height: calc(52px * var(--ts));
-  }
-  #home .pmenu {
-    top: calc(var(--tl) + 43px * var(--ts) - 18px) !important;
-    padding-top: 34px;
   }
 }
 /* (the menu: pixel buttons, an icon at the left of each label) */
@@ -73,9 +61,6 @@
   image-rendering: pixelated;
 }
 /* (the buttons narrower than the window, with honey either side of them, and a little shorter) */
-#home .pmenu .pbtn {
-  width: 84%;
-}
 .pbtn {
   display: flex !important;
   flex-wrap: wrap;
@@ -106,10 +91,6 @@
   background: center / 32px 32px no-repeat;
   image-rendering: pixelated;
 }
-.pbtn::after,
-#home .pbtn::after {
-  display: none !important;
-}
 .pbtn[data-id="secCont"]::before {
   background-image: url("../assets/ui/kit3/icons/play.png");
 }
@@ -132,30 +113,9 @@
   background-image: url("../assets/ui/kit3/icons/gear.png");
 }
 @media (max-height: 520px) {
-  .pmenu {
-    gap: 4px;
-    padding: 26px 24px 24px;
-  }
-  .pbtn {
-    min-height: 32px;
-    padding: 2px 14px 9px !important;
-    font-size: 16px !important;
-  }
   .pbtn::before {
     width: 24px;
     height: 24px;
     background-size: 24px 24px;
-  }
-}
-
-/* (a phone: the menu a little tighter, so the music hint stays clear under it) */
-@media (max-width: 600px) {
-  .pmenu {
-    gap: 7px;
-    padding: 32px 26px 30px;
-  }
-  .pbtn {
-    min-height: 42px;
-    padding: 5px 14px 12px !important;
   }
 }

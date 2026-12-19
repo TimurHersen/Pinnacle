@@ -48,25 +48,6 @@
       #4a64c4 !important;
   }
 }
-.cs-name {
-  color: var(--pc) !important;
-  text-shadow:
-    3px 0 0 var(--pcInk),
-    -3px 0 0 var(--pcInk),
-    0 3px 0 var(--pcInk),
-    0 -3px 0 var(--pcInk),
-    0 6px 0 rgba(30, 36, 90, 0.4) !important;
-}
-.cs-tile {
-  background: var(--pc) !important;
-  border-style: solid !important;
-}
-.cs-tile b {
-  color: var(--pcInk);
-}
-.cs-tile.on b {
-  color: var(--pc);
-}
 .cs-tile em {
   background: var(--pcRed) !important;
   color: #fff !important;
@@ -75,10 +56,6 @@
 .cs-tile em.me {
   background: #ffd36b !important;
   color: var(--pcInk) !important;
-}
-.gscreen .gs-eyebrow {
-  color: var(--pc) !important;
-  text-shadow: 0 2px 0 var(--pcInk);
 }
 .pf-wrap {
   background: var(--pc) !important;
@@ -89,9 +66,6 @@
     inset 0 0 0 9px var(--pcInk),
     0 8px 0 rgba(30, 36, 90, 0.3) !important;
   border-radius: 6px !important;
-  transform: rotate(-0.6deg);
-}
-.gscreen.in .pf-wrap {
   transform: rotate(-0.6deg);
 }
 .pf-av {

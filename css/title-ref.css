@@ -114,12 +114,6 @@ body.home #privLink {
   transform: translateY(2px);
 }
 /* (the buttons' rims and rivets: the owner's component sheet, drawn clean by art/tools/refkit.py) */
-#home .pmenu .pbtn[data-id="secNew"] {
-  border-image: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp)) calc(8 * var(--pp))
-    stretch !important;
-  color: #fff !important;
-  text-shadow: 0 2px 0 rgba(90, 14, 10, 0.55);
-}
 @media (hover: hover) {
   #home .pmenu .pbtn:hover {
     filter: drop-shadow(0 3px 0 rgba(20, 24, 50, 0.35)) brightness(1.06);
@@ -172,13 +166,6 @@ body.home #privLink {
   filter: drop-shadow(2px 0 0 #141a33) drop-shadow(-2px 0 0 #141a33) drop-shadow(0 2px 0 #141a33)
     drop-shadow(0 -2px 0 #141a33);
 }
-#home .tplayers {
-  left: calc(10 * var(--f));
-  padding: 6px 8px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
 #home .tver {
   right: calc(14 * var(--f));
 }
@@ -199,25 +186,6 @@ body.home #privLink {
   --tw: min(86vw, 420px);
   --tx: calc((100vw - var(--tw)) / 2);
   --ty: 2vh;
-}
-#home.tall .pmenu {
-  left: calc((100vw - var(--tw) * 0.8) / 2) !important;
-  width: calc(var(--tw) * 0.8);
-  top: calc(max(env(safe-area-inset-top, 0px), 2vh) + var(--tw) * 0.42 + 2vh) !important;
-  gap: 10px;
-}
-#home.tall .pmenu .pbtn {
-  --pp: 3px;
-  min-height: 54px;
-  border-image: url("../assets/ui/ref/cream.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp))
-    calc(8 * var(--pp)) stretch !important;
-  gap: 16px;
-  padding: 2px 18px 6px !important;
-  font-size: 18px !important;
-}
-#home.tall .pmenu .pbtn[data-id="secNew"] {
-  border-image: url("../assets/ui/ref/red.png") 6 6 8 fill / calc(6 * var(--pp)) calc(6 * var(--pp)) calc(8 * var(--pp))
-    stretch !important;
 }
 #home.tall .picon {
   width: 30px;

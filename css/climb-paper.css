@@ -130,71 +130,17 @@ body:is(.ph-answer, .ph-reveal) #main .qopt {
 body.ph-answer #main .qopt:active:not(:disabled) {
   transform: translateY(1px);
 }
-body:is(.ph-answer, .ph-reveal) #main .qopt.sel {
-  background: var(--pp-grain), linear-gradient(#fcd77c, #f4b43e) !important;
-  color: #2a1604 !important;
-  box-shadow:
-    inset 0 0 0 2.5px #7c430e,
-    inset 0 0 0 4.5px #ffe9ad,
-    inset 0 -6px 0 rgba(150, 80, 10, 0.18),
-    0 2px 0 rgba(58, 36, 20, 0.3),
-    0 0 8px rgba(255, 196, 70, 0.45) !important;
-}
-body:is(.ph-answer, .ph-reveal) #main .qopt.sel::before {
-  background: linear-gradient(#ffd56a, #e99a22);
-  filter: drop-shadow(1.5px 0 0 var(--pp-ink)) drop-shadow(-1px 0 0 var(--pp-ink)) drop-shadow(0 1.5px 0 var(--pp-ink))
-    drop-shadow(0 -1px 0 var(--pp-ink));
-}
 /* (locked in: the others fade into the paper, but stay readable) */
 body.ph-answer #main .qopt:disabled:not(.sel) {
   opacity: 0.72 !important;
 }
-body.ph-reveal #main .qopt.right {
-  background: var(--pp-grain), #d3e8bf !important;
-  box-shadow:
-    inset 0 0 0 2.5px #2f6b2e,
-    inset 0 0 0 4.5px #eef7e2,
-    0 2px 0 rgba(58, 36, 20, 0.28) !important;
-}
-body.ph-reveal #main .qopt.wrong {
-  background: var(--pp-grain), #efcdbf !important;
-  box-shadow:
-    inset 0 0 0 2.5px #8a2a1c,
-    inset 0 0 0 4.5px #fbeae2,
-    0 2px 0 rgba(58, 36, 20, 0.28) !important;
-}
 
 /* ---------- the clock: a flat ink bar ---------- */
-body:is(.ph-answer, .ph-reveal) #main .cq-time {
-  border-radius: 10px;
-  background: var(--pp-grain), #2c231f;
-  box-shadow:
-    inset 0 0 0 2.5px #120b07,
-    inset 0 0 0 4.5px #4a3d35,
-    0 2px 0 rgba(58, 36, 20, 0.3);
-  color: #f6e8c8;
-  font: 700 19px/1 var(--cu-serif);
-}
 body.ph-answer #main .cq-time:has(.qtime.low) {
   background: var(--pp-grain), #8e2a1e;
 }
 
 /* ---------- Lock in, Locked in, the camp's and summit's buttons: flat, inked ---------- */
-body.ph-answer #main #lockBtn,
-body.ph-summit #main .actions .btn.rope,
-.rcard .rc-btns .btn.rc-wear {
-  background: var(--pp-grain), #c4402c !important;
-  color: #fff1dc !important;
-  box-shadow:
-    inset 0 0 0 2.5px #4a140c,
-    inset 0 0 0 4.5px rgba(255, 190, 160, 0.4),
-    0 2px 0 rgba(58, 36, 20, 0.35) !important;
-}
-body.ph-answer #main #lockBtn:disabled {
-  background: var(--pp-grain), #d9c49a !important;
-  color: rgba(58, 36, 20, 0.55) !important;
-  box-shadow: inset 0 0 0 2.5px rgba(58, 36, 20, 0.45) !important;
-}
 body.ph-answer #main .wait {
   background: var(--pp-grain), #f4c35a !important;
   box-shadow:
@@ -202,37 +148,8 @@ body.ph-answer #main .wait {
     inset 0 0 0 4.5px #ffe9ad !important;
   border-radius: 9px !important;
 }
-body.ph-camp #main .routes.bonus .route,
-body.ph-summit #main .actions .btn:not(.rope),
-body.ph-summit #main .qsub.reward .prize,
-.rcard .rc-btns .btn.rc-bag {
-  background: var(--pp-grain), var(--pp-plaque) !important;
-  box-shadow:
-    inset 0 0 0 2.5px var(--pp-ink),
-    inset 0 0 0 4.5px #fbf1d8,
-    0 2px 0 rgba(58, 36, 20, 0.28) !important;
-}
-body.ph-camp #main .routes.bonus .route.sel {
-  background: var(--pp-grain), #f4c35a !important;
-  box-shadow:
-    inset 0 0 0 2.5px #7c430e,
-    inset 0 0 0 4.5px #ffe9ad,
-    0 2px 0 rgba(58, 36, 20, 0.3) !important;
-}
 
 /* ---------- the prize card over the scene: the same sheet ---------- */
-.rcard .rc-box {
-  background:
-    var(--pp-grain), var(--pp-mottle),
-    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(150, 92, 32, 0.3) 100%), var(--pp-paper);
-  box-shadow:
-    inset 0 0 0 2.5px var(--pp-ink),
-    inset 0 0 0 5px rgba(255, 244, 215, 0.35),
-    inset 0 0 0 7px var(--rc),
-    inset 0 0 22px rgba(130, 78, 24, 0.35),
-    0 0 28px 6px color-mix(in srgb, var(--rc) 50%, transparent),
-    0 6px 14px rgba(10, 8, 24, 0.4);
-}
 .rcard::before {
   width: 80px;
   height: 46px;
@@ -251,13 +168,6 @@ body.ph-camp #main .routes.bonus .route.sel {
     0 6px 14px rgba(10, 8, 24, 0.4);
 }
 /* ---------- the reference's lettering: large, heavy, in the book face ---------- */
-body:is(.ph-answer, .ph-reveal) #main .qtext {
-  font: 800 25px/1.18 var(--cu-serif) !important;
-}
-body:is(.ph-answer, .ph-reveal) #main .qopt {
-  min-height: 46px !important;
-  font: 700 21px/1.1 var(--cu-serif) !important;
-}
 body.ph-answer #main #lockBtn,
 body.ph-summit #main .actions .btn {
   font: 800 19px/1 var(--cu-serif) !important;
@@ -269,13 +179,4 @@ body.ph-answer #main .wait {
   letter-spacing: 0.01em !important;
   text-transform: none !important;
   color: #2a1604 !important;
-}
-@media (max-width: 899px), (max-height: 520px) {
-  body:is(.ph-answer, .ph-reveal) #main .qtext {
-    font-size: 22px !important;
-  }
-  body:is(.ph-answer, .ph-reveal) #main .qopt {
-    min-height: 42px !important;
-    font-size: 19px !important;
-  }
 }

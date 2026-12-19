@@ -61,12 +61,6 @@ body.atmap:not(.tv) .wtools {
   height: 36px;
   filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.3));
 }
-/* (a phone held upright: the title smaller, so Back and it share the top row) */
-@media (max-width: 599px) {
-  body.atmap:not(.tv) .wtools {
-    top: calc(56px + env(safe-area-inset-top, 0px)) !important;
-  }
-}
 
 /* (an upright phone: the tools are icon over label, on the plaque whose pixel rim is 12px round and 16px under, so
    each is tall enough for both inside the rim; the label a little larger than the 10px it was squeezed to) */
