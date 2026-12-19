@@ -24,8 +24,7 @@
   filter: drop-shadow(0 calc(3px * var(--ts)) 0 rgba(20, 10, 4, 0.35));
 }
 .tlogo::before,
-.tlogo::after,
-.tslogan {
+.tlogo::after {
   display: none !important;
 }
 /* (the menu's top beam goes behind the board's foot) */
@@ -111,10 +110,6 @@
 #home .pbtn::after {
   display: none !important;
 }
-.pbtn .psub {
-  flex-basis: 100%;
-  font-family: var(--wk-font);
-}
 .pbtn[data-id="secCont"]::before {
   background-image: url("../assets/ui/kit3/icons/play.png");
 }
@@ -137,9 +132,6 @@
   background-image: url("../assets/ui/kit3/icons/gear.png");
 }
 @media (max-height: 520px) {
-  .tslogan {
-    display: none;
-  }
   .pmenu {
     gap: 4px;
     padding: 26px 24px 24px;

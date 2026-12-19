@@ -95,6 +95,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · T22: 484 dead style rules deleted (2,877 lines). New QA recorder: any tools/qa script run with
+  `CSSUSE=<file>` notes which rules ever match (tools/qa/css-probe.js, injected by serve.js); `css-usage.js` lists the
+  ones that never did and, of those, the ones whose class or id is in no code (dead in every state). Only those went,
+  plus the dead names in 47 selector lists. Checked by dumping the browser's loaded rules before and after: they
+  differ by exactly those. No visual change.
 - 2026-12-19 · T22 begun: windows no longer show the screen behind them. Recorded every painted frame as each window
   opens (cold cache): the first time a window opened, its words floated over the screen behind until its paper
   loaded, and every window stayed half see-through for its whole 240 ms entrance. Now js/ui/ui-art.js loads all 130

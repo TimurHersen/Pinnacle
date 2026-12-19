@@ -88,13 +88,9 @@
 .cb-btn,
 .mg-btn,
 .cb-tabs button,
-.schead,
-.scplaque,
 .scid h3,
 .cb-sign h2,
-.pf-ribbon,
-.wnplate b,
-.wnplate h2 {
+.pf-ribbon {
   font-family: var(--wk-display) !important;
 }
 :where(.card, .wpop, .msheet, .acct, .coach, .lobby) :is(.note, .qsub, .pf-meta, .qrules, .fact, p) {
@@ -104,8 +100,6 @@
 /* ---------- section headings: a carved rule each side, a wooden diamond at its outer end ---------- */
 :where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::before,
 :where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after,
-.schead::before,
-.schead::after,
 #profPanel .gs-label::before,
 #profPanel .gs-label::after {
   height: 14px !important;
@@ -116,7 +110,6 @@
   image-rendering: pixelated;
 }
 :where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after,
-.schead::after,
 #profPanel .gs-label::after {
   transform: scaleX(-1) !important;
 }
@@ -144,11 +137,8 @@
 
 /* ---------- progress bars: a dark wooden track, a gold fill ---------- */
 .dybar,
-.cb-prog i,
-.wprog,
 #profPanel .pf-bar,
-#profPanel .pf-jbar,
-.rankchip i {
+#profPanel .pf-jbar {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -157,8 +147,7 @@
 }
 .dybar i,
 #profPanel .pf-bar i,
-#profPanel .pf-jbar i,
-.rankchip u {
+#profPanel .pf-jbar i {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;

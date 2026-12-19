@@ -9,46 +9,6 @@
 body.atmap:not(.tv):not(.pad) #bar {
   display: none !important;
 }
-.wback,
-.wtitle {
-  position: absolute;
-  z-index: 7;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  margin: 0;
-  border: 0 solid transparent;
-  border-image: var(--wr-plaque);
-  background: none;
-  color: var(--pn-ink);
-  font: 800 clamp(16px, 1.9vw, 30px) / 1 var(--wk-display);
-  text-transform: uppercase;
-  letter-spacing: var(--pn-track-display);
-  image-rendering: pixelated;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
-}
-.wback {
-  left: calc(12px + env(safe-area-inset-left, 0px));
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: clamp(8px, 0.8vw, 14px) clamp(16px, 1.6vw, 26px) clamp(12px, 1.1vw, 18px) clamp(12px, 1.2vw, 20px);
-  text-transform: none;
-  letter-spacing: 0;
-  font-family: var(--wk-font);
-  cursor: pointer;
-}
-.wback .px {
-  width: clamp(22px, 2vw, 32px);
-  height: auto;
-}
-.wback:active {
-  transform: translateY(2px);
-}
-.wtitle {
-  left: calc((100% - var(--dockw, 0px)) / 2);
-  transform: translateX(-50%);
-  padding: clamp(9px, 0.9vw, 15px) clamp(26px, 2.6vw, 44px) clamp(13px, 1.2vw, 20px);
-  white-space: nowrap;
-}
 /* (the tools under Back) */
 body.atmap:not(.tv) .wtools {
   top: calc(clamp(60px, 5vw, 84px) + env(safe-area-inset-top, 0px)) !important;
@@ -56,31 +16,6 @@ body.atmap:not(.tv) .wtools {
 }
 
 /* ---------- the markers ---------- */
-/* (a stop further on: a white padlock on a dark rounded square, as on the reference) */
-.wpin.lk .wflag {
-  width: clamp(26px, 2.6vw, 40px) !important;
-  height: clamp(28px, 2.8vw, 43px) !important;
-  border-radius: 7px !important;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 10' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h3v1H3zM2 1h1v3H2zM6 1h1v3H6zM1 4h7v6H1z' fill='%23fff'/%3E%3Cpath d='M4 6h1v2H4z' fill='%23343a4e'/%3E%3C/svg%3E")
-      center / 46% auto no-repeat,
-    linear-gradient(#4a5168, #2b3043) !important;
-  box-shadow:
-    0 0 0 2px #141824,
-    inset 0 0 0 2px rgba(255, 255, 255, 0.18),
-    0 3px 0 2px rgba(10, 12, 20, 0.4) !important;
-}
-/* (the chosen mountain: a broad gold glow) */
-.wpin.sel::after {
-  width: 110px !important;
-  height: 110px !important;
-  background: radial-gradient(
-    circle,
-    rgba(255, 226, 120, 0.85) 0%,
-    rgba(255, 196, 70, 0.45) 40%,
-    transparent 70%
-  ) !important;
-}
 
 /* ---------- the card ---------- */
 /* (the reference's own materials, css/ref-kit.css: the card a cream panel with a gold rim, its name on a plaque) */
@@ -95,12 +30,6 @@ body.atmap:not(.tv) .wtools {
 .wpop.summit[data-mode]::after {
   display: none !important;
 }
-.wpop.summit .scplaque {
-  border: 0 solid transparent !important;
-  border-image: var(--wr-plaque) !important;
-  background: none !important;
-  box-shadow: none !important;
-}
 .wpop.summit .sc > .xbtn {
   position: absolute;
   top: 6px;
@@ -110,46 +39,8 @@ body.atmap:not(.tv) .wtools {
 .wpop.summit[data-mode="dock"] .sc > .xbtn {
   display: none;
 }
-.wpop.summit .scplaque {
-  margin: 0 auto 10px !important;
-  font: 800 clamp(20px, 1.9vw, 28px) / 1 var(--wk-display) !important;
-  text-transform: uppercase !important;
-  letter-spacing: var(--pn-track-display);
-}
 .wpop.summit .sctag {
   display: none;
-}
-.wpop.summit .scfacts {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 10px;
-  padding: 0 0 10px;
-  list-style: none;
-  border-bottom: 2px solid rgba(110, 62, 24, 0.25);
-}
-.wpop.summit .scfacts li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: var(--pn-ink);
-  font: 800 clamp(18px, 1.6vw, 24px) / 1 var(--wk-font);
-}
-.wpop.summit .scfacts li + li {
-  padding-top: 8px;
-  border-top: 2px solid rgba(110, 62, 24, 0.18);
-}
-.wpop.summit .scfacts .px {
-  width: 38px;
-  height: 24px;
-}
-.wpop.summit .scdesc {
-  margin: 0 0 10px !important;
-  padding: 0 0 10px;
-  border-bottom: 2px solid rgba(110, 62, 24, 0.25);
-  color: var(--pn-ink) !important;
-  font: 600 clamp(15px, 1.25vw, 19px) / 1.35 var(--wk-font) !important;
-  text-align: center;
 }
 .wpop.summit .screw h4 {
   margin: 0 0 8px;
@@ -170,72 +61,11 @@ body.atmap:not(.tv) .wtools {
   height: 36px;
   filter: drop-shadow(0 2px 0 rgba(20, 10, 4, 0.3));
 }
-.wpop.summit .screw .scbest {
-  display: block;
-  margin: -4px 0 10px;
-  text-align: center;
-  color: var(--pn-ink-soft);
-}
-/* (the one button: red, in capitals, as the reference's CHOOSE MOUNTAIN) */
-.wpop.summit .scgo {
-  width: 100%;
-  border-image: var(--wr-red) !important;
-  color: #fff !important;
-  font: 800 clamp(16px, 1.4vw, 21px) / 1 var(--wk-display) !important;
-  text-transform: uppercase !important;
-  letter-spacing: var(--pn-track-display);
-}
-.wpop.summit .scgo:active {
-  transform: translateY(2px);
-}
-.wpop.summit .scgo::before,
-.wpop.summit .scgo .px {
-  display: none !important;
-}
-.wpop.summit .sclink {
-  margin-top: 8px;
-}
 /* (a phone held upright: the title smaller, so Back and it share the top row) */
 @media (max-width: 599px) {
-  .wback,
-  .wtitle {
-    font-size: 14px;
-  }
-  .wback {
-    padding: 6px 12px 10px 10px;
-  }
-  .wtitle {
-    left: auto;
-    right: calc(12px + env(safe-area-inset-right, 0px));
-    transform: none;
-    padding: 8px 16px 11px;
-  }
   body.atmap:not(.tv) .wtools {
     top: calc(56px + env(safe-area-inset-top, 0px)) !important;
   }
-}
-
-/* (the map's name plate at the foot, on the reference's plaque like the rest of the screen) */
-body.atmap:not(.tv):not(.pad) .wnplate {
-  border: 0 solid transparent !important;
-  border-image: var(--wr-plaque) !important;
-  background: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 3px 0 rgba(20, 10, 4, 0.35));
-}
-body.atmap:not(.tv):not(.pad) .wnplate::before,
-body.atmap:not(.tv):not(.pad) .wnplate::after {
-  display: none !important;
-}
-
-/* (a mountain under the docked card hides while it is open, js/ui/map-fit.js) */
-#world .wpin.undock {
-  visibility: hidden;
-}
-
-/* (the mountains' name plates on the clean slot frames, whose bottom rim is the thickest: room for the text inside) */
-#world .wpin .wplate {
-  padding: 6px 12px 11px !important;
 }
 
 /* (an upright phone: the tools are icon over label, on the plaque whose pixel rim is 12px round and 16px under, so

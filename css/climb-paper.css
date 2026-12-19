@@ -181,7 +181,6 @@ body.ph-answer #main .cq-time:has(.qtime.low) {
 
 /* ---------- Lock in, Locked in, the camp's and summit's buttons: flat, inked ---------- */
 body.ph-answer #main #lockBtn,
-body.ph-camp #main #campBtn,
 body.ph-summit #main .actions .btn.rope,
 .rcard .rc-btns .btn.rc-wear {
   background: var(--pp-grain), #c4402c !important;
@@ -191,8 +190,7 @@ body.ph-summit #main .actions .btn.rope,
     inset 0 0 0 4.5px rgba(255, 190, 160, 0.4),
     0 2px 0 rgba(58, 36, 20, 0.35) !important;
 }
-body.ph-answer #main #lockBtn:disabled,
-body.ph-camp #main #campBtn:disabled {
+body.ph-answer #main #lockBtn:disabled {
   background: var(--pp-grain), #d9c49a !important;
   color: rgba(58, 36, 20, 0.55) !important;
   box-shadow: inset 0 0 0 2.5px rgba(58, 36, 20, 0.45) !important;
@@ -204,7 +202,6 @@ body.ph-answer #main .wait {
     inset 0 0 0 4.5px #ffe9ad !important;
   border-radius: 9px !important;
 }
-body.ph-camp #main #campSkip,
 body.ph-camp #main .routes.bonus .route,
 body.ph-summit #main .actions .btn:not(.rope),
 body.ph-summit #main .qsub.reward .prize,
@@ -262,8 +259,6 @@ body:is(.ph-answer, .ph-reveal) #main .qopt {
   font: 700 21px/1.1 var(--cu-serif) !important;
 }
 body.ph-answer #main #lockBtn,
-body.ph-camp #main #campBtn,
-body.ph-camp #main #campSkip,
 body.ph-summit #main .actions .btn {
   font: 800 19px/1 var(--cu-serif) !important;
   letter-spacing: 0.02em !important;

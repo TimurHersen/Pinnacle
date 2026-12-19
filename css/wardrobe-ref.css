@@ -33,11 +33,8 @@
   --wr-tile-empty: url("../assets/ui/ref/tile-empty.png") 5 / calc(5 * var(--wpp)) stretch;
 }
 /* (no longer drawn: the climbers' portraits, the arrows, the count of pieces found, the shelves' marks) */
-#wardrobe.cabin .cb-who,
-#wardrobe.cabin .cb-arr,
 #wardrobe.cabin .cb-sign::before,
 #wardrobe.cabin .cb-sign::after,
-#wardrobe.cabin .cb-prog,
 #wardrobe.cabin .cb-sign img {
   display: none !important;
 }

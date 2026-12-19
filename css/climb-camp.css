@@ -106,23 +106,6 @@ body.ph-camp #main .routes.bonus .route.sel {
 body.ph-camp #main .routes.bonus .route.sel > span:not(.votes) {
   color: #3a2410 !important;
 }
-body.ph-camp #main #campBtn {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 10px;
-  border-radius: 6px !important;
-  background: var(--cu-red) !important;
-  color: var(--cu-cream) !important;
-  box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
-    0 3px 0 rgba(8, 10, 24, 0.35) !important;
-  font: 400 17px/1 var(--head) !important;
-  letter-spacing: 0.1em !important;
-}
-body.ph-camp #main #campBtn:disabled {
-  background: rgba(43, 52, 116, 0.25) !important;
-  color: rgba(43, 52, 116, 0.6) !important;
-}
 @media (max-width: 899px), (max-height: 520px) {
   body.ph-camp #main .routes.bonus .route {
     padding: 8px 14px 14px 8px !important;
@@ -130,32 +113,4 @@ body.ph-camp #main #campBtn:disabled {
   body.ph-camp #main .qtitle {
     font-size: 22px !important;
   }
-}
-/* (Climb on, and Skip beside it: the extra piece is a choice, not a must) */
-body.ph-camp #main .campacts {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-body.ph-camp #main .campacts #campBtn {
-  flex: 1;
-  width: auto;
-  margin-top: 0;
-}
-body.ph-camp #main #campSkip {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 6px !important;
-  background: linear-gradient(#fbf1dc, #f1e0bb) !important;
-  color: #2a1a10 !important;
-  box-shadow:
-    inset 0 0 0 2px #6b4a2a,
-    inset 0 -4px 0 rgba(150, 105, 55, 0.25),
-    0 3px 0 rgba(59, 28, 22, 0.35) !important;
-  font: 400 15px/1 var(--head) !important;
-  letter-spacing: 0.1em !important;
-}
-body.ph-camp #main .campacts #campBtn {
-  font-size: 15px !important;
-  letter-spacing: 0.06em !important;
 }

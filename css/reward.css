@@ -7,10 +7,6 @@
   -webkit-user-select: none;
   touch-action: none;
 }
-.clawbtn {
-  min-width: 64px;
-  font-size: 22px;
-}
 /* (a held button fills as it's held: --k from 0 to 1) */
 .holdbtn {
   position: relative;

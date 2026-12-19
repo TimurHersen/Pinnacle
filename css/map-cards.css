@@ -208,27 +208,6 @@
 .lbl li.me {
   background: rgba(242, 178, 51, 0.16);
 }
-.ptabs {
-  display: flex;
-  gap: 4px;
-  margin: 8px 0 6px;
-}
-.ptabs button {
-  flex: 1;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: transparent;
-  color: var(--dim);
-  font: 400 14px/1 var(--head);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.ptabs button.on {
-  background: rgba(242, 178, 51, 0.18);
-  border-color: rgba(242, 178, 51, 0.5);
-  color: var(--cream);
-}
 /* the kit */
 .kitrow {
   display: flex;

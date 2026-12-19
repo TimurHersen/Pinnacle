@@ -4,127 +4,10 @@
 
 /* a stop climbed (dn), or behind the team and never climbed (op): a small flag and, under it, just its stars; its name
    shows when it's hovered, focused or picked */
-.wpin.dn .wflag,
-.wpin.op .wflag {
-  width: 12px;
-  height: 16px;
-  background:
-    linear-gradient(var(--fc), var(--fc)) 2px 1px/9px 6px no-repeat,
-    linear-gradient(#0a0d17, #0a0d17) 0 0/2px 16px no-repeat;
-  animation: none;
-}
-.wpin.dn {
-  --fc: var(--gold);
-}
-.wpin.op {
-  --fc: #c9c2b0;
-}
-.wpin.dn .wplate,
-.wpin.op .wplate {
-  padding: 2px 4px !important;
-  gap: 2px;
-  top: calc(100% + 2px);
-}
-.wpin.dn .wplate b,
-.wpin.op .wplate b,
-.wpin.dn .wplate small,
-.wpin.op .wplate small {
-  display: none;
-}
-.wpin.dn .srow .px {
-  width: 8px;
-  height: 8px;
-}
 .wpin.op .wplate:not(:has(.wtags)) {
   display: none;
 }
-.wpin.dn.sel .wplate b,
-.wpin.op.sel .wplate b,
-.wpin.dn:focus-visible .wplate b,
-.wpin.op:focus-visible .wplate b {
-  display: block;
-}
-.wpin.op.sel .wplate {
-  display: grid;
-}
-@media (hover: hover) {
-  .wpin.dn:hover .wplate b,
-  .wpin.op:hover .wplate b {
-    display: block;
-  }
-  .wpin.op:hover .wplate {
-    display: grid;
-  }
-}
-/* (the map's summit, once climbed, keeps a full card: the map's prize) */
-.wpin.fin.dn .wflag {
-  width: 18px;
-  height: 24px;
-  background:
-    linear-gradient(var(--gold), var(--gold)) 3px 2px/13px 9px no-repeat,
-    linear-gradient(#0a0d17, #0a0d17) 0 0/3px 24px no-repeat;
-}
-
-/* a stop further on: a small grey padlock, no name, not pressable */
-.wpin.lk {
-  filter: none;
-  opacity: 0.8;
-}
-.wpin.lk .wflag {
-  position: relative;
-  width: 12px;
-  height: 9px;
-  margin-top: 7px;
-  background: #6b7080;
-  border: 2px solid #0a0d17;
-  box-shadow: inset 0 2px 0 #8d92a1;
-  animation: none;
-}
-.wpin.lk .wflag::before {
-  content: "";
-  position: absolute;
-  left: 1px;
-  top: -9px;
-  width: 6px;
-  height: 7px;
-  border: 2px solid #0a0d17;
-  border-bottom: 0;
-  box-shadow: inset 0 0 0 1px #8d92a1;
-}
-
-/* the next stop: the loudest thing on the map, as one big card on its mountain with a notch pointing up at the peak.
-   No flag or arrow of its own: the jeep parked at the mountain's foot is the map's one "you are here" (the owner's
-   call, 2026-12-08: three markers by the camp were too many) */
-.wpin.nx {
-  z-index: 3;
-}
-.wpin.nx .wflag {
-  width: 0;
-  height: 0;
-  background: none;
-  animation: none;
-}
-.wpin.nx b {
-  font-size: 12px;
-}
-.wpin.nx .wplate {
-  padding: 6px 10px 5px !important;
-  top: 9px;
-}
-.wpin.nx .wplate::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  margin-left: -7px;
-  border: 7px solid transparent;
-  border-bottom: 8px solid var(--pcInk, var(--panel));
-  border-top: 0;
-}
 /* (it arrives with a pop the first time it's drawn: once the jeep has stopped, js/ui/map-road.js shows it) */
-.wpin.nx.arrive .wplate {
-  animation: nx-arrive 0.55s var(--ease-pop, ease-out) both;
-}
 @keyframes nx-arrive {
   0% {
     transform: translateX(-50%) scale(0.4);
@@ -136,13 +19,5 @@
   }
   100% {
     transform: translateX(-50%);
-  }
-}
-.wpin.nx.wait {
-  visibility: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .wpin.nx.arrive .wplate {
-    animation: none;
   }
 }

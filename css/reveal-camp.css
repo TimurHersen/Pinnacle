@@ -144,40 +144,6 @@
 .mstop.here {
   color: var(--gold);
 }
-.mstage {
-  display: grid;
-  gap: 6px;
-  padding: 8px 8px 8px 10px;
-  margin-left: 10px;
-  border-left: 2px dotted var(--line);
-}
-.mstage.s0 {
-  background: linear-gradient(90deg, rgba(60, 122, 60, 0.2), transparent);
-}
-.mstage.s1 {
-  background: linear-gradient(90deg, rgba(150, 140, 130, 0.2), transparent);
-}
-.mstage.s2 {
-  background: linear-gradient(90deg, rgba(159, 208, 240, 0.18), transparent);
-}
-.mopt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-}
-.mopt.off {
-  opacity: 0.4;
-}
-.mopt > b {
-  font: 600 15px/1.3 var(--body);
-  letter-spacing: 0.06em;
-  font-weight: 400;
-  color: var(--muted);
-  margin-right: 6px;
-  min-width: 8.5em;
-  text-transform: uppercase;
-}
 .pit {
   position: relative;
   display: inline-grid;
@@ -213,19 +179,3 @@
     background: var(--goldD);
   }
 }
-.mlegend {
-  font-size: 14px;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
-  align-items: center;
-}
-.mlegend .pit {
-  vertical-align: middle;
-  margin-right: 4px;
-  width: 12px;
-  height: 12px;
-}
-

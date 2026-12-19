@@ -27,13 +27,6 @@
   gap: 12px;
   pointer-events: none;
 }
-.hud-l {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  min-width: 0;
-}
 .hud .who {
   display: flex;
   align-items: center;
@@ -78,11 +71,6 @@
   font: 400 12px/1 var(--head);
   color: var(--gold);
   margin-left: 4px;
-}
-.hud-r {
-  display: grid;
-  padding: 4px 12px;
-  min-width: 200px;
 }
 .stat {
   display: grid;

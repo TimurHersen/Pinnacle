@@ -40,9 +40,6 @@
 .wlplate,
 .tvqr,
 .msheet,
-.wplate,
-.wnplate,
-.wcamp,
 .cs-tile,
 .hud {
   --gold: #b8322a;
@@ -58,8 +55,7 @@ h3,
 .qhead,
 .k,
 .gs-eyebrow,
-.gs-label,
-.lbl-h {
+.gs-label {
   color: var(--pcRed) !important;
   font-family: var(--head) !important;
   letter-spacing: 0.22em !important;
@@ -68,7 +64,6 @@ h3,
 .qtitle,
 .cs-name,
 .pf-name,
-.wnplate b,
 .wphead b {
   color: var(--pcInk) !important;
   text-shadow: none !important;
@@ -88,7 +83,6 @@ h3,
 /* little tags: the HUD, the corner buttons, chips: cream labels pinned on, with a drop shadow */
 .hud .who,
 .hud .hearts,
-.hud-r,
 .bar .team,
 .brand,
 .ibtn,
@@ -96,7 +90,6 @@ h3,
 .wtool,
 .chip,
 .cap,
-.wnarrow,
 .cs-arrow {
   background: var(--pc) !important;
   color: var(--pcInk) !important;
@@ -115,7 +108,6 @@ h3,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.hud-r *,
 .hud .who *,
 .bar .team * {
   color: var(--pcInk);

@@ -6,8 +6,7 @@
    older title layers (title, title-look, wood-ui-screens, kit3-title, kit4, title-menu). */
 
 /* (the scene behind, js/ui/title-scene.js: a canvas the size of the screen; the old painting's mirroring is off) */
-body.home #menubg,
-body.home .tfx {
+body.home #menubg {
   transform: none !important;
 }
 body.home #menubg {
@@ -19,9 +18,7 @@ body.home:has(#home.tall) #menubg {
   object-position: 95% 50%;
 }
 body.home #bar,
-body.home #privLink,
-#home .rankchip,
-#home .taphint {
+body.home #privLink {
   display: none !important;
 }
 
@@ -139,15 +136,6 @@ body.home #privLink,
   min-width: 0;
   padding-right: calc(10 * var(--f));
   text-align: center;
-}
-#home .pbtn .psub {
-  font: 600 clamp(11px, 1.6vh, 13px) / 1.2 var(--wk-font);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--pn-ink-soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ---------- the corners: 2 Players at the bottom left, the version and fullscreen at the bottom right ---------- */

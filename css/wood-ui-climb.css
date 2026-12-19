@@ -103,7 +103,6 @@ body.ph-answer #main .cq-time:has(.qtime.low) {
   box-shadow: var(--wks-red-down) !important;
 }
 body.ph-answer #main #lockBtn,
-body.ph-camp #main #campBtn,
 body.ph-summit #main .actions .btn.rope {
   border: 0 solid transparent !important;
   color: #fff4e0 !important;
@@ -113,8 +112,7 @@ body.ph-summit #main .actions .btn.rope {
   border-image: var(--wki-red) !important;
   box-shadow: var(--wks-red) !important;
 }
-body.ph-answer #main #lockBtn:disabled,
-body.ph-camp #main #campBtn:disabled {
+body.ph-answer #main #lockBtn:disabled {
   color: rgba(51, 32, 15, 0.45) !important;
   text-shadow: none !important;
   background: var(--wkb-plaque-down) !important;
@@ -129,7 +127,6 @@ body.ph-answer #main .wait {
   border-image: var(--wki-slot-on) !important;
   box-shadow: var(--wks-slot-on) !important;
 }
-body.ph-camp #main #campSkip,
 body.ph-summit #main .actions .btn:not(.rope),
 body.ph-summit #main .qsub.reward .prize,
 body.ph-camp #main .routes.bonus .route {

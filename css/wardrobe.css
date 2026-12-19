@@ -205,87 +205,11 @@
     -2px 0 0 var(--woodD),
     0 -2px 0 var(--woodD);
 }
-.cb-prog {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 4px;
-  background: rgba(36, 18, 20, 0.88);
-  box-shadow:
-    inset 0 0 0 2px var(--woodL),
-    0 3px 0 rgba(10, 6, 8, 0.5);
-  color: #fff3dc;
-  font: 400 18px/1 var(--head);
-  letter-spacing: 0.06em;
-}
-.cb-prog .px {
-  width: 22px;
-  height: 20px;
-}
-.cb-prog .px rect {
-  fill: #fff3dc;
-}
 .cb-x {
   width: 40px !important;
   height: 40px !important;
 }
-
-/* ---------- the climbers to dress: framed portraits on the wall ---------- */
-.cb-who {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  gap: 6px;
-}
-.cb-who button {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--parch);
-  box-shadow:
-    inset 0 0 0 2px var(--woodD),
-    0 3px 0 rgba(10, 6, 8, 0.45);
-  cursor: pointer;
-}
-.cb-who img {
-  width: 40px;
-  height: 40px;
-  image-rendering: pixelated;
-  border-radius: 2px;
-  background: #d9c294;
-}
-.cb-who b {
-  font: 400 11px/1 var(--head);
-  color: var(--ink);
-  letter-spacing: 0.04em;
-}
-.cb-who button[aria-selected="true"] {
-  background: var(--gold);
-  box-shadow:
-    inset 0 0 0 2px var(--woodD),
-    0 0 0 2px #fff3dc,
-    0 3px 0 rgba(10, 6, 8, 0.45);
-}
-.cb-who button:active {
-  transform: translateY(2px);
-}
 /* (the climber being played: a red corner) */
-.cb-who em {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: #d9463b;
-  box-shadow: 0 0 0 2px var(--parch);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .cb-glow,

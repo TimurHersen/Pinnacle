@@ -16,9 +16,6 @@
 .wpop.summit[data-mode] {
   padding-top: 20px !important;
 }
-.wpop.summit[data-mode] .scplaque {
-  margin-top: 0 !important;
-}
 /* (what is inside scrolls, not the card: the frame is drawn over the card's padding, and text scrolling across it
    would show over the wood) */
 .wpop.summit[data-mode] > .sc {
@@ -44,16 +41,6 @@
     animation: none;
   }
 }
-/* (the action stays at the card's foot while the card scrolls) */
-.wpop.summit[data-mode] .scgo,
-.wpop.summit[data-mode] .scunlock {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-}
-.wpop.summit[data-mode] .scunlock {
-  background: var(--pn-parch-light);
-}
 /* (a phone on its side: one column in the docked card, not the two the floating card used; the text is left off) */
 @media (max-height: 520px) {
   .wpop.summit[data-mode] .sc {
@@ -61,17 +48,9 @@
     column-gap: 0;
   }
   .wpop.summit[data-mode] .sc > *,
-  .wpop.summit[data-mode] .scprog > *,
-  .wpop.summit[data-mode] .scart,
-  .wpop.summit[data-mode] .scnav,
-  .wpop.summit[data-mode] .scgoals,
-  .wpop.summit[data-mode] .scunlock,
-  .wpop.summit[data-mode] .scplaque {
+  .wpop.summit[data-mode] .scart {
     grid-column: 1;
     grid-row: auto;
-  }
-  .wpop.summit[data-mode] .scprog {
-    display: grid;
   }
   .wpop.summit[data-mode] .scid h3 {
     font-size: inherit !important;
@@ -83,9 +62,6 @@
   max-width: none !important;
   box-sizing: border-box;
 }
-.wpop.summit[data-mode="sheet"] .scdesc {
-  margin-block: 4px;
-}
 .wpop.summit[data-mode="sheet"] .scart {
   aspect-ratio: 132 / 56;
 }
@@ -95,10 +71,6 @@
   .wpop.summit[data-mode="dock"] .scart {
     aspect-ratio: 132 / 44;
   }
-  .wpop.summit[data-mode="dock"] .scdesc,
-  .wpop.summit[data-mode="dock"] .scbadge {
-    display: none;
-  }
 }
 /* (with the card docked, the map's name plate and arrows are centred in the part of the map left of it) */
 #world:has(.wpop.summit[data-mode="dock"]:not([hidden])) .wnav {
@@ -106,50 +78,10 @@
 }
 
 /* ---------- the markers ---------- */
-/* a stop further on: the kit's padlock on a round cream badge with a dark rim */
-.wpin.lk {
-  opacity: 1;
-}
-.wpin.lk .wflag,
-.wpin.lk .wflag::before {
-  all: unset;
-}
-.wpin.lk .wflag {
-  display: block;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: url("../assets/ui/kit4/lock.png") center / 10px 13px no-repeat var(--pn-parch-light);
-  box-shadow:
-    0 0 0 2px var(--pn-ink),
-    0 3px 0 2px rgba(20, 10, 4, 0.35);
-  image-rendering: pixelated;
-}
 /* the mountain whose card is open, or that this climber chose: a gold glow under its peak, breathing slowly */
-.wpin.sel::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  bottom: auto;
-  z-index: -1;
-  border: 0;
-  width: 64px;
-  height: 64px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 214, 102, 0.75) 0%, rgba(255, 190, 60, 0.35) 45%, transparent 70%);
-  pointer-events: none;
-  animation: pin-glow 2.4s steps(6) infinite;
-}
 @keyframes pin-glow {
   50% {
     scale: 1.18;
     opacity: 0.75;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wpin.sel::after {
-    animation: none;
   }
 }

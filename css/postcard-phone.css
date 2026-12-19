@@ -137,16 +137,6 @@ button.back {
   max-width: calc(100vw - 24px);
   box-sizing: border-box;
 }
-.ptabs button {
-  background: transparent !important;
-  color: var(--pcInk) !important;
-  border: 2px solid var(--pcInk) !important;
-  border-radius: 4px !important;
-}
-.ptabs button.on {
-  background: var(--pcInk) !important;
-  color: var(--pc) !important;
-}
 .ibtn.pf-x,
 .wpx,
 #menuX {

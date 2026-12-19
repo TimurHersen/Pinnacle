@@ -31,44 +31,10 @@
   text-transform: none;
   text-shadow: none;
 }
-.cb-prog {
-  border: 0 solid transparent !important;
-  border-radius: 10px !important;
-  color: var(--wk-ink) !important;
-  font-family: var(--wk-font) !important;
-  background: var(--wkb-plaque) !important;
-  border-image: var(--wki-plaque) !important;
-  box-shadow: var(--wks-plaque) !important;
-}
-.cb-prog .px rect {
-  fill: var(--wk-ink);
-}
 .cb-x {
   background: var(--wkb-plaque) !important;
   border-image: var(--wki-plaque) !important;
   box-shadow: var(--wks-plaque) !important;
-}
-/* (the climbers: their portraits in slots, the one dressing gold) */
-.cb-who button {
-  border: 0 solid transparent;
-  border-radius: 10px;
-  padding: 5px;
-  background: var(--wkb-slot);
-  border-image: var(--wki-slot);
-  box-shadow: var(--wks-slot);
-}
-.cb-who button[aria-selected="true"] {
-  background: var(--wkb-slot-on);
-  border-image: var(--wki-slot-on);
-  box-shadow: var(--wks-slot-on);
-}
-.cb-who img {
-  background: transparent;
-}
-.cb-who b {
-  font: 800 12px/1 var(--wk-font);
-  color: var(--wk-ink);
-  letter-spacing: 0;
 }
 /* (the board: a wooden window; the piece's card on the desktop too) */
 .cb-board,
@@ -104,30 +70,6 @@
   background: var(--wkb-plaque);
   border-image: var(--wki-plaque);
   box-shadow: var(--wks-plaque);
-}
-.cb-cats {
-  background: var(--wk-paper);
-}
-.cb-cats button {
-  border: 0 solid transparent;
-  background: var(--wkb-plaque-down);
-  border-image: var(--wki-plaque-down);
-  box-shadow: var(--wks-plaque-down);
-}
-.cb-cats button[aria-selected="true"] {
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
-}
-.cb-cats .px rect {
-  fill: #7a4a26;
-}
-.cb-cats button[aria-selected="true"] .px rect {
-  fill: var(--wk-ink);
-}
-.cb-cats b {
-  color: var(--wk-ink) !important;
-  font: 800 14px/1 var(--wk-font) !important;
 }
 .cb-board .wd-body {
   scrollbar-color: #8a5a31 #d7bd8e;
@@ -183,16 +125,6 @@
   color: var(--wk-muted);
   font: 800 15px/1.3 var(--wk-font);
 }
-.cb-tags {
-  color: var(--wk-muted);
-  font: 800 13px/1.2 var(--wk-font);
-  letter-spacing: 0.02em;
-}
-.cb-rar {
-  font: 800 13px/1 var(--wk-font);
-  letter-spacing: 0.02em;
-  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
-}
 .cb-btn {
   border: 0 solid transparent;
   border-radius: 10px;
@@ -243,10 +175,6 @@
   background: var(--wkb-red-down);
   border-image: var(--wki-red-down);
   box-shadow: var(--wks-red-down);
-}
-.cb-chip {
-  border-color: #8a6238 !important;
-  background: var(--wk-card) !important;
 }
 /* (the merge bench: sockets as slots, the odds on cards, its button red) */
 .mg-socket {

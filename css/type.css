@@ -102,33 +102,25 @@
   font-size: var(--fs-m) !important;
 }
 #menu .line .who,
-#menu .mopt b,
 #menu .mstop,
-#menu .mstop small,
-#menu .mlegend span {
+#menu .mstop small {
   font-family: var(--pn-display) !important;
   font-weight: 700 !important;
   letter-spacing: 0.03em;
 }
 #menu .line .who,
-#menu .mopt b,
-#menu .mstop,
-#menu .mlegend span {
+#menu .mstop {
   font-size: var(--fs-s) !important;
 }
 #menu .mstop small {
   font-size: var(--fs-xs) !important;
 }
-#menu .line .what,
-#menu .mopt .pit {
+#menu .line .what {
   font-family: var(--pn-name) !important;
   font-weight: 600 !important;
 }
 #menu .line .what {
   font-size: var(--fs-m) !important;
-}
-#menu .mopt .pit {
-  font-size: var(--fs-s) !important;
 }
 #menu ol.log li {
   font-size: var(--fs-s) !important;

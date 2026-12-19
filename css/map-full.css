@@ -12,74 +12,8 @@ body.mapfull .coach.inline {
   pointer-events: none;
   z-index: 0;
 }
-.wmap.locked img,
-.wmap.locked .wfx {
+.wmap.locked img {
   filter: grayscale(0.55) brightness(0.55);
-}
-.wnav {
-  position: absolute;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-}
-.wnarrow {
-  width: 46px;
-  font: 400 20px/1 var(--head);
-  color: var(--gold);
-  background: var(--panel);
-  border: 2px solid var(--cream);
-  box-shadow: var(--frame);
-  cursor: pointer;
-}
-.wnarrow:disabled {
-  color: var(--dim);
-  border-color: var(--line);
-  cursor: default;
-}
-.wnplate {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 8px 16px;
-  background: var(--panel);
-  border: 2px solid var(--cream);
-  box-shadow: var(--frame);
-  min-width: 200px;
-}
-.wnplate b {
-  font: 400 20px/1 var(--head);
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.wnplate small {
-  font: 600 13px/1 var(--body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.wndots {
-  display: flex;
-  gap: 4px;
-}
-.wndots i {
-  width: 7px;
-  height: 7px;
-  background: var(--line);
-}
-.wndots i.op {
-  background: var(--cream);
-}
-.wndots i.dn {
-  background: var(--gold);
-}
-.wndots i.on {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
 }
 .wlock {
   position: absolute;
@@ -183,96 +117,8 @@ body.mapfull .coach.inline {
 .wpop .note {
   margin: 0;
 }
-@media (max-width: 899px), (max-height: 520px) {
-  .wnplate {
-    min-width: 0;
-    padding: 6px 10px;
-  }
-  .wnplate b {
-    font-size: 17px;
-  }
-  .wnarrow {
-    width: 40px;
-  }
-}
-.wnplate b {
-  white-space: nowrap;
-}
-.wnplate small {
-  white-space: nowrap;
-}
-@media (max-width: 420px) {
-  .wnplate b {
-    font-size: 16px;
-  }
-  .wnplate small {
-    font-size: 11px;
-    letter-spacing: 0.03em;
-  }
-  .wnav {
-    gap: 6px;
-  }
-  .wnarrow {
-    width: 36px;
-  }
-}
-body.tv .wpin {
-  pointer-events: none;
-}
-.wpeek {
-  position: absolute;
-  image-rendering: pixelated;
-  pointer-events: none;
-  will-change: transform;
-}
-.wpeek.locked {
-  filter: grayscale(0.55) brightness(0.55);
-}
 
 /* the map plate keeps one size on every map; a progress bar for the stops and the stars won there */
-.wnplate {
-  box-sizing: border-box;
-  width: 250px;
-  min-width: 0;
-  justify-items: stretch;
-  text-align: center;
-}
-.wnplate b.long {
-  font-size: 16px;
-}
-.wprog {
-  display: block;
-  height: 10px;
-  background: var(--navy);
-  border: 2px solid var(--line);
-}
-.wprog i {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  box-shadow: inset 0 -2px 0 var(--goldD);
-}
-.wpline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font: 600 12px/1 var(--body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-.wpline span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.wpline .px {
-  width: 12px;
-  height: 12px;
-}
-.wndots {
-  justify-self: center;
-}
 .srow {
   display: flex;
   gap: 1px;
@@ -282,33 +128,3 @@ body.tv .wpin {
   width: 10px;
   height: 10px;
 }
-.wprate {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 13px/1 var(--body);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.wprate .srow .px {
-  width: 16px;
-  height: 16px;
-}
-@media (max-width: 899px), (max-height: 520px) {
-  .wnplate {
-    width: 220px;
-  }
-  .wnplate b {
-    font-size: 16px;
-  }
-  .wnplate b.long {
-    font-size: 14px;
-  }
-}
-.wnplate b {
-  display: block;
-  height: 20px;
-  line-height: 20px;
-}
-

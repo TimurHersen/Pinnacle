@@ -52,42 +52,6 @@
   font: 500 14px/1.3 var(--body);
   color: #4a3a5a;
 }
-.cb-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin-top: 6px;
-  font: 600 11px/1.2 var(--body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #7a5a3a;
-}
-.cb-rar {
-  padding: 3px 7px 2px;
-  border-radius: 3px;
-  background: var(--rc);
-  color: #fff;
-  font: 400 12px/1 var(--head);
-  letter-spacing: 0.06em;
-}
-.cb-cl {
-  grid-area: x;
-  width: 32px !important;
-  height: 32px !important;
-}
-.cb-acts {
-  grid-area: acts;
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
-.cb-note {
-  grid-area: acts;
-  margin: 4px 0 0;
-  font: 600 12px/1.3 var(--body);
-  color: #b03a30;
-}
 .cb-btn {
   flex: 1;
   display: flex;
@@ -145,47 +109,6 @@
   .cb-btn:hover {
     filter: brightness(1.08);
   }
-}
-/* (nothing picked: the climber and what they wear, tap one to take it off) */
-.cb-worn {
-  grid-area: worn;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: flex-end;
-}
-.cb-chip {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  padding: 5px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--parchD);
-  box-shadow: inset 0 0 0 2px var(--woodD);
-  cursor: pointer;
-}
-.cb-chip img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-.cb-chip i {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  width: 16px;
-  height: 16px;
-  display: grid;
-  place-items: center;
-  border-radius: 3px;
-  background: var(--woodD);
-  color: #fff3dc;
-  font: 700 9px/1 var(--body);
-  font-style: normal;
 }
 
 /* ---------- compact (a phone, or any short screen): narrower, the buttons on their own row ---------- */

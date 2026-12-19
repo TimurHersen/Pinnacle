@@ -55,8 +55,6 @@
 }
 :where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::before,
 :where(.card, .wpop, .msheet, .acct, .lobby) :is(h3, .clabel, .gs-eyebrow, .lbl-h)::after,
-.schead::before,
-.schead::after,
 #profPanel .gs-label::before,
 #profPanel .gs-label::after {
   background:
@@ -70,10 +68,7 @@
 .pbtn,
 .cb-btn,
 .mg-btn,
-.cb-tabs button,
-.schead,
-.scplaque,
-.wnplate b {
+.cb-tabs button {
   text-transform: uppercase;
   letter-spacing: var(--pn-track-display);
 }

@@ -14,19 +14,6 @@ body.home #menubg {
   display: block;
 }
 /* the animation layers over the painting (TFX in js/ui/title-fx.js): light is screen-blended so it only ever brightens */
-.tfx {
-  position: absolute;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  pointer-events: none;
-  display: none;
-}
-body.home .tfx {
-  display: block;
-}
-.tfx.light {
-  mix-blend-mode: screen;
-}
 body.home #topo {
   visibility: hidden;
 } /* (the game's own scene; the painting and its animation layers stay) */

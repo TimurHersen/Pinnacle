@@ -57,7 +57,6 @@
 .sc-locked .scart {
   filter: grayscale(1) brightness(0.72) contrast(0.9);
 }
-.scbadge,
 .sctag {
   position: absolute;
   display: flex;
@@ -70,13 +69,6 @@
   white-space: nowrap;
   border-radius: 6px;
 }
-.scbadge {
-  left: 6px;
-  top: 6px;
-  background: var(--pcInk);
-  color: var(--pc);
-}
-.scbadge .px,
 .sctag .px {
   width: 11px;
   height: 11px;
@@ -95,16 +87,6 @@
 }
 .sctag.lk {
   background: #4b5163;
-}
-.sclockbig {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-.sclockbig .px {
-  width: 32px;
-  height: 36px;
 }
 .sc .wpx {
   position: absolute;
@@ -128,69 +110,6 @@
   fill: var(--pcInk);
 }
 
-/* the road's stops: a mark each (gold climbed, red ring next, grey locked), this one raised; arrows either side */
-.scnav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.scarr {
-  width: 36px;
-  height: 30px;
-  padding: 0;
-  background: transparent;
-  border: 2px solid var(--pcInk);
-  color: var(--pcInk);
-  font: 400 13px/1 var(--head);
-  border-radius: 8px;
-  cursor: pointer;
-}
-.scarr:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-.scpips {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.scpip {
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border: 2px solid var(--pcInk);
-  background: var(--pc);
-  cursor: pointer;
-  position: relative;
-  border-radius: 4px;
-}
-/* (a bigger tap area than the mark) */
-.scpip::before {
-  content: "";
-  position: absolute;
-  inset: -9px -4px;
-}
-.scpip.done {
-  background: var(--gold, #e8584a);
-  background: #f2b233;
-}
-.scpip.next {
-  background: var(--pcRed);
-}
-.scpip.locked {
-  background: #9a9fae;
-  border-color: #6b7080;
-}
-.scpip.fin {
-  transform: rotate(45deg);
-  border-radius: 2px;
-}
-.scpip.on {
-  outline: 2px solid var(--pcInk);
-  outline-offset: 2px;
-}
-
 /* the name and where it is */
 .scid {
   display: grid;
@@ -209,11 +128,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pcRed);
-}
-.scdesc {
-  margin: 0 !important;
-  font: 500 14px/1.35 var(--body) !important;
-  color: var(--pcInk) !important;
 }
 
 /* the climb's numbers: one row, an icon and a value each, the word small under it */
@@ -266,51 +180,6 @@
   color: rgba(43, 52, 116, 0.3);
 }
 
-/* the stars won, and the three goals behind them */
-.scprog {
-  display: grid;
-  gap: 5px;
-}
-.scstars {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.scstars .srow .px {
-  width: 18px;
-  height: 18px;
-}
-.scstars b {
-  font: 400 16px/1 var(--head);
-}
-.scstars small {
-  font: 600 12px/1.2 var(--body);
-  color: var(--muted);
-}
-.scgoals {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.scgoals li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font: 600 13px/1.25 var(--body);
-  color: var(--muted);
-}
-.scgoals li.on {
-  color: var(--pcInk);
-}
-.scgoals .px {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-
 /* the one action, and what opens a locked mountain in its place */
 .sc .btn {
   width: 100%;
@@ -321,43 +190,6 @@
   margin: 0 !important;
   font: 500 13px/1.3 var(--body);
   color: var(--muted);
-}
-.scunlock {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 2px 0 0;
-  padding: 10px 12px;
-  border: 2px dashed var(--pcInk);
-  border-radius: 10px;
-  font: 600 14px/1.3 var(--body);
-}
-.scunlock .px {
-  width: 16px;
-  height: 18px;
-  flex: none;
-}
-.sclink {
-  justify-self: center;
-  padding: 6px 10px;
-  background: none;
-  border: 0;
-  color: var(--pcInk);
-  font: 400 13px/1 var(--head);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.sc .sctabs {
-  margin: 0;
-}
-@media (hover: hover) {
-  .scarr:not(:disabled):hover,
-  .sclink:hover {
-    background: rgba(43, 52, 116, 0.08);
-  }
 }
 
 /* short screens (a phone on its side): two columns, so it all shows and the button stays in reach: the picture, the
@@ -370,18 +202,11 @@
     column-gap: 14px;
     align-content: start;
   }
-  .wpop.summit .sc > *,
-  .wpop.summit .scprog > * {
+  .wpop.summit .sc > * {
     grid-column: 2;
   }
-  .wpop.summit .scart,
-  .wpop.summit .scnav,
-  .wpop.summit .scgoals,
-  .wpop.summit .scunlock {
+  .wpop.summit .scart {
     grid-column: 1;
-  }
-  .wpop.summit .scprog {
-    display: contents;
   }
   /* (the picture beside both the name and the numbers, so neither row stretches to its height) */
   .wpop.summit .scart {
@@ -389,9 +214,6 @@
   }
   .wpop.summit .scid {
     align-self: end;
-  }
-  .wpop.summit .scdesc {
-    display: none;
   }
   .wpop.summit .scid h3 {
     font-size: 24px !important;

@@ -102,7 +102,6 @@
 .btn,
 .ibtn,
 .wtool,
-.wnarrow,
 .cs-arrow,
 .gbtn,
 .qopt,
@@ -110,7 +109,6 @@
 .chip,
 .pbtn,
 .cs-tile,
-.ptabs button,
 .linkbtn {
   transition:
     transform var(--t-quick) var(--ease-out),
@@ -125,7 +123,6 @@
   .btn:not(:disabled):hover,
   .ibtn:hover,
   .wtool:hover,
-  .wnarrow:not(:disabled):hover,
   .cs-arrow:hover,
   .route:hover,
   .chip:hover {
@@ -139,13 +136,11 @@
 .btn:not(:disabled):active,
 .ibtn:active,
 .wtool:active,
-.wnarrow:not(:disabled):active,
 .cs-arrow:active,
 .route:active,
 .chip:active,
 .gbtn:not(:disabled):active,
-.qopt:not(:disabled):active,
-.ptabs button:active {
+.qopt:not(:disabled):active {
   transform: translateY(var(--pp, 2px)) !important;
   transition-duration: var(--t-tap);
 }
@@ -258,31 +253,7 @@
 .cs-tile.on {
   animation: m-pop var(--t-base) var(--ease-pop);
 }
-
-/* ---------- the map ---------- */
-.wpin {
-  transition:
-    transform var(--t-quick) var(--ease-out),
-    filter var(--t-quick);
-}
-@media (hover: hover) {
-  .wpin:not([disabled]):hover {
-    transform: translate(-50%, calc(-100% - 3px));
-  }
-  .wpin.low:not([disabled]):hover {
-    transform: translate(-50%, -11px);
-  }
-}
-.wpin:not([disabled]):active {
-  transform: translate(-50%, calc(-100% + 1px)) scale(0.96);
-}
-.wpin.sel .wplate {
-  animation: m-pop var(--t-base) var(--ease-pop);
-}
 /* (what can be pressed says so: a soft breath on the next stop's sign, nothing on the rest) */
-.wpin.nx .wplate {
-  animation: nxbreathe 2.6s var(--ease-std) infinite;
-}
 @keyframes nxbreathe {
   0%,
   100% {
@@ -312,9 +283,6 @@
 }
 .wtools.fresh .wtool:nth-child(3) {
   animation-delay: 80ms;
-}
-.wnav {
-  animation: m-rise var(--t-panel) var(--ease-out) both;
 }
 .wlock:not([hidden]) .wlplate {
   animation: m-card var(--t-panel) var(--ease-out) both;

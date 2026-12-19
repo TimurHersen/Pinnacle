@@ -15,15 +15,6 @@
   image-rendering: pixelated;
   filter: drop-shadow(0 3px 0 rgba(28, 36, 84, 0.35));
 }
-.tslogan {
-  font: 400 clamp(11px, 1.8vw, 17px)/1 var(--head);
-  letter-spacing: 0.28em;
-  white-space: nowrap;
-  text-transform: uppercase;
-  color: #f4f1ff;
-  opacity: 0.8;
-  text-shadow: 0 2px 0 rgba(30, 40, 90, 0.35);
-}
 .pmenu {
   position: absolute;
   left: 50%;
@@ -143,11 +134,6 @@
     top: calc(env(safe-area-inset-top, 0px) + 74px);
   }
 }
-@media (max-width: 600px) {
-  .tslogan {
-    display: none;
-  }
-}
 
 .pf-chg {
   padding: 0 !important;
@@ -173,4 +159,3 @@
     height: calc(100% - 48px);
   }
 }
-

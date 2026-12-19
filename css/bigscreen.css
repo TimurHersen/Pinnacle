@@ -223,17 +223,3 @@
     animation: none !important;
   }
 }
-
-/* the map plate: one column the plate's own width, so nothing inside can stretch it past its frame; the map's
-   number and level on one line and its kind of questions on the next */
-.wnplate {
-  grid-template-columns: minmax(0, 1fr);
-}
-.wnplate small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.wnplate .wntheme {
-  margin-top: -2px;
-  opacity: 0.85;
-}

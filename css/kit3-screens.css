@@ -8,38 +8,12 @@
 .wpop.summit {
   padding: 30px 28px 26px !important;
 }
-/* (the mountain's name on a cream plaque across the window's top) */
-.wpop.summit .scplaque {
-  display: block !important;
-  justify-self: center;
-  margin: -16px 0 -6px !important;
-  padding: 8px 26px 15px;
-  color: var(--wk-ink) !important;
-  font: 900 25px/1 var(--wk-display) !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  border-image: var(--wki-plaque);
-  background: transparent;
-  box-shadow: none;
-  white-space: nowrap;
-}
-.wpop.summit .scplaque::before,
-.wpop.summit .scplaque::after {
-  display: none !important;
-}
 /* (the picture in a carved frame with gold brackets) */
 .wpop.summit .scart {
   border-radius: 0;
   box-shadow: none !important;
   border-image: url("../assets/ui/kit3/artframe.png") 6 / 12px round;
   image-rendering: pixelated;
-}
-.wpop.summit .scbadge {
-  left: 14px;
-  top: 14px;
-  border-radius: 0;
-  font: 400 12px/1 var(--wk-pixel);
-  letter-spacing: 0.06em;
 }
 .wpop.summit .sctag {
   right: 56px;
@@ -68,49 +42,7 @@
   width: 18px;
   height: 16px;
 }
-.wpop.summit .scdesc {
-  background: transparent;
-  box-shadow: none;
-  padding: 2px 6px;
-  font: 700 17px/1.3 var(--wk-font) !important;
-}
-/* (rewards: three cells with carved dividers between, a gold star each once won) */
-.wpop.summit .scgoals {
-  gap: 0;
-}
-.wpop.summit .scgoals li {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  font: 700 13px/1.15 var(--wk-font) !important;
-}
-.wpop.summit .scgoals li + li {
-  background:
-    linear-gradient(#b8763e, #b8763e) left center / 2px 70% no-repeat,
-    linear-gradient(#f8dcaa, #f8dcaa) 2px center / 1px 70% no-repeat;
-}
-.wpop.summit .scgoals li .px {
-  display: none;
-}
-.wpop.summit .scgoals li::before {
-  content: "";
-  width: 32px;
-  height: 32px;
-  background: url("../assets/ui/kit3/icons/star.png") center / 32px 32px no-repeat;
-  image-rendering: pixelated;
-  filter: grayscale(1) opacity(0.45);
-}
-.wpop.summit .scgoals li.on::before {
-  filter: none;
-}
 /* (route info: small cards) */
-.wpop.summit .scroute li {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  border-image: var(--wki-cardb);
-  image-rendering: pixelated;
-}
 .wpop.summit .sc .btn.rope {
   min-height: 56px;
 }
@@ -122,12 +54,6 @@
   margin: -6px 10px -8px 0;
   vertical-align: middle;
   background: url("../assets/ui/kit3/icons/flag.png") center / 28px 28px no-repeat;
-  image-rendering: pixelated;
-}
-.wpop.summit .scarr {
-  border: 0;
-  border-radius: 0;
-  border-image: var(--wki-plaque);
   image-rendering: pixelated;
 }
 
@@ -170,16 +96,14 @@
   margin-bottom: 0 !important;
   align-items: end;
 }
-.cabin .cb-tabs button,
-.cabin .cb-cats button {
+.cabin .cb-tabs button {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   border-image: var(--wki-tab) !important;
   image-rendering: pixelated;
 }
-.cabin .cb-tabs button[aria-selected="true"],
-.cabin .cb-cats button[aria-selected="true"] {
+.cabin .cb-tabs button[aria-selected="true"] {
   border-image: var(--wki-tab-on) !important;
 }
 .cabin .cb-tabs button {
@@ -190,54 +114,6 @@
 }
 .cabin .cb-tabs button[aria-selected="true"] {
   height: 44px;
-}
-.cabin .cb-cats {
-  align-items: end;
-  gap: 3px !important;
-}
-.cabin .cb-cats button {
-  height: 42px;
-}
-.cabin .cb-cats button[aria-selected="true"] {
-  height: 48px;
-}
-.cabin .cb-cats button .px {
-  display: none;
-}
-.cabin .cb-cats button::before {
-  content: "";
-  width: 32px;
-  height: 32px;
-  background: center / 32px 32px no-repeat;
-  image-rendering: pixelated;
-  opacity: 0.8;
-}
-.cabin .cb-cats button[aria-selected="true"]::before {
-  opacity: 1;
-}
-.cabin .cb-cats [data-shelf="all"]::before {
-  background-image: url("../assets/ui/kit3/icons/hanger.png");
-}
-.cabin .cb-cats [data-shelf="head"]::before {
-  background-image: url("../assets/ui/kit3/icons/hat.png");
-}
-.cabin .cb-cats [data-shelf="face"]::before {
-  background-image: url("../assets/ui/kit3/icons/face.png");
-}
-.cabin .cb-cats [data-shelf="top"]::before {
-  background-image: url("../assets/ui/kit3/icons/top.png");
-}
-.cabin .cb-cats [data-shelf="back"]::before {
-  background-image: url("../assets/ui/kit3/icons/back.png");
-}
-.cabin .cb-cats [data-shelf="waist"]::before {
-  background-image: url("../assets/ui/kit3/icons/waist.png");
-}
-.cabin .cb-cats [data-shelf="shoes"]::before {
-  background-image: url("../assets/ui/kit3/icons/shoes.png");
-}
-.cabin .cb-cats [data-shelf="pet"]::before {
-  background-image: url("../assets/ui/kit3/icons/pet.png");
 }
 /* (the pieces: sunk wells; picked, a red ring; worn, a green one) */
 .cabin .wd-grid .wd-item,
@@ -264,42 +140,6 @@
   border-image: var(--wki-card-dark);
   image-rendering: pixelated;
 }
-.cabin[data-mode="tall"] .cb-cats {
-  background: transparent;
-  box-shadow: none;
-  border-bottom: 0;
-}
-/* (the climber's card: the collection's progress on a gold bar) */
-.cb-coll {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 10px;
-  margin-top: 6px;
-}
-.cb-coll span {
-  grid-column: 1 / -1;
-  color: var(--wk-ink);
-  font: 800 15px/1 var(--wk-display);
-}
-.cb-collbar {
-  position: relative;
-  display: block;
-  height: 18px;
-  border-image: var(--wki-track);
-  image-rendering: pixelated;
-}
-.cb-collbar u {
-  position: absolute;
-  inset: 0 auto 0 0;
-  min-width: 12px;
-  border-image: var(--wki-fill);
-  image-rendering: pixelated;
-}
-.cb-coll b {
-  color: var(--wk-ink);
-  font: 900 17px/1 var(--wk-display);
-}
 /* (Equip: the red pixel button with its hanger; Try on cream) */
 .cabin .cb-btn {
   font: 800 20px/1 var(--wk-display) !important;
@@ -307,10 +147,6 @@
 .cabin .cb-btn .px {
   width: 22px;
   height: 22px;
-}
-.cabin .cb-arr {
-  border-radius: 0 !important;
-  image-rendering: pixelated;
 }
 
 /* (on a phone, the cabin is a display set in the window: a carved frame with gold brackets over its edge) */
@@ -328,7 +164,6 @@
 .pbtn,
 .cb-btn,
 .mg-btn,
-.wpop.summit .scplaque,
 .cabin .cb-sign h2,
 .cabin[data-mode] .cb-sign h2 {
   font-weight: 900 !important;

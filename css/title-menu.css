@@ -5,17 +5,6 @@
    flipped together (the motion is drawn in the painting's own pixels, js/ui/title-fx.js), and the painting is centred
    across, so both flip about the same line. Loaded last. */
 
-/* (Continue's line about where the climber is: light on the red button, in reading type and small) */
-#home .pbtn .psub {
-  font: 600 13px/1.2 var(--wk-font);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--pn-ink-soft);
-}
-#home .pbtn:first-child .psub {
-  color: #ffe6bd;
-}
-
 /* ---------- the row of small buttons: an icon over a short label, in the slim kit's cream ---------- */
 .prow {
   display: grid;
@@ -26,93 +15,9 @@
   padding-top: 12px;
   border-top: 2px solid rgba(110, 62, 24, 0.35);
 }
-.pmini {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 2px;
-  min-width: 0;
-  min-height: 58px;
-  margin: 0;
-  padding: 6px 4px 10px;
-  border: 0 solid transparent;
-  border-image: var(--wki-plaque);
-  background: none;
-  color: var(--pn-ink);
-  font: 700 12px/1.05 var(--wk-display);
-  text-transform: uppercase;
-  letter-spacing: var(--pn-track-display);
-  text-align: center;
-  cursor: pointer;
-  pointer-events: auto;
-  image-rendering: pixelated;
-}
 /* (a narrow phone: the longest labels, Turkish ones above all, still fit their button's width) */
-@media (max-width: 420px) {
-  .pmini {
-    padding-inline: 2px;
-    font-size: 10.5px;
-    letter-spacing: 0;
-  }
-}
-.pmini::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  background: center / 24px 24px no-repeat;
-  image-rendering: pixelated;
-}
-.pmini:active,
-.pmini[aria-current="true"] {
-  border-image: var(--wki-plaque-down);
-}
-.pmini:focus-visible {
-  outline: 3px solid var(--pn-select);
-  outline-offset: 2px;
-}
-@media (hover: hover) {
-  .pmini:hover {
-    filter: brightness(1.06);
-  }
-}
-.pmini[data-id="secJoin"]::before {
-  background-image: url("../assets/ui/kit3/icons/rope.png");
-}
-.pmini[data-id="secTv"]::before {
-  background-image: url("../assets/ui/kit3/icons/tv.png");
-}
-.pmini[data-id="secHow"]::before {
-  background-image: url("../assets/ui/kit3/icons/book.png");
-}
-.pmini[data-id="secApp"]::before {
-  background-image: url("../assets/ui/kit3/icons/phone.png");
-}
 .pbtn[data-id="secWard"]::before {
   background-image: url("../assets/ui/kit3/icons/hanger.png");
-}
-/* (they rise in with the big buttons, one after another) */
-#home .pmini {
-  opacity: 0;
-  transform: translateY(10px);
-}
-#home.ready .pmini {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger)),
-    transform var(--t-base) var(--ease-out) calc(160ms + var(--i, 0) * var(--stagger));
-}
-/* (and each time the menu comes back, the row rises in as one, after the big buttons have: css/additions.css) */
-#home.ready:not(.away) .pmini {
-  animation: prise 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) 2s backwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  #home .pmini {
-    transition: none !important;
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 /* (a phone on its side: two rows of two, each label on one line beside its icon, so all the menu fits) */
 @media (max-height: 520px) {
@@ -121,20 +26,6 @@
     margin-top: 2px;
     padding-top: 6px;
     gap: 6px;
-  }
-  .pmini {
-    min-height: 30px;
-    padding: 2px 4px 6px;
-    grid-auto-flow: column;
-    justify-content: center;
-    gap: 6px;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .pmini::before {
-    width: 18px;
-    height: 18px;
-    background-size: 18px 18px;
   }
 }
 
@@ -160,8 +51,7 @@
     }
   }
   /* (important: the reduced-motion rules reset the painting's transform, and the two layers must flip together) */
-  body.home #menubg,
-  body.home .tfx {
+  body.home #menubg {
     transform: scaleX(-1) !important;
   }
 }

@@ -3,11 +3,6 @@
    right, the piece's card on the floor (under the board on a short screen). Tall, a phone: the cabin is a window at
    the top, the climbers down its left side, the board below it, the card at the foot. */
 /* ---------- wide: the cabin fills the screen, the board on the right, the card on the floor ---------- */
-.cabin[data-mode="wide"] .cb-who {
-  top: 94px;
-  left: 16px;
-  flex-direction: column;
-}
 .cabin[data-mode="wide"] .cb-board {
   position: absolute;
   z-index: 2;
@@ -39,16 +34,6 @@
   .cabin[data-mode="wide"] .cb-sign {
     height: 52px;
   }
-  .cabin[data-mode="wide"] .cb-who {
-    top: 70px;
-  }
-  .cabin[data-mode="wide"] .cb-who img {
-    width: 30px;
-    height: 30px;
-  }
-  .cabin[data-mode="wide"] .cb-who b {
-    display: none;
-  }
 }
 .cabin[data-mode="wide"][data-tab="merge"] .cb-board {
   bottom: 16px;
@@ -73,27 +58,9 @@
   font-size: 16px !important;
   letter-spacing: 0.08em !important;
 }
-.cabin[data-mode="tall"] .cb-prog {
-  height: 36px;
-  padding: 0 10px;
-  font-size: 16px;
-}
 .cabin[data-mode="tall"] .cb-x {
   width: 36px !important;
   height: 36px !important;
-}
-.cabin[data-mode="tall"] .cb-who {
-  left: 8px;
-  top: 58px;
-  flex-direction: column;
-  gap: 5px;
-}
-.cabin[data-mode="tall"] .cb-who img {
-  width: 32px;
-  height: 32px;
-}
-.cabin[data-mode="tall"] .cb-who b {
-  display: none;
 }
 .cabin[data-mode="tall"] .cb-board {
   position: absolute;

@@ -3,9 +3,6 @@
    it with arrow plaques either side of the climber (the next climber along), the shelves as a row of big icon tabs,
    the pieces three to a row on a parchment panel with a wooden scroll bar, and the piece's card and its buttons at
    the foot. The wide layout is css/wardrobe-layout.css with css/wood-ui-wardrobe.css. */
-.cb-arr {
-  display: none;
-}
 .cabin[data-mode="tall"] {
   --wtop: 34px;
   --rtop: 60px;
@@ -75,61 +72,10 @@
   font: 900 24px/1 var(--wk-font) !important;
   letter-spacing: 0 !important;
 }
-.cabin[data-mode="tall"] .cb-prog {
-  height: 32px;
-  margin-top: 8px;
-  padding: 0 8px;
-  font-size: 14px;
-}
 .cabin[data-mode="tall"] .cb-x {
   width: 34px !important;
   height: 34px !important;
   margin-top: 7px;
-}
-/* (the climbers: one at a time on a phone, the arrows step through them) */
-.cabin[data-mode="tall"] .cb-who {
-  display: none;
-}
-.cabin[data-mode="tall"] .cb-arr {
-  display: block;
-  position: absolute;
-  z-index: 4;
-  top: calc(var(--rtop) + var(--room) * 0.5 - 26px);
-  left: calc(var(--side) + 10px);
-  width: 46px;
-  height: 52px;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  cursor: pointer;
-  background: var(--wkb-plaque);
-  border-image: var(--wki-plaque);
-  box-shadow: var(--wks-plaque);
-}
-.cabin[data-mode="tall"] .cb-arr.nx {
-  left: auto;
-  right: calc(var(--side) + 10px);
-}
-.cabin[data-mode="tall"] .cb-arr::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 13px;
-  height: 13px;
-  border: solid var(--wk-ink);
-  border-width: 0 0 4px 4px;
-  border-radius: 2px;
-  transform: translate(-30%, -50%) rotate(45deg);
-}
-.cabin[data-mode="tall"] .cb-arr.nx::before {
-  transform: translate(-70%, -50%) rotate(-135deg);
-}
-.cabin[data-mode="tall"] .cb-arr:active {
-  transform: translateY(2px);
-  background: var(--wkb-plaque-down);
-  border-image: var(--wki-plaque-down);
-  box-shadow: var(--wks-plaque-down);
 }
 /* (the board: no frame of its own, it is the lower part of the window) */
 .cabin[data-mode="tall"] .cb-board {
@@ -174,31 +120,7 @@
   border-radius: 99px;
   background: linear-gradient(90deg, #6b4428, #4a2c17);
 }
-.cabin[data-mode="tall"] .cb-cats {
-  top: 0;
-  margin: 0 -10px;
-  padding: 8px 8px 8px;
-  border-radius: 12px 12px 0 0;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  background: #e0c596;
-  box-shadow: inset 0 -2px 0 #c9a873;
-}
-.cabin[data-mode="tall"] .cb-cats button {
-  height: 44px;
-  border-radius: 10px;
-}
-.cabin[data-mode="tall"] .cb-cats .px {
-  width: 24px;
-  height: 21px;
-}
 /* ("All" by its icon alone; the label stays for screen readers) */
-.cabin[data-mode="tall"] .cb-cats b {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 .cabin[data-mode="tall"] .wd-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
