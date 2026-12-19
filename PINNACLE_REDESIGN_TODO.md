@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 17 | 8 |
+| 26 | 0 | 1 | 0 | 0 | 18 | 7 |
 
-Now reviewing: **T19**.
+Now reviewing: **T20**.
 
 ## What works and stays
 
@@ -193,7 +193,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Sound effects and music
 
-- [ ] **T19 · A sound board for the owner's listening pass.**
+- [✓] **T19 · A sound board for the owner's listening pass.** (built 2026-12-19: sounds.html)
   Now: the owner's notes per sound are still open (art/sfx/INVENTORY.md), and hard to give from inside a climb.
   Change: a small test page that plays every sound by name, so you can listen and write notes in one sitting.
   Why: unblocks the sound polish. Complexity: Small.
@@ -255,6 +255,8 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T19 approved and built** ("Yes"): sounds.html, every sound by name in the inventory's groups,
+  each variation, the loops, music underneath, a note per sound and "Copy notes" to send them.
 - 2026-12-19 · **T18 approved and built** ("Yep, do it."). Every window (team menu, invite sheet, climber select,
   profile, wardrobe, mountain card, map tool windows, title panels) rises 12 px and fades in over 240 ms and sinks
   and fades out over 180 ms; the team menu no longer vanishes in one frame. Buttons sink one sprite pixel when

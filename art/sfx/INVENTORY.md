@@ -5,6 +5,9 @@ going through every screen (title, menus, climber select, map, team menu, settin
 made 1,589 sounds: 894 hand grabs, 363 boot scuffs, 180 steps, then everything else. So the movement sounds need
 many variations and must stay quiet. The big moments are rare and can afford weight.
 
+To listen to every sound by name: `sounds.html` (the sound board; it reads its groups from this file, so a sound
+added here, in a table's first cell, shows up there).
+
 Mix layers (each has its own gain node and the settings slider in brackets):
 **music** (Music), **amb** environment beds and spot sounds (Ambience), **sfx** gameplay (Effects),
 **ui** taps and panels (Effects, set a little under sfx). Weight runs from 1 (a whisper) to 5 (the summit).

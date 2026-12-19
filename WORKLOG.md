@@ -79,7 +79,8 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
   check whether they are enough: whether players now find and use the gear, and what text can still go.
 - Known before 2026-12-05: `tools/qa/play.js 3 phone 0 10` flags a real wall jump (lumberjack 18.7 px,
   `climb/wall/climb,10 -> 9`, about 33 s in). Not yet looked into.
-- Sound: the owner to listen through a climb and give notes per sound (`art/sfx/INVENTORY.md` names each one).
+- Sound: the owner to listen and give notes per sound: the sound board `sounds.html` (T19) plays each one and collects
+  the notes ("Copy notes").
 - Aurora Reach has no question theme (every other map has one). Owner to choose: a theme (Weather?) or keep mixed.
 - The 16 tier-4 questions added 2026-11-27 (ids: seaotterfur, vicuna, crows, squideye, chiru, takin, markhor,
   lammergeier, ruppell, hoodedseal, bristlecone, watermelonsnow, krummholz, sequoia, cushionplant, yellowleaves)
@@ -94,6 +95,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · Redesign T19: the sound board, sounds.html (not part of the game). It reads its groups from
+  art/sfx/INVENTORY.md and plays all 61 effects (each variation, or all in turn) and 9 loops through the game's own
+  engine at its levels, music optional underneath; a note box per sound (this device) and "Copy notes".
 - 2026-12-19 · Redesign T18: one way for windows to come and go. css/sheet-motion.css (loaded last) gives every
   window 240 ms in (rise 12 px, fade) and 180 ms out (`--t-close`, new in css/motion.css); js/ui/sheet-motion.js
   `sheetOut`/`SHEET_OUT` is the leaving half (team menu, map cards, title panels, invite sheet, the .gscreen sheets).

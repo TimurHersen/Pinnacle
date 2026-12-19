@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pinnacle · sound board</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      /* The owner's sound board (redesign T19, 2026-12-19): every sound of the game by name, in the groups of
+         art/sfx/INVENTORY.md (read from it, so the two never drift apart), played through the game's own engine at the
+         game's own levels, with a note box beside each. Notes stay on this device; "Copy notes" puts them all on the
+         clipboard to paste into a message. Not part of the game: players never reach it. */
+      :root {
+        color-scheme: dark;
+        --bg: #17131f;
+        --card: #241d2f;
+        --line: #3a304a;
+        --ink: #f3ead8;
+        --dim: #b9ac95;
+        --gold: #f2c94c;
+        --green: #5fae4a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0 max(14px, env(safe-area-inset-right)) 60px max(14px, env(safe-area-inset-left));
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        align-items: center;
+        padding: max(12px, env(safe-area-inset-top)) 0 12px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        margin: 0 auto 0 0;
+        font-size: 20px;
+      }
+      h2 {
+        margin: 26px 0 4px;
+        font-size: 17px;
+        color: var(--gold);
+      }
+      .sub {
+        margin: 0 0 10px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      button,
+      select {
+        font: inherit;
+        color: var(--ink);
+        background: #3a304a;
+        border: 1px solid #5a4c70;
+        border-radius: 6px;
+        padding: 6px 12px;
+        min-height: 36px;
+        cursor: pointer;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button.go {
+        background: var(--green);
+        border-color: #3f7d30;
+        color: #fff;
+        font-weight: 700;
+      }
+      button.on {
+        background: var(--gold);
+        border-color: #b5741c;
+        color: #2a1a08;
+      }
+      /* (on a phone the bar scrolls away with the page, so the sounds keep the screen) */
+      @media (max-width: 600px) {
+        header {
+          position: static;
+        }
+      }
+      #status {
+        width: 100%;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 10px;
+      }
+      .snd {
+        display: grid;
+        gap: 6px;
+        padding: 10px 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .snd.noted {
+        border-color: var(--gold);
+      }
+      .snd b {
+        font-size: 16px;
+      }
+      .snd .when {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .snd .what {
+        font-size: 13px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .row button {
+        min-width: 40px;
+        padding: 4px 10px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 38px;
+        resize: vertical;
+        font: inherit;
+        font-size: 14px;
+        color: var(--ink);
+        background: #1b1524;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sound board</h1>
+      <label
+        >Music under it
+        <select id="music"></select
+      ></label>
+      <button id="copy" type="button">Copy notes</button>
+      <div id="status">Tap any button to start the sound (browsers allow it only after a tap).</div>
+    </header>
+    <main id="board"></main>
+    <script type="module">
+      import { SND, loadBuf, loadSprite, sfx, sndStart, sndVolumes } from "./js/audio/sfx.js";
+      import { BEDS, SPRITES } from "./js/audio/sfx-sprites.js";
+      import { MUSIC } from "./js/audio/music.js";
+
+      const $ = s => document.querySelector(s);
+      const esc = s =>
+        String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const md = s =>
+        esc(s)
+          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+          .replace(/`(.+?)`/g, "<code>$1</code>");
+      // the notes, on this device only
+      const KEY = "pinnacle.soundNotes";
+      const notes = JSON.parse(localStorage.getItem(KEY) || "{}");
+      const saveNotes = () => localStorage.setItem(KEY, JSON.stringify(notes));
+
+      /* ---------- the groups and their sounds, read from the inventory ---------- */
+      // a table row's first cell names one or more sounds ("fabric, pack"); "toggle" is two (on and off), "spots"
+      // every spot sound; a sound named only in another cell (`stepsnow`) joins its row
+      function kindsOf(cells) {
+        const out = [];
+        const add = k => SPRITES[k] && !out.includes(k) && out.push(k);
+        for (const k of cells[0].split(",").map(s => s.trim()))
+          if (k === "spots")
+            Object.keys(SPRITES)
+              .filter(n => SPRITES[n].g.startsWith("s-"))
+              .forEach(add);
+          else if (SPRITES[k]) add(k);
+          else ["on", "off"].forEach(x => add(k + x));
+        for (const c of cells.slice(1)) for (const m of c.matchAll(/`(\w+)`/g)) add(m[1]);
+        return out;
+      }
+      async function inventory() {
+        const txt = await (await fetch("art/sfx/INVENTORY.md?" + Date.now())).text();
+        const groups = [];
+        let g = null;
+        for (const line of txt.split("\n")) {
+          if (line.startsWith("## ")) groups.push((g = { title: line.slice(3), sounds: [], beds: [] }));
+          else if (g && line.startsWith("|") && !/^\|\s*(kind|bed|---)/.test(line)) {
+            const cells = line
+              .split("|")
+              .slice(1, -1)
+              .map(s => s.trim());
+            if (BEDS[cells[0]]) g.beds.push({ k: cells[0], when: cells[1], what: cells[2] });
+            else {
+              const ks = kindsOf(cells);
+              if (ks.length) g.sounds.push({ ks, when: cells[1], what: cells[2] });
+            }
+          }
+        }
+        // anything the game has that the inventory doesn't name, so nothing is missed
+        const named = new Set(groups.flatMap(x => x.sounds.flatMap(s => s.ks)));
+        const rest = Object.keys(SPRITES).filter(k => !named.has(k));
+        if (rest.length)
+          groups.push({
+            title: "Not in the inventory yet",
+            sounds: rest.map(k => ({ ks: [k], when: "", what: "" })),
+            beds: []
+          });
+        return groups;
+      }
+
+      /* ---------- playing ---------- */
+      let ready = null;
+      // the first tap starts the audio, sound on for this page whatever the game's setting, and fetches every sprite
+      function start() {
+        if (ready) return ready;
+        SND.on = true;
+        sndStart();
+        sndVolumes();
+        const gs = [...new Set(Object.values(SPRITES).map(s => s.g))];
+        let n = 0;
+        $("#status").textContent = "Loading sounds…";
+        return (ready = Promise.all([
+          SND.ctx?.resume(),
+          ...gs.map(g => loadSprite(g).then(() => ($("#status").textContent = `Loading sounds… ${++n}/${gs.length}`)))
+        ]).then(() => ($("#status").textContent = "Ready. Levels are the game's own (Effects and Ambience at full).")));
+      }
+      // a sound now, its variation v (or any), with nothing holding it back (no cooldown between taps)
+      async function play(k, v) {
+        await start();
+        SND.last[k] = null;
+        sfx(k, v == null ? {} : { v });
+      }
+      // every variation in turn
+      async function playEach(k) {
+        await start();
+        const n = SPRITES[k].v.length;
+        for (let i = 0; i < n; i++) setTimeout(() => play(k, i), i * 900);
+      }
+      // a bed: one at a time, faded in and out as the game does
+      let bed = null;
+      async function toggleBed(k, btn) {
+        await start();
+        const c = SND.ctx,
+          was = bed;
+        if (was) {
+          was.g.gain.setTargetAtTime(0, c.currentTime, 0.4);
+          setTimeout(() => was.src.stop(), 2000);
+          was.btn.classList.remove("on");
+          was.btn.textContent = "▶ Play";
+          bed = null;
+          if (was.k === k) return;
+        }
+        btn.textContent = "Loading…";
+        const buf = await loadBuf("bed-" + k);
+        if (!buf) return (btn.textContent = "Missing");
+        const src = c.createBufferSource(),
+          g = c.createGain();
+        src.buffer = buf;
+        src.loop = true;
+        g.gain.value = 0;
+        src.connect(g);
+        g.connect(SND.amb);
+        src.start();
+        g.gain.setTargetAtTime(0.8, c.currentTime, 0.5);
+        bed = { k, src, g, btn };
+        btn.classList.add("on");
+        btn.textContent = "■ Stop";
+      }
+
+      /* ---------- the board ---------- */
+      function card(id, title, when, what, buttons) {
+        return `<div class="snd${notes[id] ? " noted" : ""}" data-id="${esc(id)}"><b>${esc(title)}</b>${when ? `<div class="when">${md(when)}</div>` : ""}${what ? `<div class="what">${md(what)}</div>` : ""}
+          <div class="row">${buttons}</div><textarea placeholder="Note…" aria-label="Note on ${esc(title)}">${esc(notes[id] || "")}</textarea></div>`;
+      }
+      function draw(groups) {
+        $("#board").innerHTML = groups
+          .map(g => {
+            const cards = [
+              ...g.sounds.flatMap(s =>
+                s.ks.map(k => {
+                  const n = SPRITES[k].v.length;
+                  const vs =
+                    n > 1
+                      ? SPRITES[k].v.map((_, i) => `<button data-k="${k}" data-v="${i}">${i + 1}</button>`).join("") +
+                        `<button data-each="${k}">All ${n}</button>`
+                      : "";
+                  return card(k, k, s.when, s.what, `<button class="go" data-k="${k}">▶ Play</button>${vs}`);
+                })
+              ),
+              ...g.beds.map(b =>
+                card(
+                  "bed-" + b.k,
+                  b.k + " (loop)",
+                  b.when,
+                  b.what,
+                  `<button class="go" data-bed="${b.k}">▶ Play</button>`
+                )
+              )
+            ];
+            const [head, ...sub] = g.title.split(":");
+            return `<h2>${md(head)}</h2>${sub.length ? `<p class="sub">${md(sub.join(":").trim())}</p>` : ""}<div class="grid">${cards.join("")}</div>`;
+          })
+          .join("");
+      }
+      $("#board").addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.bed) toggleBed(b.dataset.bed, b);
+        else if (b.dataset.each) playEach(b.dataset.each);
+        else if (b.dataset.k) play(b.dataset.k, b.dataset.v == null ? null : +b.dataset.v);
+      });
+      $("#board").addEventListener("input", e => {
+        const card = e.target.closest(".snd");
+        if (!card) return;
+        const v = e.target.value.trim();
+        if (v) notes[card.dataset.id] = v;
+        else delete notes[card.dataset.id];
+        card.classList.toggle("noted", !!v);
+        saveNotes();
+      });
+      // all the notes as one message, in the board's order
+      $("#copy").onclick = async () => {
+        const ids = [...document.querySelectorAll(".snd")].map(c => c.dataset.id).filter(id => notes[id]);
+        const text = ids.length ? "Sound notes:\n" + ids.map(id => `- ${id}: ${notes[id]}`).join("\n") : "";
+        if (!text) return ($("#status").textContent = "No notes yet.");
+        try {
+          await navigator.clipboard.writeText(text);
+          $("#status").textContent =
+            `Copied ${ids.length} note${ids.length > 1 ? "s" : ""}: paste them into a message.`;
+        } catch (err) {
+          prompt("Copy these notes:", text);
+        }
+      };
+      // the music under it, to judge the effects against it as in the game
+      const mus = $("#music");
+      mus.innerHTML =
+        `<option value="">none</option>` +
+        MUSIC.list()
+          .map(s => `<option value="${s.id}">${esc(s.name)}</option>`)
+          .join("");
+      mus.onchange = async () => {
+        await start();
+        if (mus.value) MUSIC.play(mus.value);
+        else MUSIC.want(false);
+      };
+      inventory().then(draw);
+    </script>
+  </body>
+</html>
