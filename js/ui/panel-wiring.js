@@ -29,12 +29,25 @@ import { buzz, sfx } from "../audio/sfx.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
 import { LS } from "../core/store.js";
+// a phone on its side: the result's button can sit below the climb's column (it scrolls, css/small-phones.css), so
+// once the result has landed the column scrolls to it, once a round, so a player reading back up isn't pulled down
+// again (redesign T20)
+let shownNext = null;
+function bringNextInView(P, roundId) {
+  const nb = P.querySelector("#nextBtn");
+  if (!nb || shownNext === roundId || !matchMedia("(orientation: landscape) and (max-height: 480px)").matches) return;
+  shownNext = roundId;
+  setTimeout(() => {
+    if (nb.isConnected) nb.scrollIntoView({ block: "nearest", behavior: RM.matches ? "auto" : "smooth" });
+  }, 1400);
+}
 export function wirePanel(t) {
   const r = t.round,
     P = $("#panel");
   wireReport(P);
   P.querySelector("#goBtn")?.addEventListener("click", () => advance(false));
   P.querySelector("#nextBtn")?.addEventListener("click", () => advance(false));
+  bringNextInView(P, r.id);
   P.querySelector("#anchorBtn")?.addEventListener("click", () => advance(true));
   P.querySelector("#newExpBtn")?.addEventListener("click", newExpedition);
   P.querySelector("#shareBtn")?.addEventListener("click", shareSummit);

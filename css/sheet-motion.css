@@ -88,6 +88,7 @@
 }
 
 /* the title's panels (sign in, join, settings: js/ui/lobby.js) */
+#main.lobby.arrive .msheet,
 #main.lobby.arrive > .card:not([hidden]),
 #main.lobby.arrive > #backBtn {
   animation-duration: var(--t-base);

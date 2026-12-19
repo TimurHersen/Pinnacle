@@ -8,7 +8,10 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const OUT = process.argv[2] || "qa-out";
 const PITCH = process.argv[3] || "2";
-const SIZES = { desk: [1440, 900], phone: [390, 844], land: [844, 390], ...(process.env.MORE ? { small: [1280, 720], mid: [1024, 768] } : {}) };
+// (SMALL=1: the small phones only, redesign T20: 360x640 small Android, 375x667 iPhone SE, 667x375 SE sideways)
+const SIZES = process.env.SMALL
+  ? { sm: [360, 640], se: [375, 667], seland: [667, 375] }
+  : { desk: [1440, 900], phone: [390, 844], land: [844, 390], ...(process.env.MORE ? { small: [1280, 720], mid: [1024, 768] } : {}) };
 // STATE=reveal shows the result after both answered right; STATE=radio the rope radio opened during the question;
 // STATE=camp the camp after that result (at the default pitch, the stage's last); STATE=room that result folded as
 // when the two are too far apart to fit above it (js/scene/camera.js)
@@ -78,9 +81,31 @@ fs.mkdirSync(OUT, { recursive: true });
         .filter(e => e.offsetParent !== null)
         .map(e => e.getBoundingClientRect());
       const covered = boxes.reduce((n, r) => n + Math.max(0, r.width) * Math.max(0, r.height), 0);
+      // (and what doesn't fit, redesign T20, the small phones: `cut` a button, the camp's status line or the title past
+      // the screen's edge or under its card's edge where nothing scrolls to it; `scroll` what is reached only by
+      // scrolling the climb's column)
+      const cut = [],
+        scroll = [];
+      for (const e of document.querySelectorAll("#main .panel button, #main .panel .campline, #main .panel .qtitle")) {
+        const r = e.getBoundingClientRect();
+        if (e.offsetParent === null || r.height < 2) continue;
+        let box = null;
+        for (let x = e.parentElement; x && x !== document.documentElement; x = x.parentElement) {
+          const st = getComputedStyle(x);
+          if (st.overflowY === "visible") continue;
+          if (/auto|scroll/.test(st.overflowY) && x.scrollHeight > x.clientHeight + 2) {
+            box = { r: x.getBoundingClientRect(), scrolls: true };
+            break;
+          }
+          box = box || { r: x.getBoundingClientRect(), scrolls: false };
+        }
+        const label = (e.id ? "#" + e.id : "." + String(e.className).split(" ")[0]) + " '" + e.textContent.trim().slice(0, 16) + "'";
+        const bottom = Math.min(H, box ? box.r.bottom : H);
+        if (r.bottom > bottom + 1 || r.right > W + 1) (box && box.scrolls ? scroll : cut).push(label);
+      }
       return a
-        ? { open: Math.round(((a.w * a.h) / (W * H)) * 100) + "%", visible: Math.round((1 - covered / (W * H)) * 100) + "%", area: a }
-        : { open: "n/a" };
+        ? { open: Math.round(((a.w * a.h) / (W * H)) * 100) + "%", visible: Math.round((1 - covered / (W * H)) * 100) + "%", area: a, cut, scroll }
+        : { open: "n/a", cut, scroll };
     });
     await (await p.$("#f1")).screenshot({ path: `${OUT}/climb_${name}${STATE === "answer" ? "" : "_" + STATE}.png` });
     await p.close();

@@ -95,6 +95,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · Redesign T20: small phones. `SMALL=1` on tools/qa/screens.js and climbshot.js (360x640, 375x667,
+  667x375; climbshot now reports `cut` and `scroll`). Fixes in css/small-phones.css (climber select, camp rows, team
+  menu head, title windows, chips vs card, the sideways climb column scrolls) and two in js: wardrobe-panel.js `place`
+  gives a sideways small phone the wide layout; panel-wiring.js scrolls the result's button into view once a round.
 - 2026-12-19 · Redesign T19: the sound board, sounds.html (not part of the game). It reads its groups from
   art/sfx/INVENTORY.md and plays all 61 effects (each variation, or all in turn) and 9 loops through the game's own
   engine at its levels, music optional underneath; a note box per sound (this device) and "Copy notes".

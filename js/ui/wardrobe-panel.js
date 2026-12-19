@@ -193,7 +193,9 @@ function place(el) {
   if (!r || !sc) return;
   const vw = el.clientWidth,
     vh = el.clientHeight,
-    tall = vw < 760 || vh > vw * 1.05;
+    // (a narrow window is tall unless it is a small phone on its side, too short for the cabin as a window over a
+    // board: that one gets the wide layout too; redesign T20)
+    tall = vh > vw * 1.05 || (vw < 760 && vh > 500);
   el.dataset.mode = tall ? "tall" : "wide";
   // (the piece's card in its compact form: on a phone, and on any short screen)
   el.toggleAttribute("data-compact", tall || vh < 560);

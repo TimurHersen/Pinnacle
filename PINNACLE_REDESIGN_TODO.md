@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 18 | 7 |
+| 26 | 0 | 1 | 0 | 0 | 19 | 6 |
 
-Now reviewing: **T20**.
+Now reviewing: **T21**.
 
 ## What works and stays
 
@@ -200,7 +200,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Mobile responsiveness
 
-- [ ] **T20 · Every screen checked on a small phone.**
+- [✓] **T20 · Every screen checked on a small phone.** (built 2026-12-19, code=303)
   Now: tested at 390x844; small phones (360x640, iPhone SE) and notches not checked screen by screen.
   Change: add those sizes to the screen capture, fix what overflows or overlaps.
   Why: many players have small phones. Complexity: Medium. Depends on: T01.
@@ -255,6 +255,11 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T20 approved and built** ("Yes"). Checked at 360x640, 375x667 (iPhone SE) and 667x375 / 640x360
+  sideways, every screen and the climb (question, result, camp). Fixed: the climber select's buttons off screen; the
+  wardrobe's board collapsed on a sideways small phone (now the wide layout); Make camp out of reach sideways (the
+  column scrolls and brings it into view); the camp card, team menu and title windows tightened on short screens; the
+  gear chips clear of the question card. Notches (safe areas) not emulated: the existing safe-area padding stands.
 - 2026-12-19 · **T19 approved and built** ("Yes"): sounds.html, every sound by name in the inventory's groups,
   each variation, the loops, music underneath, a note per sound and "Copy notes" to send them.
 - 2026-12-19 · **T18 approved and built** ("Yep, do it."). Every window (team menu, invite sheet, climber select,
