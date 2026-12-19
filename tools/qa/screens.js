@@ -1,12 +1,13 @@
 // Screenshots of every screen outside the climb (title, each title panel, climber select, map, mountain card,
 // team menu) at phone, phone-on-its-side and desktop sizes, plus a contact sheet per size.
 // node tools/qa/screens.js [outDir=qa-out]   (needs python3 + Pillow for the sheets)
-// SMALL=1: the small phones instead (redesign T20): 360x640 (small Android), 375x667 (iPhone SE) and 667x375 (SE sideways)
+// QALANG=tr: the game in Turkish. SMALL=1: the small phones instead (redesign T20): 360x640 (small Android), 375x667 (iPhone SE) and 667x375 (SE sideways)
 const {chromium}=require('playwright');const fs=require('fs');const out=process.argv[2]||'qa-out';fs.mkdirSync(out,{recursive:true});
 (async()=>{const port=+(process.env.PORT||8123),srv=await require('./serve.js')(port);const b=await chromium.launch();const errs=[];const U=`http://127.0.0.1:${port}/index.html`;
 const SIZES=process.env.SMALL?[[360,640,2,'small'],[375,667,2,'se'],[667,375,2,'seland']]:[[390,844,3,'phone'],[844,390,3,'land'],[1440,900,1,'desk']];
 for(const [w,h,dsf,tag] of SIZES){
   const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:dsf});p.on('pageerror',e=>errs.push(tag+' '+e.message));
+  if(process.env.QALANG)await p.addInitScript(l=>localStorage.setItem('pinnacle.lang',JSON.stringify(l)),process.env.QALANG);
   const shot=async n=>{await p.waitForTimeout(900);await p.screenshot({path:`${out}/${tag}_${n}.png`});};
   await p.goto(U+'?x='+Date.now());await p.waitForTimeout(3500);await shot('1title');
   for(const id of await p.$$eval('.pbtn,.pmini',bs=>bs.map(b=>b.dataset.id))){await p.click(`#home [data-id="${id}"]`).catch(()=>{});await shot('2menu_'+id);await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.back')?.click()).catch(()=>{});await p.waitForTimeout(600);}

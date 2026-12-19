@@ -95,6 +95,9 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · T20 follow-up and T21 check: on the shortest upright phones (≤660 px) the camp card drops its "Extra
+  gear" label, so its status line fits (both languages). screens.js takes QALANG=tr. Turkish checked on every screen
+  and the climb at phone, sideways, desktop and the small sizes: nothing Turkish-only overflows.
 - 2026-12-19 · Redesign T20: small phones. `SMALL=1` on tools/qa/screens.js and climbshot.js (360x640, 375x667,
   667x375; climbshot now reports `cut` and `scroll`). Fixes in css/small-phones.css (climber select, camp rows, team
   menu head, title windows, chips vs card, the sideways climb column scrolls) and two in js: wardrobe-panel.js `place`

@@ -49,6 +49,12 @@
     height: 26px;
   }
 }
+/* (the shortest upright phones: the "Extra gear" label goes, the line above already asks for one) */
+@media (orientation: portrait) and (max-height: 660px) {
+  body.ph-camp #main .clabel {
+    display: none !important;
+  }
+}
 /* (on its side the column is short and narrow: each piece by its name alone, as the gear chips explain it) */
 @media (orientation: landscape) and (max-height: 420px) {
   body.ph-camp #main .routes.bonus .route > span:not(.votes) {
