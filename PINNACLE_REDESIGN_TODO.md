@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 16 | 9 |
+| 26 | 0 | 1 | 0 | 0 | 17 | 8 |
 
-Now reviewing: **T18**.
+Now reviewing: **T19**.
 
 ## What works and stays
 
@@ -186,7 +186,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Animations and game feel
 
-- [ ] **T18 · One way for sheets to open and close.**
+- [✓] **T18 · One way for sheets to open and close.** (built 2026-12-19, code=302)
   Now: panels arrive in different ways on different screens.
   Change: every sheet slides up and fades in (240 ms), closes the same way; plank buttons press down a pixel.
   Why: the game feels like one piece. Complexity: Small. Depends on: T01.
@@ -255,6 +255,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T18 approved and built** ("Yep, do it."). Every window (team menu, invite sheet, climber select,
+  profile, wardrobe, mountain card, map tool windows, title panels) rises 12 px and fades in over 240 ms and sinks
+  and fades out over 180 ms; the team menu no longer vanishes in one frame. Buttons sink one sprite pixel when
+  pressed, with no scaling (a fraction of a scale blurred the pixel art).
 - 2026-12-19 · **T17 approved and built**, with the route drawn as the owner picked from a mock: "I like that idea of
   how you drew it". The menu has tabs Route, Record, Log, Settings (Settings holds the relaxed timer, the invite, the
   simulated partner and the device settings); "Back to the climb" and "Leave to title" always at the foot. The route

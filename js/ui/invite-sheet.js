@@ -2,6 +2,7 @@ import { tt } from "../core/i18n.js";
 import { $, S, esc } from "../core/base.js";
 import { invite } from "./menu.js";
 import { sfx } from "../audio/sfx.js";
+import { SHEET_OUT } from "./sheet-motion.js";
 /* ---------- right after a new rope team is made (redesign T06, the owner's yes on 2026-12-18) ----------
    A new expedition goes straight to asking the partner along: a small paper sheet over whatever comes next (the
    climber select) with the team's code, a green "Invite your partner" (the share sheet on a phone, the link copied
@@ -25,7 +26,7 @@ export function showInviteSheet() {
   requestAnimationFrame(() => el.classList.add("in"));
   const close = () => {
     el.classList.remove("in");
-    setTimeout(() => el.remove(), 200);
+    setTimeout(() => el.remove(), SHEET_OUT);
   };
   el.querySelector("#ivGo").onclick = async () => {
     sfx("confirm");

@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · Redesign T18: one way for windows to come and go. css/sheet-motion.css (loaded last) gives every
+  window 240 ms in (rise 12 px, fade) and 180 ms out (`--t-close`, new in css/motion.css); js/ui/sheet-motion.js
+  `sheetOut`/`SHEET_OUT` is the leaving half (team menu, map cards, title panels, invite sheet, the .gscreen sheets).
+  The mountain card lost its scale(0.95) pop; every press is now translateY(1 sprite px), no scale(0.97).
 - 2026-12-19 · Redesign T17: the team menu in tabs (Route, Record, Log, Settings; js/ui/menu.js, remembers the tab,
   arrow keys move along) with Back to the climb and Leave to title always in view (css/menu-tabs.css, one sheet height
   for every tab). The route map is now js/ui/route-map.js (`routeMap`, out of icons.js): a dotted rope, a dot per

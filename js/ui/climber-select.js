@@ -9,6 +9,7 @@ import { ptag } from "./render.js";
 import { sfx } from "../audio/sfx.js";
 import { homeAside } from "./title.js";
 import { RM } from "../scene/state.js";
+import { SHEET_OUT } from "./sheet-motion.js";
 /* ---------- choosing your climber ----------
    Each climber picks who they climb as (members[id].char); two on a rope can't both be the same one. Until they
    choose, player one is Onyx and player two Ember. The choice shows on the map (a button at the top) and opens by
@@ -109,9 +110,9 @@ function charFace(id) {
 /* a full-screen sheet (the climber select, the profile) over the title: the menu goes first (its quick fade), then the
    sheet comes in; leaving, the sheet goes all the way out (its whole fade) before it is taken away, and only then
    does the menu come back. So the two are never on screen at once, and nothing is removed while still visible.
-   (the times are the motion system's: --t-quick for the menu, --t-panel for the sheet) */
+   (the times are the motion system's: --t-quick for the menu, --t-base in and --t-close out for the sheet) */
 const GS_AWAY = 140,
-  GS_FADE = 240; // (leaving is quicker than arriving, as everywhere: see .gscreen:not(.in) in the css)
+  GS_FADE = SHEET_OUT; // (leaving is quicker than arriving, as everywhere: see .gscreen:not(.in) in the css)
 export function gsOpen(el) {
   document.body.appendChild(el);
   const wait = typeof homeAside === "function" && homeAside(true) && !RM.matches;

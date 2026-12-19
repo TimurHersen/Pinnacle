@@ -9,6 +9,7 @@ import { ICON, stars } from "./icons.js";
 import { routeMap } from "./route-map.js";
 import { askNotify } from "./join-notice.js";
 import { sfx } from "../audio/sfx.js";
+import { sheetOut } from "./sheet-motion.js";
 /* ============================== THE MENU ==============================
    Over the climb: the route map, the team's record and log, the settings, the invite and the way out. In four tabs
    (the owner's call, T17 of the redesign, 2026-12-19: one long scroll on a phone hid "Back to the climb" below the
@@ -248,10 +249,11 @@ export function simTick(t) {
 }
 export function closeMenu() {
   const el = $("#menu");
-  if (el && !el.hidden) {
-    el.hidden = true;
-    el.innerHTML = "";
-  }
+  if (el && !el.hidden)
+    sheetOut(el, () => {
+      el.hidden = true;
+      el.innerHTML = "";
+    });
 }
 addEventListener("keydown", e => {
   if (e.key === "Escape") closeMenu();

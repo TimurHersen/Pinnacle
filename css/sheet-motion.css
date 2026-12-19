@@ -1,0 +1,107 @@
+/* ---------- one way for every window to come and go (redesign T18, the owner's yes on 2026-12-19) ----------
+   Every window (the team menu, the invite sheet, the climber select, profile and wardrobe, the mountain card, the
+   map's tool windows, the title's panels) rises 12 px and fades in over 240 ms (--t-base, decelerating) and leaves
+   sinking and fading out over 180 ms (--t-close, accelerating), its dimmed veil fading with it. Nothing scales: a
+   fraction of a scale blurs every pixel edge. Loaded last, so it wins over each screen's older entrance. The
+   leaving half for windows taken away by code: js/ui/sheet-motion.js (`sheetOut`, SHEET_OUT = 180). */
+@keyframes m-veil-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* the team menu over the climb (js/ui/menu.js) */
+#menu:not([hidden]) {
+  animation: m-fade var(--t-base) var(--ease-out) both;
+}
+#menu:not([hidden]) .msheet,
+#menu:not([hidden]) > * {
+  animation: m-card var(--t-base) var(--ease-out) both;
+}
+#menu.out {
+  animation: m-veil-out var(--t-close) var(--ease-in) both;
+  pointer-events: none;
+}
+#menu.out .msheet,
+#menu.out > * {
+  animation: m-leave var(--t-close) var(--ease-in) both;
+}
+
+/* the invite sheet after a new rope team (js/ui/invite-sheet.js) */
+.invsheet {
+  transition: opacity var(--t-close) var(--ease-in);
+}
+.invsheet.in {
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.invsheet .iv-paper {
+  transform: translateY(12px);
+  transition: transform var(--t-close) var(--ease-in);
+}
+.invsheet.in .iv-paper {
+  transform: none;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+/* the full-screen sheets: climber select, profile, wardrobe (gsOpen / gsClose in js/ui/climber-select.js) */
+.gscreen {
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.gscreen:not(.in) {
+  transition: opacity var(--t-close) var(--ease-in);
+}
+.gscreen .pf-wrap {
+  transform: translateY(12px) rotate(-0.6deg) !important;
+  transition: transform var(--t-close) var(--ease-in) !important;
+}
+.gscreen.in .pf-wrap {
+  transform: rotate(-0.6deg) !important;
+  transition: transform var(--t-base) var(--ease-out) !important;
+}
+.gscreen .cs-wrap {
+  transform: translateY(12px);
+  transition: transform var(--t-close) var(--ease-in);
+}
+.gscreen.in .cs-wrap {
+  transform: none;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+/* the map's windows: the tool windows (.wpop) and the mountain card (.mcm) (popAway in js/ui/map-panel.js) */
+.wpop:not([hidden]) {
+  animation: m-card var(--t-base) var(--ease-out) both;
+}
+.wpop.out {
+  animation: m-leave var(--t-close) var(--ease-in) both !important;
+}
+#world .mcm.in {
+  animation: m-fade var(--t-base) var(--ease-out);
+}
+#world .mcm.in .mc-card {
+  animation: m-card var(--t-base) var(--ease-out);
+}
+#world .mcm.out {
+  animation: m-veil-out var(--t-close) var(--ease-in) forwards;
+}
+#world .mcm.out .mc-card {
+  animation: m-leave var(--t-close) var(--ease-in) forwards;
+}
+
+/* the title's panels (sign in, join, settings: js/ui/lobby.js) */
+#main.lobby.arrive > .card:not([hidden]),
+#main.lobby.arrive > #backBtn {
+  animation-duration: var(--t-base);
+}
+#main.lobby.leaving {
+  animation: m-leave var(--t-close) var(--ease-in) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu,
+  #menu > *,
+  .wpop,
+  #world .mcm,
+  #world .mcm .mc-card {
+    animation: none !important;
+  }
+}

@@ -249,5 +249,5 @@ body.home:has(#main:not([hidden])) #privLink {
   transform: translateY(-2px);
 }
 .pf-avo:active {
-  transform: scale(0.94);
+  transform: translateY(2px);
 }

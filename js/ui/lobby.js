@@ -25,6 +25,7 @@ import { homeMenu, showHome } from "./title.js";
 import { lbCardHtml, lbCardOpen } from "./leaderboard-panel.js";
 import { FX, RM } from "../scene/state.js";
 import { drawTopo } from "../scene/director.js";
+import { SHEET_OUT } from "./sheet-motion.js";
 function rememberTeam(code, name) {
   S.myTeams = [{ code, name }, ...S.myTeams.filter(x => x.code !== code)].slice(0, 12);
   LS.set("teams", S.myTeams);
@@ -217,7 +218,7 @@ export function renderLobby(invite) {
         main.hidden = true;
         main.classList.remove("leaving", "arrive");
       },
-      RM.matches ? 0 : 170
+      RM.matches ? 0 : SHEET_OUT
     );
     homeMenu(true);
   };

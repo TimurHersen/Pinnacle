@@ -18,6 +18,7 @@ import { goLobby } from "../net/session.js";
 import { closeMenu, openMenu } from "./menu.js";
 import { MUSIC } from "../audio/music.js";
 import { RM } from "../scene/state.js";
+import { SHEET_OUT } from "./sheet-motion.js";
 // the map's panel: the mountains open on the map being looked at as cards (the climbed ones marked, the next step
 // glowing), the picked one's details, the way to set off, and along the bottom the maps: collected, current, locked
 export const viewMap = t => {
@@ -310,7 +311,7 @@ export function popAway() {
   if (el.classList.contains("out")) return;
   sfx("back");
   el.classList.add("out");
-  setTimeout(done, el === mc ? 180 : 140);
+  setTimeout(done, SHEET_OUT);
 }
 // (the mountain's card keeps its picture and climbers in whole screen pixels when the window changes size)
 addEventListener("resize", () => fitMountainCard($("#world .mcm:not([hidden]) .mc-card")));
