@@ -95,6 +95,11 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · T22 begun: windows no longer show the screen behind them. Recorded every painted frame as each window
+  opens (cold cache): the first time a window opened, its words floated over the screen behind until its paper
+  loaded, and every window stayed half see-through for its whole 240 ms entrance. Now js/ui/ui-art.js loads all 130
+  stylesheet pictures behind the loading screen, and windows turn solid in ~90 ms while still rising over 240
+  (`m-card` at 35%, quicker veils). Rule written into ANIMATION_BIBLE.md §10.
 - 2026-12-19 · T20 follow-up and T21 check: on the shortest upright phones (≤660 px) the camp card drops its "Extra
   gear" label, so its status line fits (both languages). screens.js takes QALANG=tr. Turkish checked on every screen
   and the climb at phone, sideways, desktop and the small sizes: nothing Turkish-only overflows.

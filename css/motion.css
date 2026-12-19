@@ -45,11 +45,16 @@
   }
 }
 /* (a card arrives by rising, without the slight scale it had: scaling a card of pixel art by a fraction of a percent
-   blurred every pixel edge while it came in. The owner's design audit, 2026-12-13) */
+   blurred every pixel edge while it came in. The owner's design audit, 2026-12-13. It is solid after the first
+   35% (about 85 ms of 240) and only its rise takes the rest: a card half see-through for the whole entrance showed
+   the screen behind it through its paper, redesign T22) */
 @keyframes m-card {
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+  35% {
+    opacity: 1;
   }
 }
 @keyframes m-leave {

@@ -10,6 +10,7 @@ import { goLobby, openScreen, openTeam } from "./net/session.js";
 import { openMenu } from "./ui/menu.js";
 import { toggleRadio } from "./ui/radio.js";
 import { tapNext } from "./ui/tips.js";
+import { uiArtReady } from "./ui/ui-art.js";
 import { charOf } from "./ui/climber-select.js";
 import { FX } from "./scene/state.js";
 import { artReady } from "./scene/climber-art.js";
@@ -117,11 +118,13 @@ $("#pauseBtn").onclick = () => S.team && openMenu();
       .catch(() => toast(tt("Couldn't reach the mountain. Check your connection.")));
 })();
 // the loading screen lifts once the first picture can be shown whole: the title painting with its logo, or (opened
-// straight onto a climb) the climb's art; after eight seconds it lifts anyway
+// straight onto a climb) the climb's art, and the windows' pictures are in (js/ui/ui-art.js); after eight seconds it
+// lifts anyway
 {
   const t0 = Date.now(),
     boot = $("#boot"),
     ready = () => {
+      if (!uiArtReady()) return false;
       if (document.body.classList.contains("home")) {
         const bg = $("#menubg");
         return !!(bg && bg.dataset.ready === "1" && $("#home .tlogo img")?.complete);

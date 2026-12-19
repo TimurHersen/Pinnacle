@@ -1,6 +1,7 @@
 /* ---------- one way for every window to come and go (redesign T18, the owner's yes on 2026-12-19) ----------
    Every window (the team menu, the invite sheet, the climber select, profile and wardrobe, the mountain card, the
-   map's tool windows, the title's panels) rises 12 px and fades in over 240 ms (--t-base, decelerating) and leaves
+   map's tool windows, the title's panels) rises 12 px over 240 ms (--t-base, decelerating), turning solid in its
+   first 90 ms (--t-tap) so the screen behind never shows through its paper (T22), and leaves
    sinking and fading out over 180 ms (--t-close, accelerating), its dimmed veil fading with it. Nothing scales: a
    fraction of a scale blurs every pixel edge. Loaded last, so it wins over each screen's older entrance. The
    leaving half for windows taken away by code: js/ui/sheet-motion.js (`sheetOut`, SHEET_OUT = 180). */
@@ -11,8 +12,9 @@
 }
 
 /* the team menu over the climb (js/ui/menu.js) */
+/* (the veil holds the sheet, so it fades in as fast as the sheet turns solid) */
 #menu:not([hidden]) {
-  animation: m-fade var(--t-base) var(--ease-out) both;
+  animation: m-fade var(--t-tap) var(--ease-out) both;
 }
 #menu:not([hidden]) .msheet,
 #menu:not([hidden]) > * {
@@ -32,7 +34,7 @@
   transition: opacity var(--t-close) var(--ease-in);
 }
 .invsheet.in {
-  transition: opacity var(--t-base) var(--ease-out);
+  transition: opacity var(--t-tap) var(--ease-out);
 }
 .invsheet .iv-paper {
   transform: translateY(12px);
@@ -45,7 +47,7 @@
 
 /* the full-screen sheets: climber select, profile, wardrobe (gsOpen / gsClose in js/ui/climber-select.js) */
 .gscreen {
-  transition: opacity var(--t-base) var(--ease-out);
+  transition: opacity var(--t-tap) var(--ease-out);
 }
 .gscreen:not(.in) {
   transition: opacity var(--t-close) var(--ease-in);
@@ -75,7 +77,7 @@
   animation: m-leave var(--t-close) var(--ease-in) both !important;
 }
 #world .mcm.in {
-  animation: m-fade var(--t-base) var(--ease-out);
+  animation: m-fade var(--t-tap) var(--ease-out);
 }
 #world .mcm.in .mc-card {
   animation: m-card var(--t-base) var(--ease-out);

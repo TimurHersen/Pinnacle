@@ -222,6 +222,12 @@ eased entrances (`--ease-out`), small overshoot for a pop (`--ease-pop`), 240 ms
 (`--t-panel`) for most changes (css/motion.css). Nothing UI moves while idle except a deliberate attention cue (the
 gear row's nudge before first use, the waiting card's glow). `prefers-reduced-motion` turns UI animation off.
 
+A window (sheet, card, full screen) rises over 240 ms but is **solid within its first ~90 ms** (`--t-tap`; the `m-card`
+keyframes reach full opacity at 35%), and a veil holding a window fades in as fast: a window that stays half
+see-through for its whole entrance shows the screen behind it through its paper (the owner, 2026-12-19). Leaving may
+fade over its 180 ms (`--t-close`): what shows through then is what comes back. Every picture a window is drawn with
+is loaded behind the loading screen (js/ui/ui-art.js), so no window appears without its paper the first time.
+
 ---
 
 ## 11. Making a new animated asset
