@@ -12,9 +12,9 @@ Statuses: `[ ]` not reviewed · `[x]` approved · `[-]` skipped · `[~]` postpon
 
 | Total | Approved | Skipped | Postponed | Needs change | Completed | Not reviewed |
 |---|---|---|---|---|---|---|
-| 26 | 0 | 1 | 0 | 0 | 15 | 10 |
+| 26 | 0 | 1 | 0 | 0 | 16 | 9 |
 
-Now reviewing: **T17**.
+Now reviewing: **T18**.
 
 ## What works and stays
 
@@ -178,7 +178,7 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 ### Team management
 
-- [ ] **T17 · Team menu in tabs.**
+- [✓] **T17 · Team menu in tabs.** (built 2026-12-19, code=301)
   Now: one long sheet: route map, record, log, settings, three buttons.
   Change: tabs Route, Record, Log, Team; the route as little mountain and camp icons instead of numbered boxes;
   Back to the climb as the main button.
@@ -255,6 +255,10 @@ From a capture of every screen at phone, sideways phone and desktop size (`tools
 
 (Each decision with its date, newest first.)
 
+- 2026-12-19 · **T17 approved and built**, with the route drawn as the owner picked from a mock: "I like that idea of
+  how you drew it". The menu has tabs Route, Record, Log, Settings (Settings holds the relaxed timer, the invite, the
+  simulated partner and the device settings); "Back to the climb" and "Leave to title" always at the foot. The route
+  is a dotted rope with a dot per question, gold once climbed, both faces on the current one, a hook beside its dot.
 - 2026-12-18 · **T16 changed by the owner and built**: "they actually have to agree on what to pick. If they ... pick
   two different things, then it gets randomized ... we need to visualize this". Both climbers tap a piece (their face
   shows on it); the same piece is taken; two different ones are drawn between, a gold light flicking between the two

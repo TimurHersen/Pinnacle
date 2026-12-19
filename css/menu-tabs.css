@@ -1,0 +1,174 @@
+/* ---------- the team menu in tabs (T17 of the redesign, 2026-12-19) ----------
+   Route, Record, Log, Settings over one pane at a time, with "Back to the climb" and "Leave to title" always in view
+   at the foot (js/ui/menu.js). The route is drawn as the climb: a dotted rope, a dot per question, the camps on it,
+   the climbers' faces where they are (js/ui/route-map.js). */
+#menu .msheet.mtabbed {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+#menu .mtabs {
+  border-color: #6a4a2a;
+  background: #fbf1d8;
+}
+#menu .mtabs > button {
+  min-height: 40px;
+  padding: 0 6px;
+  color: #6a4a2a;
+  font: 700 var(--fs-s) / 1 var(--pn-display);
+  letter-spacing: 0.05em;
+}
+#menu .mtabs > button + button {
+  border-left-color: #6a4a2a;
+}
+#menu .mtabs > button[aria-selected="true"] {
+  background: #6a4a2a;
+  color: #fbf1d8;
+}
+#menu .mtabs > button:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: -5px;
+}
+#menu .mpane > h3,
+#menu .msec > h3 {
+  font-size: var(--fs-m) !important;
+}
+#menu .msec + .msec {
+  margin-top: 20px;
+}
+#menu .msec #menuInvite {
+  margin-top: 10px;
+}
+#menu .mfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+#menu .mfoot #menuBack {
+  flex: 1 1 auto;
+}
+
+/* ---- the route as the climb ---- */
+#menu .rmap {
+  position: relative;
+  margin: 6px 0 4px 6px;
+  padding-left: 4px;
+}
+/* the rope, behind the stops and dots */
+#menu .rmap::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 14px;
+  bottom: 14px;
+  border-left: 3px dotted #8a6a44;
+}
+#menu .rs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+#menu .rs .ic {
+  flex: none;
+  width: 34px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+#menu .rs .ic > :is(svg, .px) {
+  width: 26px;
+  height: 26px;
+}
+#menu .rs b {
+  font: 700 var(--fs-m) / 1.1 var(--pn-display);
+  color: #3a2414;
+}
+#menu .rs small {
+  font: 600 var(--fs-xs) / 1.2 var(--pn-name);
+  color: #6a4a2a;
+}
+#menu .rg {
+  position: relative;
+  padding: 2px 0;
+}
+/* the stage's name beside its dots, in the middle of them */
+#menu .rn {
+  position: absolute;
+  left: 84px;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 var(--fs-xs) / 1.1 var(--pn-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6a44;
+}
+#menu .rp {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+#menu .rp .dot {
+  position: relative;
+  margin-left: 11px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fbf1d8;
+  box-shadow: 0 0 0 2.5px #6a4a2a;
+  z-index: 1;
+}
+#menu .rp.done .dot {
+  background: #f2c94c;
+  box-shadow: 0 0 0 2.5px #7c430e;
+}
+#menu .rp.now {
+  height: 40px;
+}
+#menu .rfaces {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+#menu .rfaces img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f6e7c2;
+  box-shadow:
+    0 0 0 2px #f6e7c2,
+    0 0 0 3.5px #3b1f07;
+  image-rendering: pixelated;
+}
+#menu .rfaces img.me {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px #f2c94c,
+    0 0 0 3.5px #3b1f07;
+}
+#menu .rfaces img + img {
+  margin-left: -8px;
+}
+#menu .rs .ic .rfaces {
+  margin-left: 2px;
+}
+#menu .rp .hk {
+  position: relative;
+  z-index: 1;
+  margin-left: 8px;
+  display: grid;
+  place-items: center;
+}
+#menu .rp .hk > :is(svg, .px) {
+  width: 18px;
+  height: 18px;
+}
+/* one height for every tab, so the sheet doesn't grow or shrink as the tabs change */
+#menu .msheet.mtabbed {
+  height: min(100%, 780px);
+}

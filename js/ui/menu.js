@@ -5,11 +5,17 @@ import { BONUS, RELAXED, guarded } from "../rules/actions.js";
 import { logLine, logText, settingsHtml, syncSettings } from "./settings.js";
 import { TV, inviteLink } from "./lobby.js";
 import { goLobby, updateOnline } from "../net/session.js";
-import { ICON, mapHtml, stars } from "./icons.js";
+import { ICON, stars } from "./icons.js";
+import { routeMap } from "./route-map.js";
 import { askNotify } from "./join-notice.js";
 import { sfx } from "../audio/sfx.js";
 /* ============================== THE MENU ==============================
-   Over the climb: the route map, the team's record and log, the settings, the invite and the way out. */
+   Over the climb: the route map, the team's record and log, the settings, the invite and the way out. In four tabs
+   (the owner's call, T17 of the redesign, 2026-12-19: one long scroll on a phone hid "Back to the climb" below the
+   fold), with the way back to the climb and out to the title always in view under them. */
+const TABS = ["route", "record", "log", "set"];
+// the tab open, kept while the menu is redrawn (a setting changed) and the next time it opens in this visit
+let tab = "route";
 export function openMenu() {
   const t = S.team,
     el = $("#menu");
@@ -17,25 +23,33 @@ export function openMenu() {
   const st = t.stats || {},
     b = st.best,
     two = memberIds(t).length > 1;
+  const names = { route: tt("Route"), record: tt("Record"), log: tt("Log"), set: tt("Settings") };
   const row = (k, v) => `<div class="line"><span class="who">${k}</span><span class="what">${v}</span></div>`;
-  el.innerHTML = `<div class="panel msheet" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
+  const pane = (k, h) =>
+    `<section class="mpane" id="mp-${k}" role="tabpanel" aria-labelledby="mt-${k}"${k === tab ? "" : " hidden"}>${h}</section>`;
+  const log = t.log
+    .slice(-12)
+    .reverse()
+    .map(l => `<li>${esc(logText(l))}</li>`)
+    .join("");
+  el.innerHTML = `<div class="panel msheet mtabbed" role="dialog" aria-modal="true" aria-label="${tt("Menu")}">
     <div class="mhead"><div><div class="clabel">${tt("Rope team")} · ${esc(t.code)}</div><div class="qtitle">${esc(t.name)}</div></div><button class="ibtn xbtn" id="menuX" type="button" aria-label="${tt("Close")}">${ICON.x}</button></div>
+    <div class="seg mtabs" role="tablist">${TABS.map(k => `<button type="button" role="tab" id="mt-${k}" data-tab="${k}" aria-controls="mp-${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${names[k]}</button>`).join("")}</div>
     <div class="mbody">
-      <section>${mapHtml(t)}</section>
-      <section><h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"), st.summits || 0)}${b ? row(tt("Best ascent"), `${stars(b)} ${tt("{r}/{q} right", { r: b.right, q: b.q })}${b.ms ? ` · ${fmtDur(b.ms)}` : ""}`) : ""}${row(tt("Questions"), st.rounds || 0)}${two ? row(tt("In sync"), st.synced || 0) : ""}${row(tt("Falls"), st.falls || 0)}</div></section>
-      <section><h3>${tt("Expedition log")}</h3><ol class="log">${t.log
-        .slice(-12)
-        .reverse()
-        .map(l => `<li>${esc(logText(l))}</li>`)
-        .join("")}</ol></section>
-      <section><h3>${tt("Team settings")}</h3><div class="setrow">${tt("Relaxed timer")} <button class="btn ghost" id="slowBtn" aria-pressed="${!!t.opts?.slow}">${t.opts?.slow ? tt("On") : tt("Off")}</button></div><p class="note">${tt("Half as much time again on every question, for both climbers. From the next question.")}</p></section>
-      <section><h3>${tt("Settings")}</h3>${settingsHtml()}</section>
-      ${simHtml(t)}
+      ${pane("route", `<h3>${tt("Route map")}</h3>${routeMap(t)}`)}
+      ${pane("record", `<h3>${tt("Team record")}</h3><div class="lines">${row(tt("Summits"), st.summits || 0)}${b ? row(tt("Best ascent"), `${stars(b)} ${tt("{r}/{q} right", { r: b.right, q: b.q })}${b.ms ? ` · ${fmtDur(b.ms)}` : ""}`) : ""}${row(tt("Questions"), st.rounds || 0)}${two ? row(tt("In sync"), st.synced || 0) : ""}${row(tt("Falls"), st.falls || 0)}</div>`)}
+      ${pane("log", `<h3>${tt("Expedition log")}</h3>${log ? `<ol class="log">${log}</ol>` : `<p class="note">${tt("Nothing yet: the log fills as you climb.")}</p>`}`)}
+      ${pane(
+        "set",
+        `<div class="msec"><h3>${tt("Team settings")}</h3><div class="setrow">${tt("Relaxed timer")} <button class="btn ghost" id="slowBtn" aria-pressed="${!!t.opts?.slow}">${t.opts?.slow ? tt("On") : tt("Off")}</button></div><p class="note">${tt("Half as much time again on every question, for both climbers. From the next question.")}</p><button class="btn" id="menuInvite">${two ? tt("Share invite link") : tt("Invite partner")}</button></div>
+        ${simHtml(t)}<div class="msec"><h3>${tt("Settings")}</h3>${settingsHtml()}</div>`
+      )}
     </div>
-    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn" id="menuInvite">${two ? tt("Share invite link") : tt("Invite partner")}</button><button class="btn nav mplank" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
+    <div class="actions mfoot"><button class="btn rope" id="menuBack">${tt("Back to the climb")}</button><button class="btn nav mplank" id="menuLeave">${tt("Leave to title")}</button></div></div>`;
   el.hidden = false;
   syncSettings();
   sfx("pop");
+  wireTabs(el);
   el.querySelectorAll("[data-sim]").forEach(
     b => (b.onclick = () => setSim(b.dataset.sim === "off" ? null : +b.dataset.sim))
   );
@@ -48,6 +62,31 @@ export function openMenu() {
     if (e.target === el) closeMenu();
   };
   $("#menuBack").focus({ preventScroll: true });
+}
+// the tabs swap panes in place (nothing is redrawn); arrow keys move along them, as tabs do
+function wireTabs(el) {
+  const btns = [...el.querySelectorAll(".mtabs [role=tab]")];
+  const show = (k, focus) => {
+    if (k !== tab) sfx("page");
+    tab = k;
+    btns.forEach(b => {
+      const on = b.dataset.tab === k;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    el.querySelectorAll(".mpane").forEach(p => (p.hidden = p.id !== "mp-" + k));
+    el.querySelector(".mbody").scrollTop = 0;
+  };
+  btns.forEach((b, i) => {
+    b.onclick = () => show(b.dataset.tab);
+    b.onkeydown = e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      show(btns[(i + d + btns.length) % btns.length].dataset.tab, true);
+    };
+  });
 }
 /* A simulated partner, for trying the two-climber game alone: a member of the team (id SIM) that this player's
    game answers for, right as often as the chosen hit rate, and that votes the way this player does on the map and
@@ -68,11 +107,11 @@ function simHtml(t) {
     n = memberIds(t).length,
     away = !sm && n > 1 && t.members[S.uid] ? awayPartner(t) : null;
   if (!TV() && away)
-    return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${tt("{name} has been away for a while. A stand-in can climb in their place until they're back. How often should it be right?", { name: esc(t.members[away].name || tt("Your partner")) })}</p>
-    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ghost" data-stand="${r}">${r}%</button>`).join("")}</div></section>`;
+    return `<div class="msec"><h3>${tt("Simulated partner")}</h3><p class="simnote">${tt("{name} has been away for a while. A stand-in can climb in their place until they're back. How often should it be right?", { name: esc(t.members[away].name || tt("Your partner")) })}</p>
+    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ghost" data-stand="${r}">${r}%</button>`).join("")}</div></div>`;
   if (TV() || (!sm && n > 1)) return "";
-  return `<section><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm ? tt("A stand-in is on the rope with you. It answers right this often:") : tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
-    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ${sm && sm.sim === r ? "rope" : "ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm ? `<button class="btn ghost" data-sim="off">${tt("Remove")}</button>` : ""}</div></section>`;
+  return `<div class="msec"><h3>${tt("Simulated partner")}</h3><p class="simnote">${sm ? tt("A stand-in is on the rope with you. It answers right this often:") : tt("Try the two-climber game alone: a stand-in answers for the second climber. How often should it be right?")}</p>
+    <div class="actions simrow">${SIM_RATES.map(r => `<button class="btn ${sm && sm.sim === r ? "rope" : "ghost"}" data-sim="${r}">${r}%</button>`).join("")}${sm ? `<button class="btn ghost" data-sim="off">${tt("Remove")}</button>` : ""}</div></div>`;
 }
 function setSim(rate) {
   guarded(t => {

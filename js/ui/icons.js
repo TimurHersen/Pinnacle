@@ -1,7 +1,6 @@
 import { tt } from "../core/i18n.js";
-import { ALT, FORKS } from "../data/content.js";
-import { asset, fmt } from "../core/base.js";
-import { ascentStars, campStops, lens, mAlt, stageTiers, total } from "../rules/route.js";
+import { asset } from "../core/base.js";
+import { ascentStars } from "../rules/route.js";
 /* ============================== PIXEL UI ART ==============================
    Small pixel icons drawn from character grids (one letter per pixel), a pixel vignette for each pitch type,
    and climber portraits cropped from the same sprites the scene uses. */
@@ -222,42 +221,6 @@ export const ICON = {
     ".ccccccc."
   ])
 };
-// the expedition as a map: base camp to summit through both camps, every pitch's state
-export function mapHtml(t) {
-  const e = t.exp,
-    L = lens(e),
-    tot = total(e),
-    at = e.pitch,
-    dim = ["s0", "s1", "s2"],
-    camps = campStops(e);
-  const pit = (gi, n, live) =>
-    `<span class="pit ${live ? (gi < at ? "done" : gi === at ? "now" : "") : ""}">${n}${live && (e.hooks || []).includes(gi + 1) ? ICON.hook : ""}</span>`;
-  const stop = (icon, name, alt, i) =>
-    `<div class="mrow">${icon}<div class="mstop ${i === at ? "here" : ""}">${name}<small>${fmt(alt)} m${i === at ? " · " + tt("you are here") : ""}${e.anchor === i && i > 0 ? " · " + tt("falls stop here") : ""}</small></div></div>`;
-  const stage = (s, start) => {
-    let h = "";
-    if (s === 0)
-      h = `<div class="mopt"><b>${tt("Approach")}</b>${stageTiers(e, 0)
-        .map((k, i) => pit(start + i, i + 1, 1))
-        .join("")}</div>`;
-    else {
-      const opt = FORKS[s - 1].A,
-        live = !!e.choice[s - 1];
-      h = `<div class="mopt"><b>${tt(opt.name)}</b>${stageTiers(e, s, "A")
-        .map((k, i) => pit(start + i, i + 1, live))
-        .join("")}</div>`;
-    }
-    return `<div class="mstage ${dim[s]}">${h}</div>`;
-  };
-  const c1 = L[0],
-    c2 = L[0] + (L[1] || 0);
-  return `<h3>${tt("Route map")}</h3><div class="map">
-    ${stop(ICON.flag, tt("Summit"), mAlt(e, ALT.top), e.choice[1] ? tot : -1)}${stage(2, c2)}
-    ${stop(ICON.tent, tt("Camp II"), mAlt(e, ALT.c2), e.choice[0] ? c2 : -1)}${stage(1, c1)}
-    ${stop(ICON.tent, tt("Camp I"), mAlt(e, ALT.c1), c1)}${stage(0, 0)}
-    ${stop(ICON.tent, tt("Base camp"), mAlt(e, ALT.base), 0)}</div>
-    <div class="mlegend"><span><span class="pit done"></span> ${tt("climbed")}</span><span><span class="pit now" style="animation:none"></span> ${tt("this pitch")}</span><span>${ICON.hook} ${tt("hook")}</span></div>`;
-}
 export const stars = run => {
   const n = ascentStars(run);
   return `<span class="stars" role="img" aria-label="${tt("{n} of 3 stars", { n })}">${ICON.star.repeat(n)}${ICON.starOff.repeat(3 - n)}</span>`;

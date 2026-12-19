@@ -94,6 +94,10 @@ touches shared code (index.html, CLAUDE.md, skills, tools).
 
 ## Log
 
+- 2026-12-19 · Redesign T17: the team menu in tabs (Route, Record, Log, Settings; js/ui/menu.js, remembers the tab,
+  arrow keys move along) with Back to the climb and Leave to title always in view (css/menu-tabs.css, one sheet height
+  for every tab). The route map is now js/ui/route-map.js (`routeMap`, out of icons.js): a dotted rope, a dot per
+  question, both faces at the current one, hooks beside their dot. Old .map/.mrow/.pit css is unused (for T22).
 - 2026-12-18 · Redesign T16: camp gear by agreement or a draw. Rules in js/rules/camp.js (`campState`, `newDraw`,
   `drawAt`, CAMP_WAIT 20 s, DRAW_MS 2.6 s + DRAW_HOLD 1.1 s; tested), actions.js `campChoose`/`campSettle`/
   `campFinish` (round.draw = {o, w, at}), js/ui/camp-draw.js (tick + the light's frames), css/camp-draw.css. Skip
